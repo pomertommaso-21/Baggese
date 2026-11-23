@@ -13,6 +13,7 @@ byr = {}
 for l in L:
     if not l.startswith('M|'): continue
     _, r, d, ora, c, o, k = l.split('|')
+    c = re.sub(r'\s+-\s+(RINVIATA|SOSPESA|ANNULLATA)$', ' -', c, flags=re.I)   # partita rinviata: nessun risultato
     mh = re.match(r'(.*?)\s+(\d+|-)$', c); ma = re.match(r'^(\d+|-)\s+(.*)$', o)
     casa, gh = mh.group(1), mh.group(2); gv, osp = ma.group(1), ma.group(2)
     p = {'casa': casa, 'ospite': osp}

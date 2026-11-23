@@ -2607,12 +2607,36 @@
    "id": "m11_1",
    "round": 11,
    "date": "2026-11-22",
-   "time": "14:00",
+   "time": "20:00",
    "homeId": "tc_corvettofc",
    "awayId": "tc_pioltellese196",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "tc_corvettofc",
+     "playerId": "tc_corvettofc_14",
+     "min": "10' 2T"
+    },
+    {
+     "teamId": "tc_pioltellese196",
+     "playerId": "tc_pioltellese196_15"
+    },
+    {
+     "teamId": "tc_pioltellese196",
+     "playerId": "tc_pioltellese196_6",
+     "pen": true
+    },
+    {
+     "teamId": "tc_pioltellese196",
+     "playerId": "tc_pioltellese196_2"
+    },
+    {
+     "teamId": "tc_pioltellese196",
+     "playerId": "tc_pioltellese196_19",
+     "pen": true
+    }
+   ],
    "cards": []
   },
   {
@@ -2622,9 +2646,36 @@
    "time": "14:30",
    "homeId": "tc_futuracalciope",
    "awayId": "tc_labomba",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "tc_futuracalciope",
+     "playerId": "tc_futuracalciope_10"
+    },
+    {
+     "teamId": "tc_futuracalciope",
+     "playerId": "tc_futuracalciope_10"
+    },
+    {
+     "teamId": "tc_futuracalciope",
+     "playerId": "tc_futuracalciope_10"
+    },
+    {
+     "teamId": "tc_labomba",
+     "playerId": "tc_labomba_27",
+     "min": "33' 1T"
+    },
+    {
+     "teamId": "tc_labomba",
+     "playerId": "tc_labomba_26",
+     "min": "50' 2T"
+    },
+    {
+     "teamId": "tc_labomba",
+     "playerId": "tc_labomba_20"
+    }
+   ],
    "cards": []
   },
   {
@@ -2634,9 +2685,27 @@
    "time": "14:30",
    "homeId": "tc_liscatecalcio",
    "awayId": "tc_unionotg",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "tc_liscatecalcio",
+     "playerId": "tc_liscatecalcio_22"
+    },
+    {
+     "teamId": "tc_liscatecalcio",
+     "playerId": "tc_liscatecalcio_23"
+    },
+    {
+     "teamId": "tc_liscatecalcio",
+     "playerId": "tc_liscatecalcio_8"
+    },
+    {
+     "teamId": "tc_unionotg",
+     "playerId": "tc_unionotg_16",
+     "min": "20' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2646,9 +2715,34 @@
    "time": "14:30",
    "homeId": "tc_unionmulazzano",
    "awayId": "tc_vllaznialelite",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "tc_unionmulazzano",
+     "playerId": "tc_unionmulazzano_18"
+    },
+    {
+     "teamId": "tc_vllaznialelite",
+     "playerId": "tc_vllaznialelite_17",
+     "min": "24' 1T"
+    },
+    {
+     "teamId": "tc_vllaznialelite",
+     "playerId": "tc_vllaznialelite_17",
+     "min": "16' 2T"
+    },
+    {
+     "teamId": "tc_vllaznialelite",
+     "playerId": "tc_vllaznialelite_6",
+     "min": "10' 2T"
+    },
+    {
+     "teamId": "tc_vllaznialelite",
+     "playerId": "tc_vllaznialelite_22",
+     "min": "25' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2658,9 +2752,31 @@
    "time": "15:00",
    "homeId": "tc_polisportivaom",
    "awayId": "tc_yousport",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 4,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "tc_polisportivaom",
+     "playerId": "tc_polisportivaom_17",
+     "min": "13' 2T"
+    },
+    {
+     "teamId": "tc_polisportivaom",
+     "playerId": "tc_polisportivaom_16",
+     "min": "15' 2T"
+    },
+    {
+     "teamId": "tc_polisportivaom",
+     "playerId": "tc_polisportivaom_15",
+     "min": "38' 2T",
+     "pen": true
+    },
+    {
+     "teamId": "tc_polisportivaom",
+     "playerId": "tc_polisportivaom_2",
+     "min": "46' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2670,9 +2786,26 @@
    "time": "15:00",
    "homeId": "tc_realcrescenzag",
    "awayId": "tc_nuovabolgiano",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 2,
+   "ag": 2,
+   "scorers": [
+    {
+     "teamId": "tc_realcrescenzag",
+     "playerId": "tc_realcrescenzag_10"
+    },
+    {
+     "teamId": "tc_realcrescenzag",
+     "playerId": "tc_realcrescenzag_15"
+    },
+    {
+     "teamId": "tc_nuovabolgiano",
+     "playerId": "tc_nuovabolgiano_3"
+    },
+    {
+     "teamId": "tc_nuovabolgiano",
+     "playerId": "tc_nuovabolgiano_14"
+    }
+   ],
    "cards": []
   },
   {
@@ -2682,9 +2815,47 @@
    "time": "17:30",
    "homeId": "tc_cavallinobianc",
    "awayId": "tc_enotria1908",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 4,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "tc_cavallinobianc",
+     "playerId": "tc_cavallinobianc_29",
+     "min": "11' 1T"
+    },
+    {
+     "teamId": "tc_cavallinobianc",
+     "playerId": "tc_cavallinobianc_34",
+     "min": "21' 1T",
+     "pen": true
+    },
+    {
+     "teamId": "tc_cavallinobianc",
+     "playerId": "tc_cavallinobianc_34",
+     "min": "46' 2T"
+    },
+    {
+     "teamId": "tc_cavallinobianc",
+     "playerId": "tc_cavallinobianc_30",
+     "min": "29' 2T"
+    },
+    {
+     "teamId": "tc_enotria1908",
+     "playerId": "tc_enotria1908_3",
+     "min": "10' 1T",
+     "pen": true
+    },
+    {
+     "teamId": "tc_enotria1908",
+     "playerId": "tc_enotria1908_3",
+     "min": "30' 1T"
+    },
+    {
+     "teamId": "tc_enotria1908",
+     "playerId": "tc_enotria1908_11",
+     "min": "30' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2727,7 +2898,7 @@
    "id": "m12_4",
    "round": 12,
    "date": "2026-11-29",
-   "time": "17:00",
+   "time": "18:30",
    "homeId": "tc_unionotg",
    "awayId": "tc_alzaiamilano",
    "hg": null,
@@ -9487,141 +9658,141 @@
   }
  ],
  "imported": {
-  "at": "2026-11-16T09:20:10+00:00",
-  "round": 10,
-  "source": "Tuttocampo, dopo la 10ª giornata",
+  "at": "2026-11-23T09:10:36+00:00",
+  "round": 11,
+  "source": "Tuttocampo, dopo la 11ª giornata",
   "rows": [
    {
     "teamId": "tc_vllaznialelite",
     "pos": 1,
-    "pts": 25,
-    "g": 9,
-    "v": 8,
+    "pts": 28,
+    "g": 10,
+    "v": 9,
     "n": 1,
     "p": 0,
-    "gf": 40,
-    "gs": 8
+    "gf": 44,
+    "gs": 9
    },
    {
     "teamId": "tc_pioltellese196",
     "pos": 2,
-    "pts": 22,
-    "g": 9,
-    "v": 7,
+    "pts": 25,
+    "g": 10,
+    "v": 8,
     "n": 1,
     "p": 1,
-    "gf": 26,
-    "gs": 11
+    "gf": 30,
+    "gs": 12
    },
    {
     "teamId": "tc_polisportivaom",
     "pos": 3,
-    "pts": 21,
-    "g": 9,
-    "v": 7,
+    "pts": 24,
+    "g": 10,
+    "v": 8,
     "n": 0,
     "p": 2,
-    "gf": 31,
+    "gf": 35,
     "gs": 21
    },
    {
     "teamId": "tc_cavallinobianc",
     "pos": 4,
-    "pts": 20,
-    "g": 10,
-    "v": 5,
+    "pts": 23,
+    "g": 11,
+    "v": 6,
     "n": 5,
     "p": 0,
-    "gf": 30,
-    "gs": 17
+    "gf": 34,
+    "gs": 20
    },
    {
     "teamId": "tc_liscatecalcio",
     "pos": 5,
-    "pts": 17,
-    "g": 9,
-    "v": 5,
+    "pts": 20,
+    "g": 10,
+    "v": 6,
     "n": 2,
     "p": 2,
-    "gf": 25,
-    "gs": 14
-   },
-   {
-    "teamId": "tc_unionmulazzano",
-    "pos": 6,
-    "pts": 16,
-    "g": 9,
-    "v": 5,
-    "n": 1,
-    "p": 3,
-    "gf": 27,
-    "gs": 22
+    "gf": 28,
+    "gs": 15
    },
    {
     "teamId": "tc_realcrescenzag",
-    "pos": 7,
-    "pts": 15,
-    "g": 9,
+    "pos": 6,
+    "pts": 16,
+    "g": 10,
     "v": 5,
-    "n": 0,
+    "n": 1,
     "p": 4,
-    "gf": 31,
-    "gs": 13
+    "gf": 33,
+    "gs": 15
+   },
+   {
+    "teamId": "tc_unionmulazzano",
+    "pos": 7,
+    "pts": 16,
+    "g": 10,
+    "v": 5,
+    "n": 1,
+    "p": 4,
+    "gf": 28,
+    "gs": 26
    },
    {
     "teamId": "tc_labomba",
     "pos": 8,
-    "pts": 14,
-    "g": 9,
+    "pts": 15,
+    "g": 10,
     "v": 4,
-    "n": 2,
+    "n": 3,
     "p": 3,
-    "gf": 25,
-    "gs": 18
+    "gf": 28,
+    "gs": 21
    },
    {
     "teamId": "tc_nuovabolgiano",
     "pos": 9,
-    "pts": 13,
-    "g": 10,
+    "pts": 14,
+    "g": 11,
     "v": 4,
-    "n": 1,
+    "n": 2,
     "p": 5,
-    "gf": 25,
-    "gs": 25
+    "gf": 27,
+    "gs": 27
    },
    {
     "teamId": "tc_yousport",
     "pos": 10,
     "pts": 9,
-    "g": 9,
+    "g": 10,
     "v": 2,
     "n": 3,
-    "p": 4,
+    "p": 5,
     "gf": 22,
-    "gs": 18
+    "gs": 22
    },
    {
     "teamId": "tc_unionotg",
     "pos": 11,
     "pts": 9,
-    "g": 10,
+    "g": 11,
     "v": 3,
     "n": 0,
-    "p": 7,
-    "gf": 22,
-    "gs": 28
+    "p": 8,
+    "gf": 23,
+    "gs": 31
    },
    {
     "teamId": "tc_enotria1908",
     "pos": 12,
     "pts": 9,
-    "g": 9,
+    "g": 10,
     "v": 3,
     "n": 0,
-    "p": 6,
-    "gf": 16,
-    "gs": 24
+    "p": 7,
+    "gf": 19,
+    "gs": 28
    },
    {
     "teamId": "tc_alzaiamilano",
@@ -9638,26 +9809,26 @@
     "teamId": "tc_corvettofc",
     "pos": 14,
     "pts": 3,
-    "g": 9,
+    "g": 10,
     "v": 1,
     "n": 0,
-    "p": 8,
-    "gf": 10,
-    "gs": 39
+    "p": 9,
+    "gf": 11,
+    "gs": 43
    },
    {
     "teamId": "tc_futuracalciope",
     "pos": 15,
-    "pts": 0,
-    "g": 10,
+    "pts": 1,
+    "g": 11,
     "v": 0,
-    "n": 0,
+    "n": 1,
     "p": 10,
-    "gf": 6,
-    "gs": 59
+    "gf": 9,
+    "gs": 62
    }
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-11-16T09:42:59+00:00"
+ "updatedAt": "2026-11-23T09:10:36+00:00"
 }

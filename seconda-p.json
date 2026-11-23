@@ -2472,9 +2472,22 @@
    "time": "14:30",
    "homeId": "sp_cologno",
    "awayId": "sp_cusunimib",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 2,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "sp_cologno",
+     "playerId": "sp_cologno_16"
+    },
+    {
+     "teamId": "sp_cologno",
+     "playerId": "sp_cologno_19"
+    },
+    {
+     "teamId": "sp_cusunimib",
+     "playerId": "sp_cusunimib_22"
+    }
+   ],
    "cards": []
   },
   {
@@ -2484,9 +2497,23 @@
    "time": "14:30",
    "homeId": "sp_jcusano1913",
    "awayId": "sp_pronovate",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 0,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "sp_pronovate",
+     "playerId": "sp_pronovate_25",
+     "pen": true
+    },
+    {
+     "teamId": "sp_pronovate",
+     "playerId": "sp_pronovate_24"
+    },
+    {
+     "teamId": "sp_pronovate",
+     "playerId": "sp_pronovate_10"
+    }
+   ],
    "cards": []
   },
   {
@@ -2496,9 +2523,20 @@
    "time": "14:30",
    "homeId": "sp_niguardacalcio",
    "awayId": "sp_pioxisperanza",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 2,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "sp_niguardacalcio",
+     "playerId": "sp_niguardacalcio_9",
+     "min": "32' 1T"
+    },
+    {
+     "teamId": "sp_niguardacalcio",
+     "playerId": "sp_niguardacalcio_9",
+     "min": "46' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2508,9 +2546,33 @@
    "time": "14:30",
    "homeId": "sp_rondinella",
    "awayId": "sp_cassinanuova",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 2,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "sp_rondinella",
+     "playerId": "sp_rondinella_21"
+    },
+    {
+     "teamId": "sp_rondinella",
+     "playerId": "sp_rondinella_8"
+    },
+    {
+     "teamId": "sp_cassinanuova",
+     "playerId": "sp_cassinanuova_17",
+     "min": "47' 2T",
+     "pen": true
+    },
+    {
+     "teamId": "sp_cassinanuova",
+     "playerId": "sp_cassinanuova_17",
+     "pen": true
+    },
+    {
+     "teamId": "sp_cassinanuova",
+     "playerId": "sp_cassinanuova_9"
+    }
+   ],
    "cards": []
   },
   {
@@ -2520,8 +2582,8 @@
    "time": "15:00",
    "homeId": "sp_cittadicinisel",
    "awayId": "sp_solese",
-   "hg": null,
-   "ag": null,
+   "hg": 0,
+   "ag": 0,
    "scorers": [],
    "cards": []
   },
@@ -2532,21 +2594,61 @@
    "time": "16:00",
    "homeId": "sp_vigorfc",
    "awayId": "sp_circologiovani",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 4,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "sp_vigorfc",
+     "playerId": "sp_vigorfc_11",
+     "min": "13' 1T"
+    },
+    {
+     "teamId": "sp_vigorfc",
+     "playerId": "sp_vigorfc_11",
+     "min": "50' 2T"
+    },
+    {
+     "teamId": "sp_vigorfc",
+     "playerId": "sp_vigorfc_4",
+     "min": "35' 1T"
+    },
+    {
+     "teamId": "sp_vigorfc",
+     "playerId": "sp_vigorfc_7",
+     "min": "15' 2T"
+    },
+    {
+     "teamId": "sp_circologiovani",
+     "playerId": "sp_circologiovani_11",
+     "min": "18' 1T",
+     "pen": true
+    }
+   ],
    "cards": []
   },
   {
    "id": "m11_7",
    "round": 11,
    "date": "2026-11-22",
-   "time": "17:00",
+   "time": "17:30",
    "homeId": "sp_fcatleticobico",
    "awayId": "sp_agape",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 2,
+   "scorers": [
+    {
+     "teamId": "sp_fcatleticobico",
+     "playerId": "sp_fcatleticobico_25"
+    },
+    {
+     "teamId": "sp_agape",
+     "playerId": "sp_agape_19"
+    },
+    {
+     "teamId": "sp_agape",
+     "playerId": "sp_agape_14"
+    }
+   ],
    "cards": []
   },
   {
@@ -2556,9 +2658,30 @@
    "time": "18:00",
    "homeId": "sp_pero",
    "awayId": "sp_sangiorgio1980",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "sp_pero",
+     "playerId": "sp_pero_6",
+     "min": "11' 1T"
+    },
+    {
+     "teamId": "sp_pero",
+     "playerId": "sp_pero_6",
+     "min": "22' 1T"
+    },
+    {
+     "teamId": "sp_pero",
+     "playerId": "sp_pero_20",
+     "min": "17' 2T"
+    },
+    {
+     "teamId": "sp_sangiorgio1980",
+     "playerId": "sp_sangiorgio1980_19",
+     "min": "12' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -10369,105 +10492,105 @@
   }
  ],
  "imported": {
-  "at": "2026-11-15T20:36:49+00:00",
-  "round": 10,
-  "source": "Tuttocampo, dopo la 10ª giornata",
+  "at": "2026-11-23T09:10:35+00:00",
+  "round": 11,
+  "source": "Tuttocampo, dopo la 11ª giornata",
   "rows": [
    {
-    "teamId": "sp_fcatleticobico",
-    "pos": 1,
-    "pts": 22,
-    "g": 10,
-    "v": 7,
-    "n": 1,
-    "p": 2,
-    "gf": 18,
-    "gs": 12
-   },
-   {
     "teamId": "sp_agape",
-    "pos": 2,
-    "pts": 20,
-    "g": 10,
-    "v": 6,
+    "pos": 1,
+    "pts": 23,
+    "g": 11,
+    "v": 7,
     "n": 2,
     "p": 2,
-    "gf": 30,
-    "gs": 10
+    "gf": 32,
+    "gs": 11
    },
    {
     "teamId": "sp_vigorfc",
-    "pos": 3,
-    "pts": 19,
-    "g": 10,
-    "v": 6,
+    "pos": 2,
+    "pts": 22,
+    "g": 11,
+    "v": 7,
     "n": 1,
     "p": 3,
-    "gf": 27,
-    "gs": 22
+    "gf": 31,
+    "gs": 23
    },
    {
     "teamId": "sp_cologno",
-    "pos": 4,
-    "pts": 19,
-    "g": 10,
-    "v": 6,
+    "pos": 3,
+    "pts": 22,
+    "g": 11,
+    "v": 7,
     "n": 1,
     "p": 3,
-    "gf": 23,
-    "gs": 19
+    "gf": 25,
+    "gs": 20
    },
    {
-    "teamId": "sp_pioxisperanza",
-    "pos": 5,
-    "pts": 18,
-    "g": 10,
-    "v": 6,
-    "n": 2,
-    "p": 2,
-    "gf": 22,
-    "gs": 13
+    "teamId": "sp_fcatleticobico",
+    "pos": 4,
+    "pts": 22,
+    "g": 11,
+    "v": 7,
+    "n": 1,
+    "p": 3,
+    "gf": 19,
+    "gs": 14
    },
    {
     "teamId": "sp_cassinanuova",
-    "pos": 6,
-    "pts": 18,
-    "g": 10,
-    "v": 4,
+    "pos": 5,
+    "pts": 21,
+    "g": 11,
+    "v": 5,
     "n": 6,
     "p": 0,
-    "gf": 17,
-    "gs": 12
+    "gf": 20,
+    "gs": 14
+   },
+   {
+    "teamId": "sp_pero",
+    "pos": 6,
+    "pts": 20,
+    "g": 11,
+    "v": 5,
+    "n": 5,
+    "p": 1,
+    "gf": 24,
+    "gs": 20
+   },
+   {
+    "teamId": "sp_pioxisperanza",
+    "pos": 7,
+    "pts": 18,
+    "g": 11,
+    "v": 6,
+    "n": 2,
+    "p": 3,
+    "gf": 22,
+    "gs": 15
    },
    {
     "teamId": "sp_cittadicinisel",
-    "pos": 7,
-    "pts": 17,
-    "g": 10,
+    "pos": 8,
+    "pts": 18,
+    "g": 11,
     "v": 5,
-    "n": 2,
+    "n": 3,
     "p": 3,
     "gf": 16,
     "gs": 10
    },
    {
-    "teamId": "sp_pero",
-    "pos": 8,
-    "pts": 17,
-    "g": 10,
-    "v": 4,
-    "n": 5,
-    "p": 1,
-    "gf": 21,
-    "gs": 19
-   },
-   {
     "teamId": "sp_solese",
     "pos": 9,
-    "pts": 15,
-    "g": 10,
+    "pts": 16,
+    "g": 11,
     "v": 4,
-    "n": 3,
+    "n": 4,
     "p": 3,
     "gf": 25,
     "gs": 17
@@ -10475,82 +10598,82 @@
    {
     "teamId": "sp_pronovate",
     "pos": 10,
-    "pts": 13,
-    "g": 10,
-    "v": 4,
+    "pts": 16,
+    "g": 11,
+    "v": 5,
     "n": 1,
     "p": 5,
-    "gf": 9,
+    "gf": 12,
     "gs": 13
    },
    {
     "teamId": "sp_niguardacalcio",
     "pos": 11,
-    "pts": 11,
-    "g": 10,
-    "v": 3,
+    "pts": 14,
+    "g": 11,
+    "v": 4,
     "n": 2,
     "p": 5,
-    "gf": 17,
+    "gf": 19,
     "gs": 20
    },
    {
     "teamId": "sp_rondinella",
     "pos": 12,
     "pts": 10,
-    "g": 10,
+    "g": 11,
     "v": 3,
     "n": 1,
-    "p": 6,
-    "gf": 14,
-    "gs": 18
+    "p": 7,
+    "gf": 16,
+    "gs": 21
    },
    {
     "teamId": "sp_sangiorgio1980",
     "pos": 13,
     "pts": 7,
-    "g": 10,
+    "g": 11,
     "v": 2,
     "n": 1,
-    "p": 7,
-    "gf": 13,
-    "gs": 24
+    "p": 8,
+    "gf": 14,
+    "gs": 27
    },
    {
     "teamId": "sp_cusunimib",
     "pos": 14,
     "pts": 5,
-    "g": 10,
+    "g": 11,
     "v": 1,
     "n": 2,
-    "p": 7,
-    "gf": 15,
-    "gs": 29
+    "p": 8,
+    "gf": 16,
+    "gs": 31
    },
    {
     "teamId": "sp_jcusano1913",
     "pos": 15,
     "pts": 5,
-    "g": 10,
+    "g": 11,
     "v": 1,
     "n": 2,
-    "p": 7,
+    "p": 8,
     "gf": 11,
-    "gs": 26
+    "gs": 29
    },
    {
     "teamId": "sp_circologiovani",
     "pos": 16,
     "pts": 4,
-    "g": 10,
+    "g": 11,
     "v": 0,
     "n": 4,
-    "p": 6,
-    "gf": 12,
-    "gs": 26
+    "p": 7,
+    "gf": 13,
+    "gs": 30
    }
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-11-16T09:42:59+00:00"
+ "updatedAt": "2026-11-23T09:10:35+00:00"
 }
