@@ -2694,9 +2694,31 @@
    "time": "14:30",
    "homeId": "pg_albuzzano",
    "awayId": "pg_castelnovetto",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "pg_albuzzano",
+     "playerId": "pg_albuzzano_24"
+    },
+    {
+     "teamId": "pg_castelnovetto",
+     "playerId": "pg_castelnovetto_1",
+     "pen": true
+    },
+    {
+     "teamId": "pg_castelnovetto",
+     "playerId": "pg_castelnovetto_1"
+    },
+    {
+     "teamId": "pg_castelnovetto",
+     "playerId": "pg_castelnovetto_10"
+    },
+    {
+     "teamId": "pg_castelnovetto",
+     "playerId": "pg_castelnovetto_2"
+    }
+   ],
    "cards": []
   },
   {
@@ -2706,9 +2728,36 @@
    "time": "14:30",
    "homeId": "pg_asvarzi",
    "awayId": "pg_valversa",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 4,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pg_asvarzi",
+     "playerId": "pg_asvarzi_20",
+     "min": "12' 2T"
+    },
+    {
+     "teamId": "pg_asvarzi",
+     "name": "Airoud Abla Abdelhak",
+     "min": "16' 2T"
+    },
+    {
+     "teamId": "pg_asvarzi",
+     "name": "Airoud Abla Abdelhak",
+     "min": "42' 2T"
+    },
+    {
+     "teamId": "pg_asvarzi",
+     "playerId": "pg_asvarzi_21",
+     "min": "26' 2T"
+    },
+    {
+     "teamId": "pg_valversa",
+     "og": true,
+     "name": "Autogol",
+     "min": "0' 1T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2718,9 +2767,25 @@
    "time": "14:30",
    "homeId": "pg_casorateprimo",
    "awayId": "pg_cassolese",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "pg_casorateprimo",
+     "playerId": "pg_casorateprimo_6",
+     "min": "17' 1T"
+    },
+    {
+     "teamId": "pg_casorateprimo",
+     "playerId": "pg_casorateprimo_10",
+     "min": "20' 2T"
+    },
+    {
+     "teamId": "pg_casorateprimo",
+     "playerId": "pg_casorateprimo_15",
+     "min": "33' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2730,9 +2795,30 @@
    "time": "14:30",
    "homeId": "pg_psabressana191",
    "awayId": "pg_oratoriostrade",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 0,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "pg_oratoriostrade",
+     "playerId": "pg_oratoriostrade_6",
+     "min": "10' 1T"
+    },
+    {
+     "teamId": "pg_oratoriostrade",
+     "playerId": "pg_oratoriostrade_7",
+     "min": "42' 1T"
+    },
+    {
+     "teamId": "pg_oratoriostrade",
+     "playerId": "pg_oratoriostrade_19",
+     "min": "5' 2T"
+    },
+    {
+     "teamId": "pg_oratoriostrade",
+     "playerId": "pg_oratoriostrade_1",
+     "min": "44' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2742,9 +2828,18 @@
    "time": "14:30",
    "homeId": "pg_virtusbinasco",
    "awayId": "pg_realcertosa",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pg_virtusbinasco",
+     "playerId": "pg_virtusbinasco_13"
+    },
+    {
+     "teamId": "pg_realcertosa",
+     "playerId": "pg_realcertosa_23"
+    }
+   ],
    "cards": []
   },
   {
@@ -2754,9 +2849,40 @@
    "time": "14:30",
    "homeId": "pg_zibidosangiaco",
    "awayId": "pg_rondine1924",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 5,
+   "scorers": [
+    {
+     "teamId": "pg_zibidosangiaco",
+     "playerId": "pg_zibidosangiaco_7",
+     "min": "42' 1T"
+    },
+    {
+     "teamId": "pg_rondine1924",
+     "playerId": "pg_rondine1924_15",
+     "min": "5' 2T"
+    },
+    {
+     "teamId": "pg_rondine1924",
+     "playerId": "pg_rondine1924_15",
+     "min": "19' 2T"
+    },
+    {
+     "teamId": "pg_rondine1924",
+     "playerId": "pg_rondine1924_15",
+     "min": "24' 2T"
+    },
+    {
+     "teamId": "pg_rondine1924",
+     "playerId": "pg_rondine1924_15",
+     "min": "39' 2T"
+    },
+    {
+     "teamId": "pg_rondine1924",
+     "playerId": "pg_rondine1924_4",
+     "min": "16' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2766,9 +2892,44 @@
    "time": "15:00",
    "homeId": "pg_gropellosangio",
    "awayId": "pg_rozzanocalcio",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 6,
+   "scorers": [
+    {
+     "teamId": "pg_gropellosangio",
+     "playerId": "pg_gropellosangio_19"
+    },
+    {
+     "teamId": "pg_rozzanocalcio",
+     "playerId": "pg_rozzanocalcio_3",
+     "min": "25' 1T"
+    },
+    {
+     "teamId": "pg_rozzanocalcio",
+     "playerId": "pg_rozzanocalcio_3",
+     "min": "30' 1T"
+    },
+    {
+     "teamId": "pg_rozzanocalcio",
+     "playerId": "pg_rozzanocalcio_3",
+     "min": "35' 1T"
+    },
+    {
+     "teamId": "pg_rozzanocalcio",
+     "playerId": "pg_rozzanocalcio_18",
+     "min": "15' 2T"
+    },
+    {
+     "teamId": "pg_rozzanocalcio",
+     "playerId": "pg_rozzanocalcio_22",
+     "min": "17' 2T"
+    },
+    {
+     "teamId": "pg_rozzanocalcio",
+     "playerId": "pg_rozzanocalcio_5",
+     "min": "40' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -2778,9 +2939,26 @@
    "time": "15:00",
    "homeId": "pg_realtrezzano",
    "awayId": "pg_nizzacalcio",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pg_realtrezzano",
+     "playerId": "pg_realtrezzano_8"
+    },
+    {
+     "teamId": "pg_realtrezzano",
+     "playerId": "pg_realtrezzano_10"
+    },
+    {
+     "teamId": "pg_realtrezzano",
+     "playerId": "pg_realtrezzano_16"
+    },
+    {
+     "teamId": "pg_nizzacalcio",
+     "playerId": "pg_nizzacalcio_12"
+    }
+   ],
    "cards": []
   },
   {
@@ -9741,190 +9919,190 @@
   }
  ],
  "imported": {
-  "at": "2026-11-23T09:10:35+00:00",
-  "round": 11,
-  "source": "Tuttocampo, dopo la 11ª giornata",
+  "at": "2026-11-30T09:38:42+00:00",
+  "round": 12,
+  "source": "Tuttocampo, dopo la 12ª giornata",
   "rows": [
    {
-    "teamId": "pg_cassolese",
-    "pos": 1,
-    "pts": 26,
-    "g": 11,
-    "v": 8,
-    "n": 2,
-    "p": 1,
-    "gf": 22,
-    "gs": 10
-   },
-   {
     "teamId": "pg_realtrezzano",
-    "pos": 2,
-    "pts": 25,
-    "g": 10,
-    "v": 8,
+    "pos": 1,
+    "pts": 28,
+    "g": 11,
+    "v": 9,
     "n": 1,
     "p": 1,
-    "gf": 20,
-    "gs": 4
+    "gf": 23,
+    "gs": 5
    },
    {
-    "teamId": "pg_psabressana191",
-    "pos": 3,
-    "pts": 25,
-    "g": 11,
-    "v": 7,
-    "n": 4,
-    "p": 0,
-    "gf": 27,
-    "gs": 15
+    "teamId": "pg_cassolese",
+    "pos": 2,
+    "pts": 26,
+    "g": 12,
+    "v": 8,
+    "n": 2,
+    "p": 2,
+    "gf": 22,
+    "gs": 13
    },
    {
     "teamId": "pg_oratoriostrade",
-    "pos": 4,
-    "pts": 23,
-    "g": 11,
-    "v": 7,
+    "pos": 3,
+    "pts": 26,
+    "g": 12,
+    "v": 8,
     "n": 2,
     "p": 2,
-    "gf": 16,
+    "gf": 20,
     "gs": 12
+   },
+   {
+    "teamId": "pg_psabressana191",
+    "pos": 4,
+    "pts": 25,
+    "g": 12,
+    "v": 7,
+    "n": 4,
+    "p": 1,
+    "gf": 27,
+    "gs": 19
    },
    {
     "teamId": "pg_rozzanocalcio",
     "pos": 5,
-    "pts": 20,
-    "g": 11,
-    "v": 6,
+    "pts": 23,
+    "g": 12,
+    "v": 7,
     "n": 2,
     "p": 3,
-    "gf": 21,
-    "gs": 11
+    "gf": 27,
+    "gs": 12
    },
    {
     "teamId": "pg_casorateprimo",
     "pos": 6,
-    "pts": 16,
-    "g": 11,
-    "v": 3,
+    "pts": 19,
+    "g": 12,
+    "v": 4,
     "n": 7,
     "p": 1,
-    "gf": 16,
+    "gf": 19,
     "gs": 11
    },
    {
     "teamId": "pg_zibidosangiaco",
     "pos": 7,
     "pts": 16,
-    "g": 11,
+    "g": 12,
     "v": 5,
     "n": 1,
-    "p": 5,
-    "gf": 15,
-    "gs": 19
-   },
-   {
-    "teamId": "pg_albuzzano",
-    "pos": 8,
-    "pts": 15,
-    "g": 11,
-    "v": 3,
-    "n": 6,
-    "p": 2,
-    "gf": 15,
-    "gs": 13
+    "p": 6,
+    "gf": 16,
+    "gs": 24
    },
    {
     "teamId": "pg_realcertosa",
-    "pos": 9,
-    "pts": 14,
-    "g": 11,
+    "pos": 8,
+    "pts": 15,
+    "g": 12,
     "v": 4,
-    "n": 2,
+    "n": 3,
     "p": 5,
-    "gf": 17,
-    "gs": 15
+    "gf": 18,
+    "gs": 16
+   },
+   {
+    "teamId": "pg_albuzzano",
+    "pos": 9,
+    "pts": 15,
+    "g": 12,
+    "v": 3,
+    "n": 6,
+    "p": 3,
+    "gf": 16,
+    "gs": 17
    },
    {
     "teamId": "pg_asvarzi",
     "pos": 10,
-    "pts": 12,
-    "g": 11,
-    "v": 3,
+    "pts": 15,
+    "g": 12,
+    "v": 4,
     "n": 3,
     "p": 5,
-    "gf": 7,
-    "gs": 16
+    "gf": 11,
+    "gs": 17
    },
    {
     "teamId": "pg_castelnovetto",
     "pos": 11,
-    "pts": 10,
-    "g": 10,
-    "v": 2,
-    "n": 4,
-    "p": 4,
-    "gf": 17,
-    "gs": 15
-   },
-   {
-    "teamId": "pg_valversa",
-    "pos": 12,
-    "pts": 10,
+    "pts": 13,
     "g": 11,
     "v": 3,
-    "n": 1,
-    "p": 7,
-    "gf": 13,
-    "gs": 24
+    "n": 4,
+    "p": 4,
+    "gf": 21,
+    "gs": 16
    },
    {
     "teamId": "pg_rondine1924",
-    "pos": 13,
-    "pts": 9,
-    "g": 11,
-    "v": 2,
+    "pos": 12,
+    "pts": 12,
+    "g": 12,
+    "v": 3,
     "n": 3,
     "p": 6,
-    "gf": 15,
-    "gs": 23
+    "gf": 20,
+    "gs": 24
+   },
+   {
+    "teamId": "pg_valversa",
+    "pos": 13,
+    "pts": 10,
+    "g": 12,
+    "v": 3,
+    "n": 1,
+    "p": 8,
+    "gf": 14,
+    "gs": 28
    },
    {
     "teamId": "pg_virtusbinasco",
     "pos": 14,
-    "pts": 8,
-    "g": 11,
+    "pts": 9,
+    "g": 12,
     "v": 2,
-    "n": 2,
+    "n": 3,
     "p": 7,
-    "gf": 9,
-    "gs": 13
+    "gf": 10,
+    "gs": 14
    },
    {
     "teamId": "pg_nizzacalcio",
     "pos": 15,
     "pts": 7,
-    "g": 11,
+    "g": 12,
     "v": 2,
     "n": 1,
-    "p": 8,
-    "gf": 15,
-    "gs": 26
+    "p": 9,
+    "gf": 16,
+    "gs": 29
    },
    {
     "teamId": "pg_gropellosangio",
     "pos": 16,
     "pts": 4,
-    "g": 11,
+    "g": 12,
     "v": 1,
     "n": 1,
-    "p": 9,
-    "gf": 6,
-    "gs": 24
+    "p": 10,
+    "gf": 7,
+    "gs": 30
    }
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-11-26T09:29:25.728426+00:00",
+ "updatedAt": "2026-11-30T09:38:42+00:00",
  "lineupPres": [
   "m11_1",
   "m11_3",

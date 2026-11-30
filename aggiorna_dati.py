@@ -113,6 +113,9 @@ def parse_list(book, team, txt):
         for word, k in (("doppietta", 2), ("tripletta", 3), ("poker", 4), ("cinquina", 5)):
             if word in info:
                 cnt = k
+        mg = re.match(r"\s*(\d+) gol\b", info)   # "4 gol, 5' st, ..."
+        if mg:
+            cnt = int(mg.group(1))
         mins = re.findall(r"(\d+)' (pt|st)", info)
         mp = re.search(r"(\d) su rigore", info)
         pens = int(mp.group(1)) if mp else (1 if "su rigore" in info else 0)
@@ -140,7 +143,7 @@ def parse_scorers(book, home, away, sentence):
     """'Per X in gol ...; per Y in gol ...' -> lista marcatori con la squadra giusta."""
     out = []
     s = sentence.strip()
-    for m in re.finditer(r"[Pp]er (.+?) in gol (.+?)(?=;\s*[Pp]er |$)", s):
+    for m in re.finditer(r"[Pp]er (.+?) (?:in gol |(?=autogol di ))(.+?)(?=;\s*[Pp]er |$)", s):
         team = book.team(m.group(1))
         if team not in (home, away):
             raise SystemExit(f"Nei marcatori compare {m.group(1)!r}, che non gioca questa partita")
