@@ -28,6 +28,9 @@ def main():
         sur = " ".join(n[1:] if ini else n).replace(". ", " ").strip()
         c = [p for p in d["players"] if p["teamId"] == tid and (" " + norm(p["name"]) + " ").find(" " + sur + " ") >= 0]
         if ini and len(c) > 1: c = [p for p in c if any(w.startswith(ini) for w in norm(p["name"]).split() if w not in sur.split())]
+        if not c and ini and len(sur.split()) > 1 and len(sur.split()[0]) > 3:   # "A. Llamas Acuna" -> Llamas Andrés
+            c = [p for p in d["players"] if p["teamId"] == tid and norm(p["name"]).split()[0] == sur.split()[0]
+                 and any(w.startswith(ini) for w in norm(p["name"]).split()[1:])]
         return c[0]["id"] if len(c) == 1 else None
     done = set(d.get("lineupPres", [])); P = {p["id"]: p for p in d["players"]}
     pres_add, nuovi, mancanti, cart = 0, [], [], 0

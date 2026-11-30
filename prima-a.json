@@ -3004,7 +3004,24 @@
      "min": "23' 1T"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [
+     "pa_ausonia1931_7",
+     "pa_ausonia1931_6",
+     "pa_ausonia1931_9",
+     "pa_ausonia1931_2",
+     "pa_ausonia1931_4",
+     "pa_ausonia1931_25",
+     "pa_ausonia1931_10",
+     "pa_ausonia1931_12",
+     "pa_ausonia1931_16",
+     "pa_ausonia1931_18",
+     "pa_ausonia1931_22"
+    ],
+    "a": [],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_2",
@@ -3035,7 +3052,22 @@
      "min": "29' 1T"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [
+     "pa_leonexiiisport_4",
+     "pa_leonexiiisport_21",
+     "pa_leonexiiisport_27",
+     "pa_leonexiiisport_17",
+     "pa_leonexiiisport_23",
+     "pa_leonexiiisport_15",
+     "pa_leonexiiisport_14",
+     "pa_leonexiiisport_9",
+     "pa_leonexiiisport_8"
+    ],
+    "a": [],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_3",
@@ -3064,7 +3096,79 @@
      "min": "40' 2T"
     }
    ],
-   "cards": []
+   "cards": [
+    {
+     "playerId": "pa_nevadacalcio_14",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "pa_nevadacalcio_3",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "pa_nevadacalcio_9",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "pa_nevadacalcio_19",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "pa_nevadacalcio_12",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "pa_centroschuster_13",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "pa_centroschuster_7",
+     "type": "y",
+     "src": "tc"
+    }
+   ],
+   "lineup": {
+    "h": [
+     "pa_nevadacalcio_14",
+     "pa_nevadacalcio_18",
+     "pa_nevadacalcio_3",
+     "pa_nevadacalcio_9",
+     "pa_nevadacalcio_29",
+     "pa_nevadacalcio_19",
+     "pa_nevadacalcio_25",
+     "pa_nevadacalcio_11",
+     "pa_nevadacalcio_17",
+     "pa_nevadacalcio_6",
+     "pa_nevadacalcio_16",
+     "pa_nevadacalcio_24",
+     "pa_nevadacalcio_12",
+     "pa_nevadacalcio_26",
+     "pa_nevadacalcio_20",
+     "pa_nevadacalcio_15"
+    ],
+    "a": [
+     "pa_centroschuster_20",
+     "pa_centroschuster_16",
+     "pa_centroschuster_25",
+     "pa_centroschuster_13",
+     "pa_centroschuster_7",
+     "pa_centroschuster_14",
+     "pa_centroschuster_23",
+     "pa_centroschuster_10",
+     "pa_centroschuster_3",
+     "pa_centroschuster_11",
+     "pa_centroschuster_4",
+     "pa_centroschuster_2",
+     "pa_centroschuster_21"
+    ],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_4",
@@ -3091,7 +3195,24 @@
      "min": "43' 2T"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [],
+    "a": [
+     "pa_partizanbonola_6",
+     "pa_partizanbonola_3",
+     "pa_partizanbonola_20",
+     "pa_partizanbonola_8",
+     "pa_partizanbonola_13",
+     "pa_partizanbonola_11",
+     "pa_partizanbonola_9",
+     "pa_partizanbonola_10",
+     "pa_partizanbonola_7",
+     "pa_partizanbonola_24",
+     "pa_partizanbonola_25"
+    ],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_5",
@@ -3109,7 +3230,26 @@
      "min": "29' 2T"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [],
+    "a": [
+     "pa_frogmilano_9",
+     "pa_frogmilano_12",
+     "pa_frogmilano_7",
+     "pa_frogmilano_25",
+     "pa_frogmilano_8",
+     "pa_frogmilano_1",
+     "pa_frogmilano_3",
+     "pa_frogmilano_18",
+     "pa_frogmilano_16",
+     "pa_frogmilano_2",
+     "pa_frogmilano_5",
+     "pa_frogmilano_4",
+     "pa_frogmilano_22"
+    ],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_6",
@@ -3137,7 +3277,24 @@
      "min": "6' 1T"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [
+     "pa_sangiulianocvs_18",
+     "pa_sangiulianocvs_4",
+     "pa_sangiulianocvs_25",
+     "pa_sangiulianocvs_5",
+     "pa_sangiulianocvs_24",
+     "pa_sangiulianocvs_16",
+     "pa_sangiulianocvs_17",
+     "pa_sangiulianocvs_1",
+     "pa_sangiulianocvs_7",
+     "pa_sangiulianocvs_9",
+     "pa_sangiulianocvs_20"
+    ],
+    "a": [],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_7",
@@ -3169,7 +3326,42 @@
      "name": "Brazzoli Matteo"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [
+     "pa_settimomilanes_30",
+     "pa_settimomilanes_23",
+     "pa_settimomilanes_28",
+     "pa_settimomilanes_15",
+     "pa_settimomilanes_24",
+     "pa_settimomilanes_7",
+     "pa_settimomilanes_26",
+     "pa_settimomilanes_27",
+     "pa_settimomilanes_19",
+     "pa_settimomilanes_20",
+     "pa_settimomilanes_3",
+     "pa_settimomilanes_6",
+     "pa_settimomilanes_11",
+     "pa_settimomilanes_5",
+     "pa_settimomilanes_1",
+     "pa_settimomilanes_10"
+    ],
+    "a": [
+     "pa_iris1914_3",
+     "pa_iris1914_17",
+     "pa_iris1914_14",
+     "pa_iris1914_5",
+     "pa_iris1914_21",
+     "pa_iris1914_25",
+     "pa_iris1914_4",
+     "pa_iris1914_19",
+     "pa_iris1914_26",
+     "pa_iris1914_28",
+     "pa_iris1914_2",
+     "pa_iris1914_30"
+    ],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_8",
@@ -3207,7 +3399,24 @@
      "min": "39' 2T"
     }
    ],
-   "cards": []
+   "cards": [],
+   "lineup": {
+    "h": [
+     "pa_villa_21",
+     "pa_villa_8",
+     "pa_villa_7",
+     "pa_villa_25",
+     "pa_villa_18",
+     "pa_villa_26",
+     "pa_villa_23",
+     "pa_villa_9",
+     "pa_villa_10",
+     "pa_villa_11",
+     "pa_villa_14"
+    ],
+    "a": [],
+    "src": "tc"
+   }
   },
   {
    "id": "m13_1",
@@ -4960,7 +5169,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -4986,7 +5195,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 1,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 1
    }
@@ -5012,7 +5221,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -5025,7 +5234,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -5051,7 +5260,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -5064,7 +5273,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -5090,7 +5299,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -5142,7 +5351,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 8,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -5168,7 +5377,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 3,
-    "pres": 10,
+    "pres": 11,
     "y": 1,
     "r": 0
    }
@@ -5220,7 +5429,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -5259,7 +5468,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 1,
     "r": 0
    }
@@ -5636,7 +5845,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -5649,7 +5858,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -5662,7 +5871,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -5701,7 +5910,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -5740,7 +5949,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -5753,7 +5962,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 2,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 1
    }
@@ -5779,7 +5988,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -5792,7 +6001,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -5818,7 +6027,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -5870,7 +6079,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -5883,7 +6092,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 1,
     "r": 1
    }
@@ -5909,7 +6118,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -5935,7 +6144,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -6013,7 +6222,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 2,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -6026,7 +6235,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -6039,7 +6248,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -6052,7 +6261,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 1,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -6065,7 +6274,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -6091,7 +6300,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -6104,7 +6313,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 1,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -6117,7 +6326,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -6156,7 +6365,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -6208,7 +6417,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 4,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -6234,7 +6443,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 4,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -6286,7 +6495,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -6325,7 +6534,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -6754,7 +6963,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -6767,7 +6976,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 0,
+    "pres": 1,
     "y": 0,
     "r": 0
    }
@@ -6780,7 +6989,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 11,
+    "pres": 12,
     "y": 1,
     "r": 0
    }
@@ -6793,7 +7002,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 1,
     "r": 0
    }
@@ -6910,7 +7119,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -6949,7 +7158,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 5,
     "r": 0
    }
@@ -6975,7 +7184,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 1,
     "r": 0
    }
@@ -7001,7 +7210,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 1,
     "r": 1
    }
@@ -7053,7 +7262,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 2,
-    "pres": 11,
+    "pres": 12,
     "y": 1,
     "r": 0
    }
@@ -7066,7 +7275,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 3,
-    "pres": 11,
+    "pres": 12,
     "y": 2,
     "r": 0
    }
@@ -7092,7 +7301,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -7118,7 +7327,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -7170,7 +7379,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -7222,7 +7431,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 5,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -7235,7 +7444,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -7300,7 +7509,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 1,
     "r": 0
    }
@@ -7313,7 +7522,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 3,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -7339,7 +7548,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -7391,7 +7600,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -7417,7 +7626,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -7469,7 +7678,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 1,
     "r": 0
    }
@@ -7573,7 +7782,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 2,
     "r": 0
    }
@@ -7612,7 +7821,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 6,
-    "pres": 10,
+    "pres": 11,
     "y": 5,
     "r": 0
    }
@@ -7651,7 +7860,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 7,
+    "pres": 8,
     "y": 2,
     "r": 0
    }
@@ -7677,7 +7886,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 11,
+    "pres": 12,
     "y": 3,
     "r": 0
    }
@@ -7690,7 +7899,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -7716,7 +7925,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -7729,7 +7938,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 2,
+    "pres": 3,
     "y": 0,
     "r": 0
    }
@@ -7742,7 +7951,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -7755,7 +7964,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -7768,7 +7977,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 2,
     "r": 1
    }
@@ -7781,7 +7990,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 3,
     "r": 0
    }
@@ -7794,7 +8003,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -7846,7 +8055,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 1,
     "r": 0
    }
@@ -7859,7 +8068,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -7872,7 +8081,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 2,
     "r": 0
    }
@@ -7911,7 +8120,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 3,
     "r": 0
    }
@@ -8431,7 +8640,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -8470,7 +8679,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -8483,7 +8692,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 5,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -8496,7 +8705,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -8509,7 +8718,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -8522,7 +8731,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 3,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -8535,7 +8744,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 5,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -8561,7 +8770,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -8652,7 +8861,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -8704,7 +8913,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -8717,7 +8926,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 3,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -9822,7 +10031,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -9861,7 +10070,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 2,
+    "pres": 3,
     "y": 0,
     "r": 0
    }
@@ -9874,7 +10083,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 7,
+    "pres": 8,
     "y": 1,
     "r": 0
    }
@@ -9900,7 +10109,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 1,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -9926,7 +10135,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 3,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -10017,7 +10226,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -10030,7 +10239,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -10043,7 +10252,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 0,
+    "pres": 1,
     "y": 0,
     "r": 0
    }
@@ -10069,7 +10278,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -10121,7 +10330,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 1,
     "r": 0
    }
@@ -10134,7 +10343,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 1,
-    "pres": 11,
+    "pres": 12,
     "y": 0,
     "r": 0
    }
@@ -10199,7 +10408,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 2,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -10225,7 +10434,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 4,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -10251,7 +10460,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -10264,7 +10473,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -10277,7 +10486,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 1,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -10316,7 +10525,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 3,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -10329,7 +10538,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 1,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -10381,7 +10590,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 3,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -10433,7 +10642,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 4,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -10446,7 +10655,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 2,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -10485,7 +10694,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -10498,7 +10707,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -10524,7 +10733,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -10537,7 +10746,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 2,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -10550,7 +10759,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -10576,7 +10785,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -10732,7 +10941,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -10745,7 +10954,7 @@
    "role": "",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -10758,7 +10967,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -10771,7 +10980,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 8,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -10784,7 +10993,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -10823,7 +11032,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 2,
-    "pres": 6,
+    "pres": 7,
     "y": 0,
     "r": 0
    }
@@ -10875,7 +11084,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 2,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -10914,7 +11123,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -10940,7 +11149,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -10966,7 +11175,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -10979,7 +11188,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 1,
     "r": 0
    }
@@ -11182,7 +11391,7 @@
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-11-30T09:38:42+00:00",
+ "updatedAt": "2026-11-30T09:51:21.277916+00:00",
  "lineupPres": [
   "m11_2",
   "m11_3",
@@ -11190,6 +11399,14 @@
   "m11_5",
   "m11_6",
   "m11_7",
-  "m11_8"
+  "m11_8",
+  "m12_1",
+  "m12_2",
+  "m12_3",
+  "m12_4",
+  "m12_5",
+  "m12_6",
+  "m12_7",
+  "m12_8"
  ]
 }
