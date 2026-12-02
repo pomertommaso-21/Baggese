@@ -1366,7 +1366,7 @@ button.hm-chips{width:100%;background:none;border:0;padding:0;font:inherit;color
 .sim-st b{font-family:var(--display);font-size:19px;font-weight:800;min-width:20px;text-align:center}
 .sim-reset{align-self:center}
 .sim-box{display:flex;flex-direction:column;gap:12px}
-.rc-head .rnav .sim-ib{color:var(--brand)}
+.rc-head .rnav .sim-ib{color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface));border-color:transparent}.rc-head .rnav .sim-ib svg.i{width:18px;height:18px}
 .sim-lk{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px auto 6px;padding:6px 12px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;border-radius:10px}.sim-lk svg.i{width:15px;height:15px}
 .sim-fd .fold-in{padding-top:12px}
 .sim-pn.sim-in.from-r{animation:simR .32s cubic-bezier(.25,.9,.3,1)}
@@ -3848,7 +3848,7 @@ function roundCardHtml(r,cur){
   var ms=S.matches.filter(function(m){return +m.round===r;}).sort(function(a,b){ var ka=tk(a), kb=tk(b); return ka<kb?-1:ka>kb?1:((involves(b,my)?1:0)-(involves(a,my)?1:0) || tname(a.homeId).localeCompare(tname(b.homeId))); });
   var dt=ms[0]&&ms[0].date;
   return '<section class="card flush rc-card"'+(cur?' id="roundCard"':' aria-hidden="true"')+' data-r="'+r+'"><div class="card-head rc-head"><h2>'+r+'ª giornata<span class="meta">'
-      +(r>15?'Ritorno':'Andata')+(dt?' · '+esc(fmtDate(dt)):'')+'</span></h2><div class="rnav">'+(SIMUI==='a'&&r===simRound()&&prModel()?'<button class="btn sm sim-ib" type="button" data-sim="1" aria-label="Simula la giornata">'+icon("sim")+'</button>':'')+'<button class="btn sm" type="button" data-rstep="-1" aria-label="Giornata precedente"'
+      +(r>15?'Ritorno':'Andata')+(dt?' · '+esc(SIMUI==='a'&&r===simRound()?fmtDate(dt).replace(/^[A-Za-zì]{3}\.?\s+/,''):fmtDate(dt)):'')+'</span></h2><div class="rnav">'+(SIMUI==='a'&&r===simRound()&&prModel()?'<button class="btn sm sim-ib" type="button" data-sim="1" aria-label="Simula la giornata">'+icon("sim")+'</button>':'')+'<button class="btn sm" type="button" data-rstep="-1" aria-label="Giornata precedente"'
       +(ri<=0?' disabled':'')+'>'+icon("left")+'</button><button class="btn sm" type="button" data-rstep="1" aria-label="Giornata successiva"'+(ri>=rs.length-1?' disabled':'')
       +'>'+icon("right")+'</button></div></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,28); }).join("")+'</div>'+(roundBrief(r)||roundBriefOff(r))+(SIMUI==='c'&&r===simRound()&&prModel()?'<button type="button" class="sim-lk" data-sim="1">'+icon("sim")+'Simula la giornata</button>':'')+'</section>';
 }
