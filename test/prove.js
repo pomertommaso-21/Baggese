@@ -197,12 +197,23 @@ function server() {
     const p = await c.newPage(); p.on('pageerror', e => errori.push('desktop: ' + e.message)); await p.goto(BASE + 'desktop.html'); await p.waitForTimeout(3000);
     await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); });
     const v = await p.evaluate(() => { const q = s => document.querySelector(s), r = s => q(s) && q(s).getBoundingClientRect();
-      return { home: !!q('.dk-home'), righe: document.querySelectorAll('.dk-tb-r').length, allineati: r('.dk-lrw') && r('.dk-tbw') && Math.abs(r('.dk-lrw').bottom - r('.dk-tbw').bottom) < 2 && Math.abs(r('.dk-ca').bottom - r('.dk-cc').bottom) < 2 }; });
+      return { home: !!q('.dk-home'), righe: document.querySelectorAll('.dk-tb-r').length, allineati: r('.dk-c.dk-fm') && r('.dk-c.dk-tb') && Math.abs(r('.dk-c.dk-fm').bottom - r('.dk-c.dk-tb').bottom) < 2 && Math.abs(r('.dk-c.dk-lr').bottom - r('.dk-c.dk-fm').bottom) < 2 && Math.abs(r('.dk-c.dk-fx').bottom - r('.dk-c.dk-rd').bottom) < 2 }; });
     ok(v.home && v.righe > 1 && v.allineati, 'panoramica con classifica e schede allineate', v);
     await p.evaluate(() => document.querySelector('.dk-lr-b, .dk-rd .board').click()); await p.waitForTimeout(900);
     const dr = await p.evaluate(() => { const d = document.getElementById('dlg'), r = d.getBoundingClientRect(); return d.open && Math.round(r.right) === innerWidth; });
     ok(dr, 'le schede si aprono come pannello a destra');
     await p.evaluate(() => document.getElementById('dlg').close());
+    await p.evaluate(() => document.querySelector('nav.tabs [data-tab="partite"]').click()); await p.waitForTimeout(1200);
+    const pt = await p.evaluate(() => ({ sx: !!document.querySelector('#dkCal .cal-row'), dx: !!document.getElementById('roundCard'), r: document.querySelector('#roundCard').getAttribute('data-r') }));
+    ok(pt.sx && pt.dx, 'Partite: la tua squadra e la giornata insieme', pt);
+    await p.evaluate(() => { const rows = [...document.querySelectorAll('#dkCal .cal-row')].filter(x => x.dataset.r !== document.getElementById('roundCard').getAttribute('data-r')); rows[0].querySelector('.cal-main').click(); }); await p.waitForTimeout(1400);
+    const r2 = await p.evaluate(() => ({ r: document.getElementById('roundCard').getAttribute('data-r'), on: document.querySelector('#dkCal .cal-row.dk-on') && document.querySelector('#dkCal .cal-row.dk-on').dataset.r, dlg: document.getElementById('dlg').open }));
+    ok(r2.r !== pt.r && r2.on === r2.r && !r2.dlg, 'un clic su una partita a sinistra porta a destra la sua giornata', r2);
+    await p.evaluate(() => document.querySelector('nav.tabs [data-tab="classifica"]').click()); await p.waitForTimeout(1200);
+    ok(await p.evaluate(() => document.querySelectorAll('.dk-cls-a .dk-mk-r').length > 3), 'Classifica: marcatori a lato della tabella');
+    await p.evaluate(() => document.querySelector('nav.tabs [data-tab="rosa"]').click()); await p.waitForTimeout(1200);
+    await p.evaluate(() => document.querySelectorAll('.dk-rail-b')[0].click()); await p.waitForTimeout(1200);
+    ok(await p.evaluate(() => document.querySelector('.dk-rail-b.on') === document.querySelectorAll('.dk-rail-b')[0]), 'Squadre: un clic sullo stemma cambia squadra');
     for (const t of ['partite', 'classifica', 'rosa', 'gestione']) { await p.evaluate(t => document.querySelector('nav.tabs [data-tab="' + t + '"]').click(), t); await p.waitForTimeout(900); ok(await p.evaluate(t => document.querySelector('nav.tabs [aria-current="page"]').dataset.tab === t, t), 'desktop: ' + t); }
     await c.close(); });
 

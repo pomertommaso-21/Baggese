@@ -1433,55 +1433,66 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 html.dk body{min-width:1024px}
 html.dk #app{max-width:1440px;margin:0 auto;padding-left:clamp(28px,3vw,48px);padding-right:clamp(28px,3vw,48px)}
 html.dk .segfloat{display:none!important}
-/* intestazione della panoramica */
-.dk-top{display:flex;align-items:center;gap:18px;padding:8px 0 18px}
-.dk-top h1{font-size:40px;letter-spacing:-.03em;line-height:1.02;margin:2px 0 0}
+html.dk #app .tiny.muted[style*="center"]{display:none}
+/* comandi a pillole: larghi quanto servono, allineati a sinistra (sul telefono occupano tutta la riga) */
+html.dk .view>.seg,html.dk .rt-stick>.seg,html.dk .srt-row>.seg{align-self:flex-start;width:max-content!important;min-width:420px;flex:none;grid-auto-columns:minmax(110px,auto)}
+html.dk .view>.seg button,html.dk .rt-stick>.seg button,html.dk .srt-row>.seg button{padding:0 22px}
+html.dk .srt-row{justify-content:flex-start;gap:16px}
+/* righe che si toccano: sul computer reagiscono al passaggio del mouse */
+html.dk .board:hover,html.dk .cal-main:hover,html.dk .dk-fx-r:hover,html.dk .dk-sc-r:hover,html.dk .dk-mk-r:hover,html.dk .pl:hover,html.dk .srow:hover,html.dk .tn-r:hover{background:var(--surface-2);border-radius:10px}
+html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
+
+/* ===== Home ===== */
+.dk-top{display:flex;align-items:center;gap:16px;padding:6px 0 16px}
+.dk-top h1{font-size:38px;letter-spacing:-.03em;line-height:1.02;margin:2px 0 0}
 .dk-eb{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.dk-kpis{display:grid;grid-template-columns:repeat(4,auto);gap:0;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow)}
-.dk-kpis div{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 22px;border-left:1px solid var(--line)}
+.dk-kpis{display:grid;grid-template-columns:repeat(4,auto);background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow)}
+.dk-kpis div{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 22px;border-left:1px solid var(--line)}
 .dk-kpis div:first-child{border-left:0}
-.dk-kpis b{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.dk-kpis b{font-family:var(--display);font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .dk-kpis span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-/* due colonne: contenuti + colonna fissa */
-.dk-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;gap:20px;align-items:stretch}
-.dk-hero{grid-column:1/3;grid-row:1;display:flex;flex-direction:column}
-.dk-hero>*{flex:1}
-.dk-tbw{grid-column:3;grid-row:1/3;display:flex;flex-direction:column}
-.dk-tbw>.card{flex:1}
-.dk-lrw{grid-column:1/3;grid-row:2;display:flex;flex-direction:column}
-.dk-lrw>.card{flex:1}
-.dk-lr .dk-lr-b{flex:1}
-.dk-ca{grid-column:1;grid-row:3}.dk-cb{grid-column:2;grid-row:3}.dk-cc{grid-column:3;grid-row:3}
-.dk-col{display:flex;flex-direction:column;gap:20px;min-width:0}
-.dk-col>.card:last-child{flex:1}
-.dk-cc>.dk-rd{flex:1}
-.dk-cc>.dk-t11{flex:none!important}
-/* prossima partita più ampia */
-.dk-home .hm-nx{padding:22px 26px!important}
-.dk-home .hm-mu{margin-top:18px}
-.dk-home .hm-ns b{font-size:22px}
-.dk-home .hm-mu{max-width:720px;margin-left:auto;margin-right:auto;gap:28px}
+/* tre righe: prossima partita | classifica; ultimo risultato, forma | classifica; prossime, marcatori, giornata */
+.dk-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 380px;grid-template-areas:"hero hero tb" "lr fm tb" "fx sc rd";gap:20px;align-items:stretch}
+.dk-c{display:flex;flex-direction:column;min-width:0}
+.dk-c>.card,.dk-c>section{flex:1}
+.dk-hero{grid-area:hero}.dk-tb{grid-area:tb}.dk-lr{grid-area:lr}.dk-fm{grid-area:fm}.dk-fx{grid-area:fx}.dk-sc{grid-area:sc}.dk-rd{grid-area:rd}
+.dk-c.dk-tb,.dk-c.dk-lr,.dk-c.dk-fm,.dk-c.dk-fx,.dk-c.dk-sc,.dk-c.dk-rd{display:flex}
+/* prossima partita */
+.dk-home .hm-blk{display:flex;flex-direction:column;height:100%}
+.dk-home .hm-nx{padding:20px 26px!important}
+.dk-home .hm-mu{margin-top:14px;max-width:720px;margin-left:auto;margin-right:auto;gap:28px}
 .dk-home .hm-ns{gap:10px}
+.dk-home .hm-ns b{font-size:22px}
 .dk-home .hm-ns .crest{--s:64px!important}
 .dk-home .hm-ct b{font-size:34px}
-.dk-home .hm-vsb{padding:16px 26px 18px}
+.dk-home .hm-vsb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 26px 16px}
 /* ultimo risultato */
-.dk-lr-b{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;width:100%;background:none;border:0;padding:6px 0 2px;color:inherit;font:inherit;cursor:pointer}
-.dk-lr-t{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
-.dk-lr-t b{font-size:17px;font-weight:700}
+.dk-c .dk-lr{display:flex;flex-direction:column}
+.dk-lr-b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;color:inherit;font:inherit;cursor:pointer;border-radius:12px}
+.dk-lr-b:hover{background:var(--surface-2)}
+.dk-lr-t{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.dk-lr-t b{font-size:16px;font-weight:700}
 .dk-lr-t.me b{color:var(--brand)}
 .dk-lr-t>span{font-size:12.5px;color:var(--muted);line-height:1.35}
 .dk-lr-c{display:flex;flex-direction:column;align-items:center;gap:6px}
-.dk-lr-c b{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dk-lr-c b{font-family:var(--display);font-size:clamp(30px,2.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.dk-lnk{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:10px 4px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.dk-lnk span{flex:1}.dk-lnk svg.i{width:17px;height:17px;color:var(--muted)}.dk-lnk svg.i:first-child{color:var(--brand)}
+.dk-lnk:hover span{text-decoration:underline}
+/* forma */
+.dk-home .form-row{gap:8px;margin:auto 0}
+.dk-stk{border-top:1px solid var(--line);padding-top:10px;margin-top:auto;font-size:13px}
+.dk-stk .stk-line{margin:0}
 /* marcatori della squadra */
 .dk-sc{display:flex;flex-direction:column}
-.dk-sc-r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 2px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dk-sc-r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 4px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .dk-sc-r.first{border-top:0}
 .dk-sc-r .ellipsis{font-weight:600}
+@media (max-width:1399px){ .dk-role{display:none} }
 .dk-sc-n{font-family:var(--display);font-size:18px;font-weight:800;color:var(--brand)}
 /* prossime partite */
 .dk-fx{display:flex;flex-direction:column}
-.dk-fx-r{display:flex;align-items:center;gap:12px;padding:9px 2px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dk-fx-r{display:flex;align-items:center;gap:12px;padding:8px 4px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .dk-fx-r:first-child{border-top:0}
 .dk-fx-r .col{min-width:0;gap:1px}
 .dk-fx-d{display:flex;flex-direction:column;align-items:center;width:38px;line-height:1.05}
@@ -1491,27 +1502,82 @@ html.dk .segfloat{display:none!important}
 .dk-tb-h,.dk-tb-r{display:grid;grid-template-columns:26px minmax(0,1fr) 26px 34px 30px;align-items:center;gap:6px}
 .dk-tb-h{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 8px 2px}
 .dk-tb-h span:nth-child(n+3){text-align:right}
-.dk-tb-r{width:100%;padding:2px 8px;min-height:26px;background:none;border:0;border-radius:9px;color:inherit;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.dk-tb-r{width:100%;padding:2px 8px;min-height:27px;background:none;border:0;border-radius:9px;color:inherit;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
 .dk-tb-r>span:nth-child(n+3),.dk-tb-r>b{text-align:right}
 .dk-tb-r>span:nth-child(n+3){color:var(--muted);font-size:12.5px}
 .dk-tb-r.me{background:color-mix(in srgb,var(--brand) 9%,transparent);color:var(--brand);font-weight:700}
 .dk-tb-r:hover{background:var(--surface-2)}
 .dk-tb-n{display:flex;align-items:center;gap:8px;min-width:0}
 .dk-tb .hm-goal{margin-bottom:4px}
+/* prossima giornata */
 .dk-rd .list{padding:0;margin-top:-6px}
-.dk-rd .board{padding:9px 0;gap:8px}
+.dk-rd .board{padding:8px 0;gap:8px}
 .dk-rd .board:first-child{border-top:0}
 .dk-rd .b-team{font-size:13.5px;gap:8px}
 .dk-rd .b-team .nm{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.dk-t11{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;width:100%;text-align:left;border:0;color:inherit;font:inherit;cursor:pointer;padding:14px 16px}
-.dk-t11 b{font-size:15px}
-.dk-t11>svg.i{color:var(--muted)}
-/* Partite › Per giornata: le partite in due colonne */
-html.dk .rc-card .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+
+/* ===== Partite: due pannelli fermi, scorre solo la lista di sinistra ===== */
+.dk-pt{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+.dk-pt-l,.dk-pt-r{position:sticky;top:20px;min-width:0}
+.dk-cal{display:flex;flex-direction:column;gap:8px;padding-bottom:6px!important;height:calc(100vh - 212px);min-height:420px}
+.dk-cal .sdf{margin:0 0 2px}
+.dk-cal-sc{flex:1;overflow-y:auto;margin:0 -10px;padding:0 10px 10px;scrollbar-width:thin}
+.dk-cal .cal-mon{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.dk-cal .mon{position:sticky;top:0;z-index:1;background:var(--surface);padding:6px 2px 4px;margin:0}
+.dk-cal .cal-main{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:7px 4px}
+.dk-cal .dtile b{font-size:17px}
+.dk-cal .cal-row.dk-on{background:color-mix(in srgb,var(--brand) 9%,transparent);border-radius:12px;border-top-color:transparent}
+.dk-cal .cal-row.dk-on+.cal-row{border-top-color:transparent}
+.dk-cal .ical{opacity:.55}.dk-cal .cal-row:hover .ical{opacity:1}
+.dk-rdw{display:flex;flex-direction:column;gap:12px}
+.dk-rdw #roundChips{margin:0;padding:2px 2px 4px}
+html.dk .dk-rdw .rc-card .list{display:flex;flex-direction:column}
 html.dk .rc-card .board{border-top:1px solid var(--line)}
-/* Squadre: tre colonne */
-@media (min-width:1280px){ html.dk .two{grid-template-columns:repeat(3,minmax(0,1fr))} }
-/* schede (partita, giocatore, Top 11...): pannello che entra da destra, la pagina resta visibile */
+html.dk .rc-card .list>.board:first-child{border-top:0}
+
+/* ===== Classifica ===== */
+.dk-cls{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.dk-cls-m{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dk-cls-a{position:sticky;top:20px}
+.dk-mk .list{display:flex;flex-direction:column;margin-top:-4px}
+.dk-mk-r{display:grid;grid-template-columns:24px 20px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 6px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dk-mk-r:first-child{border-top:0}
+.dk-mk-r .posn{font-size:13px;text-align:center}
+.dk-mk-r b.ellipsis{font-size:14px;font-weight:600}
+.dk-mk-r .meta{font-size:12px}
+.dk-mk-r>b.num{font-family:var(--display);font-size:17px;font-weight:800}
+.dk-mk-r.me b.ellipsis,.dk-mk-r.me>b.num{color:var(--brand)}
+/* Marcatori: su due colonne, senza barre */
+html.dk .card.flush>.list:has(>.mk){display:block;columns:2;column-gap:36px;padding:6px 18px}
+html.dk .mk{break-inside:avoid}
+html.dk .mk .bar{display:none}
+/* Statistiche e sezioni a due colonne */
+.dk-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start}
+.dk-g2>.tiny,.dk-num>.card:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ===== Squadre ===== */
+html.dk .team-hero{flex-direction:row;align-items:center;gap:28px;padding:18px 24px}
+html.dk .team-hero>.row{flex:1;min-width:0}
+html.dk .team-hero .stats{flex:0 0 auto;width:min(560px,48%)}
+.dk-rail{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 2px}
+.dk-rail-b{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;padding:6px 0 5px;border:1px solid transparent;border-radius:12px;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.dk-rail-b:hover{background:var(--surface)}
+.dk-rail-b.on{background:var(--surface);border-color:var(--brand);color:var(--brand);box-shadow:var(--shadow)}
+.dk-rail-b.me:not(.on) span{color:var(--brand)}
+/* schede su più colonne una sotto l'altra, senza buchi tra una e l'altra */
+html.dk .two{display:block;columns:2;column-gap:20px}
+@media (min-width:1280px){ html.dk .two{columns:3} }
+html.dk .two>*,html.dk .dk-stats>*,html.dk .dk-num>*{break-inside:avoid;margin:0 0 20px!important;width:100%}
+html.dk .dk-stats,html.dk .dk-num{display:block;columns:2;column-gap:20px}
+html.dk .rt-panel[data-rpanel="ros"]:not([hidden]){display:block;columns:2;column-gap:20px}
+html.dk .rt-panel[data-rpanel="ros"]>.card{break-inside:avoid;margin-bottom:16px}
+html.dk .rt-panel[data-rpanel="ros"]>.tiny{column-span:all;display:block}
+
+/* ===== Impostazioni: colonna di lettura, non larga tutto lo schermo ===== */
+html.dk[data-curtab="gestione"] .view{max-width:880px}
+html.dk[data-curtab="partite"] .wrap{padding-bottom:12px}
+
+/* ===== schede (partita, giocatore, Top 11...): pannello che entra da destra, la pagina resta visibile ===== */
 html.dk dialog{position:fixed;inset:0 0 0 auto;margin:0;width:520px;max-width:520px;height:100vh;max-height:100vh;border-radius:24px 0 0 24px;overflow-y:auto}
 html.dk dialog::backdrop{background:rgba(5,10,20,.32)}
 html.dk dialog[open]{animation:dkIn .34s cubic-bezier(.32,.72,0,1)}
@@ -1521,12 +1587,6 @@ html.dk dialog .dlg::before{display:none}
 @keyframes dkIn{from{transform:translateX(100%)}to{transform:none}}
 @keyframes dkOut{from{transform:none}to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){ html.dk dialog[open],html.dk dialog.closing{animation:none} }
-.dk-stk{border-top:1px solid var(--line);padding-top:10px;margin-top:2px;font-size:13px}
-.dk-home .form-row{gap:8px}
-.dk-col{display:flex;flex-direction:column;gap:20px;min-width:0}
-html.dk #app .tiny.muted[style*="center"]{display:none}
-.dk-hero .hm-blk{display:flex;flex-direction:column}
-.dk-hero .hm-vsb{flex:1;display:flex;flex-direction:column;justify-content:center}
 </style>
 <script>document.documentElement.classList.add("segjs");</script>
 </head>
@@ -4752,54 +4812,122 @@ if("serviceWorker" in navigator && !window.claude && (location.protocol==="https
 if(typeof module!=="undefined") module.exports.parse=parsePaste, module.exports.S=function(){return S;}, module.exports.apply=function(p){parsed=p;applyPaste();};
 /* ===== Versione desktop (desktop.html) =====
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
-   La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no. */
+   La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
+   Sul computer: niente da scorrere fino in cima per cambiare vista, tutto quello che serve insieme sullo schermo. */
 document.documentElement.classList.add("dk");
-/* Panoramica: colonna principale + colonna fissa con classifica e giornata */
+
+/* ---------- Home: griglia ordinata, ogni riga con schede della stessa altezza ---------- */
 function vHome(){
   var my=me(), myName=tname(my), myRow=tableRow(my);
   var gir=String(S.settings.girone||'').replace(/\s*Categoria\s*/i,' ').replace(/\s+/g,' ').trim();
-  var h='<header class="top dk-top"><button type="button" class="crestbtn" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,60)+'</button>'
-    +'<div class="col grow"><span class="dk-eb">Panoramica · '+esc(gir)+'</span><h1>'+esc(myName)+'</h1></div>';
-  if(myRow&&myRow.g) h+='<div class="dk-kpis">'+[[myRow.pos+'°','Posizione'],[myRow.pts,'Punti'],[myRow.v+'–'+myRow.n+'–'+myRow.p,'V · N · P'],[myRow.gf+':'+myRow.gs,'Gol fatti · subiti']]
+  var h='<header class="top dk-top"><button type="button" class="crestbtn" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,56)+'</button>'
+    +'<div class="col grow"><span class="dk-eb">'+esc(gir)+'</span><h1>'+esc(myName)+'</h1></div>';
+  if(myRow&&myRow.g) h+='<div class="dk-kpis">'+[[myRow.pos+'°','Posizione'],[myRow.pts,'Punti'],[myRow.v+'–'+myRow.n+'–'+myRow.p,'V · N · P'],[myRow.gf+':'+myRow.gs,'Gol']]
     .map(function(k){ return '<div><b class="num">'+k[0]+'</b><span>'+k[1]+'</span></div>'; }).join('')+'</div>';
   h+='</header>';
   if (S.teams.length<2 && !S.matches.length) return h+'<div class="empty"><h2>Prepara il girone</h2><p>Apri Impostazioni per incollare squadre e risultati.</p></div>';
   var mine=S.matches.filter(function(m){return involves(m,my);}).sort(sortMatches);
-  var next=mine.filter(function(m){return !played(m);})[0], last=mine.filter(played).slice(-1)[0];
-  var hero=next?hmNext(next):'', lr='', tbc='', colC='';
+  var next=mine.filter(function(m){return !played(m);})[0], last=mine.filter(played).slice(-1)[0], L=lastPlayedRound();
+  var A={};
+  A.hero=next?hmNext(next):'';
   if(last){ var r=resultFor(last,my), cg=function(x){ return x.split('<br>').join(', ').replace(/ [A-ZÀ-Ý]\.(?=,| ×|<|$)/g,''); };
-    var side=function(id){ return '<span class="dk-lr-t'+(id===my?' me':'')+'">'+crest(id,44)+'<b>'+esc(tname(id))+'</b><span>'+cg(tsc(last,id))+'</span></span>'; };
-    lr='<section class="card dk-lr"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta">'+(last.round?last.round+'ª · ':'')+esc(fmtDate(last.date))+'</span></div>'
-      +'<button type="button" class="dk-lr-b" data-view="'+last.id+'">'+side(last.homeId)+'<span class="dk-lr-c"><b class="num">'+esc(last.hg)+'–'+esc(last.ag)+'</b><span class="res-pill r-'+r+'">'+resLabel(r)+'</span></span>'+side(last.awayId)+'</button></section>';
+    var side=function(id){ return '<span class="dk-lr-t'+(id===my?' me':'')+'">'+crest(id,40)+'<b>'+esc(tname(id))+'</b><span>'+(cg(tsc(last,id))||'&nbsp;')+'</span></span>'; };
+    A.lr='<section class="card dk-lr"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta">'+(last.round?last.round+'ª · ':'')+esc(fmtDate(last.date))+'</span></div>'
+      +'<button type="button" class="dk-lr-b" data-view="'+last.id+'">'+side(last.homeId)+'<span class="dk-lr-c"><b class="num">'+esc(last.hg)+'–'+esc(last.ag)+'</b><span class="res-pill r-'+r+'">'+resLabel(r)+'</span></span>'+side(last.awayId)+'</button>'
+      +(L?'<button type="button" class="dk-lnk" data-top11="'+L+'">'+icon("trophy")+'<span>Top 11 della '+L+'ª giornata</span>'+icon("right")+'</button>':'')+'</section>';
   }
-  var colA='', colB='';
-  var fc=formCard(my); if(fc){ var sl=streakLine(my); colA+=sl?fc.replace(/<\/section>$/,'<div class="dk-stk">'+sl+'</div></section>'):fc; }
-  var top=topScorers(my,6);
-  if(top.length) colA+='<section class="card"><div class="card-head"><h2>Marcatori</h2><button class="linkbtn" type="button" data-tab="classifica">Girone</button></div><div class="dk-sc">'
-    +top.map(function(o,i){ return '<button type="button" class="dk-sc-r'+(i?'':' first')+'" data-player="'+o.p.id+'"><span class="num dk-sc-n">'+o.g+'</span><span class="ellipsis">'+esc(o.p.name)+'</span><span class="meta">'+esc(o.p.role||'')+'</span></button>'; }).join('')+'</div></section>';
-  var up=mine.filter(function(m){return !played(m);}).slice(0,8);
-  if(up.length) colB+='<section class="card"><div class="card-head"><h2>Prossime partite</h2><button class="linkbtn" type="button" data-tab="partite">Calendario</button></div><div class="dk-fx">'
+  var fc=formCard(my); if(fc){ var sl=streakLine(my); A.fm=sl?fc.replace(/<\/section>$/,'<div class="dk-stk">'+sl+'</div></section>'):fc; }
+  var up=mine.filter(function(m){return !played(m);}).slice(0,6);
+  if(up.length) A.fx='<section class="card"><div class="card-head"><h2>Prossime partite</h2><button class="linkbtn" type="button" data-tab="partite">Calendario</button></div><div class="dk-fx">'
     +up.map(function(m){ var opp=m.homeId===my?m.awayId:m.homeId, d=m.date?fmtDate(m.date).split(' '):['',''];
-      return '<button type="button" class="dk-fx-r" data-view="'+m.id+'"><span class="dk-fx-d"><b class="num">'+esc(d[1]||'')+'</b><span>'+esc((d[2]||'')+'')+'</span></span>'+crest(opp,30)
+      return '<button type="button" class="dk-fx-r" data-view="'+m.id+'"><span class="dk-fx-d"><b class="num">'+esc(d[1]||'')+'</b><span>'+esc(d[2]||'')+'</span></span>'+crest(opp,28)
         +'<span class="col grow"><b class="ellipsis">'+esc(tname(opp))+'</b><span class="meta">'+m.round+'ª · '+(m.homeId===my?'in casa':'in trasferta')+(m.time?' · '+esc(m.time):'')+'</span></span></button>'; }).join('')+'</div></section>';
-  /* colonna fissa: classifica intera con la linea dell'obiettivo, poi la prossima giornata del girone */
+  var top=topScorers(my,6);
+  if(top.length) A.sc='<section class="card"><div class="card-head"><h2>Marcatori</h2><button class="linkbtn" type="button" data-tab="classifica" data-cv="marcatori">Girone</button></div><div class="dk-sc">'
+    +top.map(function(o,i){ return '<button type="button" class="dk-sc-r'+(i?'':' first')+'" data-player="'+o.p.id+'"><span class="num dk-sc-n">'+o.g+'</span><span class="ellipsis">'+esc(o.p.name)+'</span><span class="meta dk-role">'+esc(o.p.role||'')+'</span></button>'; }).join('')+'</div></section>';
   var tb=currentTable();
   if(tb.rows.length>1){ var GP=getGoal().pos;
-    tbc='<section class="card dk-tb"><div class="card-head"><h2>Classifica</h2><button class="linkbtn" type="button" data-tab="classifica">Completa</button></div>'+goalChips(tb)
+    A.tb='<section class="card dk-tb"><div class="card-head"><h2>Classifica</h2><button class="linkbtn" type="button" data-tab="classifica">Completa</button></div>'+goalChips(tb)
       +'<div class="dk-tb-h"><span>#</span><span>Squadra</span><span>G</span><span>DR</span><span>Pt</span></div><div class="list" style="--gc:'+getGoal().col+'">'
       +tb.rows.map(function(x){ var dr=(+x.gf||0)-(+x.gs||0); return (x.pos===GP+1?'<div class="pline">'+esc(getGoal().line)+'</div>':'')
         +'<button type="button" class="dk-tb-r'+(x.id===my?' me':'')+'" data-team="'+x.id+'"><span class="posn num">'+x.pos+'</span><span class="dk-tb-n">'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span></span><span class="num">'+x.g+'</span><span class="num">'+(dr>0?'+':dr<0?'−':'')+Math.abs(dr)+'</span><b class="num">'+x.pts+'</b></button>'; }).join('')+'</div></section>';
   }
   var nr=nextRound(), ms=S.matches.filter(function(m){return +m.round===nr;});
-  if(ms.length) colC+='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><span class="row" style="gap:14px">'+(nr===simRound()&&prModel()?'<button class="linkbtn" type="button" data-sim="1">Simula</button>':'')+'<button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></span></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
-  var L=lastPlayedRound(); if(L) colC+='<button type="button" class="card dk-t11" data-top11="'+L+'"><span class="fold-ic">'+icon("trophy")+'</span><span class="col grow"><b>Top 11 della '+L+'ª giornata</b><span class="meta">Il migliore in ogni ruolo</span></span>'+icon("right")+'</button>';
-  /* griglia a tre colonne con righe in comune: i bordi delle schede si allineano tra le colonne */
-  return h+'<div class="dk-home"><div class="dk-hero">'+hero+'</div><div class="dk-tbw">'+tbc+'</div><div class="dk-lrw">'+lr+'</div><div class="dk-col dk-ca">'+colA+'</div><div class="dk-col dk-cb">'+colB+'</div><div class="dk-col dk-cc">'+colC+'</div></div>'+syncChip();
+  if(ms.length) A.rd='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><span class="row" style="gap:14px">'+(nr===simRound()&&prModel()?'<button class="linkbtn" type="button" data-sim="1">Simula</button>':'')+'<button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></span></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
+  var cell=function(k){ return A[k]?'<div class="dk-c dk-'+k+'">'+A[k]+'</div>':''; };
+  return h+'<div class="dk-home">'+cell('hero')+cell('tb')+cell('lr')+cell('fm')+cell('fx')+cell('sc')+cell('rd')+'</div>'+syncChip();
 }
-/* "Apri" sulla giornata della colonna: va in Partite › Per giornata su quella giornata */
+/* "Apri" sulla giornata: va in Partite e mostra quella giornata a destra */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('[data-act="dkRound"]'); if(!b) return; e.preventDefault(); e.stopPropagation();
-  var t=document.querySelector('nav.tabs [data-tab="partite"]'); if(t) t.click();
-  setTimeout(function(){ var pv=document.querySelector('#app [data-pv="round"]'); if(pv) pv.click(); setTimeout(function(){ var c=document.querySelector('.rchip[data-round="'+b.getAttribute('data-r')+'"]'); if(c) c.click(); },450); },450); },true);
+  var r=+b.getAttribute('data-r'); selRound=r; tab="partite"; render(); window.scrollTo(0,0); },true);
+
+/* ---------- Partite: due pannelli sempre insieme, a sinistra le partite della tua squadra, a destra la giornata ---------- */
+vPartite=(function(orig){ return function(){
+  var my=me(); if(!S.matches.length) return orig();
+  var h=header("Partite",1), rs=rounds(), nr=nextRound();
+  if(selRound===null||rs.indexOf(selRound)<0) selRound=nr;
+  var list=S.matches.filter(function(m){return involves(m,my);}).sort(sortMatches), nx=list.filter(function(m){return !played(m);})[0];
+  var sums=["home","away"].map(function(sd){ var o={v:0,n:0,p:0,left:0}; list.forEach(function(m){ if((m.homeId===my)!==(sd==="home")) return; if(!played(m)){ o.left++; return; } var r=resultFor(m,my); if(r==="V") o.v++; else if(r==="P") o.p++; else o.n++; });
+    return '<span class="sd-sum" data-s="'+sd+'" hidden><span class="sd-rec"><b>'+(o.v*3+o.n)+' pt</b><i>·</i><span class="r-v">'+o.v+'V</span> <span class="r-n">'+o.n+'N</span> <span class="r-p">'+o.p+'P</span></span>'+(o.left?'<span class="sd-left">'+o.left+' da giocare</span>':'')+'</span>'; }).join("");
+  var MON=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"], g=[], cur=null;
+  list.forEach(function(m){ var k=(m.date||"").slice(0,7)||"x"; if(!cur||cur.k!==k){ cur={k:k,ms:[]}; g.push(cur); } cur.ms.push(m); });
+  var dated=list.some(function(m){ return !played(m)&&m.date; });
+  var left='<section class="card dk-cal"><div class="card-head"><h2>'+esc(tname(my))+'</h2>'+(dated?'<button class="linkbtn" type="button" data-ics="all">'+icon("calplus")+'Nel calendario</button>':'')+'</div>'
+    +'<div class="sdf" role="group" aria-label="Casa o trasferta">'+[["all","Tutte"],["home","Casa"],["away","Trasferta"]].map(function(x){ return '<button type="button" data-side="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'; }).join("")+sums+'</div>'
+    +'<div class="dk-cal-sc" id="dkCal">'+g.map(function(x){ var p=x.k.split("-");
+      return '<div class="cal-mon"><div class="mon">'+(x.k==="x"?'Data da fissare':MON[+p[1]-1]+' '+p[0])+'</div><div class="list">'+x.ms.map(function(m){ return calRow(m,m===nx).replace('<div class="cal-row','<div data-r="'+(+m.round||0)+'" class="cal-row'); }).join("")+'</div></div>'; }).join("")+'</div></section>';
+  slideDir=0;
+  var right='<div class="dk-rdw"><div class="chips" id="roundChips" role="group" aria-label="Giornata">'+rs.map(function(r){ var done=S.matches.some(function(m){return +m.round===r&&played(m);});
+      return '<button type="button" class="rchip'+(done?'':' future')+'" data-round="'+r+'" aria-pressed="'+(r===selRound)+'" aria-label="Giornata '+r+'">'+r+'</button>'; }).join("")+'</div>'
+    +'<div class="rc-vp" id="rcVp"><div class="rc-slot cur" data-r="'+selRound+'">'+roundCardHtml(selRound,true)+'</div></div></div>';
+  return h+'<div class="dk-pt"><div class="dk-pt-l">'+left+'</div><div class="dk-pt-r">'+right+'</div></div>';
+}; })(vPartite);
+/* le righe della tua squadra della giornata mostrata a destra sono evidenziate; la lista parte dalla prossima partita */
+function dkCalMark(scroll){ var c=$("dkCal"); if(!c) return; var on=null;
+  Array.prototype.forEach.call(c.querySelectorAll(".cal-row"),function(r){ var y=+r.getAttribute("data-r")===selRound; r.classList.toggle("dk-on",y); if(y) on=r; });
+  var t=document.querySelector('#roundChips .rchip[aria-pressed="true"]'), s=$("roundChips"); if(t&&s) s.scrollLeft=t.offsetLeft-s.clientWidth/2+t.clientWidth/2;
+  if(scroll){ var n=c.querySelector(".cal-row.next")||on; if(n){ var pv=n.previousElementSibling||(n.parentNode.parentNode.previousElementSibling&&n.parentNode.parentNode.previousElementSibling.querySelector(".cal-row:last-child")), tgt=pv||n, mon=c.querySelector(".mon");
+      c.scrollTop=Math.max(0,tgt.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-(mon?mon.offsetHeight+8:30)); } }
+  else if(on){ var rt=on.getBoundingClientRect(), ct=c.getBoundingClientRect(); if(rt.top<ct.top||rt.bottom>ct.bottom) c.scrollTop+=rt.top-ct.top-ct.height/3; } }
+/* un tocco su una partita a sinistra: la giornata a destra va su quella partita (la scheda si apre toccandola a destra, o con doppio clic) */
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('#dkCal .cal-main'); if(!b) return;
+  var row=b.closest(".cal-row"), r=+row.getAttribute("data-r"); if(!r||r===selRound){ return; }
+  e.preventDefault(); e.stopPropagation(); rcJump(r); setTimeout(function(){ dkCalMark(false); },650); },true);
+document.addEventListener("dblclick",function(e){ var b=e.target.closest&&e.target.closest('#dkCal .cal-main'); if(b) openMatchView(b.getAttribute("data-view")); });
+["click","pointerup","keyup"].forEach(function(ev){ document.addEventListener(ev,function(){ if($("dkCal")) setTimeout(function(){ dkCalMark(false); },520); }); });
+
+/* ---------- Classifica: la tabella con i marcatori del girone a lato; Marcatori e Statistiche su due colonne ---------- */
+vClassifica=(function(orig){ return function(){
+  var h=orig(), i=h.indexOf('<div class="srt-row">');
+  if(clsView!=="squadre"||i<0) return h;
+  var st=playerStats(), my=me(), list=S.players.filter(function(p){ return st[p.id].gol>0; }).sort(function(a,b){ return st[b.id].gol-st[a.id].gol||a.name.localeCompare(b.name); }).slice(0,12);
+  var rank=0, prev=null, aside=list.length?'<section class="card dk-mk"><div class="card-head"><h2>Marcatori</h2><button class="linkbtn" type="button" data-cls="marcatori">Tutti</button></div><div class="list">'
+    +list.map(function(p,k){ var g=st[p.id].gol, t=pTeam(p); if(g!==prev){ rank=k+1; prev=g; }
+      return '<button type="button" class="dk-mk-r'+(t===my?' me':'')+'" data-player="'+p.id+'"><span class="posn num">'+rank+'</span>'+crest(t,20)+'<span class="col" style="min-width:0;gap:0"><b class="ellipsis">'+esc(p.name)+'</b><span class="meta ellipsis">'+esc(tname(t))+'</span></span><b class="num">'+g+'</b></button>'; }).join("")+'</div></section>':'';
+  return h.slice(0,i)+'<div class="dk-cls"><div class="dk-cls-m">'+h.slice(i)+'</div>'+(aside?'<aside class="dk-cls-a">'+aside+'</aside>':'')+'</div>';
+}; })(vClassifica);
+vStats=(function(orig){ return function(){ return '<div class="dk-g2 dk-stats">'+orig()+'</div>'; }; })(vStats);
+
+/* ---------- Squadre: tutte le squadre del girone sempre a portata, sezioni su più colonne ---------- */
+vRosa=(function(orig){ return function(){
+  var h=orig(), tid=curRosaTeam(), i=h.indexOf('<div class="rt-anchor">');
+  if(i<0||S.teams.length<2) return h;
+  var tb=currentTable().rows, ids=tb.length?tb.map(function(r){ return r.id; }):S.teams.map(function(t){ return t.id; });
+  var rail='<div class="dk-rail" role="group" aria-label="Squadre del girone">'+ids.map(function(id){ var r=tableRow(id);
+    return '<button type="button" class="dk-rail-b'+(id===tid?' on':'')+(id===me()?' me':'')+'" data-team="'+id+'" title="'+esc(tname(id))+'" aria-label="'+esc(tname(id))+'"'+(id===tid?' aria-current="true"':'')+'>'+crest(id,30)+'<span class="num">'+(r&&r.g?r.pos+'°':'')+'</span></button>'; }).join("")+'</div>';
+  return h.slice(0,i)+rail+h.slice(i);
+}; })(vRosa);
+teamMatches=(function(orig){ return function(tid){ return '<div class="dk-g2">'+orig(tid)+'</div>'; }; })(teamMatches);
+teamNumbers=(function(orig){ return function(tid){ return '<div class="dk-g2 dk-num">'+orig(tid)+'</div>'; }; })(teamNumbers);
+
+/* sul computer le tendine delle statistiche partono aperte (c'è spazio); quello che si chiude resta chiuso */
+foldOpen=(function(orig){ return function(k){ var v=null; try { v=localStorage.getItem("baggese-fold-"+k); } catch(e){} return v===null&&k!=="gb"&&k!=="car"?true:orig(k); }; })(foldOpen);
+
+/* ---------- dopo ogni disegno della pagina ---------- */
+render=(function(orig){ return function(){ var r=orig.apply(this,arguments);
+  if(tab==="partite"&&$("dkCal")){ sideApply(); dkCalMark(true); }
+  return r; }; })(render);
+
 /* sul telefono la versione desktop rimanda all'app normale */
 if(window.innerWidth<900 && !/[?&]d\b/.test(location.search) && !navigator.webdriver) location.replace("./"+location.hash);
 
