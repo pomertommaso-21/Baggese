@@ -154,6 +154,8 @@ function server() {
     await p.evaluate(() => { const b = document.querySelector('[data-simn="3"]'); if (b) b.click(); }); await p.waitForTimeout(500);
     const t3 = await p.evaluate(() => ({ g: document.querySelectorAll('#dlg [data-simpanel="s"] .sim-rh').length, e: document.querySelectorAll('#dlg [data-simpanel="s"] .sim-ed').length, h: document.querySelector('#dlg h2').textContent }));
     ok(t3.g === 3 && t3.e > 16 && /3 giornate/.test(t3.h), 'Simula 3 giornate: tre giornate da cambiare', t3);
+    const fine = await p.evaluate(() => { const b = [...document.querySelectorAll('.sim-ns-q button')].pop(); b.click(); return { h: document.querySelector('#dlg h2').textContent, rd: document.querySelectorAll('#dlg [data-simpanel="s"] .sim-rd').length, tab: document.querySelectorAll('#dlg [data-simpanel="s"] .sim-tw .sim-r').length }; });
+    ok(/Simula \d+ giornate/.test(fine.h) && fine.rd > 3 && fine.tab > 10, 'Simula fino a fine stagione: giornate in tendine, classifica in cima', fine);
     await p.evaluate(() => { const b = document.querySelector('[data-simn="1"]'); if (b) b.click(); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent) === prima, 'riparti dal pronostico'); await p.ctx.close(); });
 
