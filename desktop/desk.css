@@ -88,7 +88,7 @@ html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 /* ===== Partite: due pannelli fermi, scorre solo la lista di sinistra ===== */
 .dk-pt{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
 .dk-pt-l,.dk-pt-r{position:sticky;top:20px;min-width:0}
-.dk-cal{display:flex;flex-direction:column;gap:8px;padding-bottom:6px!important;height:calc(100vh - 212px);min-height:420px}
+.dk-cal{display:flex;flex-direction:column;gap:8px;padding-bottom:6px!important;min-height:420px}
 .dk-cal .sdf{margin:0 0 2px}
 .dk-cal-sc{flex:1;overflow-y:auto;margin:0 -10px;padding:0 10px 10px;scrollbar-width:thin}
 .dk-cal .cal-mon{display:flex;flex-direction:column;gap:6px;margin-top:6px}
@@ -156,3 +156,61 @@ html.dk dialog .dlg::before{display:none}
 @keyframes dkIn{from{transform:translateX(100%)}to{transform:none}}
 @keyframes dkOut{from{transform:none}to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){ html.dk dialog[open],html.dk dialog.closing{animation:none} }
+
+/* ===== barra laterale: ricerca, sottosezioni, scorciatoie ===== */
+html.dk nav.tabs{gap:14px!important}
+.dk-find{display:flex;align-items:center;gap:9px;margin:4px 4px 0;padding:0 10px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.dk-find span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-find svg.i{width:16px;height:16px;flex:none}
+.dk-find:hover{border-color:color-mix(in srgb,var(--fg) 25%,transparent);color:var(--fg)}
+html.dk kbd{font:600 11px/1 var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;white-space:nowrap}
+.dk-sub{display:flex;flex-direction:column;gap:1px;margin:-2px 0 6px 22px;padding-left:12px;border-left:1.5px solid var(--line)}
+.dk-sub button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer;position:relative}
+.dk-sub button:hover{color:var(--fg);background:var(--surface-2)}
+.dk-sub button[aria-pressed="true"]{color:var(--fg);background:var(--surface-2)}
+.dk-sub button[aria-pressed="true"]::before{content:"";position:absolute;left:-13.5px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--brand)}
+.dk-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 6px 4px;font-size:12px;color:var(--muted)}
+.dk-foot .chip{align-self:flex-start;font-size:11.5px}
+.dk-keys{display:flex;flex-direction:column;gap:6px}
+.dk-keys>span{display:flex;align-items:center;gap:4px}
+/* le pillole dentro la pagina: sul computer le sottosezioni sono nella barra laterale */
+html.dk .view>.seg[aria-label="Classifica"],html.dk .rt-anchor,html.dk .rt-stick{display:none!important}
+html.dk #app .view>.chip{display:none}
+
+
+/* ===== prossima partita: il pronostico ===== */
+.dk-prn{display:flex;align-items:center;gap:22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.dk-prn-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-right:-6px}
+.dk-prn>span:not(.dk-prn-l):not(.dk-prn-s){display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.dk-prn small{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.dk-prn b{font-size:15px;font-weight:600;color:var(--muted)}
+.dk-prn .on b{color:var(--fg);font-weight:800}
+.dk-prn-s{display:flex;flex-direction:column;align-items:center;line-height:1.1;margin-left:auto}
+.dk-prn-s b{font-family:var(--display);font-size:20px;font-weight:800;color:var(--fg)}
+
+/* ===== Partite: barra sopra ciascun pannello, stessa altezza ===== */
+.dk-tbar{display:flex;align-items:center;gap:8px;height:42px;margin-bottom:12px}
+.dk-tbar .sdf{margin:0;flex:1}
+.dk-tbar #roundChips{flex:1;min-width:0;margin:0;padding:2px}
+
+.dk-rdw{gap:0}
+html.dk .dk-pt #rcVp{margin-top:0}
+/* ===== ricerca ===== */
+.dk-pal{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.32);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+.dk-pal[hidden]{display:none}
+.dk-pal-box{width:min(600px,calc(100vw - 48px));background:var(--surface);color:var(--fg);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden;animation:dkPal .26s cubic-bezier(.32,.72,0,1)}
+@keyframes dkPal{from{transform:translateY(-14px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.dk-pal-box{animation:none}}
+.dk-pal-in{display:flex;align-items:center;gap:12px;padding:0 16px;height:58px;border-bottom:1px solid var(--line)}
+.dk-pal-in svg.i{width:19px;height:19px;color:var(--muted);flex:none}
+.dk-pal-in input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:500;padding:0;-webkit-appearance:none;appearance:none}
+.dk-pal-in input::-webkit-search-cancel-button{display:none}
+.dk-pal-res{max-height:min(460px,60vh);overflow-y:auto;padding:8px}
+.dk-pal-h{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:6px 10px 4px}
+.dk-pal-r{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dk-pal-r .col{gap:1px;min-width:0}.dk-pal-r b{font-size:14.5px;font-weight:650}.dk-pal-r .meta{font-size:12.5px}
+.dk-pal-r .crest{flex:none}
+.dk-pal-k{font-size:12px;font-weight:600;color:var(--muted);opacity:0;white-space:nowrap}
+.dk-pal-r.on,.dk-pal-r:hover{background:var(--surface-2)}
+.dk-pal-r.on .dk-pal-k{opacity:1}
+.dk-pal-none{display:block;padding:18px 12px;color:var(--muted);font-size:14px}

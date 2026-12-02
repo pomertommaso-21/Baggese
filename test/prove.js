@@ -214,6 +214,15 @@ function server() {
     await p.evaluate(() => document.querySelector('nav.tabs [data-tab="rosa"]').click()); await p.waitForTimeout(1200);
     await p.evaluate(() => document.querySelectorAll('.dk-rail-b')[0].click()); await p.waitForTimeout(1200);
     ok(await p.evaluate(() => document.querySelector('.dk-rail-b.on') === document.querySelectorAll('.dk-rail-b')[0]), 'Squadre: un clic sullo stemma cambia squadra');
+    await p.keyboard.press('Control+k'); await p.waitForTimeout(300); await p.keyboard.type('pomer'); await p.waitForTimeout(200); await p.keyboard.press('Enter'); await p.waitForTimeout(1000);
+    ok(await p.evaluate(() => document.getElementById('dlg').open && /Pomer/.test(document.getElementById('dlgBody').innerText)), 'ricerca: Ctrl K, nome, Invio apre la scheda');
+    await p.evaluate(() => document.getElementById('dlg').close()); await p.waitForTimeout(300);
+    await p.keyboard.press('2'); await p.waitForTimeout(1200);
+    const k1 = await p.evaluate(() => document.getElementById('roundCard').dataset.r); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(900);
+    ok(await p.evaluate(k1 => document.documentElement.getAttribute('data-curtab') === 'partite' && document.getElementById('roundCard').dataset.r === String(+k1 + 1), k1), 'tastiera: 2 apre Partite, → giornata dopo');
+    await p.keyboard.press('3'); await p.waitForTimeout(1200);
+    await p.evaluate(() => document.querySelector('.dk-sub [data-cls="marcatori"]').click()); await p.waitForTimeout(1400);
+    ok(await p.evaluate(() => !!document.querySelector('#app .mk') && document.querySelector('.dk-sub [data-cls="marcatori"]').getAttribute('aria-pressed') === 'true'), 'barra laterale: Classifica › Marcatori');
     for (const t of ['partite', 'classifica', 'rosa', 'gestione']) { await p.evaluate(t => document.querySelector('nav.tabs [data-tab="' + t + '"]').click(), t); await p.waitForTimeout(900); ok(await p.evaluate(t => document.querySelector('nav.tabs [aria-current="page"]').dataset.tab === t, t), 'desktop: ' + t); }
     await c.close(); });
 

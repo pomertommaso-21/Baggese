@@ -3,6 +3,7 @@
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
    Sul computer: niente da scorrere fino in cima per cambiare vista, tutto quello che serve insieme sullo schermo. */
 document.documentElement.classList.add("dk");
+IC.find='<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
 
 /* ---------- Home: griglia ordinata, ogni riga con schede della stessa altezza ---------- */
 function vHome(){
@@ -18,6 +19,10 @@ function vHome(){
   var next=mine.filter(function(m){return !played(m);})[0], last=mine.filter(played).slice(-1)[0], L=lastPlayedRound();
   var A={};
   A.hero=next?hmNext(next):'';
+  var mod=next&&prModel(), od=mod&&simOdds(mod,next.homeId,next.awayId);
+  if(od){ var pc=function(l,x,on){ return '<span class="'+(on?'on':'')+'"><small>'+l+'</small><b class="num">'+pct(x)+'</b></span>'; };
+    A.hero=A.hero.replace(/<\/div><\/section>$/,'<div class="dk-prn"><span class="dk-prn-l">Pronostico</span>'+pc(esc(tname(next.homeId)),od.p1,od.fav==="1")+pc('Pareggio',od.px,od.fav==="X")+pc(esc(tname(next.awayId)),od.p2,od.fav==="2")
+      +'<span class="dk-prn-s"><b class="num">'+od.s[0]+'–'+od.s[1]+'</b><small>più probabile</small></span>'+(+next.round===simRound()?'<button type="button" class="btn sm" data-sim="1">'+icon("sim")+'Simula</button>':'')+'</div></div></section>'); }
   if(last){ var r=resultFor(last,my), cg=function(x){ return x.split('<br>').join(', ').replace(/ [A-ZÀ-Ý]\.(?=,| ×|<|$)/g,''); };
     var side=function(id){ return '<span class="dk-lr-t'+(id===my?' me':'')+'">'+crest(id,40)+'<b>'+esc(tname(id))+'</b><span>'+(cg(tsc(last,id))||'&nbsp;')+'</span></span>'; };
     A.lr='<section class="card dk-lr"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta">'+(last.round?last.round+'ª · ':'')+esc(fmtDate(last.date))+'</span></div>'
@@ -60,13 +65,14 @@ vPartite=(function(orig){ return function(){
   var MON=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"], g=[], cur=null;
   list.forEach(function(m){ var k=(m.date||"").slice(0,7)||"x"; if(!cur||cur.k!==k){ cur={k:k,ms:[]}; g.push(cur); } cur.ms.push(m); });
   var dated=list.some(function(m){ return !played(m)&&m.date; });
-  var left='<section class="card dk-cal"><div class="card-head"><h2>'+esc(tname(my))+'</h2>'+(dated?'<button class="linkbtn" type="button" data-ics="all">'+icon("calplus")+'Nel calendario</button>':'')+'</div>'
-    +'<div class="sdf" role="group" aria-label="Casa o trasferta">'+[["all","Tutte"],["home","Casa"],["away","Trasferta"]].map(function(x){ return '<button type="button" data-side="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'; }).join("")+sums+'</div>'
+  var left='<div class="dk-tbar"><div class="sdf" role="group" aria-label="Casa o trasferta">'+[["all","Tutte"],["home","Casa"],["away","Trasferta"]].map(function(x){ return '<button type="button" data-side="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'; }).join("")+sums+'</div>'
+    +(dated?'<button class="iconbtn" type="button" data-ics="all" title="Aggiungi tutte al calendario" aria-label="Aggiungi tutte al calendario">'+icon("calplus")+'</button>':'')+'</div>'
+    +'<section class="card dk-cal"><div class="card-head"><h2>Calendario '+esc(tname(my))+'</h2><span class="meta">'+list.length+' partite</span></div>'
     +'<div class="dk-cal-sc" id="dkCal">'+g.map(function(x){ var p=x.k.split("-");
       return '<div class="cal-mon"><div class="mon">'+(x.k==="x"?'Data da fissare':MON[+p[1]-1]+' '+p[0])+'</div><div class="list">'+x.ms.map(function(m){ return calRow(m,m===nx).replace('<div class="cal-row','<div data-r="'+(+m.round||0)+'" class="cal-row'); }).join("")+'</div></div>'; }).join("")+'</div></section>';
   slideDir=0;
-  var right='<div class="dk-rdw"><div class="chips" id="roundChips" role="group" aria-label="Giornata">'+rs.map(function(r){ var done=S.matches.some(function(m){return +m.round===r&&played(m);});
-      return '<button type="button" class="rchip'+(done?'':' future')+'" data-round="'+r+'" aria-pressed="'+(r===selRound)+'" aria-label="Giornata '+r+'">'+r+'</button>'; }).join("")+'</div>'
+  var right='<div class="dk-rdw"><div class="dk-tbar"><div class="chips" id="roundChips" role="group" aria-label="Giornata">'+rs.map(function(r){ var done=S.matches.some(function(m){return +m.round===r&&played(m);});
+      return '<button type="button" class="rchip'+(done?'':' future')+'" data-round="'+r+'" aria-pressed="'+(r===selRound)+'" aria-label="Giornata '+r+'">'+r+'</button>'; }).join("")+'</div></div>'
     +'<div class="rc-vp" id="rcVp"><div class="rc-slot cur" data-r="'+selRound+'">'+roundCardHtml(selRound,true)+'</div></div></div>';
   return h+'<div class="dk-pt"><div class="dk-pt-l">'+left+'</div><div class="dk-pt-r">'+right+'</div></div>';
 }; })(vPartite);
@@ -77,6 +83,9 @@ function dkCalMark(scroll){ var c=$("dkCal"); if(!c) return; var on=null;
   if(scroll){ var n=c.querySelector(".cal-row.next")||on; if(n){ var pv=n.previousElementSibling||(n.parentNode.parentNode.previousElementSibling&&n.parentNode.parentNode.previousElementSibling.querySelector(".cal-row:last-child")), tgt=pv||n, mon=c.querySelector(".mon");
       c.scrollTop=Math.max(0,tgt.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-(mon?mon.offsetHeight+8:30)); } }
   else if(on){ var rt=on.getBoundingClientRect(), ct=c.getBoundingClientRect(); if(rt.top<ct.top||rt.bottom>ct.bottom) c.scrollTop+=rt.top-ct.top-ct.height/3; } }
+function dkFitCal(){ var c=document.querySelector(".dk-cal"), rc=$("roundCard"); if(!c) return; var top=c.getBoundingClientRect().top, b=rc?rc.getBoundingClientRect().bottom:0;
+  var h=Math.max(420,(b>top+300&&b<innerHeight+4?b:innerHeight-16)-top); c.style.height=Math.round(h)+"px"; }
+addEventListener("resize",function(){ clearTimeout(dkFitCal._t); dkFitCal._t=setTimeout(dkFitCal,120); });
 /* un tocco su una partita a sinistra: la giornata a destra va su quella partita (la scheda si apre toccandola a destra, o con doppio clic) */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('#dkCal .cal-main'); if(!b) return;
   var row=b.closest(".cal-row"), r=+row.getAttribute("data-r"); if(!r||r===selRound){ return; }
@@ -86,7 +95,7 @@ document.addEventListener("dblclick",function(e){ var b=e.target.closest&&e.targ
 
 /* ---------- Classifica: la tabella con i marcatori del girone a lato; Marcatori e Statistiche su due colonne ---------- */
 vClassifica=(function(orig){ return function(){
-  var h=orig(), i=h.indexOf('<div class="srt-row">');
+  var h=orig(), i=h.indexOf('<div class="cls-main">');
   if(clsView!=="squadre"||i<0) return h;
   var st=playerStats(), my=me(), list=S.players.filter(function(p){ return st[p.id].gol>0; }).sort(function(a,b){ return st[b.id].gol-st[a.id].gol||a.name.localeCompare(b.name); }).slice(0,12);
   var rank=0, prev=null, aside=list.length?'<section class="card dk-mk"><div class="card-head"><h2>Marcatori</h2><button class="linkbtn" type="button" data-cls="marcatori">Tutti</button></div><div class="list">'
@@ -113,8 +122,62 @@ foldOpen=(function(orig){ return function(k){ var v=null; try { v=localStorage.g
 
 /* ---------- dopo ogni disegno della pagina ---------- */
 render=(function(orig){ return function(){ var r=orig.apply(this,arguments);
-  if(tab==="partite"&&$("dkCal")){ sideApply(); dkCalMark(true); }
+  if(tab==="partite"&&$("dkCal")){ sideApply(); dkFitCal(); dkCalMark(true); }
+  dkNav();
   return r; }; })(render);
+
+/* ---------- barra laterale: ricerca in alto, le sottosezioni sotto la sezione aperta, in fondo aggiornamento e scorciatoie ---------- */
+function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!nav||!t||mode==="loading") return;
+  if(!nav.querySelector(".dk-find")){ var f=document.createElement("button"); f.type="button"; f.className="dk-find"; f.setAttribute("data-dkfind","1");
+    f.innerHTML=icon("find")+'<span>Cerca squadra o giocatore</span><kbd>'+(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' K</kbd>'; nav.insertBefore(f,t); }
+  var sub=null, cur=tab;
+  if(cur==="classifica"&&S.players.some(function(p){ return p.teamId&&p.teamId!==me(); })) sub=[["cls","squadre","Squadre",clsView],["cls","marcatori","Marcatori",clsView],["cls","stats","Statistiche",clsView]];
+  if(cur==="rosa") sub=[["rtab","pan","Panoramica",rosaTab],["rtab","par","Partite",rosaTab],["rtab","ros","Rosa",rosaTab],["rtab","num","Numeri",rosaTab]];
+  var a=t.querySelector('[aria-current="page"]');
+  if(sub&&a){ var d=document.createElement("div"); d.className="dk-sub"; d.innerHTML=sub.map(function(x){ return '<button type="button" data-'+x[0]+'="'+x[1]+'" aria-pressed="'+(x[3]===x[1])+'">'+x[2]+'</button>'; }).join(""); a.parentNode.insertBefore(d,a.nextSibling); }
+  var ft=nav.querySelector(".dk-foot"); if(!ft){ ft=document.createElement("div"); ft.className="dk-foot"; nav.appendChild(ft); }
+  ft.innerHTML=syncChip()+'<span class="dk-keys"><span><kbd>1</kbd>–<kbd>5</kbd> sezioni</span><span><kbd>←</kbd><kbd>→</kbd> giornate</span><span><kbd>/</kbd> cerca</span></span>'; }
+/* le sottosezioni in barra: si aggiorna quale è scelta (la pagina cambia con le sue animazioni) */
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest(".dk-sub [data-cls],.dk-sub [data-rtab]"); if(!b) return;
+  var k=b.hasAttribute("data-cls")?"data-cls":"data-rtab"; Array.prototype.forEach.call(b.parentNode.children,function(x){ x.setAttribute("aria-pressed",String(x===b)); });
+  if(k==="data-rtab") window.scrollTo({top:0}); });
+
+/* ---------- ricerca (Ctrl/⌘ K o /): squadre e giocatori del girone ---------- */
+var DKF={i:0,list:[]};
+function dkFindOpen(){ var o=$("dkPal"); if(!o){ o=document.createElement("div"); o.id="dkPal"; o.className="dk-pal"; o.hidden=true;
+    o.innerHTML='<div class="dk-pal-box" role="dialog" aria-label="Cerca"><div class="dk-pal-in">'+icon("find")+'<input type="search" placeholder="Cerca una squadra o un giocatore" aria-label="Cerca" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="dk-pal-res" role="listbox"></div></div>';
+    document.body.appendChild(o);
+    o.addEventListener("mousedown",function(e){ if(e.target===o) dkFindClose(); });
+    var inp=o.querySelector("input"); inp.addEventListener("input",function(){ DKF.i=0; dkFindDraw(inp.value); });
+    inp.addEventListener("keydown",function(e){ if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); DKF.i=Math.max(0,Math.min(DKF.list.length-1,DKF.i+(e.key==="ArrowDown"?1:-1))); dkFindMark(); }
+      else if(e.key==="Enter"){ e.preventDefault(); dkFindGo(DKF.i); } else if(e.key==="Escape"){ e.preventDefault(); dkFindClose(); } });
+    o.querySelector(".dk-pal-res").addEventListener("click",function(e){ var r=e.target.closest("[data-i]"); if(r) dkFindGo(+r.getAttribute("data-i")); }); }
+  o.hidden=false; var inp2=o.querySelector("input"); inp2.value=""; DKF.i=0; dkFindDraw(""); setTimeout(function(){ inp2.focus(); },10); }
+function dkFindClose(){ var o=$("dkPal"); if(o) o.hidden=true; }
+function dkFindDraw(q){ var n=function(x){ return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }, w=n(q).trim().split(/\s+/).filter(Boolean), st=playerStats();
+  var hit=function(t){ var x=n(t); return w.every(function(k){ return x.indexOf(k)>=0; }); };
+  var teams=(currentTable().rows.length?currentTable().rows.map(function(r){ return r.id; }):S.teams.map(function(t){ return t.id; })).filter(function(id){ return !w.length||hit(tname(id)); });
+  var ps=w.length?S.players.filter(function(p){ return hit(p.name+' '+tname(pTeam(p))); }).sort(function(a,b){ return (st[b.id].gol-st[a.id].gol)||a.name.localeCompare(b.name); }):[];
+  DKF.list=teams.slice(0,w.length?6:16).map(function(id){ var r=tableRow(id); return {k:"team",id:id,h:crest(id,24)+'<span class="col grow"><b>'+esc(tname(id))+'</b><span class="meta">Squadra'+(r&&r.g?' · '+r.pos+'ª con '+r.pts+' punti':'')+'</span></span>'}; })
+    .concat(ps.slice(0,8).map(function(p){ var t=pTeam(p), x=st[p.id]; return {k:"player",id:p.id,h:crest(t,24)+'<span class="col grow"><b>'+esc(p.name)+'</b><span class="meta">'+esc(tname(t))+(p.role?' · '+esc(p.role):'')+(x.gol?' · '+x.gol+' gol':'')+'</span></span>'}; }));
+  var res=$("dkPal").querySelector(".dk-pal-res");
+  res.innerHTML=DKF.list.length?(w.length?'':'<span class="dk-pal-h">Squadre del girone</span>')+DKF.list.map(function(x,i){ return '<button type="button" class="dk-pal-r" role="option" data-i="'+i+'">'+x.h+'<span class="dk-pal-k">'+(x.k==="team"?'Apri squadra':'Scheda')+'</span></button>'; }).join(""):'<span class="dk-pal-none">Nessun risultato in questo girone</span>';
+  dkFindMark(); }
+function dkFindMark(){ var rs=$("dkPal").querySelectorAll(".dk-pal-r"); Array.prototype.forEach.call(rs,function(r,i){ r.classList.toggle("on",i===DKF.i); if(i===DKF.i) r.scrollIntoView({block:"nearest"}); }); }
+function dkFindGo(i){ var x=DKF.list[i]; if(!x) return; dkFindClose(); var b=document.createElement("button"); b.type="button"; b.setAttribute(x.k==="team"?"data-team":"data-player",x.id); b.style.display="none"; document.body.appendChild(b); b.click(); b.remove(); }
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("[data-dkfind]")){ e.preventDefault(); dkFindOpen(); } });
+
+/* ---------- scorciatoie da tastiera ---------- */
+document.addEventListener("keydown",function(e){
+  var el=e.target, typing=el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT"||el.isContentEditable);
+  if((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); dkFindOpen(); return; }
+  if(typing||e.metaKey||e.ctrlKey||e.altKey) return;
+  var dlg=$("dlg"); if(dlg&&dlg.open) return;
+  var pal=$("dkPal"); if(pal&&!pal.hidden) return;
+  if(e.key==="/"){ e.preventDefault(); dkFindOpen(); return; }
+  if(/^[1-5]$/.test(e.key)){ var bt=document.querySelectorAll("nav.tabs [data-tab]")[+e.key-1]; if(bt){ e.preventDefault(); bt.click(); } return; }
+  if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&tab==="partite"&&$("rcVp")){ e.preventDefault(); stepRound(e.key==="ArrowLeft"?-1:1); setTimeout(function(){ dkCalMark(false); },650); }
+});
 
 /* sul telefono la versione desktop rimanda all'app normale */
 if(window.innerWidth<900 && !/[?&]d\b/.test(location.search) && !navigator.webdriver) location.replace("./"+location.hash);
