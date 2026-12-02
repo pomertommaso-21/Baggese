@@ -17,18 +17,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Baggese 2026/27 · Desktop</title>
-<link rel="preload" href="Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Inter-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="InterDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Inter";src:url(Inter-Regular.woff2) format("woff2"),url(Inter-Regular.woff) format("woff");font-weight:400;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-Medium.woff2) format("woff2"),url(Inter-Medium.woff) format("woff");font-weight:500;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-SemiBold.woff2) format("woff2"),url(Inter-SemiBold.woff) format("woff");font-weight:600;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-Bold.woff2) format("woff2"),url(Inter-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-ExtraBold.woff2) format("woff2"),url(Inter-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}@font-face{font-family:"Inter Display";src:url(InterDisplay-Bold.woff2) format("woff2"),url(InterDisplay-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Inter Display";src:url(InterDisplay-ExtraBold.woff2) format("woff2"),url(InterDisplay-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}.fs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0;padding:2px 0 6px;scroll-snap-type:x proximity}
-.fs::-webkit-scrollbar{display:none}
-.fs-it{flex:none;width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 8px;border-radius:16px;background:var(--surface);border:1.5px solid transparent;color:inherit;font:inherit;scroll-snap-align:start;box-shadow:var(--shadow)}
-.fs-it b{font-size:11.5px;font-weight:700;max-width:100%;line-height:1.15}
-.fs-it span{font-size:11px;color:var(--muted);font-weight:600;line-height:1}
-.fs-it.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--surface))}
-.fs-it.on b{color:var(--brand)}
-.fs-add svg{width:22px;height:22px;margin:6px 0;color:var(--muted)}
-.ds .ds-h{padding:14px 16px 2px}
+<link rel="preload" href="Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Inter-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="InterDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Inter";src:url(Inter-Regular.woff2) format("woff2"),url(Inter-Regular.woff) format("woff");font-weight:400;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-Medium.woff2) format("woff2"),url(Inter-Medium.woff) format("woff");font-weight:500;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-SemiBold.woff2) format("woff2"),url(Inter-SemiBold.woff) format("woff");font-weight:600;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-Bold.woff2) format("woff2"),url(Inter-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-ExtraBold.woff2) format("woff2"),url(Inter-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}@font-face{font-family:"Inter Display";src:url(InterDisplay-Bold.woff2) format("woff2"),url(InterDisplay-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Inter Display";src:url(InterDisplay-ExtraBold.woff2) format("woff2"),url(InterDisplay-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}.ds .ds-h{padding:14px 16px 2px}
 .ds-ic{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--brand) 12%,transparent);display:grid;place-items:center;flex:none}
 .ds-ic svg{width:18px;height:18px;color:var(--brand)}
-.card.lite{background:transparent;box-shadow:none;border:1px solid var(--line)}
 </style>
 <style>html.boot,#splash{background:#F1F1F3}
 @media (prefers-color-scheme:dark){html.boot:not([data-theme="light"]),html:not([data-theme="light"]) #splash{background:#0B0B0D}}
@@ -1050,9 +1041,6 @@ dialog:focus,dialog:focus-visible{outline:none}
 @media (min-width:720px){
   .home-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
   .span2{grid-column:1/-1}
-  .home-grid{display:block;columns:2;column-gap:12px}
-  .home-grid>*{break-inside:avoid;margin:0 0 12px}
-  .home-grid>.span2{column-span:all}
 }
 @media (max-width:959px){
   nav.tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:5px;border-radius:32px;border:0;background:var(--lg-bg);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);box-shadow:inset 0 0 0 1px var(--lg-line),inset 0 1px 0 var(--lg-hi),0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)}
@@ -2304,15 +2292,6 @@ function render(){
 }
 
 /* ---------- home ---------- */
-/* Home: le squadre che segui, in una striscia; un tocco e la Home passa a quella squadra (anche di un altro girone) */
-function folName(id){ var n=String(tname(id)).replace(/\s+(Milano|Calcio|1946|L['’]Elite|A\.?S\.?D\.?)$/i,'').trim(), w=n.split(' ');
-  if(n.length>11&&w.length>1) n=w[0]+' '+w[1].charAt(0)+'.'; return n; }
-function folStrip(my){
-  if(FOL.length<2) return '';
-  return '<div class="fs" role="group" aria-label="Le tue squadre">'+FOL.map(function(id){ var g=IDX[id]?GIRONI.filter(function(x){return x.id===IDX[id].g;})[0]:null, gl=g?(g.cat.charAt(0)==='P'?'1ª':g.cat.charAt(0)==='S'?'2ª':'3ª')+' '+String(g.name).replace(/^Girone\s*/i,''):'';
-    return '<button type="button" class="fs-it'+(id===my?' on':'')+'" data-myteam="'+id+'" aria-pressed="'+(id===my)+'">'+crest(id,34)+'<b class="ellipsis">'+esc(folName(id))+'</b><span>'+esc(gl)+'</span></button>'; }).join('')
-    +'<button type="button" class="fs-it fs-add" data-act="addFollow" aria-label="Aggiungi una squadra">'+icon("plus")+'<b>Aggiungi</b><span>&nbsp;</span></button></div>';
-}
 /* Home: "Da scoprire", le sezioni che stanno più in profondità */
 function hmDiscover(){
   var L=lastPlayedRound(); if(!L) return '';
@@ -2326,7 +2305,6 @@ function vHome(){
   var my=me(), myName=tname(my), myRow=tableRow(my);
   var gir=String(S.settings.girone||'').replace(/\s*Categoria\s*/i,' ').replace(/\s+/g,' ').trim();
   var h='<header class="top hm-top"><button type="button" class="crestbtn" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,44)+'</button><div class="col grow hm-tt"><h1>'+esc(myName)+'</h1><span class="hm-gir">'+esc(gir)+'</span></div>'+(myRow&&myRow.g?'<div class="pos-chip"><b>'+myRow.pos+'°</b><span>'+myRow.pts+' pt</span></div>':'')+'</header>';
-  h+=folStrip(my);
   if (S.teams.length<2 && !S.matches.length){
     return h+'<div class="empty"><h2>Prepara il girone</h2><ol class="steps small"><li>Apri la classifica del girone su Tuttocampo o il comunicato del giovedì.</li><li>Seleziona tutto e copia.</li><li>Incolla in Gestione: squadre, risultati e classifica si creano da soli.</li></ol><button class="btn primary" type="button" data-go="import">'+icon("paste")+'Incolla i dati</button></div>';
   }
@@ -3562,7 +3540,7 @@ function leadersCard(tid){
 +'</div></section>'; }
 function teamCards(tid){
   /* ordine: prima quello che cambia ogni settimana (forma, calendario, serie), poi proiezione e leader, in fondo andamento e campo */
-  var my=me(), out='', lite=function(x){ return String(x||'').replace(/^<section class="card/,'<section class="card lite'); };
+  var my=me(), out='';
   out+=formCard(tid);
   if(tid!==my){
     /* la prossima partita della squadra che stai guardando (per la tua squadra c'è già in Home; se è contro la tua, c'è già nel riquadro sotto) */
@@ -3572,11 +3550,11 @@ function teamCards(tid){
     if(ms.length) out+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Contro '+esc(tname(my))+'</h2><span class="meta">andata e ritorno</span></div><div class="list">'+ms.map(boardRow).join("")+'</div></section>';
   }
   out+=teamCalCard(tid);
-  out+=lite(streakCard(tid));
+  out+=streakCard(tid);
   out+=prjTeamCard(tid);
-  out+=lite(leadersCard(tid));
-  out+='<section class="card lite"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+posChart(tid,true)+'</section>';
-  out+=lite(campoCard(tid));
+  out+=leadersCard(tid);
+  out+='<section class="card"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+posChart(tid,true)+'</section>';
+  out+=campoCard(tid);
   return '<div class="two">'+out+'</div>';
 }
 
