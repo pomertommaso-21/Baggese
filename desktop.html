@@ -3203,11 +3203,11 @@ function simPron(v){ var my=me(), h='<div class="sim-list">'+v.ms.map(function(m
   if(mr){ var top=mr.p.map(function(x,i){ return {i:i+1,x:x}; }).filter(function(o){ return o.x>=.005; }).sort(function(a,b){ return b.x-a.x; }).slice(0,3);
     h+='<div class="sim-me">'+crest(my,30)+'<span class="col grow" style="gap:1px;min-width:0"><b class="ellipsis">'+esc(tname(my))+' dopo la '+v.r+'ª</b><span class="meta">oggi '+mr.now+'° con '+mr.pts+' punti</span></span><span class="sim-pos">'
       +top.map(function(o){ return '<span><b class="num">'+o.i+'°</b>'+pct(o.x)+'</span>'; }).join("")+'</span></div>'; }
-  h+='<div class="sim-th"><span>#</span><span>Classifica più probabile</span><span>Pt</span></div><div class="sim-tb">'+v.rows.map(function(x,i){
-    return '<div class="sim-r'+(x.id===my?' me':'')+'"><span class="posn num">'+(i+1)+'</span>'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span>'+simMove(x.now-(i+1))+'<b class="num">'+x.e.toFixed(1).replace(".",",")+'</b></div>'; }).join("")+'</div>';
-  return h+'<p class="sim-how">La giornata è giocata '+SIM_N.toLocaleString("it-IT")+' volte con lo stesso modello della proiezione di fine stagione. Pt: i punti medi dopo la giornata; la freccia confronta con la classifica di oggi.</p>'; }
-function simTabHtml(v){ var my=me(), t=simTable(v.base,v.ms,SIM.sc);
-  return '<div class="sim-th"><span>#</span><span>Classifica dopo la giornata</span><span>Pt</span></div><div class="sim-tb">'+t.map(function(x){
+  var pr={}; v.ms.forEach(function(m){ pr[m.id]=v.od[m.id].s; });
+  h+=simTabHtml(v,pr,'Classifica più probabile');
+  return h+'<p class="sim-how">Classifica: ogni partita con il risultato più probabile. Le posizioni della '+esc(tname(my))+': la giornata è giocata '+SIM_N.toLocaleString("it-IT")+' volte con lo stesso modello della proiezione di fine stagione. La freccia confronta con la classifica di oggi.</p>'; }
+function simTabHtml(v,res,tit){ var my=me(), t=simTable(v.base,v.ms,res||SIM.sc);
+  return '<div class="sim-th"><span>#</span><span>'+(tit||'Classifica dopo la giornata')+'</span><span>Pt</span></div><div class="sim-tb">'+t.map(function(x){
     return '<div class="sim-r'+(x.id===my?' me':'')+'"><span class="posn num">'+x.pos+'</span>'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span>'+simMove(v.now[x.id]-x.pos)+'<b class="num">'+x.pts+(x.add?'<small>+'+x.add+'</small>':'')+'</b></div>'; }).join("")+'</div>'; }
 function simEdit(v){ var my=me(), st=function(m,k){ var g=SIM.sc[m.id][k];
     return '<span class="sim-st"><button type="button" class="mx-ib" data-simstep="'+m.id+'|'+k+'|-1" aria-label="Un gol in meno"'+(g<=0?' disabled':'')+'>−</button><b class="num" data-simg="'+m.id+'|'+k+'">'+g+'</b><button type="button" class="mx-ib" data-simstep="'+m.id+'|'+k+'|1" aria-label="Un gol in più">+</button></span>'; };
