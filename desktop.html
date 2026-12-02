@@ -1365,7 +1365,8 @@ button.hm-chips{width:100%;background:none;border:0;padding:0;font:inherit;color
 .sim-st b{font-family:var(--display);font-size:19px;font-weight:800;min-width:20px;text-align:center}
 .sim-reset{align-self:center}
 .sim-box{display:flex;flex-direction:column;gap:12px}
-.sim-fd .fold-in{padding-top:12px}
+.rc-head .rnav .sim-ib{color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface));border-color:transparent}.rc-head .rnav .sim-ib svg.i{width:18px;height:18px}
+
 .sim-pn.sim-in.from-r{animation:simR .32s cubic-bezier(.25,.9,.3,1)}
 .sim-pn.sim-in.from-l{animation:simL .32s cubic-bezier(.25,.9,.3,1)}
 @keyframes simR{from{transform:translateX(28px)}to{transform:none}}
@@ -1565,7 +1566,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } }
 applyTheme(getTheme());
-var APP_VERSION="2026-11-16.34";
+var APP_VERSION="2026-11-16.35";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -2820,8 +2821,7 @@ function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest
   /* la giornata in breve sta nella scheda che scorre: lì l'altezza non si anima (su iPhone farebbe tremare la scheda),
      cambia in un colpo solo e sono le righe a entrare morbide */
   if(k==="gb"&&op){ f.classList.add("gb-in"); clearTimeout(f._g); f._g=setTimeout(function(){ f.classList.remove("gb-in"); },700); }
-  if(k==="sim"&&op){ var fi=f.querySelector("[data-simr]"); if(fi&&!fi.firstChild){ var sv=simRun(+fi.getAttribute("data-simr")); if(sv){ simFill(sv); fi.innerHTML=simBox(sv); } } }
-  Array.prototype.forEach.call(all,function(x){ if(x===f&&k!=="gb"&&k!=="sim") foldAnim(x,op); else x.classList.toggle("open",op); var h=x.querySelector(".fold-head"); if(h) h.setAttribute("aria-expanded",String(op)); });
+  Array.prototype.forEach.call(all,function(x){ if(x===f&&k!=="gb") foldAnim(x,op); else x.classList.toggle("open",op); var h=x.querySelector(".fold-head"); if(h) h.setAttribute("aria-expanded",String(op)); });
   try { localStorage.setItem("baggese-fold-"+k,op?"1":"0"); } catch(e){}
   var dl=f.closest("dialog"); if(op&&dl){ setTimeout(function(){ var r=f.getBoundingClientRect(), vh=innerHeight-24; if(r.bottom>vh) dl.scrollBy({top:r.bottom-vh,behavior:"smooth"}); },320); }
   else if(op) setTimeout(function(){ var r=f.getBoundingClientRect(), vh=innerHeight-90; if(r.bottom>vh) window.scrollBy({top:Math.min(r.bottom-vh,r.top-80),behavior:"smooth"}); },k==="gb"?90:320);
@@ -3221,10 +3221,6 @@ function openSim(){ var r=simRound(); if(!r){ toast("Non ci sono partite da simu
   $("dlgBody").innerHTML=h; showDlg(); }
 function simBox(v){ return '<div class="sim-box"><div class="seg sim-seg" role="group" aria-label="Simulazione"><button type="button" data-simtab="p" aria-pressed="'+(SIM.tab==="p")+'">Pronostico</button><button type="button" data-simtab="s" aria-pressed="'+(SIM.tab==="s")+'">Simula tu</button></div>'
     +'<div class="sim-pn" data-simpanel="p"'+(SIM.tab==="p"?'':' hidden')+'>'+simPron(v)+'</div><div class="sim-pn" data-simpanel="s"'+(SIM.tab==="s"?'':' hidden')+'>'+simEdit(v)+'</div></div>'; }
-/* in Partite › Per giornata: tendina con la freccia sotto la prossima giornata (il contenuto si crea quando si apre) */
-function simFold(r){ var op=foldOpen("sim"), v=op&&simRun(r); if(v) simFill(v);
-  return '<div class="gb fold sim-fd'+(op?' open':'')+'"><button type="button" class="fold-head" data-fold="sim" aria-expanded="'+op+'"><span class="fold-ic">'+icon("sim")+'</span><span class="fold-tx"><b>Simula la giornata</b><span class="fold-sub">Pronostico e classifica dopo la '+r+'ª</span></span><span class="fold-chev">'+icon("chev")+'</span></button>'
-    +'<div class="fold-body"><div class="fold-in" data-simr="'+r+'">'+(v?simBox(v):'')+'</div></div></div>'; }
 function simTab(k,b){ SIM.tab=k; var d=b.closest(".sim-box")||$("dlgBody"); d.querySelectorAll("[data-simtab]").forEach(function(x){ x.setAttribute("aria-pressed",String(x.getAttribute("data-simtab")===k)); });
   d.querySelectorAll("[data-simpanel]").forEach(function(p){ var on=p.getAttribute("data-simpanel")===k; p.hidden=!on; if(on){ p.classList.remove("sim-in","from-l","from-r"); void p.offsetWidth; p.classList.add("sim-in",k==="s"?"from-r":"from-l"); } });
   segInd(d); }
@@ -3944,9 +3940,9 @@ function roundCardHtml(r,cur){
   var ms=S.matches.filter(function(m){return +m.round===r;}).sort(function(a,b){ var ka=tk(a), kb=tk(b); return ka<kb?-1:ka>kb?1:((involves(b,my)?1:0)-(involves(a,my)?1:0) || tname(a.homeId).localeCompare(tname(b.homeId))); });
   var dt=ms[0]&&ms[0].date;
   return '<section class="card flush rc-card"'+(cur?' id="roundCard"':' aria-hidden="true"')+' data-r="'+r+'"><div class="card-head rc-head"><h2>'+r+'ª giornata<span class="meta">'
-      +(r>15?'Ritorno':'Andata')+(dt?' · '+esc(fmtDate(dt)):'')+'</span></h2><div class="rnav"><button class="btn sm" type="button" data-rstep="-1" aria-label="Giornata precedente"'
+      +(r>15?'Ritorno':'Andata')+(dt?' · '+esc(r===simRound()?fmtDate(dt).replace(/^[A-Za-zì]{3}\.?\s+/,''):fmtDate(dt)):'')+'</span></h2><div class="rnav">'+(r===simRound()&&prModel()?'<button class="btn sm sim-ib" type="button" data-sim="1" aria-label="Simula la giornata">'+icon("sim")+'</button>':'')+'<button class="btn sm" type="button" data-rstep="-1" aria-label="Giornata precedente"'
       +(ri<=0?' disabled':'')+'>'+icon("left")+'</button><button class="btn sm" type="button" data-rstep="1" aria-label="Giornata successiva"'+(ri>=rs.length-1?' disabled':'')
-      +'>'+icon("right")+'</button></div></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,28); }).join("")+'</div>'+(roundBrief(r)||roundBriefOff(r))+(r===simRound()&&prModel()?simFold(r):'')+'</section>';
+      +'>'+icon("right")+'</button></div></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,28); }).join("")+'</div>'+(roundBrief(r)||roundBriefOff(r))+'</section>';
 }
 var RC={busy:false,tok:0,anim:null};
 /* tre "posti" fissi (giornata prima, attuale, dopo): a fine scorrimento cambiano solo i ruoli,

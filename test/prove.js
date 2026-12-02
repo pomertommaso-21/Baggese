@@ -154,16 +154,11 @@ function server() {
     ok(await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent) === prima, 'riparti dal pronostico'); await p.ctx.close(); });
 
   await sezione('Simula la giornata in Partite', async () => {
-    const p = await apri({ togli: ['baggese-fold-sim'] }); await p.tab('partite'); await p.evaluate(() => document.querySelector('#app [data-pv="round"]').click()); await p.waitForTimeout(1200);
-    const r = await p.evaluate(() => { const f = document.querySelector('#roundCard .sim-fd'); return f ? (f.classList.contains('open') ? 'aperta' : 'chiusa') : 'manca'; });
-    ok(r === 'chiusa', 'tendina chiusa sotto la prossima giornata', r);
+    const p = await apri(); await p.tab('partite'); await p.evaluate(() => document.querySelector('#app [data-pv="round"]').click()); await p.waitForTimeout(1200);
+    ok(await p.evaluate(() => !!document.querySelector('#roundCard .rc-head .sim-ib')), 'icona accanto alle frecce della prossima giornata');
     ok(await p.evaluate(() => !!document.querySelector('#roundCard .gb')), 'giornata in breve e Top 11 restano');
-    await p.evaluate(() => document.querySelector('#roundCard [data-fold="sim"]').click()); await p.waitForTimeout(700);
-    const n = await p.evaluate(() => document.querySelectorAll('#roundCard .sim-fd.open .sim-m').length); ok(n >= 1, 'aperta: il pronostico delle partite', n);
-    await p.evaluate(() => document.querySelector('#roundCard [data-simtab="s"]').click()); await p.waitForTimeout(400);
-    const a1 = await p.evaluate(() => document.querySelector('#roundCard .sim-tw').innerText);
-    await p.evaluate(() => { for (let i = 0; i < 4; i++) document.querySelector('#roundCard [data-simstep$="|1|1"]').click(); }); await p.waitForTimeout(300);
-    ok(a1 !== await p.evaluate(() => document.querySelector('#roundCard .sim-tw').innerText), 'Simula tu aggiorna la classifica nella scheda'); await p.ctx.close(); });
+    await p.evaluate(() => document.querySelector('#roundCard .sim-ib').click()); await p.waitForTimeout(900);
+    const n = await p.evaluate(() => document.getElementById('dlg').open ? document.querySelectorAll('#dlg .sim-m').length : 0); ok(n >= 1, 'toccandola si apre la simulazione', n); await p.ctx.close(); });
 
   await sezione('Giorno della partita in Home', async () => {
     const nx = D0.matches.filter(m => (m.homeId === 't_baggese' || m.awayId === 't_baggese') && m.hg === '' && m.date && m.time).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
