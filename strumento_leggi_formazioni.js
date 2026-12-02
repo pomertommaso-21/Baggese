@@ -1,6 +1,7 @@
 /* Formazioni delle partite di una giornata, dal "Tabellino" di Tuttocampo, dal Chrome dell'utente.
    Uso: aprire https://www.tuttocampo.it/robots.txt, incollare questo file, poi:
      FORMAZIONI("SecondaCategoria/GironeOMilano", 11)
+     FORMAZIONI("SecondaCategoria/GironeOMilano", 11, 3000, ["11.2", "11.5"])   // solo queste partite (rilettura)
    Una pagina alla volta con pausa; ogni pagina letta resta in localStorage ("lf_<girone>_<giornata>"), quindi si riprende.
    Righe in window.__lf.out:
      T|giornata|chiave|casa|ospite                         una per partita letta
@@ -8,7 +9,7 @@
      Y|chiave|minuto|giocatore|lettera squadra             ammoniti
      X|chiave|minuto|giocatore|lettera squadra             espulsi
      N|chiave|nessun tabellino                              partita senza formazioni pubblicate */
-window.FORMAZIONI = async function(gp, N, PAUSA){
+window.FORMAZIONI = async function(gp, N, PAUSA, SOLO){
   PAUSA = PAUSA || 3000;
   const KEY = 'lf_'+gp+'_'+N, B = 'https://www.tuttocampo.it/Lombardia/'+gp+'/';
   const st = JSON.parse(localStorage.getItem(KEY) || '{}'); const save = () => localStorage.setItem(KEY, JSON.stringify(st));
@@ -26,8 +27,8 @@ window.FORMAZIONI = async function(gp, N, PAUSA){
   const nomi = s => s.split(/,\s*/).map(x => x.trim()).filter(Boolean);
   const pulisci = x => x.replace(/\s*\([^)]*\)/g, '').trim();
   __lf.step = 'giornata';
-  const links = await page(B+'Giornata'+N, d => d.querySelectorAll('a[href*="/Partita/"]').length > 2,
-    d => [...new Set([...d.querySelectorAll('a[href*="/Partita/"]')].map(a => a.pathname))], 20000) || [];
+  const links = SOLO ? SOLO.map(k => '/Lombardia/'+gp+'/Partita/'+k+'/x') : (await page(B+'Giornata'+N, d => d.querySelectorAll('a[href*="/Partita/"]').length > 2,
+    d => [...new Set([...d.querySelectorAll('a[href*="/Partita/"]')].map(a => a.pathname))], 20000) || []);
   for (const p of links) {
     const key = (p.match(/Partita\/(\d+\.\d+)/)||[])[1]; __lf.step = 'partita '+key;
     const r = await page('https://www.tuttocampo.it'+p, d => /\nTabellino [^\n]+ \d+ - \d+[\s\S]*\nA disposizione:[\s\S]*\nA disposizione:/.test(d.body ? d.body.innerText : ''), d => {

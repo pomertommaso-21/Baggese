@@ -3310,7 +3310,40 @@
      "playerId": "tc_alzaiamilano_1"
     }
    ],
-   "cards": []
+   "cards": [
+    {
+     "playerId": "tc_unionotg_16",
+     "type": "y",
+     "src": "tc"
+    },
+    {
+     "playerId": "tc_unionotg_18",
+     "type": "y",
+     "src": "tc"
+    }
+   ],
+   "lineup": {
+    "h": [
+     "tc_unionotg_15",
+     "tc_unionotg_21",
+     "tc_unionotg_20",
+     "tc_unionotg_12",
+     "tc_unionotg_8",
+     "tc_unionotg_23",
+     "tc_unionotg_9",
+     "tc_unionotg_17",
+     "tc_unionotg_16",
+     "tc_unionotg_25",
+     "tc_unionotg_1",
+     "tc_unionotg_6",
+     "tc_unionotg_18",
+     "tc_unionotg_22",
+     "tc_unionotg_3",
+     "tc_unionotg_27"
+    ],
+    "a": [],
+    "src": "tc"
+   }
   },
   {
    "id": "m12_5",
@@ -3393,10 +3426,37 @@
    "time": "21:00",
    "homeId": "tc_enotria1908",
    "awayId": "tc_futuracalciope",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
-   "cards": []
+   "hg": 2,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "tc_enotria1908",
+     "playerId": "tc_enotria1908_3"
+    },
+    {
+     "teamId": "tc_enotria1908",
+     "og": true,
+     "name": "Autogol"
+    }
+   ],
+   "cards": [],
+   "lineup": {
+    "h": [
+     "tc_enotria1908_12",
+     "tc_enotria1908_16",
+     "tc_enotria1908_2",
+     "tc_enotria1908_1",
+     "tc_enotria1908_23",
+     "tc_enotria1908_22",
+     "tc_enotria1908_11",
+     "tc_enotria1908_15",
+     "tc_enotria1908_3",
+     "tc_enotria1908_21",
+     "tc_enotria1908_20"
+    ],
+    "a": [],
+    "src": "tc"
+   }
   },
   {
    "id": "m13_1",
@@ -6129,7 +6189,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 5,
+    "pres": 6,
     "y": 1,
     "r": 0
    }
@@ -6142,7 +6202,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -6155,7 +6215,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 5,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -6259,7 +6319,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -6272,7 +6332,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -6311,7 +6371,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 4,
+    "pres": 5,
     "y": 1,
     "r": 0
    }
@@ -6324,7 +6384,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 3,
+    "pres": 4,
     "y": 1,
     "r": 0
    }
@@ -6376,7 +6436,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 3,
+    "pres": 4,
     "y": 0,
     "r": 0
    }
@@ -6389,7 +6449,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 2,
-    "pres": 5,
+    "pres": 6,
     "y": 0,
     "r": 0
    }
@@ -6402,7 +6462,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 2,
+    "pres": 3,
     "y": 0,
     "r": 0
    }
@@ -6415,7 +6475,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 3,
-    "pres": 5,
+    "pres": 6,
     "y": 1,
     "r": 0
    }
@@ -9067,7 +9127,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 2,
+    "pres": 3,
     "y": 0,
     "r": 0
    }
@@ -9093,7 +9153,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 0,
+    "pres": 1,
     "y": 0,
     "r": 0
    }
@@ -9132,7 +9192,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -9158,7 +9218,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 2,
-    "pres": 10,
+    "pres": 11,
     "y": 0,
     "r": 0
    }
@@ -9171,7 +9231,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 7,
+    "pres": 8,
     "y": 0,
     "r": 0
    }
@@ -9210,7 +9270,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -9249,7 +9309,7 @@
    "role": "Portiere",
    "tc": {
     "gol": 0,
-    "pres": 6,
+    "pres": 7,
     "y": 1,
     "r": 0
    }
@@ -9262,7 +9322,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 8,
-    "pres": 7,
+    "pres": 8,
     "y": 1,
     "r": 0
    }
@@ -9275,7 +9335,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 2,
+    "pres": 3,
     "y": 0,
     "r": 0
    }
@@ -9288,7 +9348,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 0,
-    "pres": 1,
+    "pres": 2,
     "y": 0,
     "r": 0
    }
@@ -9314,7 +9374,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 4,
+    "pres": 5,
     "y": 0,
     "r": 0
    }
@@ -9327,7 +9387,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 1,
     "r": 0
    }
@@ -9340,7 +9400,7 @@
    "role": "Attaccante",
    "tc": {
     "gol": 0,
-    "pres": 2,
+    "pres": 3,
     "y": 0,
     "r": 0
    }
@@ -9353,7 +9413,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -9379,7 +9439,7 @@
    "role": "Difensore",
    "tc": {
     "gol": 0,
-    "pres": 9,
+    "pres": 10,
     "y": 0,
     "r": 0
    }
@@ -9405,7 +9465,7 @@
    "role": "Centrocampista",
    "tc": {
     "gol": 1,
-    "pres": 8,
+    "pres": 9,
     "y": 0,
     "r": 0
    }
@@ -10114,7 +10174,7 @@
   }
  ],
  "imported": {
-  "at": "2026-11-30T09:38:42+00:00",
+  "at": "2026-12-02T08:51:11+00:00",
   "round": 12,
   "source": "Tuttocampo, dopo la 12ª giornata",
   "rows": [
@@ -10229,8 +10289,19 @@
     "gs": 33
    },
    {
-    "teamId": "tc_yousport",
+    "teamId": "tc_enotria1908",
     "pos": 11,
+    "pts": 12,
+    "g": 11,
+    "v": 4,
+    "n": 0,
+    "p": 7,
+    "gf": 21,
+    "gs": 28
+   },
+   {
+    "teamId": "tc_yousport",
+    "pos": 12,
     "pts": 9,
     "g": 11,
     "v": 2,
@@ -10238,17 +10309,6 @@
     "p": 6,
     "gf": 22,
     "gs": 23
-   },
-   {
-    "teamId": "tc_enotria1908",
-    "pos": 12,
-    "pts": 9,
-    "g": 10,
-    "v": 3,
-    "n": 0,
-    "p": 7,
-    "gf": 19,
-    "gs": 28
    },
    {
     "teamId": "tc_alzaiamilano",
@@ -10276,17 +10336,17 @@
     "teamId": "tc_futuracalciope",
     "pos": 15,
     "pts": 1,
-    "g": 11,
+    "g": 12,
     "v": 0,
     "n": 1,
-    "p": 10,
+    "p": 11,
     "gf": 9,
-    "gs": 62
+    "gs": 64
    }
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-11-30T09:51:21.401694+00:00",
+ "updatedAt": "2026-12-02T08:54:00.709041+00:00",
  "lineupPres": [
   "m11_1",
   "m11_2",
@@ -10298,6 +10358,8 @@
   "m12_1",
   "m12_2",
   "m12_3",
-  "m12_5"
+  "m12_4",
+  "m12_5",
+  "m12_7"
  ]
 }
