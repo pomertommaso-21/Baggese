@@ -19,6 +19,8 @@ function vHome(){
   var next=mine.filter(function(m){return !played(m);})[0], last=mine.filter(played).slice(-1)[0], L=lastPlayedRound();
   var A={};
   A.hero=next?hmNext(next):'';
+  var cf=next&&campoOf(next.homeId);
+  if(cf) A.hero=A.hero.replace(/(<button type="button" class="hm-mu"[\s\S]*?<\/button>)/,'$1<a class="dk-venue" href="'+mapsUrl(cf)+'" target="_blank" rel="noopener">'+PIN+'<span>'+esc(cf.main)+(cf.city?' · '+esc(cf.city.replace(/\s*\(.*\)$/,'')):'')+'</span></a>');
   var mod=next&&prModel(), od=mod&&simOdds(mod,next.homeId,next.awayId);
   if(od){ var pc=function(l,x,on){ return '<span class="'+(on?'on':'')+'"><small>'+l+'</small><b class="num">'+pct(x)+'</b></span>'; };
     A.hero=A.hero.replace(/<\/div><\/section>$/,'<div class="dk-prn"><span class="dk-prn-l">Pronostico</span>'+pc(esc(tname(next.homeId)),od.p1,od.fav==="1")+pc('Pareggio',od.px,od.fav==="X")+pc(esc(tname(next.awayId)),od.p2,od.fav==="2")
@@ -27,9 +29,10 @@ function vHome(){
     var side=function(id){ return '<span class="dk-lr-t'+(id===my?' me':'')+'">'+crest(id,40)+'<b>'+esc(tname(id))+'</b><span>'+(cg(tsc(last,id))||'&nbsp;')+'</span></span>'; };
     A.lr='<section class="card dk-lr"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta">'+(last.round?last.round+'ª · ':'')+esc(fmtDate(last.date))+'</span></div>'
       +'<button type="button" class="dk-lr-b" data-view="'+last.id+'">'+side(last.homeId)+'<span class="dk-lr-c"><b class="num">'+esc(last.hg)+'–'+esc(last.ag)+'</b><span class="res-pill r-'+r+'">'+resLabel(r)+'</span></span>'+side(last.awayId)+'</button>'
-      +(L?'<button type="button" class="dk-lnk" data-top11="'+L+'">'+icon("trophy")+'<span>Top 11 della '+L+'ª giornata</span>'+icon("right")+'</button>':'')+'</section>';
+      +(L?(t11Teaser(L)?'<div class="dk-t11w">'+t11Teaser(L)+'</div>':'<button type="button" class="dk-lnk" data-top11="'+L+'">'+icon("trophy")+'<span>Top 11 della '+L+'ª giornata</span>'+icon("right")+'</button>'):'')+'</section>';
   }
-  var fc=formCard(my); if(fc){ var sl=streakLine(my); A.fm=sl?fc.replace(/<\/section>$/,'<div class="dk-stk">'+sl+'</div></section>'):fc; }
+  var fc=formCard(my); if(fc){ var sl=streakLine(my), hs=history().by[my];
+    A.fm=fc.replace(/<\/section>$/,(hs&&hs.length>1?'<div class="dk-and"><span class="dk-and-l">Andamento <span class="meta">posizione dopo ogni giornata</span></span>'+posChart(my,true)+'</div>':'')+(sl?'<div class="dk-stk">'+sl+'</div>':'')+'</section>'); }
   var up=mine.filter(function(m){return !played(m);}).slice(0,6);
   if(up.length) A.fx='<section class="card"><div class="card-head"><h2>Prossime partite</h2><button class="linkbtn" type="button" data-tab="partite">Calendario</button></div><div class="dk-fx">'
     +up.map(function(m){ var opp=m.homeId===my?m.awayId:m.homeId, d=m.date?fmtDate(m.date).split(' '):['',''];
@@ -83,8 +86,9 @@ function dkCalMark(scroll){ var c=$("dkCal"); if(!c) return; var on=null;
   if(scroll){ var n=c.querySelector(".cal-row.next")||on; if(n){ var pv=n.previousElementSibling||(n.parentNode.parentNode.previousElementSibling&&n.parentNode.parentNode.previousElementSibling.querySelector(".cal-row:last-child")), tgt=pv||n, mon=c.querySelector(".mon");
       c.scrollTop=Math.max(0,tgt.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-(mon?mon.offsetHeight+8:30)); } }
   else if(on){ var rt=on.getBoundingClientRect(), ct=c.getBoundingClientRect(); if(rt.top<ct.top||rt.bottom>ct.bottom) c.scrollTop+=rt.top-ct.top-ct.height/3; } }
-function dkFitCal(){ var c=document.querySelector(".dk-cal"), rc=$("roundCard"); if(!c) return; var top=c.getBoundingClientRect().top, b=rc?rc.getBoundingClientRect().bottom:0;
-  var h=Math.max(420,(b>top+300&&b<innerHeight+4?b:innerHeight-16)-top); c.style.height=Math.round(h)+"px"; }
+function dkFitCal(){ var c=document.querySelector(".dk-cal"), pt=document.querySelector(".dk-pt"), rc=$("roundCard"); if(!c||!pt) return;
+  var top=c.getBoundingClientRect().top, avail=Math.max(420,innerHeight-16-top);
+  pt.style.setProperty("--dkrc",Math.round(avail)+"px"); c.style.height=Math.round(avail)+"px"; }
 addEventListener("resize",function(){ clearTimeout(dkFitCal._t); dkFitCal._t=setTimeout(dkFitCal,120); });
 /* un tocco su una partita a sinistra: la giornata a destra va su quella partita (la scheda si apre toccandola a destra, o con doppio clic) */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('#dkCal .cal-main'); if(!b) return;
@@ -123,8 +127,26 @@ foldOpen=(function(orig){ return function(k){ var v=null; try { v=localStorage.g
 /* ---------- dopo ogni disegno della pagina ---------- */
 render=(function(orig){ return function(){ var r=orig.apply(this,arguments);
   if(tab==="partite"&&$("dkCal")){ sideApply(); dkFitCal(); dkCalMark(true); }
-  dkNav();
+  dkNav(); dkHead();
   return r; }; })(render);
+/* intestazione della pagina: resta in alto scorrendo, più compatta */
+function dkHead(){ var v=document.querySelector("#app .view"); if(!v) return; var h=null;
+  Array.prototype.some.call(v.children,function(c){ if(c.classList.contains("navback")) return false; h=c; return true; });
+  if(h&&(h.tagName==="HEADER"||h.classList.contains("row")||h.classList.contains("col"))){ h.classList.add("dk-ph"); dkScroll(); } }
+function dkScroll(){ var y=window.scrollY||0, r=document.documentElement, on=r.classList.contains("dk-sc"); if(!on&&y>40) r.classList.add("dk-sc"); else if(on&&y<8) r.classList.remove("dk-sc");
+  var hh=document.querySelector("#app .dk-ph"); if(hh) r.style.setProperty("--dkph",hh.offsetHeight+"px"); }
+addEventListener("scroll",dkScroll,{passive:true});
+function dkKeys(){ var o=$("dkKeys"); if(!o){ o=document.createElement("div"); o.id="dkKeys"; o.className="dk-pal"; o.hidden=true;
+    var k=function(a,b){ return '<div class="dk-k-r"><span>'+a+'</span><span>'+b+'</span></div>'; }, mac=/Mac/.test(navigator.platform)?'⌘':'Ctrl';
+    o.innerHTML='<div class="dk-pal-box dk-k" role="dialog" aria-label="Tasti rapidi"><div class="dk-k-h"><b>Tasti rapidi</b><kbd>Esc</kbd></div>'
+      +k('Cerca una squadra o un giocatore','<kbd>'+mac+'</kbd><kbd>K</kbd> o <kbd>/</kbd>')+k('Home, Partite, Classifica, Squadre, Gestione','<kbd>1</kbd> … <kbd>5</kbd>')
+      +k('Giornata prima e dopo (in Partite)','<kbd>←</kbd> <kbd>→</kbd>')+k('Chiudi una scheda o la ricerca','<kbd>Esc</kbd>')+k('Questo elenco','<kbd>?</kbd>')+'</div>';
+    document.body.appendChild(o); o.addEventListener("mousedown",function(e){ if(e.target===o) o.hidden=true; }); }
+  o.hidden=!o.hidden; }
+document.addEventListener("keydown",function(e){ var o=$("dkKeys"); if(o&&!o.hidden&&e.key==="Escape"){ o.hidden=true; return; }
+  var el=e.target; if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.isContentEditable)) return;
+  if(e.key==="?"&&!(($("dlg")||{}).open)){ e.preventDefault(); dkKeys(); } });
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".dk-keys")){ dkKeys(); } });
 
 /* ---------- barra laterale: ricerca in alto, le sottosezioni sotto la sezione aperta, in fondo aggiornamento e scorciatoie ---------- */
 function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!nav||!t||mode==="loading") return;
@@ -136,7 +158,7 @@ function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!n
   var a=t.querySelector('[aria-current="page"]');
   if(sub&&a){ var d=document.createElement("div"); d.className="dk-sub"; d.innerHTML=sub.map(function(x){ return '<button type="button" data-'+x[0]+'="'+x[1]+'" aria-pressed="'+(x[3]===x[1])+'">'+x[2]+'</button>'; }).join(""); a.parentNode.insertBefore(d,a.nextSibling); }
   var ft=nav.querySelector(".dk-foot"); if(!ft){ ft=document.createElement("div"); ft.className="dk-foot"; nav.appendChild(ft); }
-  ft.innerHTML=syncChip()+'<span class="dk-keys"><span><kbd>1</kbd>–<kbd>5</kbd> sezioni</span><span><kbd>←</kbd><kbd>→</kbd> giornate</span><span><kbd>/</kbd> cerca</span></span>'; }
+  ft.innerHTML=syncChip().replace(/ · salvati[^<]*/,'')+'<span class="dk-keys" role="button" tabindex="0" title="Tutti i tasti rapidi"><span><kbd>1</kbd>–<kbd>5</kbd> sezioni</span><span><kbd>←</kbd><kbd>→</kbd> giornate</span><span><kbd>?</kbd> tutti i tasti</span></span>'; }
 /* le sottosezioni in barra: si aggiorna quale è scelta (la pagina cambia con le sue animazioni) */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest(".dk-sub [data-cls],.dk-sub [data-rtab]"); if(!b) return;
   var k=b.hasAttribute("data-cls")?"data-cls":"data-rtab"; Array.prototype.forEach.call(b.parentNode.children,function(x){ x.setAttribute("aria-pressed",String(x===b)); });
