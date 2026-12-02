@@ -118,6 +118,16 @@ vRosa=(function(orig){ return function(){
     return '<button type="button" class="dk-rail-b'+(id===tid?' on':'')+(id===me()?' me':'')+'" data-team="'+id+'" title="'+esc(tname(id))+'" aria-label="'+esc(tname(id))+'"'+(id===tid?' aria-current="true"':'')+'>'+crest(id,30)+'<span class="num">'+(r&&r.g?r.pos+'°':'')+'</span></button>'; }).join("")+'</div>';
   return h.slice(0,i)+rail+h.slice(i);
 }; })(vRosa);
+/* Panoramica della squadra: due colonne ordinate che finiscono alla stessa riga.
+   A sinistra quello che riguarda le partite (prossima, forma, calendario, andamento), a destra i numeri (fine stagione, serie, leader, campo) */
+teamCards=function(tid){ var my=me(), L='', R='';
+  if(tid!==my){ var nx=S.matches.filter(function(m){return involves(m,tid)&&!played(m);}).sort(sortMatches)[0];
+    if(nx&&!involves(nx,my)) L+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Prossima partita</h2><span class="meta">'+nx.round+'ª giornata</span></div><div class="list">'+boardRow(nx)+'</div></section>';
+    var ms=S.matches.filter(function(m){return involves(m,my)&&involves(m,tid);}).sort(sortMatches);
+    if(ms.length) L+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Contro '+esc(tname(my))+'</h2><span class="meta">andata e ritorno</span></div><div class="list">'+ms.map(boardRow).join("")+'</div></section>'; }
+  L+=formCard(tid)+teamCalCard(tid)+'<section class="card dk-andc"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+posChart(tid)+'</section>';
+  R+=prjTeamCard(tid)+streakCard(tid)+leadersCard(tid)+campoCard(tid);
+  return '<div class="dk-pan"><div class="dk-pan-l">'+L+'</div><div class="dk-pan-r">'+R+'</div></div>'; };
 teamMatches=(function(orig){ return function(tid){ return '<div class="dk-g2">'+orig(tid)+'</div>'; }; })(teamMatches);
 teamNumbers=(function(orig){ return function(tid){ return '<div class="dk-g2 dk-num">'+orig(tid)+'</div>'; }; })(teamNumbers);
 

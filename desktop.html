@@ -1365,6 +1365,12 @@ button.hm-chips{width:100%;background:none;border:0;padding:0;font:inherit;color
 .sim-st b{font-family:var(--display);font-size:19px;font-weight:800;min-width:20px;text-align:center}
 .sim-reset{align-self:center}
 .sim-box{display:flex;flex-direction:column;gap:12px}
+.sim-box.sim-in.from-r{animation:simR .32s cubic-bezier(.25,.9,.3,1)}
+.sim-hd{align-items:center;gap:10px;flex-wrap:wrap;margin-top:-4px}
+.sim-nseg{flex:none}.sim-nseg button{min-height:28px;padding:0 10px;font-size:12.5px}
+.sim-rh{display:flex;align-items:baseline;gap:8px;margin:6px 2px -4px}
+.sim-rh b{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.sim-rh span{font-size:12.5px;color:var(--muted)}
 .rc-head .rnav .sim-ib{color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface));border-color:transparent}.rc-head .rnav .sim-ib svg.i{width:18px;height:18px}
 
 .sim-pn.sim-in.from-r{animation:simR .32s cubic-bezier(.25,.9,.3,1)}
@@ -1698,6 +1704,15 @@ html.dk .dk-pt .rc-card>.gb.open>.fold-body{flex:1 1 auto;min-height:0;overflow-
 .dk-c.dk-tb .list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .dk-c.dk-sc .dk-sc{flex:1;justify-content:space-evenly}
 .dk-c.dk-lr .dk-lr-b{flex:1}
+
+/* ===== Squadre › Panoramica: due colonne che finiscono alla stessa riga ===== */
+.dk-pan{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:stretch}
+.dk-pan-l,.dk-pan-r{display:flex;flex-direction:column;gap:20px;min-width:0}
+.dk-pan-l>:last-child,.dk-pan-r>:last-child{flex:1}
+.dk-andc{display:flex;flex-direction:column}
+.dk-andc .pchart{flex:1;display:flex;align-items:center}
+.dk-andc .pchart svg{width:100%;height:auto}
+@media (max-width:1279px){ .dk-pan{grid-template-columns:minmax(0,1fr) 360px} }
 </style>
 <script>document.documentElement.classList.add("segjs");</script>
 </head>
@@ -2520,7 +2535,7 @@ function hmDiscover(){
   var row=function(attr,ic,t,sub){ return '<button type="button" class="srow" '+attr+'><span class="ds-ic">'+icon(ic)+'</span><span class="col grow" style="gap:2px"><b>'+t+'</b><span class="meta">'+sub+'</span></span>'+icon("right")+'</button>'; };
   var sr=simRound();
   return '<section class="card sg ds"><div class="card-head ds-h"><h2>Da scoprire</h2></div>'
-    +(sr&&prModel()?row('data-sim="1"','sim','Simula la '+sr+'ª giornata','Pronostico e classifica dopo la giornata'):'')
+    +(sr&&prModel()?row('data-sim="1"','sim','Simula la '+sr+'ª giornata','Pronostico e classifica, anche fino a 3 giornate'):'')
     +row('data-top11="'+L+'"','trophy','Top 11 della '+L+'ª giornata','Il migliore di ogni ruolo')
     +row('data-tab="classifica" data-cv="stats"','chart','Statistiche del girone','Sorprese, fattore campo, gol')
     +row('data-tab="classifica" data-cv="squadre" data-cs="prj"','flash','Classifica a fine stagione','Dove arriva ogni squadra')+'</section>';
@@ -3329,10 +3344,13 @@ function openTop11(r){
    vantaggio del campo, pareggi un po' più frequenti); la giornata intera è giocata SIM_N volte per sapere dove
    può finire ogni squadra. "Simula tu": si parte dal risultato più probabile e si cambiano i gol a piacere,
    la classifica dopo la giornata si aggiorna subito. Non cambia nessun dato dell'app. */
-var SIM={k:null,r:null,tab:"p",sc:{},v:null}, SIM_N=5000;
+var SIM={k:null,r:null,tab:"p",sc:{},v:null,n:1}, SIM_N=5000;
+try { SIM.n=Math.max(1,Math.min(3,+localStorage.getItem("baggese-simn")||1)); } catch(e){}
+/* le prossime n giornate da simulare (fino a 3), a partire dalla prima con partite da giocare */
+function simRoundsN(n){ var r0=simRound(); if(!r0) return []; var rs=rounds().filter(function(r){ return r>=r0&&S.matches.some(function(m){ return +m.round===r&&!played(m); }); }); return rs.slice(0,n||1); }
 function simRound(){ var lp=lastPlayedRound()||0, rs=rounds();
   for(var i=0;i<rs.length;i++){ var r=rs[i]; if(r<lp) continue; if(S.matches.some(function(m){ return +m.round===r&&!played(m); })) return r; } return null; }
-function simMatches(r){ return S.matches.filter(function(m){ return +m.round===r&&!played(m)&&team(m.homeId)&&team(m.awayId); }).sort(function(a,b){ return String(a.date||"9").localeCompare(String(b.date||"9"))||String(a.time||"99").localeCompare(String(b.time||"99"))||tname(a.homeId).localeCompare(tname(b.homeId)); }); }
+function simMatches(r){ var rs=[].concat(r); return S.matches.filter(function(m){ return rs.indexOf(+m.round)>=0&&!played(m)&&team(m.homeId)&&team(m.awayId); }).sort(function(a,b){ return (+a.round-+b.round)||String(a.date||"9").localeCompare(String(b.date||"9"))||String(a.time||"99").localeCompare(String(b.time||"99"))||tname(a.homeId).localeCompare(tname(b.homeId)); }); }
 /* probabilità di ogni risultato (fino a 10 gol per parte) */
 function simOdds(mod,h,a){ var T=mod.T, th=T[h], ta=T[a]; if(!th||!ta) return null;
   var lh=mod.muH*th.att*ta.def, la=mod.muA*ta.att*th.def, po=function(l){ var o=[], p=Math.exp(-l); for(var k=0;k<=10;k++){ o.push(p); p*=l/(k+1); } return o; };
@@ -3352,8 +3370,8 @@ function simTable(base,ms,res){ var by={}, rows=base.map(function(b){ var o={id:
     h.g++; a.g++; h.gf+=x; h.gs+=y; a.gf+=y; a.gs+=x; if(x>y){ h.pts+=3; h.add=3; } else if(x<y){ a.pts+=3; a.add=3; } else { h.pts++; a.pts++; h.add=1; a.add=1; } });
   return simSort(rows); }
 /* la giornata giocata SIM_N volte: per ogni squadra punti medi e posizioni possibili */
-function simRun(r){ var k=prKey()+'|'+r; if(SIM.k===k&&SIM.v) return SIM.v;
-  var mod=prModel(), ms=simMatches(r); if(!mod||!ms.length) return null;
+function simRun(r){ var rs=simRoundsN(SIM.n); if(!rs.length) rs=[r]; var k=prKey()+'|'+rs.join(','); if(SIM.k===k&&SIM.v) return SIM.v;
+  var mod=prModel(), ms=simMatches(rs); if(!mod||!ms.length) return null;
   var od={}; ms.forEach(function(m){ od[m.id]=simOdds(mod,m.homeId,m.awayId); }); if(ms.some(function(m){ return !od[m.id]; })) return null;
   var base=simBase(), n=base.length, pos={}, ept={}; base.forEach(function(b){ pos[b.id]=new Array(n).fill(0); ept[b.id]=0; });
   var sd=7; for(var q=0;q<k.length;q++) sd=(sd*31+k.charCodeAt(q))>>>0;
@@ -3364,32 +3382,41 @@ function simRun(r){ var k=prKey()+'|'+r; if(SIM.k===k&&SIM.v) return SIM.v;
   var now={}; simSort(base.map(function(b){ return {id:b.id,pts:b.pts,gf:b.gf,gs:b.gs}; })).forEach(function(x){ now[x.id]=x.pos; });
   var rows=base.map(function(b){ var p=pos[b.id], best=0; for(var i=1;i<n;i++) if(p[i]>p[best]) best=i; return {id:b.id,e:ept[b.id]/SIM_N,now:now[b.id],pts:b.pts,p:p.map(function(c){ return c/SIM_N; }),best:best+1}; })
     .sort(function(a,b){ return b.e-a.e||a.best-b.best; });
-  SIM.k=k; SIM.v={r:r,ms:ms,od:od,base:base,now:now,rows:rows}; return SIM.v; }
+  SIM.k=k; SIM.v={r:rs[0],rl:rs[rs.length-1],rs:rs,ms:ms,od:od,base:base,now:now,rows:rows}; return SIM.v; }
+/* le partite raggruppate per giornata, con un titoletto quando sono più giornate */
+function simGroups(v,fn){ return v.rs.map(function(r){ var ms=v.ms.filter(function(m){ return +m.round===r; }); if(!ms.length) return '';
+    return (v.rs.length>1?'<div class="sim-rh"><b>'+r+'ª giornata</b>'+(ms[0].date?'<span>'+esc(fmtDate(ms[0].date))+'</span>':'')+'</div>':'')+fn(ms); }).join(""); }
 function simMove(d){ return d>0?'<span class="sim-mv up">▲'+d+'</span>':d<0?'<span class="sim-mv dn">▼'+(-d)+'</span>':'<span class="sim-mv">=</span>'; }
-function simPron(v){ var my=me(), h='<div class="sim-list">'+v.ms.map(function(m){ var o=v.od[m.id], pc=function(x,on){ return '<small'+(on?' class="on"':'')+'>'+pct(x)+'</small>'; };
+function simPron(v){ var my=me(), h=simGroups(v,function(ms){ return '<div class="sim-list">'+ms.map(function(m){ var o=v.od[m.id], pc=function(x,on){ return '<small'+(on?' class="on"':'')+'>'+pct(x)+'</small>'; };
     return '<div class="sim-m'+(involves(m,my)?' me':'')+'"><span class="sim-t l"><span class="sim-tn"><span class="sim-nm">'+esc(tname(m.homeId))+'</span>'+pc(o.p1,o.fav==="1")+'</span>'+crest(m.homeId,26)+'</span>'
       +'<span class="sim-c"><b class="num">'+o.s[0]+'–'+o.s[1]+'</b><small'+(o.fav==="X"?' class="on"':'')+'>pari '+pct(o.px)+'</small></span>'
-      +'<span class="sim-t r">'+crest(m.awayId,26)+'<span class="sim-tn"><span class="sim-nm">'+esc(tname(m.awayId))+'</span>'+pc(o.p2,o.fav==="2")+'</span></span></div>'; }).join("")+'</div>';
+      +'<span class="sim-t r">'+crest(m.awayId,26)+'<span class="sim-tn"><span class="sim-nm">'+esc(tname(m.awayId))+'</span>'+pc(o.p2,o.fav==="2")+'</span></span></div>'; }).join("")+'</div>'; });
   var mr=v.rows.filter(function(x){ return x.id===my; })[0];
   if(mr){ var top=mr.p.map(function(x,i){ return {i:i+1,x:x}; }).filter(function(o){ return o.x>=.005; }).sort(function(a,b){ return b.x-a.x; }).slice(0,3);
-    h+='<div class="sim-me">'+crest(my,30)+'<span class="col grow" style="gap:1px;min-width:0"><b class="ellipsis">'+esc(tname(my))+' dopo la '+v.r+'ª</b><span class="meta">oggi '+mr.now+'° con '+mr.pts+' punti</span></span><span class="sim-pos">'
+    h+='<div class="sim-me">'+crest(my,30)+'<span class="col grow" style="gap:1px;min-width:0"><b class="ellipsis">'+esc(tname(my))+' dopo la '+v.rl+'ª</b><span class="meta">oggi '+mr.now+'° con '+mr.pts+' punti</span></span><span class="sim-pos">'
       +top.map(function(o){ return '<span><b class="num">'+o.i+'°</b>'+pct(o.x)+'</span>'; }).join("")+'</span></div>'; }
   var pr={}; v.ms.forEach(function(m){ pr[m.id]=v.od[m.id].s; });
-  h+=simTabHtml(v,pr,'Classifica più probabile');
-  return h+'<p class="sim-how">Classifica: ogni partita con il risultato più probabile. Le posizioni della '+esc(tname(my))+': la giornata è giocata '+SIM_N.toLocaleString("it-IT")+' volte con lo stesso modello della proiezione di fine stagione. La freccia confronta con la classifica di oggi.</p>'; }
+  h+=simTabHtml(v,pr,'Classifica più probabile'+(v.rs.length>1?' dopo la '+v.rl+'ª':''));
+  return h+'<p class="sim-how">Classifica: ogni partita con il risultato più probabile. Le posizioni della '+esc(tname(my))+': '+(v.rs.length>1?'le '+v.rs.length+' giornate sono giocate':'la giornata è giocata')+' '+SIM_N.toLocaleString("it-IT")+' volte con lo stesso modello della proiezione di fine stagione. La freccia confronta con la classifica di oggi.</p>'; }
 function simTabHtml(v,res,tit){ var my=me(), t=simTable(v.base,v.ms,res||SIM.sc);
-  return '<div class="sim-th"><span>#</span><span>'+(tit||'Classifica dopo la giornata')+'</span><span>Pt</span></div><div class="sim-tb">'+t.map(function(x){
+  if(v.rs.length>1){ var by={}; v.base.forEach(function(b){ by[b.id]=b.pts; }); t.forEach(function(x){ x.add=x.pts-by[x.id]; }); }
+  return '<div class="sim-th"><span>#</span><span>'+(tit||'Classifica dopo la '+v.rl+'ª')+'</span><span>Pt</span></div><div class="sim-tb">'+t.map(function(x){
     return '<div class="sim-r'+(x.id===my?' me':'')+'"><span class="posn num">'+x.pos+'</span>'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span>'+simMove(v.now[x.id]-x.pos)+'<b class="num">'+x.pts+(x.add?'<small>+'+x.add+'</small>':'')+'</b></div>'; }).join("")+'</div>'; }
 function simEdit(v){ var my=me(), st=function(m,k){ var g=SIM.sc[m.id][k];
     return '<span class="sim-st"><button type="button" class="mx-ib" data-simstep="'+m.id+'|'+k+'|-1" aria-label="Un gol in meno"'+(g<=0?' disabled':'')+'>−</button><b class="num" data-simg="'+m.id+'|'+k+'">'+g+'</b><button type="button" class="mx-ib" data-simstep="'+m.id+'|'+k+'|1" aria-label="Un gol in più">+</button></span>'; };
-  return '<div class="sim-eds">'+v.ms.map(function(m){ return '<div class="sim-ed'+(involves(m,my)?' me':'')+'"><div class="sim-el">'+crest(m.homeId,24)+'<span class="ellipsis">'+esc(tname(m.homeId))+'</span>'+st(m,0)+'</div><div class="sim-el">'+crest(m.awayId,24)+'<span class="ellipsis">'+esc(tname(m.awayId))+'</span>'+st(m,1)+'</div></div>'; }).join("")+'</div>'
+  return simGroups(v,function(ms){ return '<div class="sim-eds">'+ms.map(function(m){ return '<div class="sim-ed'+(involves(m,my)?' me':'')+'"><div class="sim-el">'+crest(m.homeId,24)+'<span class="ellipsis">'+esc(tname(m.homeId))+'</span>'+st(m,0)+'</div><div class="sim-el">'+crest(m.awayId,24)+'<span class="ellipsis">'+esc(tname(m.awayId))+'</span>'+st(m,1)+'</div></div>'; }).join("")+'</div>'; })
     +'<button type="button" class="btn sim-reset" data-simreset="1">'+icon("swap")+'Riparti dal pronostico</button><div class="sim-tw">'+simTabHtml(v)+'</div>'; }
-function simFill(v,force){ if(force||!SIM.r||SIM.r!==v.r||v.ms.some(function(m){ return !SIM.sc[m.id]; })){ SIM.r=v.r; SIM.sc={}; v.ms.forEach(function(m){ SIM.sc[m.id]=v.od[m.id].s.slice(); }); } }
-function openSim(){ var r=simRound(); if(!r){ toast("Non ci sono partite da simulare"); return; }
+function simFill(v,force){ if(force||SIM.r!==v.r){ SIM.r=v.r; SIM.sc={}; } v.ms.forEach(function(m){ if(!SIM.sc[m.id]) SIM.sc[m.id]=v.od[m.id].s.slice(); }); }
+function openSim(again){ var r=simRound(); if(!r){ toast("Non ci sono partite da simulare"); return; }
   var v=simRun(r); if(!v){ toast("Servono più partite giocate per il pronostico"); return; } simFill(v);
-  var h='<div class="row between"><span class="eyebrow muted">'+r+'ª giornata · '+(r>15?'Ritorno':'Andata')+'</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div><h2 style="margin:-4px 0 0">Simula la giornata</h2>'
+  var nmax=Math.min(3,simRoundsN(3).length);
+  var h='<div class="row between"><span class="eyebrow muted">'+(v.rs.length>1?v.r+'ª – '+v.rl+'ª giornata':v.r+'ª giornata · '+(v.r>15?'Ritorno':'Andata'))+'</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div>'
+    +'<div class="row between sim-hd"><h2 style="margin:0">'+(v.rs.length>1?'Simula '+v.rs.length+' giornate':'Simula la giornata')+'</h2>'
+    +(nmax>1?'<div class="seg sm sim-nseg" role="group" aria-label="Quante giornate">'+[1,2,3].slice(0,nmax).map(function(k){ return '<button type="button" data-simn="'+k+'" aria-pressed="'+(SIM.n===k)+'">'+(k===1?'1 giornata':k+' giornate')+'</button>'; }).join("")+'</div>':'')+'</div>'
     +simBox(v);
-  $("dlgBody").innerHTML=h; showDlg(); }
+  $("dlgBody").innerHTML=h; if(again){ segInd($("dlgBody")); return; } showDlg(); }
+function simN(k){ if(k===SIM.n) return; SIM.n=k; try { localStorage.setItem("baggese-simn",String(k)); } catch(e){} openSim(true);
+  var b=$("dlgBody").querySelector(".sim-box"); if(b&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){ b.classList.add("sim-in","from-r"); } }
 function simBox(v){ return '<div class="sim-box"><div class="seg sim-seg" role="group" aria-label="Simulazione"><button type="button" data-simtab="p" aria-pressed="'+(SIM.tab==="p")+'">Pronostico</button><button type="button" data-simtab="s" aria-pressed="'+(SIM.tab==="s")+'">Simula tu</button></div>'
     +'<div class="sim-pn" data-simpanel="p"'+(SIM.tab==="p"?'':' hidden')+'>'+simPron(v)+'</div><div class="sim-pn" data-simpanel="s"'+(SIM.tab==="s"?'':' hidden')+'>'+simEdit(v)+'</div></div>'; }
 function simTab(k,b){ SIM.tab=k; var d=b.closest(".sim-box")||$("dlgBody"); d.querySelectorAll("[data-simtab]").forEach(function(x){ x.setAttribute("aria-pressed",String(x.getAttribute("data-simtab")===k)); });
@@ -3684,10 +3711,16 @@ function vClassifica(){
   var sorted=clsSort!=="pts";
   if (sorted){ var k=clsSort; ZOFF=true; tb={src:tb.src, rows:tb.rows.map(function(r){ var o={}; for(var q in r) o[q]=r[q]; return o; }).sort(function(a,b){ return k==="gf"? (b.gf-a.gf||a.gs-b.gs) : (a.gs-b.gs||b.gf-a.gf); })}; tb.rows.forEach(function(r,i){ r.pos=i+1; }); }
   h+='<div class="cls-main">'+compactTable(tb,forms,true);
-  if(innerWidth>=720) h+='<section class="card flush only-wide"><div class="tbl"><table><thead><tr><th>#</th><th class="name">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>Gol</th><th>DR</th>'+(tb.src==="calc"?'<th>Forma</th>':'')+'</tr></thead><tbody>'+tb.rows.map(function(r){ var dr=(+r.gf||0)-(+r.gs||0);
+  /* Attacco e Difesa: il dato principale (in grassetto, subito dopo la squadra) sono i gol fatti o subiti; i punti passano tra i dati normali */
+  var gk=(clsSort==="gf"||clsSort==="gs")?clsSort:null, ok2=gk==="gf"?"gs":"gf";
+  if(innerWidth>=720) h+='<section class="card flush only-wide'+(gk?' wide-g':'')+'"><div class="tbl"><table><thead><tr><th>#</th><th class="name">Squadra</th>'
+    +(gk?'<th>'+gk.toUpperCase()+'</th><th>'+ok2.toUpperCase()+'</th><th>DR</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th>':'<th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>Gol</th><th>DR</th>')
+    +(tb.src==="calc"?'<th>Forma</th>':'')+'</tr></thead><tbody>'+tb.rows.map(function(r){ var dr=(+r.gf||0)-(+r.gs||0), drs=(dr>0?"+":dr<0?"−":"")+Math.abs(dr);
     return '<tr'+(r.id===my?' class="me"':'')+zAttr(r.pos)+'><td><span class="pcell"><span class="posn">'+r.pos+'</span></span></td><td class="name"><button type="button" class="tbtn" data-team="'
-        +r.id+'">'+crest(r.id,30)+'<span>'+esc(tname(r.id))+'</span>'+mvHtml(r.id,r.pos)+'</button></td><td class="pts">'+r.pts+'</td><td>'+r.g+'</td><td>'+r.v+'</td><td>'
-        +r.n+'</td><td>'+r.p+'</td><td>'+r.gf+':'+r.gs+'</td><td>'+(dr>0?"+":dr<0?"−":"")+Math.abs(dr)+'</td>'+(tb.src==="calc"?'<td><span class="fdots">'+(forms[r.id]||[]).map(function(f){return '<span class="r-'+f+'">'+f+'</span>';}).join("")+'</span></td>':'')
+        +r.id+'">'+crest(r.id,30)+'<span>'+esc(tname(r.id))+'</span>'+mvHtml(r.id,r.pos)+'</button></td>'
+        +(gk?'<td class="pts">'+r[gk]+'</td><td>'+r[ok2]+'</td><td>'+drs+'</td><td>'+r.pts+'</td><td>'+r.g+'</td><td>'+r.v+'</td><td>'+r.n+'</td><td>'+r.p+'</td>'
+            :'<td class="pts">'+r.pts+'</td><td>'+r.g+'</td><td>'+r.v+'</td><td>'+r.n+'</td><td>'+r.p+'</td><td>'+r.gf+':'+r.gs+'</td><td>'+drs+'</td>')
+        +(tb.src==="calc"?'<td><span class="fdots">'+(forms[r.id]||[]).map(function(f){return '<span class="r-'+f+'">'+f+'</span>';}).join("")+'</span></td>':'')
         +'</tr>'; }).join("")+'</tbody></table></div></section>';
   ZOFF=false; MVR=null;
   if(cf.active) h+='<span class="tiny muted">Classifica calcolata solo sulle partite dalla '+cf.from+'ª alla '+cf.to+'ª giornata, '+SIDE_LAB[cf.side]+'. Niente zone e frecce, perché non è la classifica ufficiale.</span>';
@@ -4442,6 +4475,7 @@ document.addEventListener("click", function(e){
   if(ds.fold){ toggleFold(b); return; }
   if(ds.top11){ haptic(); openTop11(ds.top11); return; }
   if(ds.sim){ haptic(); openSim(); return; }
+  if(ds.simn){ haptic(); simN(+ds.simn); return; }
   if(ds.simtab){ if(ds.simtab!==SIM.tab) haptic(); simTab(ds.simtab,b); return; }
   if(ds.simstep){ var sq=ds.simstep.split('|'); haptic(); simStep(sq[0],+sq[1],+sq[2],b); return; }
   if(ds.simreset){ haptic(); simReset(b); return; }
@@ -5041,6 +5075,16 @@ vRosa=(function(orig){ return function(){
     return '<button type="button" class="dk-rail-b'+(id===tid?' on':'')+(id===me()?' me':'')+'" data-team="'+id+'" title="'+esc(tname(id))+'" aria-label="'+esc(tname(id))+'"'+(id===tid?' aria-current="true"':'')+'>'+crest(id,30)+'<span class="num">'+(r&&r.g?r.pos+'°':'')+'</span></button>'; }).join("")+'</div>';
   return h.slice(0,i)+rail+h.slice(i);
 }; })(vRosa);
+/* Panoramica della squadra: due colonne ordinate che finiscono alla stessa riga.
+   A sinistra quello che riguarda le partite (prossima, forma, calendario, andamento), a destra i numeri (fine stagione, serie, leader, campo) */
+teamCards=function(tid){ var my=me(), L='', R='';
+  if(tid!==my){ var nx=S.matches.filter(function(m){return involves(m,tid)&&!played(m);}).sort(sortMatches)[0];
+    if(nx&&!involves(nx,my)) L+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Prossima partita</h2><span class="meta">'+nx.round+'ª giornata</span></div><div class="list">'+boardRow(nx)+'</div></section>';
+    var ms=S.matches.filter(function(m){return involves(m,my)&&involves(m,tid);}).sort(sortMatches);
+    if(ms.length) L+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Contro '+esc(tname(my))+'</h2><span class="meta">andata e ritorno</span></div><div class="list">'+ms.map(boardRow).join("")+'</div></section>'; }
+  L+=formCard(tid)+teamCalCard(tid)+'<section class="card dk-andc"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+posChart(tid)+'</section>';
+  R+=prjTeamCard(tid)+streakCard(tid)+leadersCard(tid)+campoCard(tid);
+  return '<div class="dk-pan"><div class="dk-pan-l">'+L+'</div><div class="dk-pan-r">'+R+'</div></div>'; };
 teamMatches=(function(orig){ return function(tid){ return '<div class="dk-g2">'+orig(tid)+'</div>'; }; })(teamMatches);
 teamNumbers=(function(orig){ return function(tid){ return '<div class="dk-g2 dk-num">'+orig(tid)+'</div>'; }; })(teamNumbers);
 

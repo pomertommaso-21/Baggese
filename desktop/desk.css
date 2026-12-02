@@ -267,3 +267,12 @@ html.dk .dk-pt .rc-card>.gb.open>.fold-body{flex:1 1 auto;min-height:0;overflow-
 .dk-c.dk-tb .list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .dk-c.dk-sc .dk-sc{flex:1;justify-content:space-evenly}
 .dk-c.dk-lr .dk-lr-b{flex:1}
+
+/* ===== Squadre › Panoramica: due colonne che finiscono alla stessa riga ===== */
+.dk-pan{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:stretch}
+.dk-pan-l,.dk-pan-r{display:flex;flex-direction:column;gap:20px;min-width:0}
+.dk-pan-l>:last-child,.dk-pan-r>:last-child{flex:1}
+.dk-andc{display:flex;flex-direction:column}
+.dk-andc .pchart{flex:1;display:flex;align-items:center}
+.dk-andc .pchart svg{width:100%;height:auto}
+@media (max-width:1279px){ .dk-pan{grid-template-columns:minmax(0,1fr) 360px} }

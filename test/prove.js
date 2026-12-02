@@ -151,6 +151,10 @@ function server() {
     const dopo = await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent);
     ok(prima !== dopo || !(await p.$('.sim-ed.me')), 'cambiando i gol la classifica si aggiorna', prima + ' → ' + dopo);
     await p.evaluate(() => document.querySelector('[data-simreset]').click()); await p.waitForTimeout(300);
+    await p.evaluate(() => { const b = document.querySelector('[data-simn="3"]'); if (b) b.click(); }); await p.waitForTimeout(500);
+    const t3 = await p.evaluate(() => ({ g: document.querySelectorAll('#dlg [data-simpanel="s"] .sim-rh').length, e: document.querySelectorAll('#dlg [data-simpanel="s"] .sim-ed').length, h: document.querySelector('#dlg h2').textContent }));
+    ok(t3.g === 3 && t3.e > 16 && /3 giornate/.test(t3.h), 'Simula 3 giornate: tre giornate da cambiare', t3);
+    await p.evaluate(() => { const b = document.querySelector('[data-simn="1"]'); if (b) b.click(); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent) === prima, 'riparti dal pronostico'); await p.ctx.close(); });
 
   await sezione('Simula la giornata in Partite', async () => {
