@@ -29,6 +29,9 @@ html.dk .segfloat{display:none!important}
 .dk-home .hm-nx{padding:22px 26px!important}
 .dk-home .hm-mu{margin-top:18px}
 .dk-home .hm-ns b{font-size:22px}
+.dk-home .hm-mu{max-width:720px;margin-left:auto;margin-right:auto;gap:28px}
+.dk-home .hm-ns{gap:10px}
+.dk-home .hm-ns .crest{--s:64px!important}
 .dk-home .hm-ct b{font-size:34px}
 .dk-home .hm-vsb{padding:16px 26px 18px}
 /* ultimo risultato */

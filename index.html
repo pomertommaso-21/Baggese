@@ -1040,6 +1040,7 @@ nav.tabs button:active span{transform:scale(.9)}
 dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--surface);color:var(--fg);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(5,10,20,.6);opacity:var(--bd,1)}
 dialog .dlg{padding:20px;display:flex;flex-direction:column;gap:12px}
+dialog:focus,dialog:focus-visible{outline:none}
 @media (max-width:719px){
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:90vh;max-height:90dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
   dialog .dlg{padding-top:12px}
@@ -1050,6 +1051,9 @@ dialog .dlg{padding:20px;display:flex;flex-direction:column;gap:12px}
 @media (min-width:720px){
   .home-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
   .span2{grid-column:1/-1}
+  .home-grid{display:block;columns:2;column-gap:12px}
+  .home-grid>*{break-inside:avoid;margin:0 0 12px}
+  .home-grid>.span2{column-span:all}
 }
 @media (max-width:959px){
   nav.tabs{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:5px;border-radius:32px;border:0;background:var(--lg-bg);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);box-shadow:inset 0 0 0 1px var(--lg-line),inset 0 1px 0 var(--lg-hi),0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)}
@@ -1233,10 +1237,10 @@ html:not([data-curtab="home"]) .fld-ic,html:not([data-curtab="home"]) .fold-ic,h
 .hm-nh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .hm-when{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.16);color:#FFFFFF;padding:4px 9px;border-radius:20px;white-space:nowrap}
 .hm-mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-top:12px;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hm-ns{display:flex;align-items:center;gap:10px;min-width:0}
-.hm-ns.r{flex-direction:row-reverse;text-align:right}
+.hm-ns{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;min-width:0}
+.hm-ns.r{flex-direction:column;text-align:center}
 .hm-ns .crest{flex:none}
-.hm-ns b{font-size:15px;font-weight:700;line-height:1.15;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}
+.hm-ns b{font-size:14.5px;font-weight:700;line-height:1.15;min-width:0;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:normal;word-break:normal;hyphens:none}
 .hm-ct{display:flex;flex-direction:column;align-items:center;line-height:1.1}
 .hm-ct b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em}
 .hm-ct b.hm-vs{font-size:18px;color:rgba(255,255,255,.75)}
@@ -1270,8 +1274,9 @@ button.hm-chips{width:100%;background:none;border:0;padding:0;font:inherit;color
 .hm-sd.l{justify-content:flex-end;text-align:right}
 .hm-sd .crest{flex:none}
 .hm-sd.me{color:var(--brand);font-weight:700}
-.hm-scs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:-10px;white-space:nowrap}
-.hm-scs .l,.hm-scs .r{overflow:hidden;text-overflow:ellipsis}
+.hm-scs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:-10px}
+.hm-scs .l,.hm-scs .r{min-width:0}
+.hm-lr .hm-sd>.ellipsis{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;overflow-wrap:normal}
 .hm-scs .l{text-align:right}
 .hm-scs .t-sc{display:block;margin:0;font-size:inherit;color:inherit}
 .hm-fm{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
@@ -1334,6 +1339,9 @@ button.hm-chips{width:100%;background:none;border:0;padding:0;font:inherit;color
 /* rigori sbagliati e parati (16.25) */
 .pen-ed{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;background:var(--surface-2)}
 .pen-x{color:var(--loss);display:inline-flex;flex:none}.pen-x svg.i{width:14px;height:14px;stroke-width:3}
+.mv-cds li{align-items:center}
+.cd{display:inline-flex;gap:3px;flex:none}.cd i{width:10px;height:14px;border-radius:2.5px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cd .y{background:#F4C430}.cd .r{background:#D7263D}
 .mv-pens li>span:last-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
 .pen-by{flex-basis:100%;font-size:13px;color:var(--muted)}
 .mv-pens ul.r li{flex-direction:row-reverse;text-align:right}.mv-pens ul.r li>span:last-child{justify-content:flex-end}
@@ -1391,7 +1399,7 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
   <div class="sk-wrap" aria-label="Caricamento dei dati della stagione"><div class="sk-top"><div class="sk" style="width:56px;height:56px;border-radius:50%"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="sk" style="width:55%;height:12px"></div><div class="sk" style="width:80%;height:30px"></div></div></div><div class="sk" style="height:260px;border-radius:24px"></div><div class="sk" style="height:150px;border-radius:24px"></div><div class="sk" style="height:200px;border-radius:24px"></div></div>
 </main>
 <nav class="tabs" aria-label="Sezioni"><div class="brand" id="brand"></div><div class="in" id="tabs"></div></nav>
-<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="dlg" autofocus><div class="dlg" id="dlgBody"></div></dialog>
 <div class="sbar" aria-hidden="true"></div>
 <div class="topbar" id="topbar" aria-hidden="true"></div><div class="segfloat" id="segfloat"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><span class="spin"></span></div>
@@ -2400,6 +2408,15 @@ function openMatchView(id){
           +' <span class="tag">'+(r.how==="fuori"?'fuori':r.how==="palo"?'palo':r.how==="sbagliato"?'sbagliato':'parato')+'</span>'+(r.keeperId?'<span class="pen-by">parato da '+pn(r.keeperId)+'</span>':'')
           +'</span></li>'; }).join(""); };
     h+='<span class="eyebrow muted" style="margin-top:2px">Rigori sbagliati</span><div class="mv-cols mv-pens"><ul>'+pcol(m.homeId)+'</ul><ul class="r">'+pcol(m.awayId)+'</ul></div>';
+  }
+  if(pl&&(m.cards||[]).length){
+    var cpl={}; S.players.forEach(function(p){ cpl[p.id]=p; });
+    var ccol=function(team){ var by={}, ord=[];
+      m.cards.forEach(function(c){ var p=cpl[c.playerId]; if(!p||p.teamId!==team) return; if(!by[p.id]){ by[p.id]={y:0,r:0}; ord.push(p.id); } by[p.id][c.type==="r"?"r":"y"]++; });
+      return ord.map(function(id){ var o=by[id], ic=''; for(var i=0;i<o.y;i++) ic+='<i class="y"></i>'; for(var j=0;j<o.r;j++) ic+='<i class="r"></i>';
+        return '<li><span class="cd" aria-label="'+(o.r?'espulso':'ammonito')+'">'+ic+'</span><button type="button" class="plink" data-player="'+id+'">'+esc(sName({playerId:id}))+'</button></li>'; }).join(""); };
+    var ch=ccol(m.homeId), ca=ccol(m.awayId);
+    if(ch||ca) h+='<span class="eyebrow muted" style="margin-top:2px">Cartellini</span><div class="mv-cols mv-cds"><ul>'+ch+'</ul><ul class="r">'+ca+'</ul></div>';
   }
   h+=matchField(m);
   if(!pl) h+=vsBlock(m);
