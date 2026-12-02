@@ -141,6 +141,18 @@ function server() {
     await p.evaluate(() => { const k = document.querySelector('[data-pnk="0"]'); k.value = 'fuori'; k.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(400);
     ok(!(await p.$('[data-pngk="0"]')), 'fuori: il portiere sparisce'); await p.ctx.close(); });
 
+  await sezione('Simula la giornata', async () => {
+    const p = await apri(); await p.premi('data-sim', '1');
+    const n = await p.evaluate(() => document.querySelectorAll('#dlg .sim-m').length); ok(n >= 1, 'pronostico di ogni partita della prossima giornata', n);
+    const tot = await p.evaluate(() => document.querySelectorAll('#dlg [data-simpanel="p"] .sim-r').length); ok(tot === D0.teams.length, 'classifica più probabile con tutte le squadre', tot);
+    await p.evaluate(() => document.querySelector('[data-simtab="s"]').click()); await p.waitForTimeout(500);
+    const prima = await p.evaluate(() => document.querySelector('#simTab .sim-r.me b').textContent);
+    await p.evaluate(() => { const ed = document.querySelector('.sim-ed.me') || document.querySelector('.sim-ed'); for (let i = 0; i < 6; i++) { const x = ed.querySelector('[data-simstep$="|0|-1"]'); if (x && !x.disabled) x.click(); } ed.querySelector('[data-simstep$="|1|1"]').click(); }); await p.waitForTimeout(300);
+    const dopo = await p.evaluate(() => document.querySelector('#simTab .sim-r.me b').textContent);
+    ok(prima !== dopo || !(await p.$('.sim-ed.me')), 'cambiando i gol la classifica si aggiorna', prima + ' → ' + dopo);
+    await p.evaluate(() => document.querySelector('[data-simreset]').click()); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => document.querySelector('#simTab .sim-r.me b').textContent) === prima, 'riparti dal pronostico'); await p.ctx.close(); });
+
   await sezione('Giorno della partita in Home', async () => {
     const nx = D0.matches.filter(m => (m.homeId === 't_baggese' || m.awayId === 't_baggese') && m.hg === '' && m.date && m.time).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
     if (!nx) { ok(true, 'nessuna partita futura con orario: prova saltata'); return; }

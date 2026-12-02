@@ -1326,6 +1326,54 @@ button.hm-chips{width:100%;background:none;border:0;padding:0;font:inherit;color
 /* rigori sbagliati e parati (16.25) */
 .pen-ed{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;background:var(--surface-2)}
 .pen-x{color:var(--loss);display:inline-flex;flex:none}.pen-x svg.i{width:14px;height:14px;stroke-width:3}
+.sim-list{display:flex;flex-direction:column;background:var(--surface-2);border-radius:14px;padding:2px 12px}
+.sim-m{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;padding:10px 0}
+.sim-m+.sim-m{border-top:1px solid var(--line)}
+.sim-t{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;font-weight:600}
+.sim-t.l{justify-content:flex-end;text-align:right}.sim-t .crest{flex:none}
+.sim-c{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.sim-tn{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sim-t.l .sim-tn{align-items:flex-end}
+.sim-nm{line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:normal}
+.sim-m small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.sim-m small.on{color:var(--fg);font-weight:800}
+.sim-c b{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.sim-me{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 8%,var(--surface))}
+.sim-me .crest{flex:none}.sim-me b{font-size:14.5px}
+.sim-pos{display:flex;gap:12px;flex:none}
+.sim-pos span{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.15}
+.sim-pos b{font-family:var(--display);font-size:17px;font-weight:800;color:var(--fg)}
+.sim-th{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 8px 0}
+.sim-tb{display:flex;flex-direction:column;margin-top:-6px}
+.sim-r{display:grid;grid-template-columns:24px 22px minmax(0,1fr) 30px 52px;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:14px}
+.sim-r .posn{text-align:center;font-size:14px}.sim-r .crest{flex:none}
+.sim-r.me{background:color-mix(in srgb,var(--brand) 9%,transparent);color:var(--brand);font-weight:700}.sim-r.me .posn{color:var(--brand)}
+.sim-r>b{font-family:var(--display);font-size:16px;font-weight:800;text-align:right;white-space:nowrap}
+.sim-r>b small{font-family:var(--body);font-size:11px;font-weight:700;color:var(--win-ink);margin-left:3px}
+.sim-mv{font-size:11.5px;font-weight:700;color:var(--muted);text-align:right;opacity:.6}
+.sim-mv.up{color:var(--win-ink);opacity:1}.sim-mv.dn{color:var(--loss-ink);opacity:1}
+.sim-how{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.sim-pn{display:flex;flex-direction:column;gap:12px}
+.sim-eds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.sim-ed{background:var(--surface-2);border-radius:14px;padding:4px 10px;display:flex;flex-direction:column}
+.sim-ed.me{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 45%,transparent)}
+.sim-el{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:9px;padding:5px 0;font-size:14px;font-weight:600}
+.sim-el+.sim-el{border-top:1px solid var(--line)}
+.sim-st{display:flex;align-items:center;gap:6px}
+.sim-st .mx-ib{width:30px;height:30px;font-size:18px;font-weight:600;line-height:1;padding:0}
+.sim-st .mx-ib:disabled{opacity:.35}
+.sim-st b{font-family:var(--display);font-size:19px;font-weight:800;min-width:20px;text-align:center}
+.sim-reset{align-self:center}
+.sim-entry{border-top:1px solid var(--line);padding:12px 14px;min-height:0}
+.sim-pn.sim-in.from-r{animation:simR .32s cubic-bezier(.25,.9,.3,1)}
+.sim-pn.sim-in.from-l{animation:simL .32s cubic-bezier(.25,.9,.3,1)}
+@keyframes simR{from{transform:translateX(28px)}to{transform:none}}
+@keyframes simL{from{transform:translateX(-28px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.sim-pn.sim-in{animation:none}}
+.mx-prn{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--surface-2);border-radius:14px;padding:10px 12px}
+.mx-prn>.col{flex:1;min-width:0}
+.mx-pp{display:flex;gap:16px}.mx-pp>span{display:flex;flex-direction:column;line-height:1.15}.mx-pp small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.mx-pp b{font-size:14px;font-weight:600;color:var(--muted)}.mx-pp .on b{color:var(--fg);font-weight:800}
+.mx-prs{display:flex;flex-direction:column;align-items:center;line-height:1.1}.mx-prs b{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.02em}.mx-prs span{font-size:11px;color:var(--muted);font-weight:600}
 .mv-cds li{align-items:center}
 .cd{display:inline-flex;gap:3px;flex:none}.cd i{width:10px;height:14px;border-radius:2.5px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .cd .y{background:#F4C430}.cd .r{background:#D7263D}
@@ -2102,7 +2150,8 @@ var IC={
  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
  plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
  ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z"/>',
- left:'<path d="M15 5l-7 7 7 7"/>', swap:'<path d="M7 4v13M3.5 13.5L7 17l3.5-3.5M17 20V7M13.5 10.5L17 7l3.5 3.5"/>', check:'<path d="M5 12.5l4.5 4.5L19 7"/>', chev:'<path d="M7 10l5 5 5-5"/>', clock:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 2"/>', updn:'<path d="M12 4.5l4 5H8z" stroke-linejoin="round"/><path d="M12 19.5l-4-5h8z" stroke-linejoin="round"/>', star:'<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.6l-5 2.65.96-5.6L3.9 9.7l5.6-.8z" stroke-linejoin="round"/>', calplus:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>', filter:'<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/>', right:'<path d="M9 5l7 7-7 7"/>', chart:'<path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-5 3.5 3 6-7"/><path d="M15.5 6.5H19V10"/>', flash:'<path d="M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6z" stroke-linejoin="round"/>', trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.2A3.3 3.3 0 0 0 8.3 10.5M16 6h3v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13v4M8.5 20h7M10 17h4"/>', share:'<path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7 11H5.5v9h13v-9H17"/>',
+ left:'<path d="M15 5l-7 7 7 7"/>', swap:'<path d="M7 4v13M3.5 13.5L7 17l3.5-3.5M17 20V7M13.5 10.5L17 7l3.5 3.5"/>', check:'<path d="M5 12.5l4.5 4.5L19 7"/>', chev:'<path d="M7 10l5 5 5-5"/>', clock:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 2"/>', updn:'<path d="M12 4.5l4 5H8z" stroke-linejoin="round"/><path d="M12 19.5l-4-5h8z" stroke-linejoin="round"/>', star:'<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.6l-5 2.65.96-5.6L3.9 9.7l5.6-.8z" stroke-linejoin="round"/>', calplus:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>', filter:'<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/>', right:'<path d="M9 5l7 7-7 7"/>', sim:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6" stroke-linecap="round"/>',
+ chart:'<path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-5 3.5 3 6-7"/><path d="M15.5 6.5H19V10"/>', flash:'<path d="M13.5 3 5.5 13.5h6L10.5 21l8-10.5h-6z" stroke-linejoin="round"/>', trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.2A3.3 3.3 0 0 0 8.3 10.5M16 6h3v1.2a3.3 3.3 0 0 1-3.3 3.3M12 13v4M8.5 20h7M10 17h4"/>', share:'<path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7 11H5.5v9h13v-9H17"/>',
  alert:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
  paste:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>'
@@ -2296,7 +2345,9 @@ function render(){
 function hmDiscover(){
   var L=lastPlayedRound(); if(!L) return '';
   var row=function(attr,ic,t,sub){ return '<button type="button" class="srow" '+attr+'><span class="ds-ic">'+icon(ic)+'</span><span class="col grow" style="gap:2px"><b>'+t+'</b><span class="meta">'+sub+'</span></span>'+icon("right")+'</button>'; };
+  var sr=simRound();
   return '<section class="card sg ds"><div class="card-head ds-h"><h2>Da scoprire</h2></div>'
+    +(sr&&prModel()?row('data-sim="1"','sim','Simula la '+sr+'ª giornata','Pronostico e classifica dopo la giornata'):'')
     +row('data-top11="'+L+'"','trophy','Top 11 della '+L+'ª giornata','Il migliore di ogni ruolo')
     +row('data-tab="classifica" data-cv="stats"','chart','Statistiche del girone','Sorprese, fattore campo, gol')
     +row('data-tab="classifica" data-cv="squadre" data-cs="prj"','flash','Classifica a fine stagione','Dove arriva ogni squadra')+'</section>';
@@ -2448,7 +2499,12 @@ function vsBlock(m){ var H=m.homeId, A=m.awayId, my=me(), rh=tableRow(H), ra=tab
   return '<div class="mx-sec"><div class="mx-sec-h"><h3>Verso la partita</h3>'+note+'</div>'
     +'<div class="mx-tab">'+row('Punti',g(rh,'pts'),g(ra,'pts'),'high')+row('Gol fatti',g(rh,'gf'),g(ra,'gf'),'high')+row('Gol subiti',g(rh,'gs'),g(ra,'gs'),'low')
     +'<div class="mx-r"><span class="mx-v">'+fdots(H)+'</span><span class="mx-k">Forma</span><span class="mx-v r">'+fdots(A)+'</span></div>'
-    +'<div class="mx-r mx-who"><span class="mx-v">'+who(H)+'</span><span class="mx-k">Bomber</span><span class="mx-v r">'+who(A)+'</span></div></div></div>'; }
+    +'<div class="mx-r mx-who"><span class="mx-v">'+who(H)+'</span><span class="mx-k">Bomber</span><span class="mx-v r">'+who(A)+'</span></div></div>'+mxPron(m)+'</div>'; }
+/* pronostico della partita (stesso modello della simulazione) */
+function mxPron(m){ var mod=!played(m)&&prModel(), o=mod&&simOdds(mod,m.homeId,m.awayId); if(!o) return '';
+  var pc=function(l,x,on){ return '<span'+(on?' class="on"':'')+'><small>'+l+'</small><b class="num">'+pct(x)+'</b></span>'; };
+  return '<div class="mx-prn"><span class="col" style="gap:6px"><span class="eyebrow muted">Pronostico</span><span class="mx-pp">'+pc('Casa',o.p1,o.fav==="1")+pc('Pari',o.px,o.fav==="X")+pc('Fuori',o.p2,o.fav==="2")+'</span></span>'
+    +'<span class="mx-prs"><b class="num">'+o.s[0]+'–'+o.s[1]+'</b><span>più probabile</span></span>'+(+m.round===simRound()?'<button type="button" class="btn sm" data-sim="1">'+icon("sim")+'Simula</button>':'')+'</div>'; }
 function openMatchView(id){
   var m=S.matches.filter(function(x){return x.id===id;})[0]; if(!m) return;
   var pl=played(m), sc=(m.scorers||[]).slice(), my=me();
@@ -3095,6 +3151,81 @@ function openTop11(r){
     +t11Fd('Metodo di calcolo','<div class="t11-calc"><p>L’indice parte dalla classifica prima della giornata. Ogni gol vale 3 punti, moltiplicati per la forza dell’avversario: da ×1,3 contro la prima a ×0,7 contro l’ultima; il rigore vale 2,4. Il gol che cambia il risultato ha un bonus per ogni punto conquistato.</p><p>Il portiere è quello della squadra più in basso in classifica che non ha subito gol; un rigore parato vale come un gol evitato: 3 punti per la forza di chi l’ha tirato, più il bonus per i punti salvati se senza quella parata il risultato sarebbe cambiato; per chi para conta anche la sua partita (risultato e gol subiti), così può entrare anche chi ha preso gol; i difensori senza reti entrano, se servono, dalle squadre con la porta inviolata, scegliendo chi ha più presenze.</p><p>Il modulo è quello, tra i moduli reali (4‑4‑2, 4‑3‑3, 3‑5‑2, 3‑4‑3…), che totalizza l’indice più alto.</p></div>')+'</div></div></div>';
   $("dlgBody").innerHTML=h; showDlg();
 }
+/* ---------- simulatore della prossima giornata ----------
+   Pronostico: ogni partita con lo stesso modello della proiezione di fine stagione (forza di attacco e difesa,
+   vantaggio del campo, pareggi un po' più frequenti); la giornata intera è giocata SIM_N volte per sapere dove
+   può finire ogni squadra. "Simula tu": si parte dal risultato più probabile e si cambiano i gol a piacere,
+   la classifica dopo la giornata si aggiorna subito. Non cambia nessun dato dell'app. */
+var SIM={k:null,r:null,tab:"p",sc:{},v:null}, SIM_N=5000;
+function simRound(){ var lp=lastPlayedRound()||0, rs=rounds();
+  for(var i=0;i<rs.length;i++){ var r=rs[i]; if(r<lp) continue; if(S.matches.some(function(m){ return +m.round===r&&!played(m); })) return r; } return null; }
+function simMatches(r){ return S.matches.filter(function(m){ return +m.round===r&&!played(m)&&team(m.homeId)&&team(m.awayId); }).sort(function(a,b){ return String(a.date||"9").localeCompare(String(b.date||"9"))||String(a.time||"99").localeCompare(String(b.time||"99"))||tname(a.homeId).localeCompare(tname(b.homeId)); }); }
+/* probabilità di ogni risultato (fino a 10 gol per parte) */
+function simOdds(mod,h,a){ var T=mod.T, th=T[h], ta=T[a]; if(!th||!ta) return null;
+  var lh=mod.muH*th.att*ta.def, la=mod.muA*ta.att*th.def, po=function(l){ var o=[], p=Math.exp(-l); for(var k=0;k<=10;k++){ o.push(p); p*=l/(k+1); } return o; };
+  var ph=po(lh), pa=po(la), D=0, i, j; for(i=0;i<=10;i++) D+=ph[i]*pa[i];
+  var Dp=D*(1+PR_DRAW)/(1+PR_DRAW*D), kd=Dp/D, kn=(1-Dp)/(1-D), cells=[], p1=0, px=0, p2=0, best={1:[1,0,-1],X:[1,1,-1],2:[0,1,-1]};
+  for(i=0;i<=10;i++) for(j=0;j<=10;j++){ var v=ph[i]*pa[j]*(i===j?kd:kn), o=i>j?"1":i===j?"X":"2"; cells.push([i,j,v]);
+    if(o==="1") p1+=v; else if(o==="X") px+=v; else p2+=v; if(v>best[o][2]) best[o]=[i,j,v]; }
+  var fav=p1>=px&&p1>=p2?"1":p2>px?"2":"X";
+  return {p1:p1,px:px,p2:p2,fav:fav,s:[best[fav][0],best[fav][1]],cells:cells}; }
+/* classifica di partenza: punti ufficiali con le penalizzazioni, come nella proiezione */
+function simBase(){ var st=standings(), pen={}, imp=importedRows(), ir=S.imported&&+S.imported.round;
+  if(imp.length&&ir){ var at=standings(ir); imp.forEach(function(x){ var c=at.filter(function(y){return y.id===x.id;})[0]; if(c&&+x.g===c.g&&+x.pts!==c.pts) pen[x.id]=+x.pts-c.pts; }); }
+  return st.map(function(r){ return {id:r.id,pts:r.pts+(pen[r.id]||0),gf:r.gf,gs:r.gs,g:r.g}; }); }
+function simSort(rows){ rows.sort(function(x,y){ return y.pts-x.pts||(y.gf-y.gs)-(x.gf-x.gs)||y.gf-x.gf||tname(x.id).localeCompare(tname(y.id)); }); rows.forEach(function(r,i){ r.pos=i+1; }); return rows; }
+function simTable(base,ms,res){ var by={}, rows=base.map(function(b){ var o={id:b.id,pts:b.pts,gf:b.gf,gs:b.gs,g:b.g,add:0}; by[b.id]=o; return o; });
+  ms.forEach(function(m){ var s=res[m.id]; if(!s) return; var h=by[m.homeId], a=by[m.awayId]; if(!h||!a) return; var x=s[0], y=s[1];
+    h.g++; a.g++; h.gf+=x; h.gs+=y; a.gf+=y; a.gs+=x; if(x>y){ h.pts+=3; h.add=3; } else if(x<y){ a.pts+=3; a.add=3; } else { h.pts++; a.pts++; h.add=1; a.add=1; } });
+  return simSort(rows); }
+/* la giornata giocata SIM_N volte: per ogni squadra punti medi e posizioni possibili */
+function simRun(r){ var k=prKey()+'|'+r; if(SIM.k===k&&SIM.v) return SIM.v;
+  var mod=prModel(), ms=simMatches(r); if(!mod||!ms.length) return null;
+  var od={}; ms.forEach(function(m){ od[m.id]=simOdds(mod,m.homeId,m.awayId); }); if(ms.some(function(m){ return !od[m.id]; })) return null;
+  var base=simBase(), n=base.length, pos={}, ept={}; base.forEach(function(b){ pos[b.id]=new Array(n).fill(0); ept[b.id]=0; });
+  var sd=7; for(var q=0;q<k.length;q++) sd=(sd*31+k.charCodeAt(q))>>>0;
+  var rnd=function(){ sd=(sd+0x6D2B79F5)>>>0; var t=sd; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; };
+  for(var s=0;s<SIM_N;s++){ var res={};
+    ms.forEach(function(m){ var c=od[m.id].cells, u=rnd(), acc=0, pick=c[c.length-1]; for(var i=0;i<c.length;i++){ acc+=c[i][2]; if(u<acc){ pick=c[i]; break; } } res[m.id]=[pick[0],pick[1]]; });
+    simTable(base,ms,res).forEach(function(x){ pos[x.id][x.pos-1]++; ept[x.id]+=x.pts; }); }
+  var now={}; simSort(base.map(function(b){ return {id:b.id,pts:b.pts,gf:b.gf,gs:b.gs}; })).forEach(function(x){ now[x.id]=x.pos; });
+  var rows=base.map(function(b){ var p=pos[b.id], best=0; for(var i=1;i<n;i++) if(p[i]>p[best]) best=i; return {id:b.id,e:ept[b.id]/SIM_N,now:now[b.id],pts:b.pts,p:p.map(function(c){ return c/SIM_N; }),best:best+1}; })
+    .sort(function(a,b){ return b.e-a.e||a.best-b.best; });
+  SIM.k=k; SIM.v={r:r,ms:ms,od:od,base:base,now:now,rows:rows}; return SIM.v; }
+function simMove(d){ return d>0?'<span class="sim-mv up">▲'+d+'</span>':d<0?'<span class="sim-mv dn">▼'+(-d)+'</span>':'<span class="sim-mv">=</span>'; }
+function simPron(v){ var my=me(), h='<div class="sim-list">'+v.ms.map(function(m){ var o=v.od[m.id], pc=function(x,on){ return '<small'+(on?' class="on"':'')+'>'+pct(x)+'</small>'; };
+    return '<div class="sim-m'+(involves(m,my)?' me':'')+'"><span class="sim-t l"><span class="sim-tn"><span class="sim-nm">'+esc(tname(m.homeId))+'</span>'+pc(o.p1,o.fav==="1")+'</span>'+crest(m.homeId,26)+'</span>'
+      +'<span class="sim-c"><b class="num">'+o.s[0]+'–'+o.s[1]+'</b><small'+(o.fav==="X"?' class="on"':'')+'>pari '+pct(o.px)+'</small></span>'
+      +'<span class="sim-t r">'+crest(m.awayId,26)+'<span class="sim-tn"><span class="sim-nm">'+esc(tname(m.awayId))+'</span>'+pc(o.p2,o.fav==="2")+'</span></span></div>'; }).join("")+'</div>';
+  var mr=v.rows.filter(function(x){ return x.id===my; })[0];
+  if(mr){ var top=mr.p.map(function(x,i){ return {i:i+1,x:x}; }).filter(function(o){ return o.x>=.005; }).sort(function(a,b){ return b.x-a.x; }).slice(0,3);
+    h+='<div class="sim-me">'+crest(my,30)+'<span class="col grow" style="gap:1px;min-width:0"><b class="ellipsis">'+esc(tname(my))+' dopo la '+v.r+'ª</b><span class="meta">oggi '+mr.now+'° con '+mr.pts+' punti</span></span><span class="sim-pos">'
+      +top.map(function(o){ return '<span><b class="num">'+o.i+'°</b>'+pct(o.x)+'</span>'; }).join("")+'</span></div>'; }
+  h+='<div class="sim-th"><span>#</span><span>Classifica più probabile</span><span>Pt</span></div><div class="sim-tb">'+v.rows.map(function(x,i){
+    return '<div class="sim-r'+(x.id===my?' me':'')+'"><span class="posn num">'+(i+1)+'</span>'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span>'+simMove(x.now-(i+1))+'<b class="num">'+x.e.toFixed(1).replace(".",",")+'</b></div>'; }).join("")+'</div>';
+  return h+'<p class="sim-how">La giornata è giocata '+SIM_N.toLocaleString("it-IT")+' volte con lo stesso modello della proiezione di fine stagione. Pt: i punti medi dopo la giornata; la freccia confronta con la classifica di oggi.</p>'; }
+function simTabHtml(v){ var my=me(), t=simTable(v.base,v.ms,SIM.sc);
+  return '<div class="sim-th"><span>#</span><span>Classifica dopo la giornata</span><span>Pt</span></div><div class="sim-tb">'+t.map(function(x){
+    return '<div class="sim-r'+(x.id===my?' me':'')+'"><span class="posn num">'+x.pos+'</span>'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span>'+simMove(v.now[x.id]-x.pos)+'<b class="num">'+x.pts+(x.add?'<small>+'+x.add+'</small>':'')+'</b></div>'; }).join("")+'</div>'; }
+function simEdit(v){ var my=me(), st=function(m,k){ var g=SIM.sc[m.id][k];
+    return '<span class="sim-st"><button type="button" class="mx-ib" data-simstep="'+m.id+'|'+k+'|-1" aria-label="Un gol in meno"'+(g<=0?' disabled':'')+'>−</button><b class="num" data-simg="'+m.id+'|'+k+'">'+g+'</b><button type="button" class="mx-ib" data-simstep="'+m.id+'|'+k+'|1" aria-label="Un gol in più">+</button></span>'; };
+  return '<div class="sim-eds">'+v.ms.map(function(m){ return '<div class="sim-ed'+(involves(m,my)?' me':'')+'"><div class="sim-el">'+crest(m.homeId,24)+'<span class="ellipsis">'+esc(tname(m.homeId))+'</span>'+st(m,0)+'</div><div class="sim-el">'+crest(m.awayId,24)+'<span class="ellipsis">'+esc(tname(m.awayId))+'</span>'+st(m,1)+'</div></div>'; }).join("")+'</div>'
+    +'<button type="button" class="btn sim-reset" data-simreset="1">'+icon("swap")+'Riparti dal pronostico</button><div id="simTab">'+simTabHtml(v)+'</div>'; }
+function simFill(v,force){ if(force||!SIM.r||SIM.r!==v.r||v.ms.some(function(m){ return !SIM.sc[m.id]; })){ SIM.r=v.r; SIM.sc={}; v.ms.forEach(function(m){ SIM.sc[m.id]=v.od[m.id].s.slice(); }); } }
+function openSim(){ var r=simRound(); if(!r){ toast("Non ci sono partite da simulare"); return; }
+  var v=simRun(r); if(!v){ toast("Servono più partite giocate per il pronostico"); return; } simFill(v);
+  var h='<div class="row between"><span class="eyebrow muted">'+r+'ª giornata · '+(r>15?'Ritorno':'Andata')+'</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div><h2 style="margin:-4px 0 0">Simula la giornata</h2>'
+    +'<div class="seg sim-seg" role="group" aria-label="Simulazione"><button type="button" data-simtab="p" aria-pressed="'+(SIM.tab==="p")+'">Pronostico</button><button type="button" data-simtab="s" aria-pressed="'+(SIM.tab==="s")+'">Simula tu</button></div>'
+    +'<div class="sim-pn" data-simpanel="p"'+(SIM.tab==="p"?'':' hidden')+'>'+simPron(v)+'</div><div class="sim-pn" data-simpanel="s"'+(SIM.tab==="s"?'':' hidden')+'>'+simEdit(v)+'</div>';
+  $("dlgBody").innerHTML=h; showDlg(); }
+function simTab(k,b){ SIM.tab=k; var d=$("dlgBody"); d.querySelectorAll("[data-simtab]").forEach(function(x){ x.setAttribute("aria-pressed",String(x.getAttribute("data-simtab")===k)); });
+  d.querySelectorAll("[data-simpanel]").forEach(function(p){ var on=p.getAttribute("data-simpanel")===k; p.hidden=!on; if(on){ p.classList.remove("sim-in","from-l","from-r"); void p.offsetWidth; p.classList.add("sim-in",k==="s"?"from-r":"from-l"); } });
+  segInd(d); }
+function simStep(id,k,dlt){ var v=SIM.v; if(!v||!SIM.sc[id]) return; var g=Math.max(0,Math.min(15,SIM.sc[id][k]+dlt)); SIM.sc[id][k]=g; var d=$("dlgBody");
+  var el=d.querySelector('[data-simg="'+id+'|'+k+'"]'); if(el) el.textContent=g; var mn=d.querySelector('[data-simstep="'+id+'|'+k+'|-1"]'); if(mn) mn.disabled=g<=0;
+  var t=$("simTab"); if(t) t.innerHTML=simTabHtml(v); }
+function simReset(){ var v=SIM.v; if(!v) return; simFill(v,true); var p=$("dlgBody").querySelector('[data-simpanel="s"]'); if(p) p.innerHTML=simEdit(v); }
+function simEntry(r){ return '<button type="button" class="srow sim-entry" data-sim="1"><span class="ds-ic">'+icon("sim")+'</span><span class="col grow" style="gap:2px"><b>Simula la giornata</b><span class="meta">Pronostico di ogni partita e classifica dopo la '+r+'ª</span></span>'+icon("right")+'</button>'; }
 /* anteprima nella scheda della giornata: un mini campo con gli stemmi, si tocca per aprire */
 function t11Teaser(r){
   var t=top11(r); if(!t) return '';
@@ -3809,7 +3940,7 @@ function roundCardHtml(r,cur){
   return '<section class="card flush rc-card"'+(cur?' id="roundCard"':' aria-hidden="true"')+' data-r="'+r+'"><div class="card-head rc-head"><h2>'+r+'ª giornata<span class="meta">'
       +(r>15?'Ritorno':'Andata')+(dt?' · '+esc(fmtDate(dt)):'')+'</span></h2><div class="rnav"><button class="btn sm" type="button" data-rstep="-1" aria-label="Giornata precedente"'
       +(ri<=0?' disabled':'')+'>'+icon("left")+'</button><button class="btn sm" type="button" data-rstep="1" aria-label="Giornata successiva"'+(ri>=rs.length-1?' disabled':'')
-      +'>'+icon("right")+'</button></div></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,28); }).join("")+'</div>'+(roundBrief(r)||roundBriefOff(r))+'</section>';
+      +'>'+icon("right")+'</button></div></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,28); }).join("")+'</div>'+(roundBrief(r)||(r===simRound()&&prModel()?simEntry(r):roundBriefOff(r)))+'</section>';
 }
 var RC={busy:false,tok:0,anim:null};
 /* tre "posti" fissi (giornata prima, attuale, dopo): a fine scorrimento cambiano solo i ruoli,
@@ -4137,6 +4268,10 @@ document.addEventListener("click", function(e){
   if(ds.shrgo){ shareGo(); return; }
   if(ds.fold){ toggleFold(b); return; }
   if(ds.top11){ haptic(); openTop11(ds.top11); return; }
+  if(ds.sim){ haptic(); openSim(); return; }
+  if(ds.simtab){ if(ds.simtab!==SIM.tab) haptic(); simTab(ds.simtab,b); return; }
+  if(ds.simstep){ var sq=ds.simstep.split('|'); haptic(); simStep(sq[0],+sq[1],+sq[2]); return; }
+  if(ds.simreset){ haptic(); simReset(); return; }
   if(ds.prjgo){ haptic();
     navPush("classifica");
     clsSort="prj";
@@ -4654,7 +4789,7 @@ function vHome(){
         +'<button type="button" class="dk-tb-r'+(x.id===my?' me':'')+'" data-team="'+x.id+'"><span class="posn num">'+x.pos+'</span><span class="dk-tb-n">'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span></span><span class="num">'+x.g+'</span><span class="num">'+(dr>0?'+':dr<0?'−':'')+Math.abs(dr)+'</span><b class="num">'+x.pts+'</b></button>'; }).join('')+'</div></section>';
   }
   var nr=nextRound(), ms=S.matches.filter(function(m){return +m.round===nr;});
-  if(ms.length) colC+='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
+  if(ms.length) colC+='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><span class="row" style="gap:14px">'+(nr===simRound()&&prModel()?'<button class="linkbtn" type="button" data-sim="1">Simula</button>':'')+'<button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></span></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
   var L=lastPlayedRound(); if(L) colC+='<button type="button" class="card dk-t11" data-top11="'+L+'"><span class="fold-ic">'+icon("trophy")+'</span><span class="col grow"><b>Top 11 della '+L+'ª giornata</b><span class="meta">Il migliore in ogni ruolo</span></span>'+icon("right")+'</button>';
   /* griglia a tre colonne con righe in comune: i bordi delle schede si allineano tra le colonne */
   return h+'<div class="dk-home"><div class="dk-hero">'+hero+'</div><div class="dk-tbw">'+tbc+'</div><div class="dk-lrw">'+lr+'</div><div class="dk-col dk-ca">'+colA+'</div><div class="dk-col dk-cb">'+colB+'</div><div class="dk-col dk-cc">'+colC+'</div></div>'+syncChip();
