@@ -89,18 +89,41 @@ vPartite=(function(orig){ return function(){
     +'<div class="rc-vp" id="rcVp"><div class="rc-slot cur" data-r="'+selRound+'">'+roundCardHtml(selRound,true)+'</div></div></div>';
   return h+'<div class="dk-pt"><div class="dk-pt-l">'+left+'</div><div class="dk-pt-r">'+right+'</div></div>';
 }; })(vPartite);
-var DK_RICH=false, DK_D0=null;
-boardRowSz=(function(orig){ return function(m,sz){ var h=orig(m,sz); if(!DK_RICH) return h;
-  var a='', c='', b='';
-  if(played(m)){ var sc=function(id){ var g=groupScorers((m.scorers||[]).filter(function(x){ return sTeam(x)===id; })); return g.map(function(o){ return esc(sName(o.s,true))+(o.n>1?' ×'+o.n:''); }).join(', '); };
-    a=sc(m.homeId); b=sc(m.awayId); if(!a&&!b&&(+m.hg||+m.ag)) c='marcatori non pubblicati'; }
-  else { var mod=prModel(), o=mod&&simOdds(mod,m.homeId,m.awayId);
-    if(o){ var t=function(x,on){ return '<span class="'+(on?'on':'')+'">'+pct(x)+'</span>'; }; a=t(o.p1,o.fav==="1"); b=t(o.p2,o.fav==="2"); c=(m.date&&m.date!==DK_D0?esc(fmtDate(m.date))+' · ':'')+'pari '+t(o.px,o.fav==="X"); }
-    else if(m.date&&m.date!==DK_D0) c=esc(fmtDate(m.date)); }
-  if(!a&&!b&&!c) return h;
-  return h.replace(/<\/button>$/,'<span class="dk-bx l">'+a+'</span><span class="dk-bx c">'+c+'</span><span class="dk-bx r">'+b+'</span></button>').replace('class="board','class="board dk-bd'); }; })(boardRowSz);
-roundCardHtml=(function(orig){ return function(r,cur){ DK_RICH=true; var cnt={}; S.matches.forEach(function(m){ if(+m.round===r&&m.date) cnt[m.date]=(cnt[m.date]||0)+1; });
-  DK_D0=Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; })[0]||null; try { return orig(r,cur); } finally { DK_RICH=false; } }; })(roundCardHtml);
+var DK_RICH=false, DK_D0=null, DK_TB={}, DK_12=false;
+/* riga di una partita nella giornata (solo in Partite sul computer): tre colonne fisse.
+   Riga principale: stemma e nome · orario o risultato · nome e stemma, tutto sulla stessa linea.
+   Sotto ogni nome: da giocare la posizione in classifica, giocata i marcatori; sotto l'orario il pronostico 1 X 2. */
+boardRowSz=(function(orig){ return function(m,sz){ if(!DK_RICH) return orig(m,sz);
+  var my=me(), pl=played(m), mid='', sub=['',''];
+  if(pl){ var hw=+m.hg>+m.ag, aw=+m.ag>+m.hg;
+    mid='<span class="dk-bs"><span'+(hw?' class="w"':'')+'>'+esc(m.hg)+'</span><i>–</i><span'+(aw?' class="w"':'')+'>'+esc(m.ag)+'</span></span>';
+    var sc=function(id,g){ var l=groupScorers((m.scorers||[]).filter(function(x){ return sTeam(x)===id; }));
+      if(!l.length) return g>0?'<em>marcatori in attesa</em>':'';
+      return l.map(function(o){ return esc(sName(o.s,true))+(o.n>1?'<i>&nbsp;×'+o.n+'</i>':''); }).join(', '); };
+    sub=[sc(m.homeId,+m.hg),sc(m.awayId,+m.ag)]; }
+  else { var dd=m.date&&m.date!==DK_D0?fmtDate(m.date).replace(/\s+\S+$/,'')+' · ':'', t=m.time?esc(m.time):(m.date?'ora da fissare':'da fissare');
+    var mod=prModel(), o=mod&&simOdds(mod,m.homeId,m.awayId); if(o) DK_12=true;
+    mid='<span class="dk-bw"><b>'+esc(dd)+t+'</b>'+(o?'<span class="dk-12">'+[['1',o.p1],['X',o.px],['2',o.p2]].map(function(x){
+      return '<span'+(o.fav===x[0]?' class="on"':'')+' title="'+(x[0]==='1'?'Vince '+esc(tname(m.homeId)):x[0]==='2'?'Vince '+esc(tname(m.awayId)):'Pareggio')+': '+Math.round(x[1]*100)+'%">'+Math.round(x[1]*100)+'%</span>'; }).join('')+'</span>':'')+'</span>';
+    var ps=function(id){ var r=DK_TB[id]; return r&&r.g?r.pos+'° · '+r.pts+' pt':''; };
+    sub=[ps(m.homeId),ps(m.awayId)]; }
+  var tm=function(id,k){ var s=sub[k], c=crest(id,28), n='<span class="dk-bn"><span class="nm">'+esc(tname(id))+'</span>'+(s?'<span class="dk-bx" title="'+esc(s.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '))+'">'+s+'</span>':'')+'</span>';
+    return '<span class="dk-bt'+(k?' away':'')+(id===my?' me':'')+'">'+(k?c+n:n+c)+'</span>'; };
+  return '<button type="button" class="board dk-bd'+(pl?' pl':' fu')+(involves(m,my)?' is-me':'')+'" data-view="'+m.id+'">'+tm(m.homeId,0)+mid+tm(m.awayId,1)+'</button>'; }; })(boardRowSz);
+roundCardHtml=(function(orig){ return function(r,cur){ DK_RICH=true; DK_12=false; DK_TB={}; var cnt={};
+  S.matches.forEach(function(m){ if(+m.round===r&&m.date) cnt[m.date]=(cnt[m.date]||0)+1; });
+  DK_D0=Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; })[0]||null;
+  try { currentTable().rows.forEach(function(x){ DK_TB[x.id]=x; }); } catch(e){}
+  try { var h=orig(r,cur);
+    /* intestazione 1 X 2 una volta sola, sopra la colonna dei pronostici */
+    if(DK_12) h=h.replace('<div class="list">','<div class="list"><div class="dk-12h" aria-hidden="true"><span></span><span><i>1</i><i>X</i><i>2</i></span><span></span></div>');
+    return h; } finally { DK_RICH=false; } }; })(roundCardHtml);
+/* se le partite non ci stanno tutte nell'altezza dello schermo: prima righe più strette, poi senza la seconda riga */
+function dkFitRc(root){ Array.prototype.forEach.call((root||document).querySelectorAll('.dk-pt .rc-card .list'),function(l){
+  l.classList.remove('dk-t1','dk-t2'); if(l.scrollHeight<=l.clientHeight+1) return;
+  l.classList.add('dk-t1'); if(l.scrollHeight<=l.clientHeight+1) return; l.classList.add('dk-t2'); }); }
+rcFill=(function(orig){ return function(slot,r,isCur){ orig(slot,r,isCur); if(document.documentElement.classList.contains('dk')) dkFitRc(slot); }; })(rcFill);
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest('.dk-pt [data-fold="gb"]')) setTimeout(function(){ dkFitRc(); },30); });
 /* le righe della tua squadra della giornata mostrata a destra sono evidenziate; la lista parte dalla prossima partita */
 function dkCalMark(scroll){ var c=$("dkCal"); if(!c) return; var on=null;
   Array.prototype.forEach.call(c.querySelectorAll(".cal-row"),function(r){ var y=+r.getAttribute("data-r")===selRound; r.classList.toggle("dk-on",y); if(y) on=r; });
@@ -110,7 +133,7 @@ function dkCalMark(scroll){ var c=$("dkCal"); if(!c) return; var on=null;
   else if(on){ var rt=on.getBoundingClientRect(), ct=c.getBoundingClientRect(); if(rt.top<ct.top||rt.bottom>ct.bottom) c.scrollTop+=rt.top-ct.top-ct.height/3; } }
 function dkFitCal(){ var c=document.querySelector(".dk-cal"), pt=document.querySelector(".dk-pt"), rc=$("roundCard"); if(!c||!pt) return;
   var top=c.getBoundingClientRect().top, avail=Math.max(420,innerHeight-16-top);
-  pt.style.setProperty("--dkrc",Math.round(avail)+"px"); c.style.height=Math.round(avail)+"px"; }
+  pt.style.setProperty("--dkrc",Math.round(avail)+"px"); c.style.height=Math.round(avail)+"px"; dkFitRc(pt); }
 addEventListener("resize",function(){ clearTimeout(dkFitCal._t); dkFitCal._t=setTimeout(dkFitCal,120); });
 /* un tocco su una partita a sinistra: la giornata a destra va su quella partita (la scheda si apre toccandola a destra, o con doppio clic) */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('#dkCal .cal-main'); if(!b) return;

@@ -344,13 +344,40 @@ html.dk .dk-cls-a{position:static;display:flex;flex-direction:column;gap:20px}
 .dk-lg-t.lo{color:var(--muted)}
 .dk-lg-t.mi span{color:var(--brand);font-weight:700}
 
-/* Partite › giornata: seconda riga con i marcatori o il pronostico, meno spazio vuoto */
-html.dk .dk-pt .rc-card .board.dk-bd{grid-template-rows:auto auto;row-gap:3px;padding:8px 4px}
-.dk-bx{font-size:12px;color:var(--muted);line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dk-bx.l{text-align:right;padding-right:36px}
-.dk-bx.r{text-align:left;padding-left:36px}
-.dk-bx.c{text-align:center;font-size:11.5px}
-.dk-bx .on{color:var(--fg);font-weight:700}
-html.dk .dk-pt .rc-card .board.is-me{background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:12px}
-html.dk .dk-pt .rc-card .b-score{background:var(--surface-2);border-radius:9px;padding:6px 8px;min-width:64px}
-html.dk .dk-pt .rc-card .b-team{font-size:15px}
+/* Partite › giornata: righe a tre colonne fisse (squadra · orario o risultato · squadra).
+   Tutto sta su una linea principale alta 28px; sotto pendono marcatori o posizione e il pronostico. */
+html.dk .dk-pt .rc-card .list{justify-content:flex-start;padding:0 10px 6px}
+html.dk .dk-pt .rc-card .board.dk-bd{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);column-gap:16px;align-items:start;align-content:center;padding:7px 12px;flex:1 0 auto;border-radius:12px;border-top:0;position:relative}
+html.dk .dk-pt .rc-card .board.dk-bd+.board.dk-bd::before{content:"";position:absolute;left:12px;right:12px;top:0;border-top:1px solid var(--line)}
+html.dk .dk-pt .rc-card .board.dk-bd:hover{background:var(--surface-2)}
+html.dk .dk-pt .rc-card .board.dk-bd:hover::before,html.dk .dk-pt .rc-card .board.dk-bd:hover+.board::before,html.dk .dk-pt .rc-card .board.is-me::before,html.dk .dk-pt .rc-card .board.is-me+.board::before{opacity:0}
+html.dk .dk-pt .rc-card .board.dk-bd.is-me{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.dk-bt{display:flex;align-items:flex-start;justify-content:flex-end;gap:10px;min-width:0}
+.dk-bt.away{justify-content:flex-start}
+.dk-bt .crest{flex:none}
+.dk-bn{display:flex;flex-direction:column;align-items:flex-end;min-width:0;text-align:right}
+.dk-bt.away .dk-bn{align-items:flex-start;text-align:left}
+.dk-bn .nm{max-width:100%;font-size:15px;font-weight:650;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-bt.me .nm{color:var(--brand)}
+.dk-bx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;font-size:12px;line-height:16px;color:var(--muted);margin-top:-3px}
+.dk-bx i{font-style:normal;font-weight:700;color:var(--fg)}
+.dk-bx em{font-style:italic}
+/* giocata: risultato alto quanto la linea principale */
+.dk-bs{display:flex;align-items:center;justify-content:center;gap:6px;height:28px;width:82px;margin:0 auto;border-radius:9px;background:var(--surface-2);font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.dk-bs .w{color:var(--fg)}
+.dk-bs i{font-style:normal;font-weight:600;opacity:.45}
+/* da giocare: orario sulla linea principale, sotto le tre probabilità (1 · X · 2, con l'intestazione in cima alla lista) */
+.dk-bw{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.dk-bw>b{text-align:center;font-size:15px;font-weight:750;line-height:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-12{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.dk-12>span{text-align:center;font-size:12px;font-weight:600;line-height:20px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-variant-numeric:tabular-nums}
+.dk-12>span.on{background:color-mix(in srgb,var(--fg) 13%,var(--surface));color:var(--fg);font-weight:800}
+html.dk .dk-pt .board.is-me .dk-12>span{background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+html.dk .dk-pt .board.is-me .dk-12>span.on{background:color-mix(in srgb,var(--brand) 16%,var(--surface));color:var(--brand)}
+.dk-12h{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);column-gap:16px;padding:2px 12px 0;flex:none}
+.dk-12h>span:nth-child(2){display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.dk-12h i{font-style:normal;text-align:center;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+/* se non ci stanno tutte: prima righe più strette e marcatori su una riga, poi solo la linea principale */
+html.dk .dk-pt .rc-card .list.dk-t1 .board.dk-bd{padding:3px 12px}
+.list.dk-t1 .dk-bx{display:block;white-space:nowrap;text-overflow:ellipsis}
+.list.dk-t2 .dk-bx,.list.dk-t2 .dk-12,.list.dk-t2 .dk-12h{display:none}
