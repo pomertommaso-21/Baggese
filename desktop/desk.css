@@ -328,13 +328,23 @@ html.dk .dk-pt .rc-card>.gb.open>.fold-body{flex:1 1 auto;min-height:0;overflow-
 .dk-c .dk-lr .dk-t11w{margin-top:auto;padding-top:0}
 
 /* Classifica › la giornata a lato */
-html.dk .dk-cls{align-items:stretch}
-html.dk .dk-cls-a{position:static;display:flex;flex-direction:column;gap:20px}
-.dk-cls-a>.dk-lg{flex:1;display:flex;flex-direction:column}
+html.dk .dk-cls{align-items:start}
+html.dk .dk-cls-a{position:static;display:flex;flex-direction:column;gap:20px;min-height:0}
+/* marcatori sulle righe della tabella: intestazione alta quanto quella della tabella, righe alte uguali */
+.dk-cls-a.dk-al>.dk-mk{padding-top:0;gap:0;flex:none}
+.dk-cls-a.dk-al>.dk-mk>.card-head{height:calc(var(--dkhd) - 1px);box-sizing:border-box;padding-top:2px}
+.dk-cls-a.dk-al .dk-mk .list{margin:0}
+.dk-cls-a.dk-al .dk-mk-r{height:var(--dkrh);box-sizing:border-box;padding-top:0;padding-bottom:0}
+.dk-cls-a.dk-al .dk-mk-r:first-child{border-top:1px solid var(--line)}
+.dk-mk-r.dk-hid{display:none}
+/* ultima giornata: occupa il resto, fino al fondo della tabella */
+.dk-cls-a>.dk-lg{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px}
 .dk-lg .card-head{margin-bottom:0}
-.dk-lg-m{font-size:12.5px;color:var(--muted);margin:-4px 0 6px}
-.dk-lg .list{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:0}
-.dk-lg-r{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);padding:7px 6px;font-size:13.5px}
+.dk-lg-m{font-size:12.5px;color:var(--muted);margin:-4px 0 2px}
+.dk-lg .list{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;margin:0 -4px;overflow:hidden}
+.dk-lg-r{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:4px;padding:3px 2px;font-size:12.5px;flex:none}
+.dk-lg-t{gap:5px}
+.dk-cls-a .dk-lg-s{padding:3px 0;font-size:14.5px}
 .dk-lg-r.me{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 .dk-lg-s{display:flex;align-items:center;justify-content:center;gap:3px;font-family:var(--display);font-size:15px;font-weight:800;background:var(--surface-2);border-radius:8px;padding:4px 0;color:var(--muted)}
 .dk-lg-s .w{color:var(--fg)}

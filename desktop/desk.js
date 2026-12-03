@@ -159,6 +159,26 @@ vClassifica=(function(orig){ return function(){
           +'<b class="num dk-lg-s"><span'+(hw?' class="w"':'')+'>'+esc(m.hg)+'</span><i>–</i><span'+(aw?' class="w"':'')+'>'+esc(m.ag)+'</span></b><span class="dk-lg-t'+cl(m.awayId,aw)+'">'+crest(m.awayId,20)+'<span class="ellipsis">'+esc(tname(m.awayId))+'</span></span></button>'; }).join('')+'</div></section>'; }
   return h.slice(0,i)+'<div class="dk-cls"><div class="dk-cls-m">'+h.slice(i)+'</div>'+(aside?'<aside class="dk-cls-a">'+aside+'</aside>':'')+'</div>';
 }; })(vClassifica);
+/* Classifica sul computer: il riquadro a lato finisce esattamente dove finisce la tabella,
+   e i marcatori stanno sulle stesse righe della tabella (stessa altezza, stesse linee).
+   Se la giornata non ci sta tutta, si tolgono marcatori dal fondo (ne restano almeno 3). */
+function dkFitCls(){ var a=document.querySelector(".dk-cls-a"), m=document.querySelector(".dk-cls-m"); if(!a||!m) return;
+  a.style.height=""; a.classList.remove("dk-al"); Array.prototype.forEach.call(a.querySelectorAll(".dk-mk-r.dk-hid"),function(x){ x.classList.remove("dk-hid"); });
+  var card=m.querySelector(".card.only-wide")||m.querySelector(".card"); if(!card||!card.offsetHeight) return;
+  /* posizioni senza le animazioni in corso (le righe che scivolano al cambio di ordinamento) */
+  var top=function(el){ var y=0; while(el){ y+=el.offsetTop; el=el.offsetParent; } return y; };
+  var at=top(a), rows=card.querySelectorAll("tbody tr");
+  if(rows.length<2) rows=card.querySelectorAll(".list>.crow");
+  if(rows.length>1&&a.querySelector(".dk-mk")){ var tops=Array.prototype.slice.call(rows,0,10).map(top), t1=tops[0], pitch=1e9;
+    for(var k=1;k<tops.length;k++) pitch=Math.min(pitch,tops[k]-tops[k-1]);
+    if(pitch>30&&pitch<90){ a.style.setProperty("--dkhd",(t1-at)+"px"); a.style.setProperty("--dkrh",pitch+"px"); a.classList.add("dk-al"); } }
+  var h=top(card)+card.offsetHeight-at; if(h<320) return; a.style.height=h+"px";
+  var l=a.querySelector(".dk-lg .list"), mk=a.querySelectorAll(".dk-mk-r"), n=mk.length;
+  while(l&&l.scrollHeight>l.clientHeight+1&&n>3){ mk[--n].classList.add("dk-hid"); } }
+addEventListener("resize",function(){ clearTimeout(dkFitCls._t); dkFitCls._t=setTimeout(dkFitCls,150); });
+/* Punti / Attacco / Difesa / Proiezione cambiano solo la tabella (senza ridisegnare la pagina): si riallinea anche lì */
+clsUpdate=(function(orig){ return function(fn){ orig(fn); dkFitCls(); }; })(clsUpdate);
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".dk-cls-m [data-exp]")){ setTimeout(dkFitCls,60); setTimeout(dkFitCls,480); } });
 vStats=(function(orig){ return function(){ return '<div class="dk-g2 dk-stats">'+orig()+'</div>'; }; })(vStats);
 
 /* ---------- Squadre: tutte le squadre del girone sempre a portata, sezioni su più colonne ---------- */
@@ -194,7 +214,7 @@ foldOpen=(function(orig){ return function(k){ var v=null; try { v=localStorage.g
 /* ---------- dopo ogni disegno della pagina ---------- */
 render=(function(orig){ return function(){ var r=orig.apply(this,arguments);
   if(tab==="partite"&&$("dkCal")){ sideApply(); dkFitCal(); dkCalMark(true); }
-  dkNav(); dkHead();
+  dkNav(); dkHead(); dkFitCls();
   return r; }; })(render);
 /* intestazione della pagina: resta in alto scorrendo, più compatta */
 function dkHead(){ var v=document.querySelector("#app .view"); if(!v) return; var h=null;
