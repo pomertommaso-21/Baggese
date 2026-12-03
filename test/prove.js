@@ -228,7 +228,11 @@ function server() {
     ok(await p.evaluate(k1 => document.documentElement.getAttribute('data-curtab') === 'partite' && document.getElementById('roundCard').dataset.r === String(+k1 + 1), k1), 'tastiera: 2 apre Partite, → giornata dopo');
     await p.keyboard.press('3'); await p.waitForTimeout(1200);
     await p.evaluate(() => document.querySelector('.dk-sub [data-cls="marcatori"]').click()); await p.waitForTimeout(1400);
-    ok(await p.evaluate(() => !!document.querySelector('#app .mk') && document.querySelector('.dk-sub [data-cls="marcatori"]').getAttribute('aria-pressed') === 'true'), 'barra laterale: Classifica › Marcatori');
+    ok(await p.evaluate(() => !!document.querySelector('#app .dk-mkt-t tbody tr') && document.querySelector('.dk-sub [data-cls="marcatori"]').getAttribute('aria-pressed') === 'true'), 'barra laterale: Classifica › Marcatori');
+    const mk = await p.evaluate(async () => { const n0 = document.querySelectorAll('.dk-mkt-t tbody tr').length; const sel = document.getElementById('dkMt'); sel.value = 't_baggese'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const n1 = document.querySelectorAll('.dk-mkt-t tbody tr').length; document.querySelector('[data-dkms="pres"]').click(); const top = document.querySelector('.dk-mkt-t tbody tr td.l b').textContent;
+      sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true })); document.querySelector('[data-dkms="gol"]').click(); return { n0, n1, top }; });
+    ok(mk.n0 > 30 && mk.n1 > 2 && mk.n1 < mk.n0 && mk.top, 'Marcatori: filtro per squadra e ordine per colonna', mk);
     for (const t of ['partite', 'classifica', 'rosa', 'gestione']) { await p.evaluate(t => document.querySelector('nav.tabs [data-tab="' + t + '"]').click(), t); await p.waitForTimeout(900); ok(await p.evaluate(t => document.querySelector('nav.tabs [aria-current="page"]').dataset.tab === t, t), 'desktop: ' + t); }
     await c.close(); });
 
