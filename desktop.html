@@ -1426,20 +1426,6 @@ button.srow:active{background:var(--surface-2)}
 .sg .gdet>summary b{font-size:15px;font-weight:600}
 .hm-cd{font-weight:700;color:#FFFFFF !important}
 .hm-md{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.hm-pr{display:flex;flex-direction:column;gap:7px;width:100%;margin-top:14px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hm-pr-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.75);text-align:center}
-.hm-pr-l i{font-style:normal;margin:0 6px;opacity:.6}
-.hm-pr-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hm-pr-c>span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px 7px;border-radius:12px;background:rgba(255,255,255,.1)}
-.hm-pr-c small{font-size:11.5px;color:rgba(255,255,255,.75)}
-.hm-pr-c b{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.01em;color:#FFFFFF}
-.hm-pr-c>span.on{background:rgba(255,255,255,.24)}
-.hm-pr-c>span.on small{color:#FFFFFF}
-.cal-sc{display:flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;color:var(--muted)}
-.cal-sc svg{width:13px;height:13px;flex:none}
-.fx-pr{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;padding-right:2px}
-.fx-pr b{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.01em}
-.fx-pr small{font-size:11px;color:var(--muted)}
 .and-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .and-s>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:8px 4px;border-radius:12px;background:var(--surface-2)}
 .and-s span{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -2702,12 +2688,7 @@ function vHome(){
   var mine=S.matches.filter(function(m){return involves(m,my);}).sort(sortMatches);
   var next=mine.filter(function(m){return !played(m);})[0], last=mine.filter(played).slice(-1)[0];
   h+='<div class="home-grid">';
-  if (next){ var hx=hmNext(next), pm=prModelC(), po=pm&&simOdds(pm,next.homeId,next.awayId);
-    /* pronostico: tre caselle sotto casa, orario e ospite (vince · pareggio · vince) */
-    if(po){ var pcx=function(l,x,on){ return '<span'+(on?' class="on"':'')+'><small>'+l+'</small><b class="num">'+pct(x)+'</b></span>'; };
-      hx=hx.replace('</div><div class="hm-vsb">','<button type="button" class="hm-pr" data-view="'+next.id+'" aria-label="'+esc('Pronostico: vince '+tname(next.homeId)+' '+pct(po.p1)+', pareggio '+pct(po.px)+', vince '+tname(next.awayId)+' '+pct(po.p2))+'">'
-        +'<span class="hm-pr-l">Pronostico<i>·</i>più probabile '+po.s[0]+'–'+po.s[1]+'</span><span class="hm-pr-c">'+pcx('Vince',po.p1,po.fav==="1")+pcx('Pareggio',po.px,po.fav==="X")+pcx('Vince',po.p2,po.fav==="2")+'</span></button></div><div class="hm-vsb">'); }
-    h+=hx; }
+  if (next) h+=hmNext(next);
   var b2='';
   if (last){
     var r=resultFor(last,my);
@@ -2927,7 +2908,6 @@ function prModel(upTo){
   ids.forEach(function(id){ var t=T[id]; t.att=Math.pow(t.a,PR_EX); t.def=Math.pow(t.d,PR_EX); t.sa=t.gf+K*avg; t.sd=t.ga+K*avg; });
   return {muH:muH,muA:muA,T:T};
 }
-var PRM={k:null,v:null}; function prModelC(){ var k=prKey(); if(PRM.k!==k){ PRM.k=k; PRM.v=prModel(); } return PRM.v; }
 function prKey(){ return String(G)+'|'+S.matches.filter(played).length+'|'+S.matches.length+'|'+(S.imported&&S.imported.round||0); }
 function pct(x){ var v=Math.round(x*100); return x>0&&v<1?'<1%':x<1&&v>99?'>99%':v+'%'; }
 /* zone del girone secondo il regolamento del Comitato Lombardia:
@@ -3739,24 +3719,19 @@ function sideApply(){
   q(".cal-mon,.cal-part").forEach(function(g){ g.hidden = !g.querySelector(".cal-row[data-h]:not([hidden])"); });
   q(".list").forEach(function(l){ var first=true; Array.prototype.forEach.call(l.children,function(r){ if(!r.classList.contains("cal-row")) return; r.classList.toggle("fv", first && !r.hidden); if(!r.hidden) first=false; }); });
 }
-/* lista della tua squadra: sotto le partite giocate i tuoi marcatori, a destra di quelle da giocare la probabilità di vittoria */
 /* andamento in quattro numeri: oggi, migliore, peggiore, ultime 5 giornate */
 function andStrip(tid){ var hs=history().by[tid]||[]; if(hs.length<2) return '';
   var best=hs.reduce(function(a,x){ return x.pos<a.pos?x:a; },hs[0]), worst=hs.reduce(function(a,x){ return x.pos>=a.pos?x:a; },hs[0]), cur=hs[hs.length-1], st5=hs.length>5?hs[hs.length-6]:hs[0], d=st5.pos-cur.pos;
   var c=function(v,l,sub,cl){ return '<div'+(cl?' class="'+cl+'"':'')+'><span>'+l+'</span><b class="num">'+v+'</b><small>'+sub+'</small></div>'; };
   return '<div class="and-s">'+c(cur.pos+'°','Oggi',cur.pts+' punti')+c(best.pos+'°','Migliore','alla '+best.r+'ª','up')+c(worst.pos+'°','Peggiore','alla '+worst.r+'ª','dn')
     +c(d>0?'▲'+d:d<0?'▼'+(-d):'=',(hs.length>5?'Ultime 5':'Dall’inizio'),'da '+st5.pos+'° a '+cur.pos+'°',d>0?'up':d<0?'dn':'')+'</div>'; }
-function calSc(m,my){ if(!played(m)||document.documentElement.classList.contains("dk")) return ''; var g=groupScorers((m.scorers||[]).filter(function(x){ return sTeam(x)===my; }));
-  return g.length?'<span class="cal-sc"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6 10.9 6.7 9.8 10.1H6.2L5.1 6.7Z" fill="currentColor"/></svg><span class="ellipsis">'+g.map(function(o){ return esc(sName(o.s,true))+(o.n>1?' ×'+o.n:''); }).join(', ')+'</span></span>':''; }
-function calPr(m,home){ if(document.documentElement.classList.contains("dk")) return ''; var pm=prModelC(), o=pm&&simOdds(pm,m.homeId,m.awayId); if(!o) return '';
-  return '<span class="fx-pr" title="Pronostico: vittoria '+pct(home?o.p1:o.p2)+', pareggio '+pct(o.px)+', sconfitta '+pct(home?o.p2:o.p1)+'"><b class="num">'+pct(home?o.p1:o.p2)+'</b><small>vittoria</small></span>'; }
 function calRow(m,isNext){
   var my=me(), home=m.homeId===my, opp=home?m.awayId:m.homeId, r=resultFor(m,my), dt=null;
   if(m.date){ var p=m.date.split("-"); dt=new Date(+p[0],+p[1]-1,+p[2]); }
   var wl=whenLabel(m.date), meta=[(m.round?m.round+'ª giornata':''),(home?'in casa':'in trasferta'),(m.time?esc(m.time):''),(isNext&&wl?wl.toLowerCase():'')].filter(Boolean).join(' · ');
   return '<div class="cal-row'+(isNext?' next':'')+'" data-h="'+(home?1:0)+'"><button type="button" class="cal-main" data-view="'+m.id+'"><span class="dtile">'+(dt?'<b>'+dt.getDate()+'</b><span>'+["dom","lun","mar","mer","gio","ven","sab"][dt.getDay()]+'</span>':'<b>–</b>')
       +'</span><span class="col" style="min-width:0;gap:2px"><span class="t">'+crest(opp,28)+'<b class="ellipsis">'+esc(tname(opp))+'</b></span><span class="meta">'+meta
-      +'</span>'+calSc(m,my)+'</span>'+(played(m)?'<span class="fx-score"><span class="num">'+esc(m.hg)+'–'+esc(m.ag)+'</span><span class="res-dot r-'+r+'">'+r+'</span></span>':calPr(m,home))+'</button>'
+      +'</span></span>'+(played(m)?'<span class="fx-score"><span class="num">'+esc(m.hg)+'–'+esc(m.ag)+'</span><span class="res-dot r-'+r+'">'+r+'</span></span>':'')+'</button>'
       +(!played(m)&&m.date?'<button type="button" class="ical" data-ics="'+m.id+'" aria-label="Aggiungi al calendario">'+icon("calplus")+'</button>':'')+'</div>';
 }
 function icsEsc(t){ return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
