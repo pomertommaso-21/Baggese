@@ -1506,24 +1506,21 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 /* titoli delle schede un filo più decisi */
 :root.nv .card-head h2{letter-spacing:-.02em}
 /* testate colorate: profondità e luce */
-:root.nv .hero{background:radial-gradient(100% 140% at 0% 0%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 62%),linear-gradient(160deg,var(--brand) 0%,var(--brand-deep) 100%)}
 :root.nv .team-hero.pitch::before{display:none}
 :root.nv .team-hero{isolation:isolate}
-:root.nv .stat{background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 /* esiti V N P pieni, come nelle app sportive */
 :root.nv .fx-score .res-dot.r-V{background:var(--win);color:#FFFFFF}
 :root.nv .fx-score .res-dot.r-N{background:var(--draw);color:#FFFFFF}
 :root.nv .fx-score .res-dot.r-P{background:var(--loss);color:#FFFFFF}
 :root.nv .fx-score .res-dot{width:24px;height:24px;border-radius:7px;font-size:12px}
 /* liste: giorno in evidenza, righe più ariose */
-:root.nv .dtile{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-:root.nv .dtile b{font-size:21px}
 /* classifica: la tua squadra si vede subito */
 :root.nv .crow.me{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 :root.nv .crow{box-shadow:inset 3px 0 0 var(--zc,transparent)}
 /* pulsanti a segmenti: angoli e ombre allineati alle schede */
 :root.nv .seg{border-radius:15px}
 :root.nv .seg button[aria-pressed="true"]{box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+@media (max-width:959px){
 /* testata nel rosso scuro della squadra, a tutta larghezza, dietro titolo e primo riquadro */
 :root.nv .view{position:relative;isolation:isolate}
 :root.nv .view::before{content:"";position:absolute;z-index:-1;left:calc(-1*max(16px,env(safe-area-inset-left,0px)));right:calc(-1*max(16px,env(safe-area-inset-right,0px)));top:calc(-80px - env(safe-area-inset-top,0px));height:calc(var(--band,0px) + 80px + env(safe-area-inset-top,0px));
@@ -1540,6 +1537,25 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 :root.nv .view>header.top .pos-chip span{color:rgba(255,255,255,.8)}
 :root.nv .hm-blk{box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
 :root.nv .team-hero{box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+/* Home e Squadre: il riquadro rosso resta separato dalla fascia ma più leggero (meno scatole, meno righe) */
+:root.nv .hm-top .pos-chip{display:none}
+:root.nv .hm-ct::before,:root.nv .hm-ct::after{display:none}
+:root.nv .hm-blk,:root.nv .view>.team-hero{box-shadow:0 14px 30px -22px rgba(0,0,0,.45)}
+:root.nv .hero{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 92%,#FFFFFF),var(--brand) 55%,color-mix(in srgb,var(--brand) 88%,#000))}
+:root.nv .view>.team-hero{outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+:root.nv .hm-blk{outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+/* i quattro numeri: niente riquadri, solo numeri separati da una linea sottile */
+:root.nv .hm-vsb .hm-chips{gap:0}
+:root.nv .hm-vsb .hm-chips .c{background:none;border-radius:0;padding:2px 4px}
+:root.nv .hm-vsb .hm-chips .c+.c{box-shadow:inset 1px 0 0 var(--line)}
+:root.nv .view>.team-hero .stats{gap:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+:root.nv .view>.team-hero .stat{background:none;box-shadow:none;border-radius:0;padding:0 4px}
+:root.nv .view>.team-hero .stat+.stat{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
+:root.nv .view>.team-hero .hero-star{background:rgba(255,255,255,.12)}
+/* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
+:root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
+:root.nv .view .card-head h2{font-size:23px}
+}
 /* titoli sportivi: stretti e decisi */
 :root.nv h1{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:clamp(38px,10vw,46px);line-height:.95}
 :root.nv .hm-top h1{font-size:32px}
@@ -2224,7 +2240,7 @@ function shirtSvg(id){
   return '<svg class="shirt" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="'+n+'"><path d="'+P+'"/></clipPath></defs><g clip-path="url(#'+n+')">'+b+'</g><path d="'+P+'" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1" stroke-linejoin="round"/></svg>';
 }
 /* nuovo aspetto: la testata colorata in cima alla pagina arriva a metà del primo riquadro */
-function nvBand(){ if(!document.documentElement.classList.contains("nv")) return; var v=document.querySelector("#app>.view"); if(!v) return;
+function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerWidth>=960) return; var v=document.querySelector("#app>.view"); if(!v) return;
   var hd=v.firstElementChild; while(hd&&hd.classList.contains("navback")) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
   if(nx&&nx.classList.contains("home-grid")) nx=nx.firstElementChild; if(!nx) return;
   var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px"); }
