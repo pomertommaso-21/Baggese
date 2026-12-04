@@ -22,6 +22,10 @@ function server() {
 }
 
 (async () => {
+  // l'app si modifica a pezzi in sorgente/: index.html e desktop.html devono essere quelli composti dai pezzi
+  { const c = require(path.join(ROOT, 'strumento_componi.js')).componi();
+    ok(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8') === c.index && fs.readFileSync(path.join(ROOT, 'desktop.html'), 'utf8') === c.desktop,
+      'index.html e desktop.html composti dai pezzi in sorgente/', 'lancia  node strumento_componi.js'); }
   const srv = await server(), BASE = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch();
   async function apri(o) { o = o || {};

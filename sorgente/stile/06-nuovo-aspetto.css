@@ -1,0 +1,165 @@
+/* === Ritocchi grafici in prova: ognuno si accende con una classe su <html> (g1…g6) === */
+/* 1. numeri da tabellone: cifre strette e sportive (Barlow Condensed) per risultati, orari, posizioni e punti */
+:root.g1{--num:"Tabellone","Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif}
+:root.g1 :is(.rx-r>b,.stk>b,.ps-t11-r,.pd-s b,.mh-time,.mh-score,.mx-v,.pos-chip b,.vs,.mini-row b,.scorer b,.rchip,.b-score,.fx-round,.fx-score,.tl-row .tl-min,.pts,.posn,.stat b,.pgol,.score,.ptip b,.cmp .v,.and-chip .num,.dtile b,.goal-n,.srt-gf .crow .gfc,.srt-gs .crow .gsc,.ldr-1 b,.hm-ct b,.hm-chips .pair,.hm-cen b,.fval b,.sim-c b,.sim-rh b,.and-s b){letter-spacing:.01em}
+/* 2. righe del campo nelle testate colorate: cerchio di centrocampo attorno all'orario e linea di metà campo */
+:root.g2 .hm-nx,:root.g2 .team-hero{isolation:isolate}
+:root.g2 .hm-ct{position:relative}
+:root.g2 .hm-ct::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:104px;height:104px;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);transform:translate(-50%,-50%);pointer-events:none}
+:root.g2 .hm-ct::after{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:1.5px;height:640px;transform:translate(-50%,-50%);background:rgba(255,255,255,.15);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 52.5px);mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 52.5px);pointer-events:none}
+:root.g2 .team-hero.pitch::before{display:block;z-index:-1;left:-8px;top:-10px;width:96px;height:96px;transform:none;border:1.5px solid rgba(255,255,255,.15)}
+/* 3. il girone in alto diventa un pulsante (si vede che si tocca per cambiarlo) */
+:root.g3 .gline{margin-bottom:6px}
+:root.g3 .gsel{gap:4px;min-height:30px;padding:0 9px 0 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+:root.g3 .gsel svg.i{color:var(--muted)}
+/* 4. etichette più calme: niente maiuscolo spaziato, testo normale un filo più grande */
+:root.g4 :is(.eyebrow,.mon,.hm-lab,.hm-nh,.stat span,th,.ct-head,.and-s span,.pl-head,.sg-h,.mh-st,.ldr-lab,.rec-lab,.mx-k,.pd-s span,.cmp>.k,.t11-th,.sim-th,.sim-sep,.car-h,.rcal-cap){text-transform:none;letter-spacing:0}
+:root.g4 :is(.hm-lab,.and-s span,.mx-k,.pd-s span,.t11-th,.sim-th,.ct-head){font-size:12px;font-weight:600}
+:root.g4 :is(.mon,.sg-h){font-size:14px;font-weight:700;color:var(--fg)}
+:root.g4 .eyebrow{font-size:13px;font-weight:600}
+:root.g4 .hm-nh{font-size:12.5px;font-weight:600}
+:root.g4 .stat span{font-size:12px;font-weight:600}
+:root.g4 th{font-size:12px;font-weight:600}
+:root.g4 .dtile span{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0}
+/* 5. barra in basso con il tema scuro: la scheda aperta si legge (prima rosso su rosso) */
+@media (prefers-color-scheme: dark){:root.g5:not([data-theme="light"]) nav.tabs button[aria-current="page"]{color:color-mix(in srgb,var(--brand) 32%,#FFFFFF)}}
+:root.g5[data-theme="dark"] nav.tabs button[aria-current="page"]{color:color-mix(in srgb,var(--brand) 32%,#FFFFFF)}
+/* 6. ultimo risultato come la prossima partita: stemmi sopra i nomi, risultato grande al centro, marcatori sotto ogni squadra */
+:root.g6 .hm-lr{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:start;gap:8px;padding:6px 0 0}
+:root.g6 .hm-sd,:root.g6 .hm-sd.l{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:7px}
+:root.g6 .hm-sd.l .crest{order:-1}
+:root.g6 .hm-sd .crest{--s:46px!important}
+:root.g6 .hm-cen{gap:7px;padding-top:4px}
+:root.g6 .hm-cen b{font-size:36px}
+:root.g6 .hm-cen .res-pill{font-size:10.5px;padding:3px 8px}
+:root.g6 .hm-scs{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:8px;margin-top:-6px;text-align:center}
+:root.g6 .hm-scs .l{text-align:center}
+:root.g6 .hm-scs .r{grid-column:3}
+/* === Nuovo aspetto (nv): stessa app, rifinita. Si somma ai ritocchi g1…g6 === */
+:root.nv{--r:22px;--card-border:rgba(20,20,24,.06);--shadow:0 1px 1px rgba(20,20,24,.03),0 16px 34px -24px rgba(20,20,24,.38);--bg:#F2F2F5}
+@media (prefers-color-scheme: dark){:root.nv:not([data-theme="light"]){--bg:#0B0B0E;--surface:#17171B;--surface-2:#212126;--card-border:rgba(255,255,255,.06)}}
+:root.nv[data-theme="dark"]{--bg:#0B0B0E;--surface:#17171B;--surface-2:#212126;--card-border:rgba(255,255,255,.06)}
+/* alone del colore della squadra dietro l'intestazione */
+:root.nv body{background:radial-gradient(150% 380px at 50% -140px,color-mix(in srgb,var(--brand) 15%,transparent),transparent 72%) no-repeat,var(--bg)}
+/* titoli delle schede un filo più decisi */
+:root.nv .card-head h2{letter-spacing:-.02em}
+/* testate colorate: profondità e luce */
+:root.nv .team-hero.pitch::before{display:none}
+:root.nv .team-hero{isolation:isolate}
+/* esiti V N P pieni, come nelle app sportive */
+:root.nv .fx-score .res-dot.r-V{background:var(--win);color:#FFFFFF}
+:root.nv .fx-score .res-dot.r-N{background:var(--draw);color:#FFFFFF}
+:root.nv .fx-score .res-dot.r-P{background:var(--loss);color:#FFFFFF}
+:root.nv .fx-score .res-dot{width:24px;height:24px;border-radius:7px;font-size:12px}
+/* liste: giorno in evidenza, righe più ariose */
+/* classifica: la tua squadra si vede subito */
+:root.nv .crow.me{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+:root.nv .crow{box-shadow:inset 3px 0 0 var(--zc,transparent)}
+/* pulsanti a segmenti: angoli e ombre allineati alle schede */
+:root.nv .seg{border-radius:15px}
+:root.nv .seg button[aria-pressed="true"]{box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+@media (max-width:959px){
+/* testata nel rosso scuro della squadra, a tutta larghezza, dietro titolo e primo riquadro */
+:root.nv .view{position:relative;isolation:isolate}
+:root.nv .view::before{content:"";position:absolute;z-index:-1;left:calc(-1*max(16px,env(safe-area-inset-left,0px)));right:calc(-1*max(16px,env(safe-area-inset-right,0px)));top:calc(-80px - env(safe-area-inset-top,0px));height:calc(var(--band,0px) + 80px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,var(--brand-deep) calc(130px + env(safe-area-inset-top,0px)),color-mix(in srgb,var(--brand-deep) 86%,#000));border-radius:0 0 30px 30px}
+:root.nv body{background:var(--bg)}
+:root.nv .view>div:first-of-type h1,:root.nv .view>header.top h1{color:#FFFFFF}
+:root.nv .view>header.top .hm-gir{color:rgba(255,255,255,.78)}
+:root.nv .view>div:first-of-type .iconbtn{color:#FFFFFF}
+:root.nv .view>div:first-of-type .gsel{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#FFFFFF}
+:root.nv .view>div:first-of-type .gsel svg.i{color:rgba(255,255,255,.8)}
+:root.nv .view>div:first-of-type .gback{color:#FFFFFF}
+:root.nv .view>div:first-of-type .eyebrow,:root.nv .view>.navback{color:rgba(255,255,255,.85)}
+:root.nv .view>header.top .pos-chip{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#FFFFFF}
+:root.nv .view>header.top .pos-chip span{color:rgba(255,255,255,.8)}
+:root.nv .hm-blk{box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+:root.nv .team-hero{box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+/* Home e Squadre: il riquadro rosso resta separato dalla fascia ma più leggero (meno scatole, meno righe) */
+:root.nv .hm-top .pos-chip{display:none}
+:root.nv .hm-ct::before,:root.nv .hm-ct::after{display:none}
+:root.nv .hm-blk,:root.nv .view>.team-hero{box-shadow:0 14px 30px -22px rgba(0,0,0,.45)}
+:root.nv .hero{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 92%,#FFFFFF),var(--brand) 55%,color-mix(in srgb,var(--brand) 88%,#000))}
+:root.nv .view>.team-hero{outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+:root.nv .hm-blk{outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+/* i quattro numeri: niente riquadri, solo numeri separati da una linea sottile */
+:root.nv .hm-vsb .hm-chips{gap:0}
+:root.nv .hm-vsb .hm-chips .c{background:none;border-radius:0;padding:2px 4px}
+:root.nv .hm-vsb .hm-chips .c+.c{box-shadow:inset 1px 0 0 var(--line)}
+:root.nv .view>.team-hero .stats{gap:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+:root.nv .view>.team-hero .stat{background:none;box-shadow:none;border-radius:0;padding:0 4px}
+:root.nv .view>.team-hero .stat+.stat{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
+:root.nv .view>.team-hero .hero-star{background:rgba(255,255,255,.12)}
+.ey-short{display:none}
+:root.nv .ey-full{display:none}
+:root.nv .ey-short{display:inline}
+/* Squadre di un'altra squadra: riquadro e fascia nei suoi colori */
+:root.nv .oth{--tb:var(--tbL);--tbd:var(--tbdL)}
+@media (prefers-color-scheme: dark){:root.nv:not([data-theme="light"]) .oth{--tb:var(--tbD);--tbd:var(--tbdD)}}
+:root.nv[data-theme="dark"] .oth{--tb:var(--tbD);--tbd:var(--tbdD)}
+:root.nv .team-hero.oth{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000));color:#FFFFFF;--night-line:rgba(255,255,255,.16);--on-night-muted:rgba(255,255,255,.82);--night-2:rgba(0,0,0,.18);outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+:root.nv .team-hero.oth .crest{box-shadow:0 0 0 3px #FFFFFF,0 4px 14px -4px rgba(0,0,0,.45)}
+:root.nv .view.oth::before{background:linear-gradient(180deg,var(--tbd) calc(130px + env(safe-area-inset-top,0px)),color-mix(in srgb,var(--tbd) 86%,#000))}
+/* schede dal basso (partita, giocatore): testata colorata in cima */
+:root.nv .sh-band{display:flex;flex-direction:column;gap:12px;margin:-33px -20px 4px;padding:33px 20px 18px;border-radius:24px 24px 0 0;color:#FFFFFF;
+  background:linear-gradient(165deg,#2C2C33,#18181C);--muted:rgba(255,255,255,.78);--fg:#FFFFFF;--line:rgba(255,255,255,.16);--surface-2:rgba(255,255,255,.14)}
+:root.nv .sh-band.mine{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 92%,#FFFFFF),var(--brand) 55%,color-mix(in srgb,var(--brand) 88%,#000))}
+:root.nv .sh-band.team{--tb:var(--tbL)}
+@media (prefers-color-scheme: dark){:root.nv:not([data-theme="light"]) .sh-band.team{--tb:var(--tbD)}}
+:root.nv[data-theme="dark"] .sh-band.team{--tb:var(--tbD)}
+:root.nv .sh-band.team{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000))}
+:root.nv dialog:has(.sh-band) .dlg::before{position:relative;z-index:1;background:rgba(255,255,255,.55)}
+:root.nv .sh-band .btn.sm,:root.nv .sh-band .mx-ib{background:rgba(255,255,255,.16);color:#FFFFFF;border-color:transparent;box-shadow:none}
+:root.nv .sh-band .crest{box-shadow:0 0 0 3px #FFFFFF,0 6px 16px -6px rgba(0,0,0,.45)}
+:root.nv .sh-band .mh-side.me strong{color:#FFFFFF}
+:root.nv .sh-band .mh-score i{color:rgba(255,255,255,.6)}
+:root.nv .sh-band .mh-when{background:rgba(255,255,255,.16);color:#FFFFFF}
+:root.nv .sh-band .plink{color:#FFFFFF}
+:root.nv .sh-band .ps-head h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:30px;line-height:1}
+:root.nv .sh-band .stats{gap:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+:root.nv .sh-band .stat{background:none;border-radius:0;padding:0 4px;box-shadow:none}
+:root.nv .sh-band .stat+.stat{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
+:root.nv .sh-band .stat b{color:#FFFFFF}
+:root.nv .sh-band .stat span{color:rgba(255,255,255,.8)}
+/* titoli delle altre schede dal basso (simulazione, scelta squadra e girone) */
+:root.nv dialog .dlg>.row:first-of-type h2,:root.nv dialog .dlg>.row:first-of-type h3,:root.nv dialog .dlg>h2,:root.nv dialog .sim-hd h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:26px;line-height:1}
+/* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
+:root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
+:root.nv .view .card-head h2{font-size:23px}
+:root.nv .sbar{background:var(--nvbar,var(--brand-deep))}
+:root.nv .topbar{background:var(--nvbar,var(--brand-deep));color:#FFFFFF;border-bottom-color:transparent}
+:root.nv .topbar .crest{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+}
+/* titoli sportivi: stretti e decisi */
+:root.nv h1{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:clamp(38px,10vw,46px);line-height:.95}
+:root.nv .hm-top h1{font-size:32px}
+:root.nv .card-head h2,:root.nv .home-grid .card .card-head h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:23px;line-height:1}
+:root.nv .team-hero h1{font-size:30px!important}
+/* ricerca: la lente in alto a destra e il foglio che si apre */
+.ric-b{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--fg);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.ric-b svg.i{width:19px;height:19px;stroke-width:2.2}
+.ric-b:active{transform:scale(.94)}
+@media (max-width:959px){ :root.nv .ric-b{background:rgba(255,255,255,.16);color:#FFFFFF} }
+.view:has(>.ric-b)>header.top{padding-right:46px}
+.view:has(>.ric-b)>.row:first-of-type .gline,.view:has(>.ric-b)>.row:first-of-type .eyebrow{margin-right:46px}
+dialog.ric{height:90vh;height:90dvh}
+dialog.ric .dlg{gap:6px;padding-bottom:28px}
+.ric-top{position:sticky;top:-12px;z-index:2;display:flex;align-items:center;gap:8px;margin:-4px -20px 4px;padding:6px 20px 10px;background:var(--surface)}
+.ric-in{flex:1;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border-radius:12px;background:var(--surface-2);color:var(--muted)}
+.ric-in svg.i{width:18px;height:18px;flex:none}
+.ric-in input{flex:1;min-width:0;height:42px;border:0;padding:0;background:none;color:var(--fg);font:inherit;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.ric-in input::-webkit-search-cancel-button{display:none}
+.ric-in:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 55%,transparent)}
+.ric-res{display:flex;flex-direction:column}
+.ric-h{margin:12px 2px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.ric-r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.ric-h+.ric-r{border-top:0}
+.ric-r:active{background:var(--surface-2)}
+.ric-r .crest{flex:none}
+.ric-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ric-t b{font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ric-t small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ric-gol{display:flex;flex-direction:column;align-items:center;line-height:1;padding-right:4px}
+.ric-gol b{font-family:var(--num);font-size:20px;font-weight:800}
+.ric-gol small{font-size:11px;color:var(--muted)}
+.ric-nota{margin:14px 4px;font-size:14px;line-height:1.45;color:var(--muted)}

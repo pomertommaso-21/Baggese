@@ -1,6 +1,6 @@
 # Prove dell'app
 
-`index.html` è il sorgente dell'app: si modifica direttamente questo file.
+L'app si modifica a pezzi nella cartella `sorgente/` e si compone con `node strumento_componi.js` (crea `index.html` e `desktop.html`). Le prove controllano anche che i due file siano proprio quelli composti dai pezzi.
 
 Prima di ogni pubblicazione:
 

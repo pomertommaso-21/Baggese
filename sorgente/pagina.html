@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Questo file si compone da solo: si modificano i pezzi nella cartella sorgente/ e poi si lancia  node strumento_componi.js -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Baggese">
+<meta name="theme-color" content="#F1F1F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="startup-1320x2868.jpg" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1206x2622.jpg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1260x2736.jpg" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1170x2532.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1284x2778.jpg" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1125x2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1242x2688.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-828x1792.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-1080x2340.jpg" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"><link rel="apple-touch-startup-image" href="startup-d-1320x2868.jpg" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1206x2622.jpg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1260x2736.jpg" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1170x2532.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1284x2778.jpg" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1125x2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1242x2688.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-828x1792.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)"><link rel="apple-touch-startup-image" href="startup-d-1080x2340.jpg" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Baggese 2026/27</title>
+<link rel="preload" href="Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Tabellone-Bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Inter-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="InterDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Inter";src:url(Inter-Regular.woff2) format("woff2"),url(Inter-Regular.woff) format("woff");font-weight:400;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-Medium.woff2) format("woff2"),url(Inter-Medium.woff) format("woff");font-weight:500;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-SemiBold.woff2) format("woff2"),url(Inter-SemiBold.woff) format("woff");font-weight:600;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-Bold.woff2) format("woff2"),url(Inter-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Inter";src:url(Inter-ExtraBold.woff2) format("woff2"),url(Inter-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}@font-face{font-family:"Tabellone";src:url(Tabellone-SemiBold.woff) format("woff");font-weight:400 650;font-style:normal;font-display:block;size-adjust:114%;unicode-range:U+0020,U+0025,U+002B-002E,U+0030-003A,U+00AA,U+00B0,U+00BA,U+00D7,U+2013,U+2212}@font-face{font-family:"Tabellone";src:url(Tabellone-Bold.woff) format("woff");font-weight:651 900;font-style:normal;font-display:block;size-adjust:114%;unicode-range:U+0020,U+0025,U+002B-002E,U+0030-003A,U+00AA,U+00B0,U+00BA,U+00D7,U+2013,U+2212}@font-face{font-family:"Titoli";src:url(Titoli-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Titoli";src:url(Titoli-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}@font-face{font-family:"Inter Display";src:url(InterDisplay-Bold.woff2) format("woff2"),url(InterDisplay-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:block}@font-face{font-family:"Inter Display";src:url(InterDisplay-ExtraBold.woff2) format("woff2"),url(InterDisplay-ExtraBold.woff) format("woff");font-weight:800;font-style:normal;font-display:block}.ds .ds-h{padding:14px 16px 2px}
+.ds-ic{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--brand) 12%,transparent);display:grid;place-items:center;flex:none}
+.ds-ic svg{width:18px;height:18px;color:var(--brand)}
+</style>
+<style>html.boot,#splash{background:#F1F1F3}
+@@stile/01-avvio-e-fogli.css@@
+</style>
+<div id="splash"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="174 174 676 726"><defs><radialGradient id="sp_bg" cx="50%" cy="25%" r="85%"><stop offset="0" stop-color="#DE2E38"/><stop offset="1" stop-color="#8A121B"/></radialGradient><radialGradient id="sp_ball" cx="40%" cy="34%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F6F6F8"/><stop offset="1" stop-color="#DCDCE2"/></radialGradient><radialGradient id="sp_sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><clipPath id="sp_c"><circle cx="512" cy="512" r="318"/></clipPath></defs><ellipse cx="512" cy="852" rx="254" ry="40" fill="url(#sp_sh)"/><circle cx="512" cy="512" r="318" fill="url(#sp_ball)"/><g clip-path="url(#sp_c)"><polygon points="512.0,400.0 618.5,477.4 577.8,602.6 446.2,602.6 405.5,477.4" fill="#C8202A" stroke="#C8202A" stroke-width="10" stroke-linejoin="round"/><polygon points="512.0,304.0 413.1,232.1 450.9,115.9 573.1,115.9 610.9,232.1" fill="#C8202A" stroke="#C8202A" stroke-width="10" stroke-linejoin="round"/><line x1="512.0" y1="400.0" x2="512.0" y2="304.0" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><polygon points="709.8,447.7 747.6,331.4 869.9,331.4 907.6,447.7 808.7,519.6" fill="#C8202A" stroke="#C8202A" stroke-width="10" stroke-linejoin="round"/><line x1="618.5" y1="477.4" x2="709.8" y2="447.7" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><polygon points="634.3,680.3 756.5,680.3 794.3,796.6 695.4,868.4 596.5,796.6" fill="#C8202A" stroke="#C8202A" stroke-width="10" stroke-linejoin="round"/><line x1="577.8" y1="602.6" x2="634.3" y2="680.3" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><polygon points="389.7,680.3 427.5,796.6 328.6,868.4 229.7,796.6 267.5,680.3" fill="#C8202A" stroke="#C8202A" stroke-width="10" stroke-linejoin="round"/><line x1="446.2" y1="602.6" x2="389.7" y2="680.3" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><polygon points="314.2,447.7 215.3,519.6 116.4,447.7 154.1,331.4 276.4,331.4" fill="#C8202A" stroke="#C8202A" stroke-width="10" stroke-linejoin="round"/><line x1="405.5" y1="477.4" x2="314.2" y2="447.7" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><line x1="413.1" y1="232.1" x2="808.7" y2="519.6" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><line x1="747.6" y1="331.4" x2="596.5" y2="796.6" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><line x1="756.5" y1="680.3" x2="267.5" y2="680.3" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><line x1="427.5" y1="796.6" x2="276.4" y2="331.4" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/><line x1="215.3" y1="519.6" x2="610.9" y2="232.1" stroke="#C8202A" stroke-width="12" stroke-linecap="round"/></g><circle cx="512" cy="512" r="318" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="4"/></svg></div>
+<script>/*nuovo-aspetto: si accende solo sul telefono (desktop.html non lo ha)*/document.documentElement.classList.add("g1","g2","g3","g4","g5","g6","nv");/*/nuovo-aspetto*/</script>
+<script>/*desk-redirect: sul computer si apre la versione desktop (desktop.html); con ?m resta questa*/(function(){ try { if(innerWidth>=1100 && matchMedia("(pointer:fine)").matches && !navigator.webdriver && !/[?&]m\b/.test(location.search)) location.replace("desktop.html"+location.hash); } catch(e){} })();/*/desk-redirect*/</script>
+<script>(function(){ var sp=document.getElementById("splash");
+  if(sp) requestAnimationFrame(function(){ setTimeout(function(){ sp.classList.add("in"); },90); });
+  var d=document.documentElement;
+  d.classList.add("boot");
+  try { var t=localStorage.getItem("baggese-theme");
+  if(t==="light"||t==="dark") d.setAttribute("data-theme",t); } catch(e){} })();</script>
+<style>
+@@stile/02-base.css@@
+@@stile/03-telefono.css@@
+@@stile/04-interfaccia-leggera.css@@
+@@stile/05-home-statistiche-schede.css@@
+@@stile/06-nuovo-aspetto.css@@
+</style>
+<script>document.documentElement.classList.add("segjs");</script>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite">
+  <div class="sk-wrap" aria-label="Caricamento dei dati della stagione"><div class="sk-top"><div class="sk" style="width:56px;height:56px;border-radius:50%"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="sk" style="width:55%;height:12px"></div><div class="sk" style="width:80%;height:30px"></div></div></div><div class="sk" style="height:260px;border-radius:24px"></div><div class="sk" style="height:150px;border-radius:24px"></div><div class="sk" style="height:200px;border-radius:24px"></div></div>
+</main>
+<nav class="tabs" aria-label="Sezioni"><div class="brand" id="brand"></div><div class="in" id="tabs"></div></nav>
+<dialog id="dlg" autofocus><div class="dlg" id="dlgBody"></div></dialog>
+<div class="sbar" aria-hidden="true"></div>
+<div class="topbar" id="topbar" aria-hidden="true"></div><div class="segfloat" id="segfloat"></div>
+<div class="ptr" id="ptr" aria-hidden="true"><span class="spin"></span></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+@@codice/01-avvio-versione-gironi.js@@
+@@codice/02-salvataggio-e-modifiche.js@@
+@@codice/03-calcoli-classifica.js@@
+@@codice/04-icone-e-disegno.js@@
+@@codice/05-home.js@@
+@@codice/06-scheda-partita.js@@
+@@codice/07-pronostici.js@@
+@@codice/08-statistiche-girone.js@@
+@@codice/09-condividi.js@@
+@@codice/10-top11.js@@
+@@codice/11-simulazione.js@@
+@@codice/12-squadre-e-campi.js@@
+@@codice/13-partite.js@@
+@@codice/14-classifica.js@@
+@@codice/15-squadre.js@@
+@@codice/16-gestione-e-loghi.js@@
+@@codice/17-modifica-partite.js@@
+@@codice/18-giornate-a-scorrimento.js@@
+@@codice/19-modifica-giocatori-e-incolla.js@@
+@@codice/20-tocchi-e-comandi.js@@
+@@codice/21-ricerca.js@@
+})();
+</script>
+</body>
+</html>

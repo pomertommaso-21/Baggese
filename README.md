@@ -6,11 +6,13 @@ App personale per seguire il Girone O di Seconda Categoria Milano: risultati, ca
 
 ## File
 
-Tutti i file stanno nella cartella principale del repository, senza sottocartelle.
+I file dell'app pubblicata stanno nella cartella principale del repository. L'app però si modifica a pezzi nella cartella `sorgente/` (vedi `sorgente/LEGGIMI.md`).
 
 | File | Cosa contiene |
 |---|---|
-| `index.html` | L'app |
+| `index.html` | L'app (si compone da sola dai pezzi in `sorgente/` con `node strumento_componi.js`: non va modificata a mano) |
+| `desktop.html` | La versione per computer, composta insieme a `index.html` aggiungendo `desktop/desk.css` e `desktop/desk.js` |
+| `sorgente/` | L'app divisa in pezzi, uno per argomento: si modifica qui |
 | `data.json` | I dati della stagione: squadre, 30 giornate, rose, classifica, marcatori |
 | `prima-b.json` | Prima Categoria Lombardia, Girone B (FC Zeta Milano): stessi dati, caricati solo quando apri quel girone |
 | `prima-a.json`, `prima-g.json` | Prima Categoria Lombardia, Girone A (Quinto Romano) e Girone G (Real Trezzano) |

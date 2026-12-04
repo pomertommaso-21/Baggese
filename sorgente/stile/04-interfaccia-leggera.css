@@ -1,0 +1,57 @@
+/* ===== interfaccia più leggera ===== */
+/* 1. calendario: niente quadratini per le date, niente pulsante calendario su ogni riga (resta, discreto, solo sulla prossima partita);
+      la prossima partita è segnata da una riga rossa a sinistra */
+#app .cal-row .ical{display:none}
+#app .cal-row.next .ical{display:inline-flex;border:0;background:none;color:var(--muted);width:36px;height:36px;margin-right:2px}
+#app .cal-row.next .ical svg.i{width:19px;height:19px}
+#app .cal-main{padding-left:11px}
+#app .cal-row .dtile{background:none;height:auto;min-width:34px;border-radius:0;align-items:flex-start;padding:0;color:var(--fg)}
+#app .cal-row .dtile b{font-size:19px}
+#app .cal-row.next{background:none;border-radius:0;margin:0;border-top-color:var(--line);box-shadow:inset 3px 0 0 var(--brand)}
+#app .cal-row.next .dtile{background:none;color:var(--brand)}
+#app .cal-row.next .dtile span{color:var(--muted)}
+#app .cal-row.next+.cal-row{border-top-color:var(--line)}
+/* 3. meno rosso: link, icone secondarie e pulsanti di servizio in neutro; il rosso resta a squadra, scelte e risultati */
+/* (la Home resta com'è) */
+html:not([data-curtab="home"]) .linkbtn{text-decoration-color:var(--line)}
+.fld-go{background:var(--surface-2);color:var(--fg)}
+html:not([data-curtab="home"]) .fld-ic,html:not([data-curtab="home"]) .fold-ic,html:not([data-curtab="home"]) .prl-ic{background:var(--surface-2);color:var(--muted)}
+.mx-fld-go{background:var(--fg);color:var(--bg)}
+.mh-when{color:var(--muted);background:var(--surface-2)}
+/* 4. la tua squadra (Squadre): stesso aspetto, più compatta */
+.team-hero{padding:14px 16px;gap:12px}
+.team-hero .crest{--s:48px!important}
+.team-hero h1{font-size:22px!important}
+.team-hero .hero-star{width:36px;height:36px;border-radius:10px}
+.team-hero .hero-star svg.i{width:19px;height:19px}
+.team-hero .stats{gap:6px}
+.team-hero .stat{padding:7px 4px;border-radius:12px}
+.team-hero .stat b{font-size:18px}
+.team-hero .stat span{font-size:11px}
+/* 5. forma (Squadre): niente caselle; stemma, risultato e un puntino del colore dell'esito */
+[data-rpanel] .form-row .form-item{background:none;padding:2px 0;gap:5px}
+[data-rpanel] .form-row .form-item .crest{--s:30px!important}
+[data-rpanel] .form-row .res-dot{order:3;width:8px;height:8px;min-width:0;border-radius:50%;font-size:0;padding:0}
+[data-rpanel] .form-row .res-dot.r-V{background:var(--win)}
+[data-rpanel] .form-row .res-dot.r-N{background:var(--muted);opacity:.6}
+[data-rpanel] .form-row .res-dot.r-P{background:var(--loss)}
+/* 6. foglio della partita: Condividi e Modifica come icone accanto alla X */
+.mx-hd{display:inline-flex;align-items:center;gap:6px}
+.mx-ib{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-2);color:var(--fg);display:inline-grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mx-ib svg.i{width:16px;height:16px}
+.mx-ib:active{transform:scale(.94)}
+/* Leader della squadra */
+.ldr-1,.ldr-r{display:flex;align-items:baseline;gap:7px;min-width:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ldr-lab{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ldr-1 b{font-family:var(--num);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.1;flex:none;color:var(--brand)}
+.ldr-1 span{font-size:13.5px;font-weight:650;min-width:0}
+.ldr-r{width:100%;justify-content:space-between;font-size:13px;color:var(--muted);padding:2px 0}
+.ldr-r .ellipsis{flex:1;min-width:0}
+.ldr-r .num{font-weight:700;flex:none}
+/* una riga per statistica: a sinistra il primo, a destra secondo e terzo */
+.ldr-b .ldr-grid{display:flex;flex-direction:column}
+.ldr-b .ldr-c{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ldr-b .ldr-c:first-child{border-top:0;padding-top:2px}
+.ldr-b .ldr-lab{grid-column:1;grid-row:1}
+.ldr-b .ldr-1{grid-column:1;grid-row:2}
+.ldr-b .ldr-rs{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;padding-left:12px;border-left:1px solid var(--line)}

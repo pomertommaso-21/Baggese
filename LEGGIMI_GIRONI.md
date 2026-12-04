@@ -8,7 +8,7 @@ Come si fa
 1. Lettura: strumento_leggi_seconda.js nel Chrome dell'utente (una pagina alla volta, con pause). I dati restano in localStorage come sl_<Girone>, uniti in seconda-lombardia.txt con un'intestazione "### <Girone>" per ognuno.
 2. Costruzione: python3 strumento_build_seconda.py seconda-lombardia.txt crea seconda-<lettera>.json (codici SA…SZ, squadre sa_…sz_) e gironi.json per la costante GIRONI dell'app.
 3. Stemmi: workflow GitHub temporaneo (vedi commit 1dad7bf) con gli id Tuttocampo delle squadre.
-4. App: aggiungere i gironi a GIRONI in index.html e i codici in aggiorna_dati.py.
+4. App: aggiungere i gironi a GIRONI in sorgente/codice/01-avvio-versione-gironi.js (poi node strumento_componi.js) e i codici in aggiorna_dati.py.
 
 Aggiornamenti leggeri (dopo ogni giornata)
 - strumento_leggi_giornata.js: per un girone legge solo la giornata giocata, le partite con gol, la giornata dopo (orari) e la classifica, una pagina alla volta e salvando ogni pagina (si riprende se si ferma). Circa 10 pagine a girone invece di un centinaio.

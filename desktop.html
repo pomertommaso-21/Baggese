@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
+<!-- Questo file si compone da solo: si modificano i pezzi nella cartella sorgente/ e poi si lancia  node strumento_componi.js -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1599,6 +1600,34 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 :root.nv .hm-top h1{font-size:32px}
 :root.nv .card-head h2,:root.nv .home-grid .card .card-head h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:23px;line-height:1}
 :root.nv .team-hero h1{font-size:30px!important}
+/* ricerca: la lente in alto a destra e il foglio che si apre */
+.ric-b{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--fg);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.ric-b svg.i{width:19px;height:19px;stroke-width:2.2}
+.ric-b:active{transform:scale(.94)}
+@media (max-width:959px){ :root.nv .ric-b{background:rgba(255,255,255,.16);color:#FFFFFF} }
+.view:has(>.ric-b)>header.top{padding-right:46px}
+.view:has(>.ric-b)>.row:first-of-type .gline,.view:has(>.ric-b)>.row:first-of-type .eyebrow{margin-right:46px}
+dialog.ric{height:90vh;height:90dvh}
+dialog.ric .dlg{gap:6px;padding-bottom:28px}
+.ric-top{position:sticky;top:-12px;z-index:2;display:flex;align-items:center;gap:8px;margin:-4px -20px 4px;padding:6px 20px 10px;background:var(--surface)}
+.ric-in{flex:1;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border-radius:12px;background:var(--surface-2);color:var(--muted)}
+.ric-in svg.i{width:18px;height:18px;flex:none}
+.ric-in input{flex:1;min-width:0;height:42px;border:0;padding:0;background:none;color:var(--fg);font:inherit;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.ric-in input::-webkit-search-cancel-button{display:none}
+.ric-in:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 55%,transparent)}
+.ric-res{display:flex;flex-direction:column}
+.ric-h{margin:12px 2px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.ric-r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.ric-h+.ric-r{border-top:0}
+.ric-r:active{background:var(--surface-2)}
+.ric-r .crest{flex:none}
+.ric-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ric-t b{font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ric-t small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ric-gol{display:flex;flex-direction:column;align-items:center;line-height:1;padding-right:4px}
+.ric-gol b{font-family:var(--num);font-size:20px;font-weight:800}
+.ric-gol small{font-size:11px;color:var(--muted)}
+.ric-nota{margin:14px 4px;font-size:14px;line-height:1.45;color:var(--muted)}
 
 /* ===== Versione desktop: layout dedicato ===== */
 html.dk body{min-width:1024px}
@@ -2914,7 +2943,7 @@ function shirtSvg(id){
 }
 /* nuovo aspetto: la testata colorata in cima alla pagina arriva a metà del primo riquadro */
 function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerWidth>=960) return; var v=document.querySelector("#app>.view"); if(!v) return;
-  var hd=v.firstElementChild; while(hd&&hd.classList.contains("navback")) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
+  var hd=v.firstElementChild; while(hd&&(hd.classList.contains("navback")||hd.classList.contains("ric-b"))) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
   if(nx&&nx.classList.contains("home-grid")) nx=nx.firstElementChild; if(!nx) return;
   var th=v.querySelector(":scope>.team-hero.oth"); if(th){ v.classList.add("oth"); ["--tbL","--tbdL","--tbD","--tbdD"].forEach(function(k){ v.style.setProperty(k,th.style.getPropertyValue(k)); }); }
   var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px");
@@ -5161,6 +5190,7 @@ document.addEventListener("click", function(e){
       var lk=$("setLink").value.trim(); S.settings.tcLink=/^https:\/\//i.test(lk)?lk:"";
       save(); toast("Impostazioni salvate"); break;
     case "reseed": loadSeed(true); break;
+    case "cerca": openSearch(); break;
     case "tapdbg": if(typeof TAPDBG!=="undefined"&&TAPDBG){ TAPDBG.set(!TAPDBG.on); render(); } break;
     case "keepEdits": try { localStorage.setItem("baggese-keepedits",keepEdits()?"0":"1"); } catch(e){} render(); toast(keepEdits()?"Le tue modifiche vincono su Tuttocampo":"Tuttocampo sostituisce le tue modifiche"); break;
     case "tcSync": { var nE=edCount();
@@ -5558,6 +5588,61 @@ var TAPDBG=(function(){ var on=false; try { on=localStorage.getItem("baggese-tap
   if(TAPDBG.on) setTimeout(TAPDBG.draw,0);
 })();
 
+/* ---------- ricerca (telefono): squadre e giocatori di tutti i gironi ----------
+   La lente in alto a destra di ogni pagina apre la ricerca. Si cerca in tutti i gironi:
+   il girone aperto subito, gli altri dalla copia sul telefono (o scaricati una volta sola). */
+if(!IC.find) IC.find='<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
+var RIC={q:"",gir:{},carica:{}};
+function ricNorm(x){ return String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," "); }
+/* giocatori di un girone: nome, squadra, ruolo, gol */
+function ricGiocatori(gid,d){ var gol={}; (d.matches||[]).forEach(function(m){ (m.scorers||[]).forEach(function(s){ if(s.playerId&&!s.og) gol[s.playerId]=(gol[s.playerId]||0)+1; }); });
+  return (d.players||[]).filter(function(p){ return p.teamId&&p.name; }).map(function(p){ return {g:gid,id:p.id,n:p.name,t:p.teamId,r:p.role||"",gol:gol[p.id]||0,k:ricNorm(p.name+" "+(IDX[p.teamId]?tname(p.teamId):""))}; }); }
+function ricPrepara(){ GIRONI.forEach(function(g){ if(RIC.gir[g.id]&&g.id!==G) return;
+    if(g.id===G&&S.players.length){ RIC.gir[g.id]=ricGiocatori(g.id,S); return; }
+    var raw=null; try { raw=localStorage.getItem(g.id==="O"?LS_KEY:LS_KEY+"-"+g.id); } catch(e){}
+    if(raw){ try { RIC.gir[g.id]=ricGiocatori(g.id,JSON.parse(raw)); return; } catch(e){} }
+    if(RIC.carica[g.id]) return; RIC.carica[g.id]=1;
+    fetch(g.file).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){ RIC.gir[g.id]=ricGiocatori(g.id,d); if($("ricRes")) ricDisegna(); }).catch(function(){ RIC.carica[g.id]=0; }); }); }
+function openSearch(){ RIC.q=""; ricPrepara();
+  $("dlgBody").innerHTML='<div class="ric-top"><label class="ric-in">'+icon("find")+'<input id="ricIn" type="search" placeholder="Squadra o giocatore" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Cerca una squadra o un giocatore"></label>'
+    +'<button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div><div id="ricRes" class="ric-res"></div>';
+  $("dlg").classList.add("ric"); ricDisegna(); showDlg();
+  var inp=$("ricIn"); try { inp.focus({preventScroll:true}); } catch(e){ inp.focus(); } }
+function ricRiga(attr,cr,tit,sub,dx){ return '<button type="button" class="ric-r" '+attr+'>'+cr+'<span class="ric-t"><b>'+tit+'</b><small>'+sub+'</small></span>'+(dx||'')+'</button>'; }
+function ricGir(gid){ var g=gir(gid); return g.cat+' '+g.area+' · '+g.name; }
+function ricDisegna(){ var box=$("ricRes"); if(!box) return; var w=ricNorm(RIC.q).trim().split(/\s+/).filter(Boolean), h='';
+  var hit=function(k){ return w.every(function(x){ return k.indexOf(x)>=0; }); };
+  /* prima chi ha una parola che comincia così ("rossi" trova prima Rossi che Grossi) */
+  var ini=function(k){ k=" "+k; return w.every(function(x){ return k.indexOf(" "+x)>=0; })?0:1; };
+  if(!w.length){
+    var seg=FOL.filter(function(id){ return IDX[id]; });
+    if(seg.length) h+='<span class="ric-h">Le tue squadre</span>'+seg.map(function(id){ return ricRiga('data-openteam="'+id+'"',crest(id,34),esc(tname(id)),esc(ricGir(IDX[id].g))); }).join("");
+    h+='<p class="ric-nota">Scrivi il nome di una squadra o di un giocatore: si cerca in tutti i '+GIRONI.length+' gironi.</p>';
+    box.innerHTML=h; return; }
+  /* squadre: prima quelle del girone aperto, poi le tue, poi le altre */
+  var sq=Object.keys(IDX).filter(function(id){ return hit(ricNorm(tname(id)+" "+(IDX[id].name||""))); })
+    .sort(function(a,b){ var pa=(IDX[a].g===G?0:FOL.indexOf(a)>=0?1:2), pb=(IDX[b].g===G?0:FOL.indexOf(b)>=0?1:2), ka=ricNorm(tname(a)), kb=ricNorm(tname(b)); return ini(ka)-ini(kb)||pa-pb||tname(a).localeCompare(tname(b)); });
+  if(sq.length) h+='<span class="ric-h">Squadre</span>'+sq.slice(0,8).map(function(id){ var r=IDX[id].g===G?tableRow(id):null;
+      return ricRiga('data-openteam="'+id+'"',crest(id,34),esc(tname(id)),esc(ricGir(IDX[id].g))+(r&&r.g?' · '+r.pos+'° con '+r.pts+' punti':'')); }).join("");
+  var gs=[]; Object.keys(RIC.gir).forEach(function(gid){ RIC.gir[gid].forEach(function(p){ if(hit(p.k)) gs.push(p); }); });
+  gs.sort(function(a,b){ return (ini(a.k)-ini(b.k))||((a.g===G?0:1)-(b.g===G?0:1))||(b.gol-a.gol)||a.n.localeCompare(b.n); });
+  if(gs.length) h+='<span class="ric-h">Giocatori</span>'+gs.slice(0,14).map(function(p){ var sub=(IDX[p.t]?esc(tname(p.t)):'')+(p.r?' · '+esc(p.r.toLowerCase()):'')+(p.g!==G?' · '+esc(gir(p.g).name):'');
+      return ricRiga(p.g===G?'data-player="'+p.id+'"':'data-ricp="'+p.g+'|'+p.t+'|'+p.id+'"',crest(p.t,34),esc(p.n),sub,p.gol?'<span class="ric-gol"><b class="num">'+p.gol+'</b><small>gol</small></span>':''); }).join("");
+  var mancano=GIRONI.filter(function(g){ return !RIC.gir[g.id]; }).length;
+  if(!sq.length&&!gs.length) h+='<p class="ric-nota">Nessuna squadra o giocatore con «'+esc(RIC.q.trim())+'»'+(mancano?' (sto ancora caricando '+mancano+(mancano===1?' girone':' gironi')+')':'')+'.</p>';
+  else if(mancano) h+='<p class="ric-nota">Sto caricando '+(mancano===1?'un altro girone':mancano+' gironi')+'…</p>';
+  box.innerHTML=h; }
+document.addEventListener("input",function(e){ if(e.target&&e.target.id==="ricIn"){ RIC.q=e.target.value; ricDisegna(); } });
+document.addEventListener("keydown",function(e){ if(e.target&&e.target.id==="ricIn"&&e.key==="Enter"){ e.preventDefault(); var f=document.querySelector("#ricRes .ric-r"); if(f) f.click(); else e.target.blur(); } });
+/* giocatore di un altro girone: si passa a quel girone, si apre la sua squadra e poi la sua scheda */
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-ricp]"); if(!b) return; e.preventDefault(); e.stopPropagation();
+  var a=b.getAttribute("data-ricp").split("|"); if(tab!=="rosa") navPush("rosa"); closeDlg();
+  switchGirone(a[0],function(){ smooth(function(){ rosaTeam=a[1]; tab="rosa"; render(); window.scrollTo(0,0); }); setTimeout(function(){ openPlayerView(a[2]); },520); }); },true);
+$("dlg").addEventListener("close",function(){ this.classList.remove("ric"); });
+/* la lente: in alto a destra di ogni pagina (sul computer c'è già la ricerca nella barra laterale) */
+function ricLente(){ if(document.documentElement.classList.contains("dk")) return; var v=document.querySelector("#app>.view"); if(!v||v.querySelector(":scope>.ric-b")) return;
+  var b=document.createElement("button"); b.type="button"; b.className="ric-b"; b.setAttribute("data-act","cerca"); b.setAttribute("aria-label","Cerca una squadra o un giocatore"); b.innerHTML=icon("find"); v.insertBefore(b,v.firstChild); }
+render=(function(orig){ return function(){ var r=orig.apply(this,arguments); ricLente(); return r; }; })(render);
 /* ===== Versione desktop (desktop.html) =====
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
