@@ -1461,6 +1461,7 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 
 .tapdbg{position:fixed;left:10px;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:50;padding:8px 10px;border-radius:12px;background:rgba(20,20,24,.88);color:#fff;font-size:12px;line-height:1.35;pointer-events:none}
 .tapdbg b{display:block;font-size:12.5px}
+.sh-band{display:contents}
 /* === Ritocchi grafici in prova: ognuno si accende con una classe su <html> (g1…g6) === */
 /* 1. numeri da tabellone: cifre strette e sportive (Barlow Condensed) per risultati, orari, posizioni e punti */
 :root.g1{--num:"Tabellone","Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif}
@@ -1563,6 +1564,29 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 :root.nv .team-hero.oth{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000));color:#FFFFFF;--night-line:rgba(255,255,255,.16);--on-night-muted:rgba(255,255,255,.82);--night-2:rgba(0,0,0,.18);outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
 :root.nv .team-hero.oth .crest{box-shadow:0 0 0 3px #FFFFFF,0 4px 14px -4px rgba(0,0,0,.45)}
 :root.nv .view.oth::before{background:linear-gradient(180deg,var(--tbd) calc(130px + env(safe-area-inset-top,0px)),color-mix(in srgb,var(--tbd) 86%,#000))}
+/* schede dal basso (partita, giocatore): testata colorata in cima */
+:root.nv .sh-band{display:flex;flex-direction:column;gap:12px;margin:-33px -20px 4px;padding:33px 20px 18px;border-radius:24px 24px 0 0;color:#FFFFFF;
+  background:linear-gradient(165deg,#2C2C33,#18181C);--muted:rgba(255,255,255,.78);--fg:#FFFFFF;--line:rgba(255,255,255,.16);--surface-2:rgba(255,255,255,.14)}
+:root.nv .sh-band.mine{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 92%,#FFFFFF),var(--brand) 55%,color-mix(in srgb,var(--brand) 88%,#000))}
+:root.nv .sh-band.team{--tb:var(--tbL)}
+@media (prefers-color-scheme: dark){:root.nv:not([data-theme="light"]) .sh-band.team{--tb:var(--tbD)}}
+:root.nv[data-theme="dark"] .sh-band.team{--tb:var(--tbD)}
+:root.nv .sh-band.team{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000))}
+:root.nv dialog:has(.sh-band) .dlg::before{position:relative;z-index:1;background:rgba(255,255,255,.55)}
+:root.nv .sh-band .btn.sm,:root.nv .sh-band .mx-ib{background:rgba(255,255,255,.16);color:#FFFFFF;border-color:transparent;box-shadow:none}
+:root.nv .sh-band .crest{box-shadow:0 0 0 3px #FFFFFF,0 6px 16px -6px rgba(0,0,0,.45)}
+:root.nv .sh-band .mh-side.me strong{color:#FFFFFF}
+:root.nv .sh-band .mh-score i{color:rgba(255,255,255,.6)}
+:root.nv .sh-band .mh-when{background:rgba(255,255,255,.16);color:#FFFFFF}
+:root.nv .sh-band .plink{color:#FFFFFF}
+:root.nv .sh-band .ps-head h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:30px;line-height:1}
+:root.nv .sh-band .stats{gap:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+:root.nv .sh-band .stat{background:none;border-radius:0;padding:0 4px;box-shadow:none}
+:root.nv .sh-band .stat+.stat{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
+:root.nv .sh-band .stat b{color:#FFFFFF}
+:root.nv .sh-band .stat span{color:rgba(255,255,255,.8)}
+/* titoli delle altre schede dal basso (simulazione, scelta squadra e girone) */
+:root.nv dialog .dlg>.row:first-of-type h2,:root.nv dialog .dlg>.row:first-of-type h3,:root.nv dialog .dlg>h2,:root.nv dialog .sim-hd h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:26px;line-height:1}
 /* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
 :root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
 :root.nv .view .card-head h2{font-size:23px}
@@ -2972,13 +2996,13 @@ function openMatchView(id){
   var hasMin=sc.length && sc.every(function(x){return minKey(x)<999;});
   var side=function(t){ var r=tableRow(t); return '<div class="mh-side'+(t===my?' me':'')+'">'+crest(t,60)+'<strong>'+esc(tname(t))+'</strong>'+(!pl&&r&&r.g?'<span class="mh-pos">'+r.pos+'° · '+r.pts+' pt</span>':'')+'</div>'; };
   var when=whenLabel(m.date), dt=fmtDate(m.date,m.time);
-  var h='<div class="row between" style="align-items:center"><span class="eyebrow muted">'+(m.round?m.round+'ª giornata · '+(+m.round>15?'Ritorno':'Andata'):'Partita')+'</span><span class="mx-hd"><button class="mx-ib" type="button" data-shr="m:'
+  var h='<div class="sh-band'+(involves(m,my)?' mine':'')+'"><div class="row between" style="align-items:center"><span class="eyebrow muted">'+(m.round?m.round+'ª giornata · '+(+m.round>15?'Ritorno':'Andata'):'Partita')+'</span><span class="mx-hd"><button class="mx-ib" type="button" data-shr="m:'
       +m.id+'" aria-label="Condividi">'+icon("share")+'</button><button class="mx-ib" type="button" data-edit="'+m.id+'" aria-label="'+(pl?'Modifica risultato':'Inserisci risultato')
       +'">'+icon(pl?"edit":"plus")+'</button><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></span></div>';
   h+='<div class="mh">'+side(m.homeId)+'<div class="mh-mid">'
     +(pl?'<span class="mh-score num">'+esc(m.hg)+'<i>–</i>'+esc(m.ag)+'</span><span class="mh-st">Finale</span>'+(m.date?'<span class="mh-dt">'+esc(fmtDate(m.date))+'</span>':'')
        :(m.time?'<span class="mh-time num">'+esc(m.time)+'</span><span class="mh-dt">'+esc(m.date?fmtDate(m.date):'Data da definire')+'</span>':'<span class="mh-time sm">'+esc(m.date?fmtDate(m.date):'Da definire')+'</span><span class="mh-dt">orario da definire</span>')+(when?'<span class="mh-when">'+esc(when)+'</span>':''))
-    +'</div>'+side(m.awayId)+'</div>';
+    +'</div>'+side(m.awayId)+'</div></div>';
   if(pl){
     if(!sc.length){ h+='<div class="mv-empty">'+(+m.hg+ +m.ag===0?'Nessun gol, finita 0–0.':'Marcatori non disponibili per questa partita.')+'</div>'; }
     else if(hasMin){
@@ -4392,9 +4416,10 @@ function careerBlock(p,s){
 function openPlayerView(id){
   var p=S.players.filter(function(x){return x.id===id;})[0]; if(!p) return;
   var st=playerStats(), s=st[id], tid=pTeam(p);
-  var h='<div class="row between"><span class="eyebrow muted">Giocatore</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div>';
+  var pa=accOf(tid);
+  var h='<div class="sh-band team" style="--tbL:'+pa.l+';--tbdL:'+pa.ld+';--tbD:'+pa.d+';--tbdD:'+pa.dd+'"><div class="row between"><span class="eyebrow muted">Giocatore</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div>';
   h+='<div class="ps-head">'+crest(tid,60,tid===me()?'lit':'')+'<div class="col grow"><h2>'+esc(p.name)+'</h2><span class="meta">'+[p.num?'Numero '+esc(p.num):'',esc(p.role||''),'<button type="button" class="plink" data-team="'+tid+'">'+esc(tname(tid))+'</button>'].filter(Boolean).join(' · ')+'</span></div></div>';
-  h+='<div class="stats light"><div class="stat"><b>'+s.gol+'</b><span>Gol</span></div><div class="stat"><b>'+(s.pres||'–')+'</b><span>Presenze</span></div><div class="stat"><b>'+s.y+'</b><span>Gialli</span></div><div class="stat"><b>'+s.r+'</b><span>Rossi</span></div></div>';
+  h+='<div class="stats light"><div class="stat"><b>'+s.gol+'</b><span>Gol</span></div><div class="stat"><b>'+(s.pres||'–')+'</b><span>Presenze</span></div><div class="stat"><b>'+s.y+'</b><span>Gialli</span></div><div class="stat"><b>'+s.r+'</b><span>Rossi</span></div></div></div>';
   var pMiss=0, pSave=0; S.matches.forEach(function(m){ (m.pens||[]).forEach(function(r){ if(r.playerId===id) pMiss++; if(r.keeperId===id) pSave++; }); });
   if(pMiss||pSave) h+='<div class="pen-line">'+(pSave?'<span><b class="num">'+pSave+'</b> '+(pSave===1?'rigore parato':'rigori parati')+'</span>':'')+(pMiss?'<span><b class="num">'+pMiss+'</b> '+(pMiss===1?'rigore sbagliato':'rigori sbagliati')+'</span>':'')+'</div>';
   if(s.gol>0){
