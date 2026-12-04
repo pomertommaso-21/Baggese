@@ -7,6 +7,7 @@ s = (R / 'index.html').read_text()
 css = (R / 'desktop' / 'desk.css').read_text()
 js = (R / 'desktop' / 'desk.js').read_text()
 s = re.sub(r'<script>/\*desk-redirect.*?/\*/desk-redirect\*/</script>\n?', '', s, flags=re.S)
+s = re.sub(r'<script>/\*nuovo-aspetto.*?/\*/nuovo-aspetto\*/</script>\n?', '', s, flags=re.S)
 i = s.rindex('</style>')
 s = s[:i] + '\n' + css + s[i:]
 end = '\n})();\n</script>'

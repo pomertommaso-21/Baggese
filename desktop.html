@@ -2005,7 +2005,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } }
 applyTheme(getTheme());
-var APP_VERSION="2026-11-16.41";
+var APP_VERSION="2026-11-16.42";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -2653,7 +2653,7 @@ function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerW
   if(nx&&nx.classList.contains("home-grid")) nx=nx.firstElementChild; if(!nx) return;
   var th=v.querySelector(":scope>.team-hero.oth"); if(th){ v.classList.add("oth"); ["--tbL","--tbdL","--tbD","--tbdD"].forEach(function(k){ v.style.setProperty(k,th.style.getPropertyValue(k)); }); }
   var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px"); }
-addEventListener("resize",function(){ nvBand(); });
+addEventListener("resize",function(){ nvBand(); }); try { document.fonts.ready.then(function(){ nvBand(); }); } catch(e){}
 function crestSrc(id){ var src=LOGOS[id]; if(!src&&IDX[id]&&IDX[id].logo) src=IDX[id].logo; if(!src&&LOCALCREST&&IDX[id]) src=id+".png"; return src||""; }
 function crest(id,size,extra){ var src=LOGOS[id], rem=!src&&IDX[id]&&IDX[id].logo;
   if(rem) src=IDX[id].logo;
