@@ -1551,6 +1551,16 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 :root.nv .view>.team-hero .stat{background:none;box-shadow:none;border-radius:0;padding:0 4px}
 :root.nv .view>.team-hero .stat+.stat{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
 :root.nv .view>.team-hero .hero-star{background:rgba(255,255,255,.12)}
+.ey-short{display:none}
+:root.nv .ey-full{display:none}
+:root.nv .ey-short{display:inline}
+/* Squadre di un'altra squadra: riquadro e fascia nei suoi colori */
+:root.nv .oth{--tb:var(--tbL);--tbd:var(--tbdL)}
+@media (prefers-color-scheme: dark){:root.nv:not([data-theme="light"]) .oth{--tb:var(--tbD);--tbd:var(--tbdD)}}
+:root.nv[data-theme="dark"] .oth{--tb:var(--tbD);--tbd:var(--tbdD)}
+:root.nv .team-hero.oth{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000));color:#FFFFFF;--night-line:rgba(255,255,255,.16);--on-night-muted:rgba(255,255,255,.82);--night-2:rgba(0,0,0,.18);outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+:root.nv .team-hero.oth .crest{box-shadow:0 0 0 3px #FFFFFF,0 4px 14px -4px rgba(0,0,0,.45)}
+:root.nv .view.oth::before{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%),linear-gradient(170deg,var(--tbd),color-mix(in srgb,var(--tbd) 70%,#000))}
 /* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
 :root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
 :root.nv .view .card-head h2{font-size:23px}
@@ -2037,6 +2047,9 @@ function lumC(c){ var v=c.map(function(x){ x/=255; return x<=.03928?x/12.92:Math
 function toHsl(c){ var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2; if(mx!==mn){ var d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4; h/=6; } return [h,s,l]; }
 function fromHsl(h,s,l){ function f(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3-t)*6; return p; } if(!s) return [l*255,l*255,l*255]; var q=l<.5?l*(1+s):l+s-l*s, p=2*l-q; return [f(p,q,h+1/3)*255,f(p,q,h)*255,f(p,q,h-1/3)*255]; }
 function fitL(c,lo,hi){ var x=toHsl(c), i=0; while(lumC(c)>hi && i<60){ x[2]-=.01; c=fromHsl(x[0],x[1],x[2]); i++; } while(lumC(c)<lo && i<120){ x[2]+=.01; x[1]=Math.max(0,x[1]-.006); c=fromHsl(x[0],x[1],x[2]); i++; } return c; }
+/* colori di una squadra qualsiasi (come quelli dell'app per la squadra preferita): chiaro, scuro, e le versioni per il tema scuro */
+function accOf(id){ var base=ACC[id]||kit(id).c1||"#C8202A", c=rgbOf(hex(base,"#C8202A")), L=fitL(c,0,.18), D=fitL(c,.125,.18);
+  return {l:hexOf(L),ld:hexOf(mixC(L,[0,0,0],.25)),d:hexOf(D),dd:hexOf(mixC(D,[0,0,0],.2))}; }
 function setAccent(){
   var id=(MYT&&ACC[MYT])?MYT:me(), base=ACC[id]||kit(id).c1||"#C8202A", c=rgbOf(hex(base,"#C8202A")), r=document.documentElement.style;
   var L=fitL(c,0,.18), D=fitL(c,.125,.18);
@@ -2638,6 +2651,7 @@ function shirtSvg(id){
 function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerWidth>=960) return; var v=document.querySelector("#app>.view"); if(!v) return;
   var hd=v.firstElementChild; while(hd&&hd.classList.contains("navback")) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
   if(nx&&nx.classList.contains("home-grid")) nx=nx.firstElementChild; if(!nx) return;
+  var th=v.querySelector(":scope>.team-hero.oth"); if(th){ v.classList.add("oth"); ["--tbL","--tbdL","--tbD","--tbdD"].forEach(function(k){ v.style.setProperty(k,th.style.getPropertyValue(k)); }); }
   var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px"); }
 addEventListener("resize",function(){ nvBand(); });
 function crestSrc(id){ var src=LOGOS[id]; if(!src&&IDX[id]&&IDX[id].logo) src=IDX[id].logo; if(!src&&LOCALCREST&&IDX[id]) src=id+".png"; return src||""; }
@@ -4072,9 +4086,9 @@ function vRosa(){
   var h=header("Squadre",1);
   var list=S.players.filter(function(p){return pTeam(p)===tid;});
   var gol=list.reduce(function(s,p){return s+st[p.id].gol;},0);
-  var wm=crestSrc(tid);
-  h+='<section class="night'+((tid===my&&G===MYG)?' hero':'')+' pitch team-hero"'+(wm?' style="--wm:url(\''+esc(wm)+'\')"':'')+'><div class="row" style="gap:16px">'+crest(tid,72,(tid===my&&G===MYG)?'lit':'')+'<div class="col grow"><span class="eyebrow" style="color:var(--on-night-muted)">'
-      +((tid===my&&G===MYG)?'La tua squadra':esc(S.settings.girone))+'</span><h1 style="font-size:clamp(26px,6vw,36px)"><button type="button" class="tsel" data-teampick="1" aria-label="Cambia squadra: '
+  var mine=(tid===my&&G===MYG), ta=mine?null:accOf(tid);
+  h+='<section class="night'+(mine?' hero':' oth')+' pitch team-hero"'+(ta?' style="--tbL:'+ta.l+';--tbdL:'+ta.ld+';--tbD:'+ta.d+';--tbdD:'+ta.dd+'"':'')+'><div class="row" style="gap:16px">'+crest(tid,72,(tid===my&&G===MYG)?'lit':'')+'<div class="col grow"><span class="eyebrow" style="color:var(--on-night-muted)">'
+      +((tid===my&&G===MYG)?'La tua squadra':'<span class="ey-full">'+esc(S.settings.girone)+'</span><span class="ey-short">'+esc(gir(G).cat+' '+gir(G).area+' · '+gir(G).name)+'</span>')+'</span><h1 style="font-size:clamp(26px,6vw,36px)"><button type="button" class="tsel" data-teampick="1" aria-label="Cambia squadra: '
       +esc(tname(tid))+'"><span>'+esc(tname(tid))+'</span><span class="tsel-ch">'+icon("chev")+'</span></button></h1></div>'+(IDX[tid]?starBtn(tid,"hero-star"):'')+'</div><div class="stats"><div class="stat"><b>'
       +(row&&row.g?row.pos+'°':'–')+'</b><span>Posizione</span></div><div class="stat"><b>'+(row?row.pts:'–')+'</b><span>Punti</span></div><div class="stat"><b>'+(row?row.v+'-'+row.n+'-'+row.p:'–')
       +'</b><span>V-N-P</span></div><div class="stat"><b>'+(row?row.gf+':'+row.gs:'–')+'</b><span>Gol</span></div></div></section>';
