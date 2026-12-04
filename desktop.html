@@ -1459,6 +1459,8 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 .car-r.tot .car-s,.car-r.tot b{color:var(--fg)}
 .car-nt{font-size:13px;color:var(--muted);margin:0;padding:8px 0 10px;border-top:1px solid var(--line);line-height:1.4}
 
+.tapdbg{position:fixed;left:10px;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:50;padding:8px 10px;border-radius:12px;background:rgba(20,20,24,.88);color:#fff;font-size:12px;line-height:1.35;pointer-events:none}
+.tapdbg b{display:block;font-size:12.5px}
 /* === Ritocchi grafici in prova: ognuno si accende con una classe su <html> (g1…g6) === */
 /* 1. numeri da tabellone: cifre strette e sportive (Barlow Condensed) per risultati, orari, posizioni e punti */
 :root.g1{--num:"Tabellone","Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif}
@@ -2793,7 +2795,7 @@ function render(){
   /* la barra che compare risalendo si attacca sotto quella in alto: la misura va presa adesso (con o senza stemma l'altezza cambierebbe) */
   document.documentElement.style.setProperty("--tbh",$("topbar").offsetHeight+"px");
   var cc=document.querySelector('#clsChips .rchip[aria-pressed="true"]'), cs=$("clsChips"); if(cc&&cs) cs.scrollLeft=cc.offsetLeft-cs.clientWidth/2+cc.clientWidth/2;
-  if(typeof segInd==="function"){ segInd(document); tabInd(); } nvBand();
+  if(typeof segInd==="function"){ segInd(document); tabInd(); } nvBand(); if(tab==="rosa") rtFillIdle();
   var rc=document.querySelector('#roundChips .rchip[aria-pressed="true"]'), strip=$("roundChips");
   if(rc&&strip) strip.scrollLeft=rc.offsetLeft-strip.clientWidth/2+rc.clientWidth/2;
   if($("rcVp")){ rkAuto(); rcLater(function(){ if(!RC.busy){ rcSides(); rcSet(0,0); } }); }
@@ -4101,10 +4103,21 @@ function vRosa(){
       +'</b><span>V-N-P</span></div><div class="stat"><b>'+(row?row.gf+':'+row.gs:'–')+'</b><span>Gol</span></div></div></section>';
   var RT=[["pan","Panoramica"],["par","Partite"],["ros","Rosa"],["num","Numeri"]];
   h+='<div class="rt-anchor"></div><div class="rt-stick"><div class="seg sm rt-seg" role="group" aria-label="Sezioni della squadra">'+RT.map(function(x){ return '<button type="button" data-rtab="'+x[0]+'" aria-pressed="'+(rosaTab===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
-  var panel=function(k,html){ return '<div class="rt-panel" data-rpanel="'+k+'"'+(rosaTab===k?'':' hidden')+'>'+html+'</div>'; };
-  h+=panel("pan",teamCards(tid));
-  h+=panel("par",teamMatches(tid));
-  h+=panel("num",teamNumbers(tid));
+  /* si costruisce solo la sezione aperta: le altre al primo tocco (o poco dopo, quando il telefono è libero) */
+  RTLAZY={};
+  var panel=function(k,mk){ if(rosaTab===k) return '<div class="rt-panel" data-rpanel="'+k+'">'+mk()+'</div>'; RTLAZY[k]=mk; return '<div class="rt-panel" data-rpanel="'+k+'" data-lazy="1" hidden></div>'; };
+  h+=panel("pan",function(){ return teamCards(tid); });
+  h+=panel("par",function(){ return teamMatches(tid); });
+  h+=panel("num",function(){ return teamNumbers(tid); });
+  h+=panel("ros",function(){ return rosaHtml(tid,list,st,gol); });
+  return h;
+}
+var RTLAZY={};
+function rtFill(pn){ if(!pn||!pn.hasAttribute("data-lazy")) return; var k=pn.getAttribute("data-rpanel"), mk=RTLAZY[k]; pn.removeAttribute("data-lazy"); if(!mk) return; delete RTLAZY[k];
+  pn.innerHTML=mk(); if(typeof segInd==="function") segInd(pn); }
+function rtLater(fn,ms){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:600}); else fn(); },ms); }
+function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,700); }
+function rosaHtml(tid,list,st,gol){
   var rh='';
   if(!list.length) rh='<div class="empty"><span class="muted">Nessun giocatore per questa squadra.</span></div>';
   var groups=[["Portiere","Portieri"],["Difensore","Difensori"],["Centrocampista","Centrocampisti"],["Attaccante","Attaccanti"],["","Altri"]];
@@ -4118,8 +4131,7 @@ function vRosa(){
           +'</span></button>'; }).join("")+'</div></section>';
   });
   if(list.length) rh+='<span class="tiny muted">'+list.length+' giocatori, '+gol+' gol attribuiti. '+(S.imported&&S.imported.round?'Presenze, gol e cartellini dalle schede dei giocatori fino alla '+S.imported.round+'ª giornata, più quelli che segni tu nelle partite successive; le presenze di alcune squadre sono incomplete.':'')+'</span>';
-  h+=panel("ros",rh);
-  return h;
+  return rh;
 }
 
 var rosaTab="pan";
@@ -4209,6 +4221,8 @@ function vGestione(){
   var th=getTheme();
   h+='<span class="sg-h">Aspetto</span><section class="card sg"><div class="srow col"><b>Tema</b><div class="seg sm" role="group" aria-label="Tema">'+[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']].map(function(o){ return '<button type="button" data-themeset="'+o[0]+'" aria-pressed="'+(th===o[0])+'">'+o[1]+'</button>'; }).join('')
       +'</div></div><div class="srow col">'+rkPicker()+'</div></section><span class="sg-f">Riquadro della giornata: la misura delle partite in Partite › Per giornata. Automatico si adatta al tuo schermo.</span>';
+  var tp=typeof TAPDBG!=="undefined"&&TAPDBG&&TAPDBG.on;
+  h+='<section class="card sg"><div class="srow"><span class="col grow" style="gap:2px"><b>Prova dei tocchi</b><span class="meta">Mostra in basso cosa arriva quando tocchi mentre la pagina scorre</span></span><button type="button" class="tgl" data-act="tapdbg" role="switch" aria-checked="'+tp+'" aria-label="Prova dei tocchi"><i></i></button></div></section>';
   /* dati */
   var up=S.updatedAt?new Date(S.updatedAt).toLocaleDateString("it-IT",{day:"numeric",month:"long"}):"";
   h+='<span class="sg-h">Dati del girone</span><section class="card sg"><div class="srow"><span class="col grow" style="gap:2px"><b>'+(up?'Aggiornati il '+up:'Non ancora aggiornati')+'</b><span class="meta">'+esc(girLabel(G))+'</span></span>'+(mode==="local"?'<button class="btn sm" type="button" data-act="refresh">Controlla</button>':'')+'</div>';
@@ -4802,6 +4816,7 @@ document.addEventListener("click", function(e){
     var sg2=b.closest(".seg");
     if(sg2) sg2.querySelectorAll("[data-rtab]").forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); });
     document.querySelectorAll("[data-rpanel]").forEach(function(pn){ var on=pn.getAttribute("data-rpanel")===rosaTab;
+    if(on) rtFill(pn);
     pn.hidden=!on;
     if(on){ pn.classList.remove("rt-in");
     void pn.offsetWidth;
@@ -4885,6 +4900,7 @@ document.addEventListener("click", function(e){
       var lk=$("setLink").value.trim(); S.settings.tcLink=/^https:\/\//i.test(lk)?lk:"";
       save(); toast("Impostazioni salvate"); break;
     case "reseed": loadSeed(true); break;
+    case "tapdbg": if(typeof TAPDBG!=="undefined"&&TAPDBG){ TAPDBG.set(!TAPDBG.on); render(); } break;
     case "keepEdits": try { localStorage.setItem("baggese-keepedits",keepEdits()?"0":"1"); } catch(e){} render(); toast(keepEdits()?"Le tue modifiche vincono su Tuttocampo":"Tuttocampo sostituisce le tue modifiche"); break;
     case "tcSync": { var nE=edCount();
       $("dlgBody").innerHTML='<div class="row between"><h2>Sincronizza con Tuttocampo</h2><button class="btn" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div><p class="small" style="margin:0">'
@@ -5252,6 +5268,35 @@ render(); boot();
 /* app salvata sul telefono: si apre subito anche senza rete */
 if("serviceWorker" in navigator && !window.claude && (location.protocol==="https:"||location.hostname==="localhost")){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 if(typeof module!=="undefined") module.exports.parse=parsePaste, module.exports.S=function(){return S;}, module.exports.apply=function(p){parsed=p;applyPaste();};
+/* Tocco mentre la pagina scorre ancora (inerzia): l'iPhone usa quel tocco solo per fermare la pagina e non fa partire il clic.
+   Qui il clic lo facciamo noi: se il dito si appoggia mentre la pagina scorre e si stacca subito, senza spostarsi,
+   premiamo il pulsante (o la riga) che c'era sotto il dito. Vale sia quando Safari manda la fine del tocco sia quando lo annulla.
+   Un clic vero di Safari subito dopo (doppione) viene scartato. Con la pagina ferma non cambia nulla. */
+var TAPDBG=(function(){ var on=false; try { on=localStorage.getItem("baggese-tapdbg")==="1"; } catch(e){}
+  var c={s:0,a:0,f:0,x:0,k:0,n:0}, box=null;
+  function draw(){ if(!on){ if(box){ box.remove(); box=null; } return; } if(!box){ box=document.createElement("div"); box.className="tapdbg"; document.body.appendChild(box); }
+    box.innerHTML='<b>Prova dei tocchi</b> scorrimento '+c.s+' · tocchi mentre scorre '+c.a+' · fine '+c.f+' · annullati '+c.x+' · premuti da noi '+c.k+' · clic di Safari '+c.n; }
+  return { get on(){ return on; }, set:function(v){ on=!!v; try { localStorage.setItem("baggese-tapdbg",on?"1":"0"); } catch(e){} if(on) c={s:0,a:0,f:0,x:0,k:0,n:0}; draw(); },
+    n:function(k){ if(!on) return; c[k]++; draw(); }, draw:draw }; })();
+(function(){
+  var lastT=-1e9, st=null, sup=null, lastS=0, ACT="button,a[href],summary,label,[data-tab],[data-go],[data-view],[data-team],[role=button]";
+  function onScroll(){ var now=performance.now(); if(now-lastS>250) TAPDBG.n("s"); lastS=now; lastT=now; }
+  document.addEventListener("scroll",onScroll,{passive:true,capture:true});
+  window.addEventListener("scroll",onScroll,{passive:true});
+  function down(x,y){ var now=performance.now(); if(now-lastT>140) return null; TAPDBG.n("a"); return {x:x,y:y,t:now}; }
+  document.addEventListener("touchstart",function(e){ st=null; if(e.touches.length!==1) return; var t=e.touches[0]; st=down(t.clientX,t.clientY); },{passive:true,capture:true});
+  document.addEventListener("touchmove",function(e){ if(!st) return; var t=e.touches[0]; if(Math.abs(t.clientX-st.x)>12||Math.abs(t.clientY-st.y)>12) st=null; },{passive:true,capture:true});
+  function fire(s,x,y,ev){ if(performance.now()-s.t>600) return;
+    var el=document.elementFromPoint(x,y); if(!el||el.closest("input,select,textarea")) return;
+    var a=el.closest(ACT); if(!a||a.disabled||a.getAttribute("aria-disabled")==="true") return;
+    if(ev&&ev.cancelable) ev.preventDefault();
+    sup={x:x,y:y,t:performance.now()}; TAPDBG.n("k"); a.click(); }
+  document.addEventListener("touchend",function(e){ var s=st; st=null; if(!s) return; TAPDBG.n("f"); if(e.defaultPrevented) return; var c=e.changedTouches[0]; fire(s,c.clientX,c.clientY,e); },{passive:false,capture:true});
+  document.addEventListener("touchcancel",function(){ var s=st; st=null; if(!s) return; TAPDBG.n("x"); fire(s,s.x,s.y,null); },{passive:true,capture:true});
+  document.addEventListener("click",function(e){ if(!e.isTrusted) return; if(sup&&performance.now()-sup.t<600&&Math.abs(e.clientX-sup.x)<40&&Math.abs(e.clientY-sup.y)<40){ sup=null; TAPDBG.n("n"); e.preventDefault(); e.stopImmediatePropagation(); } },true);
+  if(TAPDBG.on) setTimeout(TAPDBG.draw,0);
+})();
+
 /* ===== Versione desktop (desktop.html) =====
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
