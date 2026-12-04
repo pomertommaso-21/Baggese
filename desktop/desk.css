@@ -468,3 +468,44 @@ html.dk .hero .hm-nh,html.dk .hero .hm-nh span,html.dk .hero .hm-ct small,html.d
 html.dk .hero .hm-when{background:color-mix(in srgb,var(--brand) 11%,transparent);color:var(--brand)}
 html.dk .hero .dk-venue{background:var(--surface-2)}
 html.dk .hero .hero-star,html.dk .hero .tsel-ch{background:var(--surface-2);color:var(--fg)}
+
+/* ===== Programma pulito, con carattere: barra laterale nel colore della squadra, numeri da tabellone ===== */
+html.dk{--num:"Tabellone","Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif;
+  --sb:var(--brand-deep);--sb-2:color-mix(in srgb,var(--brand-deep) 78%,#000);--sb-ink:#FFFFFF;--sb-mut:rgba(255,255,255,.72);--sb-sel:rgba(255,255,255,.16);--sb-line:rgba(255,255,255,.14)}
+html.dk nav.tabs{background:linear-gradient(180deg,var(--sb),var(--sb-2));border-right:0;color:var(--sb-ink)}
+html.dk nav.tabs .brand{padding:2px 6px 6px;gap:12px}
+html.dk nav.tabs .brand .crest{--s:44px!important;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 6px 16px -6px rgba(0,0,0,.5)}
+html.dk nav.tabs .brand b{font-size:19px;font-weight:800;color:#FFFFFF}
+html.dk nav.tabs .brand .tiny{color:var(--sb-mut)!important}
+html.dk nav.tabs button{color:var(--sb-ink)}
+html.dk nav.tabs button svg.i{color:var(--sb-mut)}
+html.dk nav.tabs button:hover{background:rgba(255,255,255,.09)}
+html.dk nav.tabs button[aria-current="page"]{background:var(--sb-sel);color:#FFFFFF}
+html.dk nav.tabs button[aria-current="page"] svg.i{color:#FFFFFF}
+html.dk .dk-find{background:rgba(255,255,255,.1);border-color:transparent;color:var(--sb-mut)}
+html.dk .dk-find:hover{background:rgba(255,255,255,.16);color:#FFFFFF;border-color:transparent}
+html.dk nav.tabs kbd{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:var(--sb-mut)}
+html.dk .dk-sub{border-left-color:var(--sb-line)}
+html.dk .dk-sub button{color:var(--sb-mut)}
+html.dk .dk-sub button:hover{color:#FFFFFF;background:rgba(255,255,255,.09)}
+html.dk .dk-sub button[aria-pressed="true"]{color:#FFFFFF;background:var(--sb-sel)}
+html.dk .dk-sub button[aria-pressed="true"]::before{background:#FFFFFF}
+html.dk .dk-foot{color:var(--sb-mut)}
+html.dk .dk-foot .chip{background:rgba(255,255,255,.1);color:var(--sb-mut)}
+html.dk .dk-keys:hover{background:rgba(255,255,255,.09)}
+/* numeri da tabellone: il tracciamento stretto pensato per le cifre larghe va tolto */
+html.dk :is(.dk-kpis b,.hm-ct b,.mh-score,.mh-time,.dk-lr-c b,.dk-bs,.dk-bw>b,.dtile b,.stat b,.hm-chips b,.num){letter-spacing:.01em}
+html.dk .dk-kpis b{font-size:25px}
+/* prossima partita: l'orario e le squadre più grandi, il colore della squadra in un filo spesso a sinistra */
+html.dk .hero{box-shadow:inset 4px 0 0 var(--brand)}
+html.dk .dk-home .hm-ct b{font-size:52px;line-height:.95}
+html.dk .dk-home .hm-ns .crest{--s:72px!important}
+html.dk .dk-home .hm-ns b{font-size:24px;font-weight:750;letter-spacing:-.02em}
+/* titoli dei riquadri un filo più presenti */
+html.dk .card-head h2,html.dk .view h2{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.02em}
+/* testata di un'altra squadra: scritta del girone una volta sola, filo a sinistra nel colore della squadra */
+html.dk .ey-short{display:none}
+html.dk .team-hero.oth{box-shadow:inset 4px 0 0 var(--tbL)}
+@media (prefers-color-scheme: dark){ html.dk:not([data-theme="light"]) .team-hero.oth{box-shadow:inset 4px 0 0 var(--tbD)} }
+html.dk[data-theme="dark"] .team-hero.oth{box-shadow:inset 4px 0 0 var(--tbD)}
+html.dk .team-hero.hero{box-shadow:inset 4px 0 0 var(--brand)}
