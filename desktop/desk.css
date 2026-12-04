@@ -393,3 +393,78 @@ html.dk .dk-pt .rc-card .list.dk-t1 .board.dk-bd{padding:3px 12px}
 .list.dk-t2 .dk-bx,.list.dk-t2 .dk-12,.list.dk-t2 .dk-12h{display:none}
 
 html.dk{--num:var(--display)}
+
+/* =====================================================================
+   PROGRAMMA PULITO (solo computer)
+   Come un'app del Mac: barra laterale chiara, intestazione sottile, riquadri con un filo invece delle ombre,
+   poco colore (il colore della squadra solo dove serve), dettagli in un pannello fisso a destra.
+   ===================================================================== */
+html.dk{--bg:#F6F6F7;--surface:#FFFFFF;--surface-2:#F2F2F4;--line:#E5E5E9;--card-border:#E5E5E9;--shadow:none;--r:12px;
+  --side:#EEEEF0;--tool:rgba(246,246,247,.86);--sel:rgba(20,20,24,.075);--segind:#FFFFFF}
+@media (prefers-color-scheme: dark){ html.dk:not([data-theme="light"]){--bg:#151517;--surface:#1C1C1F;--surface-2:#252529;--line:#2E2E33;--card-border:#2E2E33;--side:#1A1A1D;--tool:rgba(21,21,23,.86);--sel:rgba(255,255,255,.085);--segind:#3A3A3F} }
+html.dk[data-theme="dark"]{--bg:#151517;--surface:#1C1C1F;--surface-2:#252529;--line:#2E2E33;--card-border:#2E2E33;--side:#1A1A1D;--tool:rgba(21,21,23,.86);--sel:rgba(255,255,255,.085);--segind:#3A3A3F}
+html.dk body{background:var(--bg)}
+
+/* barra laterale */
+html.dk nav.tabs{background:var(--side);-webkit-backdrop-filter:none;backdrop-filter:none;border-right:1px solid var(--line);box-shadow:none}
+html.dk nav.tabs .in{gap:1px!important}
+html.dk nav.tabs button{min-height:34px;padding:0 8px;border-radius:8px;font-size:14px;font-weight:500;color:var(--fg)}
+html.dk nav.tabs button span{padding:4px}
+html.dk nav.tabs button svg.i{width:18px;height:18px;color:var(--muted);stroke-width:1.9}
+html.dk nav.tabs button:hover{background:var(--sel)}
+html.dk nav.tabs button[aria-current="page"]{background:var(--sel);color:var(--fg);font-weight:600}
+html.dk nav.tabs button[aria-current="page"] svg.i{color:var(--brand);stroke-width:2.1}
+html.dk nav.tabs .brand b{font-size:16px;letter-spacing:-.01em}
+html.dk .dk-find{height:32px;border-radius:8px;background:var(--surface);border-color:var(--line)}
+html.dk .dk-sub{margin:0 0 4px 21px}
+html.dk .dk-sub button{font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:7px}
+html.dk .dk-sub button[aria-pressed="true"]{background:var(--sel);font-weight:600}
+
+/* intestazione sottile in cima a ogni pagina */
+html.dk .dk-ph{background:var(--tool);border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:14px;margin-bottom:6px}
+html.dk.dk-sc .dk-ph{box-shadow:none;padding-top:9px;padding-bottom:9px}
+html.dk .dk-ph h1,html.dk .dk-top h1{font-family:var(--display);font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+html.dk.dk-sc .dk-ph h1{font-size:21px!important}
+html.dk .dk-top{padding:0;gap:14px}
+html.dk .dk-top .crest{--s:46px!important}
+html.dk.dk-sc .dk-ph .crestbtn .crest{--s:34px!important}
+html.dk .dk-eb{font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+html.dk .dk-ph .gsel{background:none;box-shadow:none;padding:0;min-height:0;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none}
+html.dk .dk-ph .gsel:hover{color:var(--fg)}
+/* i numeri della squadra in alto: semplici, divisi da un filo */
+html.dk .dk-kpis{background:none;box-shadow:none;border-radius:0}
+html.dk .dk-kpis div{padding:2px 20px;border-left-color:var(--line)}
+html.dk .dk-kpis b{font-size:21px;font-weight:700;letter-spacing:-.015em}
+html.dk .dk-kpis span{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+html.dk.dk-sc .dk-ph .dk-kpis b{font-size:17px}
+
+/* riquadri: un filo al posto dell'ombra, angoli più piccoli, titoli più sobri */
+html.dk .card{box-shadow:none;border:1px solid var(--line);border-radius:12px}
+html.dk .card-head h2,html.dk .view h2{font-family:var(--body);font-size:15px;font-weight:650;letter-spacing:-.01em}
+html.dk .card-head .meta{font-size:12.5px}
+/* riquadri colorati (prossima partita, testata della squadra, giornata in breve): neutri, il colore resta solo in un filo in alto */
+html.dk .night,html.dk .hero{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:none;
+  --on-night:var(--fg);--on-night-muted:var(--muted);--night-line:var(--line);--night-2:var(--surface-2)}
+html.dk .hero{box-shadow:inset 0 3px 0 var(--brand)}
+html.dk .night .crest,html.dk .hero .crest{box-shadow:none}
+html.dk .hm-ct b,html.dk .mh-score,html.dk .mh-time,html.dk .dk-lr-c b{font-weight:700}
+
+/* comandi a pillole come nei programmi del Mac: grigio chiaro, la scelta in bianco in rilievo */
+html.dk .seg{background:var(--surface-2);border:0;box-shadow:none;border-radius:9px;padding:2px;gap:2px}
+html.dk .seg button{min-height:28px;border-radius:7px;font-size:13px;font-weight:500;color:var(--fg)}
+html.dk .seg button[aria-pressed="true"]{color:var(--fg);font-weight:600}
+html.dk .seg:not(.has-ind) button[aria-pressed="true"]{background:var(--segind);box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.05)}
+html.dk .seg-ind{background:var(--segind);border-radius:7px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.05)}
+
+/* pannello a destra: partita, giocatore e Top 11 senza oscurare la pagina */
+html.dk dialog.dk-insp{z-index:100;width:440px;max-width:440px;border-radius:0;border-left:1px solid var(--line);box-shadow:-18px 0 40px -28px rgba(0,0,0,.35)}
+html.dk dialog.dk-insp .dlg{min-height:100%;padding:22px 24px}
+html.dk .dk-sel{background:color-mix(in srgb,var(--brand) 9%,transparent)!important;border-radius:10px}
+
+/* etichette calme: niente maiuscolo spaziato in tutto il programma */
+html.dk :is(.and-s span,.cal-tag,.car-h,.cmp>.k,.ct-head,.dk-ands span,.dk-eb,.dk-fx-d span,.dk-kpis span,.dk-pal-h,.dk-prn-l,.dk-tb-h,.dtile span,.eyebrow,.gsel,.hm-lab,.hm-nh,.ldr-lab,.mh-st,.mh-when,.mx-k,.mx-pp small,.pd-s span,.pl-head,.rcal-cap,.rec-lab,.res-pill,.sg-h,.sim-sep,.sim-th,.stat span,.t11-calc>span,.t11-fd-h,.t11-th,.t11-tz-ey,.tag,.mon,th){text-transform:none;letter-spacing:0}
+/* scritte che erano bianche sul rosso della prossima partita */
+html.dk .hero .hm-nh,html.dk .hero .hm-nh span,html.dk .hero .hm-ct small,html.dk .hero .dk-venue,html.dk .hero .dk-venue span{color:var(--muted)}
+html.dk .hero .hm-when{background:color-mix(in srgb,var(--brand) 11%,transparent);color:var(--brand)}
+html.dk .hero .dk-venue{background:var(--surface-2)}
+html.dk .hero .hero-star,html.dk .hero .tsel-ch{background:var(--surface-2);color:var(--fg)}

@@ -284,7 +284,7 @@ document.addEventListener("keydown",function(e){
   var el=e.target, typing=el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT"||el.isContentEditable);
   if((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); dkFindOpen(); return; }
   if(typing||e.metaKey||e.ctrlKey||e.altKey) return;
-  var dlg=$("dlg"); if(dlg&&dlg.open) return;
+  var dlg=$("dlg"); if(dlg&&dlg.open&&!dlg.classList.contains("dk-insp")) return;
   var pal=$("dkPal"); if(pal&&!pal.hidden) return;
   if(e.key==="/"){ e.preventDefault(); dkFindOpen(); return; }
   if(/^[1-5]$/.test(e.key)){ var bt=document.querySelectorAll("nav.tabs [data-tab]")[+e.key-1]; if(bt){ e.preventDefault(); bt.click(); } return; }
@@ -293,3 +293,20 @@ document.addEventListener("keydown",function(e){
 
 /* sul telefono la versione desktop rimanda all'app normale */
 if(window.innerWidth<900 && !/[?&]d\b/.test(location.search) && !navigator.webdriver) location.replace("./"+location.hash);
+
+/* ===== Programma pulito: partita, giocatore e Top 11 nel pannello a destra (la pagina resta usabile) ===== */
+var DK_INSP=false;
+openMatchView=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openMatchView);
+openPlayerView=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openPlayerView);
+openTop11=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openTop11);
+showDlg=(function(orig){ return function(){ var d=$("dlg"), insp=DK_INSP;
+  if(d.open&&d.classList.contains("dk-insp")!==insp){ clearTimeout(closeDlg._t); d.classList.remove("closing"); d.close(); }
+  d.classList.toggle("dk-insp",insp); document.documentElement.classList.toggle("dk-io",insp);
+  if(insp&&!d.open){ clearTimeout(closeDlg._t); d.classList.remove("closing"); d.style.transform=""; d.show(); d.scrollTop=0;
+    setTimeout(function(){ if(typeof segInd==="function") segInd(d); },0); return; }
+  return orig(); }; })(showDlg);
+$("dlg").addEventListener("close",function(){ document.documentElement.classList.remove("dk-io"); Array.prototype.forEach.call(document.querySelectorAll(".dk-sel"),function(x){ x.classList.remove("dk-sel"); }); });
+/* la riga toccata resta evidenziata finché il pannello è aperto */
+document.addEventListener("click",function(e){ var r=e.target.closest&&e.target.closest("#app [data-view],#app [data-player]"); if(!r) return;
+  Array.prototype.forEach.call(document.querySelectorAll(".dk-sel"),function(x){ x.classList.remove("dk-sel"); }); r.classList.add("dk-sel"); },true);
+document.addEventListener("keydown",function(e){ var d=$("dlg"); if(e.key==="Escape"&&d&&d.open&&d.classList.contains("dk-insp")){ e.preventDefault(); closeDlg(); } });
