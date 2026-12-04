@@ -214,8 +214,10 @@ foldOpen=(function(orig){ return function(k){ var v=null; try { v=localStorage.g
 /* ---------- dopo ogni disegno della pagina ---------- */
 render=(function(orig){ return function(){ var r=orig.apply(this,arguments);
   if(tab==="partite"&&$("dkCal")){ sideApply(); dkFitCal(); dkCalMark(true); }
-  dkNav(); dkHead(); dkFitCls();
+  dkNav(); dkHead(); dkFitCls(); dkTitle();
   return r; }; })(render);
+/* titolo della finestra: sezione e squadra, come nei programmi */
+function dkTitle(){ var L={home:"Home",partite:"Partite",classifica:"Classifica",rosa:"Squadre",gestione:"Impostazioni"}; try { document.title=(L[tab]||"Baggese")+" · "+tname(me()); } catch(e){} }
 /* intestazione della pagina: resta in alto scorrendo, più compatta */
 function dkHead(){ var v=document.querySelector("#app .view"); if(!v) return; var h=null;
   Array.prototype.some.call(v.children,function(c){ if(c.classList.contains("navback")) return false; h=c; return true; });
@@ -227,7 +229,7 @@ function dkKeys(){ var o=$("dkKeys"); if(!o){ o=document.createElement("div"); o
     var k=function(a,b){ return '<div class="dk-k-r"><span>'+a+'</span><span>'+b+'</span></div>'; }, mac=/Mac/.test(navigator.platform)?'⌘':'Ctrl';
     o.innerHTML='<div class="dk-pal-box dk-k" role="dialog" aria-label="Tasti rapidi"><div class="dk-k-h"><b>Tasti rapidi</b><kbd>Esc</kbd></div>'
       +k('Cerca una squadra o un giocatore','<kbd>'+mac+'</kbd><kbd>K</kbd> o <kbd>/</kbd>')+k('Home, Partite, Classifica, Squadre, Gestione','<kbd>1</kbd> … <kbd>5</kbd>')
-      +k('Giornata prima e dopo (in Partite)','<kbd>←</kbd> <kbd>→</kbd>')+k('Chiudi una scheda o la ricerca','<kbd>Esc</kbd>')+k('Questo elenco','<kbd>?</kbd>')+'</div>';
+      +k('Giornata prima e dopo (in Partite)','<kbd>←</kbd> <kbd>→</kbd>')+k('Partita o giocatore prima e dopo (pannello aperto)','<kbd>↑</kbd> <kbd>↓</kbd>')+k('Chiudi il pannello o la ricerca','<kbd>Esc</kbd>')+k('Questo elenco','<kbd>?</kbd>')+'</div>';
     document.body.appendChild(o); o.addEventListener("mousedown",function(e){ if(e.target===o) o.hidden=true; }); }
   o.hidden=!o.hidden; }
 document.addEventListener("keydown",function(e){ var o=$("dkKeys"); if(o&&!o.hidden&&e.key==="Escape"){ o.hidden=true; return; }
@@ -238,7 +240,7 @@ document.addEventListener("click",function(e){ if(e.target.closest&&e.target.clo
 /* ---------- barra laterale: ricerca in alto, le sottosezioni sotto la sezione aperta, in fondo aggiornamento e scorciatoie ---------- */
 function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!nav||!t||mode==="loading") return;
   if(!nav.querySelector(".dk-find")){ var f=document.createElement("button"); f.type="button"; f.className="dk-find"; f.setAttribute("data-dkfind","1");
-    f.innerHTML=icon("find")+'<span>Cerca squadra o giocatore</span><kbd>'+(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' K</kbd>'; nav.insertBefore(f,t); }
+    f.innerHTML=icon("find")+'<span>Cerca</span><kbd>'+(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' K</kbd>'; nav.insertBefore(f,t); }
   var sub=null, cur=tab;
   if(cur==="classifica"&&S.players.some(function(p){ return p.teamId&&p.teamId!==me(); })) sub=[["cls","squadre","Squadre",clsView],["cls","marcatori","Marcatori",clsView],["cls","stats","Statistiche",clsView]];
   if(cur==="rosa") sub=[["rtab","pan","Panoramica",rosaTab],["rtab","par","Partite",rosaTab],["rtab","ros","Rosa",rosaTab],["rtab","num","Numeri",rosaTab]];
@@ -317,3 +319,12 @@ $("dlg").addEventListener("close",function(){ document.documentElement.classList
 document.addEventListener("click",function(e){ var r=e.target.closest&&e.target.closest("#app [data-view],#app [data-player]"); if(!r) return;
   Array.prototype.forEach.call(document.querySelectorAll(".dk-sel"),function(x){ x.classList.remove("dk-sel"); }); r.classList.add("dk-sel"); },true);
 document.addEventListener("keydown",function(e){ var d=$("dlg"); if(e.key==="Escape"&&d&&d.open&&d.classList.contains("dk-insp")){ e.preventDefault(); closeDlg(); } });
+
+/* pannello aperto: ↑ e ↓ passano alla partita (o al giocatore) prima e dopo nella lista, come nella posta */
+document.addEventListener("keydown",function(e){ if(e.key!=="ArrowUp"&&e.key!=="ArrowDown") return; var d=$("dlg"); if(!d||!d.open||!d.classList.contains("dk-insp")) return;
+  var el=e.target; if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT")) return;
+  var cur=document.querySelector("#app .dk-sel"); if(!cur) return; var k=cur.hasAttribute("data-view")?"data-view":"data-player";
+  var all=Array.prototype.filter.call(document.querySelectorAll("#app ["+k+"]"),function(x){ return x.offsetParent!==null; }), seen={}, list=[];
+  all.forEach(function(x){ var v=x.getAttribute(k); if(!seen[v]||x===cur){ seen[v]=1; list.push(x); } });
+  var i=list.indexOf(cur); if(i<0) return; var nx=list[i+(e.key==="ArrowDown"?1:-1)]; if(!nx) return;
+  e.preventDefault(); nx.click(); try { nx.scrollIntoView({block:"nearest",behavior:"smooth"}); } catch(err){ nx.scrollIntoView(false); } });

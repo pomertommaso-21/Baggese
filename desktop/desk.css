@@ -425,7 +425,7 @@ html.dk .dk-ph{background:var(--tool);border-bottom:1px solid var(--line);paddin
 html.dk.dk-sc .dk-ph{box-shadow:none;padding-top:9px;padding-bottom:9px}
 html.dk .dk-ph h1,html.dk .dk-top h1{font-family:var(--display);font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 html.dk.dk-sc .dk-ph h1{font-size:21px!important}
-html.dk .dk-top{padding:0;gap:14px}
+html.dk .dk-top{gap:14px}
 html.dk .dk-top .crest{--s:46px!important}
 html.dk.dk-sc .dk-ph .crestbtn .crest{--s:34px!important}
 html.dk .dk-eb{font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
@@ -527,3 +527,30 @@ html.dk .team-hero.hero{box-shadow:inset 4px 0 0 var(--brand)}
 html.dk dialog.dk-insp{border-top:3px solid var(--brand)}
 .dk-fol,.dk-fol-h{align-self:stretch;width:100%;box-sizing:border-box}
 .dk-fol-h span{white-space:nowrap}
+
+/* ===== rifiniture ===== */
+/* sugli schermi grandi il pannello a destra fa spazio invece di coprire */
+@media (min-width:1600px){
+  html.dk #app{transition:margin-right .34s cubic-bezier(.32,.72,0,1),max-width .34s cubic-bezier(.32,.72,0,1)}
+  html.dk.dk-io #app{margin-right:440px;max-width:calc(100vw - 232px - 440px)}
+}
+@media (min-width:1600px) and (prefers-reduced-motion:reduce){ html.dk #app{transition:none} }
+/* la squadra è già nella barra laterale: in Home niente stemma doppio nell'intestazione */
+html.dk .dk-top .crestbtn{display:none}
+/* titoli dei riquadri su una riga */
+html.dk .card-head h2{white-space:nowrap}
+html.dk .card-head .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* righe della classifica: reagiscono al passaggio del mouse */
+/* barre di scorrimento sottili */
+html.dk{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 22%,transparent) transparent}
+html.dk ::-webkit-scrollbar{width:10px;height:10px}
+html.dk ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 20%,transparent);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+html.dk ::-webkit-scrollbar-track{background:transparent}
+/* pulsante di chiusura del pannello: niente cerchio nero quando si apre, anello solo da tastiera */
+html.dk dialog .btn:focus:not(:focus-visible){outline:none;box-shadow:none}
+html.dk dialog .btn:focus-visible,html.dk dialog .mx-ib:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* elenco delle squadre in barra laterale: il passaggio del mouse anche sulla scelta attiva */
+.dk-fol-r.on:hover{background:var(--sb-sel)}
+/* righe della classifica: reagiscono al passaggio del mouse (il nome apre la squadra) */
+html.dk .card table tbody tr:has(.tbtn):hover>td{background:var(--surface-2)}
+html.dk .card table tbody tr.me:has(.tbtn):hover>td{background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
