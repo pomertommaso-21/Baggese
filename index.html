@@ -1525,7 +1525,7 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 /* testata nel rosso scuro della squadra, a tutta larghezza, dietro titolo e primo riquadro */
 :root.nv .view{position:relative;isolation:isolate}
 :root.nv .view::before{content:"";position:absolute;z-index:-1;left:calc(-1*max(16px,env(safe-area-inset-left,0px)));right:calc(-1*max(16px,env(safe-area-inset-right,0px)));top:calc(-80px - env(safe-area-inset-top,0px));height:calc(var(--band,0px) + 80px + env(safe-area-inset-top,0px));
-  background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%),linear-gradient(170deg,var(--brand-deep),color-mix(in srgb,var(--brand-deep) 70%,#000));border-radius:0 0 30px 30px}
+  background:linear-gradient(180deg,var(--brand-deep),color-mix(in srgb,var(--brand-deep) 78%,#000));border-radius:0 0 30px 30px}
 :root.nv body{background:var(--bg)}
 :root.nv .view>div:first-of-type h1,:root.nv .view>header.top h1{color:#FFFFFF}
 :root.nv .view>header.top .hm-gir{color:rgba(255,255,255,.78)}
@@ -1562,10 +1562,13 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 :root.nv[data-theme="dark"] .oth{--tb:var(--tbD);--tbd:var(--tbdD)}
 :root.nv .team-hero.oth{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000));color:#FFFFFF;--night-line:rgba(255,255,255,.16);--on-night-muted:rgba(255,255,255,.82);--night-2:rgba(0,0,0,.18);outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
 :root.nv .team-hero.oth .crest{box-shadow:0 0 0 3px #FFFFFF,0 4px 14px -4px rgba(0,0,0,.45)}
-:root.nv .view.oth::before{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%),linear-gradient(170deg,var(--tbd),color-mix(in srgb,var(--tbd) 70%,#000))}
+:root.nv .view.oth::before{background:linear-gradient(180deg,var(--tbd),color-mix(in srgb,var(--tbd) 78%,#000))}
 /* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
 :root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
 :root.nv .view .card-head h2{font-size:23px}
+:root.nv .sbar{background:var(--nvbar,var(--brand-deep))}
+:root.nv .topbar{background:var(--nvbar,var(--brand-deep));color:#FFFFFF;border-bottom-color:transparent}
+:root.nv .topbar .crest{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 }
 /* titoli sportivi: stretti e decisi */
 :root.nv h1{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:clamp(38px,10vw,46px);line-height:.95}
@@ -1609,7 +1612,7 @@ function applyTheme(v){ var r=document.documentElement;
   if(v==="light"||v==="dark") r.setAttribute("data-theme",v); else r.removeAttribute("data-theme");
   var ms=document.querySelectorAll('meta[name="theme-color"]');
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
-  ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } }
+  ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
 var APP_VERSION="2026-11-16.42";
 var DOC_PATH = "stagioni/s2026-27";
@@ -2258,7 +2261,11 @@ function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerW
   var hd=v.firstElementChild; while(hd&&hd.classList.contains("navback")) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
   if(nx&&nx.classList.contains("home-grid")) nx=nx.firstElementChild; if(!nx) return;
   var th=v.querySelector(":scope>.team-hero.oth"); if(th){ v.classList.add("oth"); ["--tbL","--tbdL","--tbD","--tbdD"].forEach(function(k){ v.style.setProperty(k,th.style.getPropertyValue(k)); }); }
-  var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px"); }
+  var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px");
+  /* barra di stato del telefono e barra in alto quando si scorre: stesso colore della fascia, così in cima non resta il grigio */
+  var col=(getComputedStyle(th||document.documentElement).getPropertyValue(th?"--tbd":"--brand-deep")||"").trim();
+  if(/^#[0-9a-f]{6}$/i.test(col)){ document.documentElement.style.setProperty("--nvbar",col);
+    var ms=document.querySelectorAll('meta[name="theme-color"]'); for(var i=0;i<ms.length;i++){ if(ms[i].dataset.undim) ms[i].dataset.undim=col; else ms[i].setAttribute("content",col); } } }
 addEventListener("resize",function(){ nvBand(); }); try { document.fonts.ready.then(function(){ nvBand(); }); } catch(e){}
 function crestSrc(id){ var src=LOGOS[id]; if(!src&&IDX[id]&&IDX[id].logo) src=IDX[id].logo; if(!src&&LOCALCREST&&IDX[id]) src=id+".png"; return src||""; }
 function crest(id,size,extra){ var src=LOGOS[id], rem=!src&&IDX[id]&&IDX[id].logo;
