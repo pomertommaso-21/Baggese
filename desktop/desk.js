@@ -6,6 +6,20 @@ document.documentElement.classList.add("dk");
 var IC_BALL='<svg class="dk-ball" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6 10.9 6.7 9.8 10.1H6.2L5.1 6.7Z" fill="currentColor"/></svg>';
 IC.find='<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
 
+/* la stagione intera di una squadra: andata e ritorno, una casella per giornata (si tocca per aprire la partita nel pannello) */
+function dkSeason(tid){ var mine=S.matches.filter(function(m){return involves(m,tid);}).sort(sortMatches), next=mine.filter(function(m){return !played(m);})[0];
+  var maxR=0; S.matches.forEach(function(m){ if(+m.round>maxR) maxR=+m.round; }); if(maxR<6) return ''; var half=Math.ceil(maxR/2), byR={}; mine.forEach(function(m){ byR[+m.round]=m; });
+  var stC=function(r){ var m=byR[r]; if(!m) return '<span class="dk-st-c off" title="'+r+'ª giornata: riposo"><span class="dk-st-cr"></span><b class="num">'+r+'ª</b><small>riposo</small></span>';
+    var opp=m.homeId===tid?m.awayId:m.homeId, hm=m.homeId===tid, isN=next&&m.id===next.id, tt=r+'ª giornata · '+tname(m.homeId)+(played(m)?' '+m.hg+'–'+m.ag+' ':' – ')+tname(m.awayId);
+    if(played(m)){ var rr=resultFor(m,tid), f=hm?m.hg:m.ag, a=hm?m.ag:m.hg;
+      return '<button type="button" class="dk-st-c r-'+rr+'" data-view="'+m.id+'" title="'+esc(tt)+'">'+crest(opp,22)+'<b class="num">'+esc(f)+'–'+esc(a)+'</b><small>'+(hm?'casa':'fuori')+'</small></button>'; }
+    var d=m.date?fmtDate(m.date).split(' '):null;
+    return '<button type="button" class="dk-st-c fu'+(isN?' nx':'')+'" data-view="'+m.id+'" title="'+esc(tt+(m.date?' · '+fmtDate(m.date,m.time):''))+'">'+crest(opp,22)+'<b class="num">'+(isN&&m.time?esc(m.time):d?esc(d[1]):r+'ª')+'</b><small>'+(isN?'prossima':d?esc(d[2]):'da fissare')+'</small></button>'; };
+  var stRow=function(a,b,l){ var c=''; for(var r=a;r<=b;r++) c+=stC(r); return '<div class="dk-st-row"><span class="dk-st-l">'+l+'</span><div class="dk-st-g" style="--n:'+(b-a+1)+'">'+c+'</div></div>'; };
+  var pl=mine.filter(played), vv=0, nn=0, pp=0; pl.forEach(function(m){ var x=resultFor(m,tid); if(x==="V") vv++; else if(x==="N") nn++; else pp++; });
+  return '<section class="card dk-st"><div class="card-head"><h2>La stagione</h2><span class="dk-st-sum"><span class="r-V">'+vv+(vv===1?' vinta':' vinte')+'</span><span class="r-N">'+nn+' pari</span><span class="r-P">'+pp+(pp===1?' persa':' perse')+'</span><span class="meta">'+(mine.length-pl.length)+' da giocare</span></span></div>'
+    +stRow(1,half,'Andata')+stRow(half+1,maxR,'Ritorno')+'</section>'; }
+var DK_NEXT=null;
 /* ---------- Home: griglia ordinata, ogni riga con schede della stessa altezza ---------- */
 function vHome(){
   var my=me(), myName=tname(my), myRow=tableRow(my);
@@ -22,6 +36,8 @@ function vHome(){
   A.hero=next?hmNext(next):'';
   var cf=next&&campoOf(next.homeId);
   if(cf) A.hero=A.hero.replace(/(<button type="button" class="hm-mu"[\s\S]*?<\/button>)/,'$1<a class="dk-venue" href="'+mapsUrl(cf)+'" target="_blank" rel="noopener">'+PIN+'<span>'+esc(cf.main)+(cf.city?' · '+esc(cf.city.replace(/\s*\(.*\)$/,'')):'')+'</span></a>');
+  DK_NEXT=next||null;
+  A.st=dkSeason(my);
   var mod=next&&prModel(), od=mod&&simOdds(mod,next.homeId,next.awayId);
   if(od){ var pc=function(l,x,on){ return '<span class="'+(on?'on':'')+'"><small>'+l+'</small><b class="num">'+pct(x)+'</b></span>'; };
     A.hero=A.hero.replace(/<\/div><\/section>$/,'<div class="dk-prn"><span class="dk-prn-l">Pronostico</span>'+pc(esc(tname(next.homeId)),od.p1,od.fav==="1")+pc('Pareggio',od.px,od.fav==="X")+pc(esc(tname(next.awayId)),od.p2,od.fav==="2")
@@ -61,7 +77,7 @@ function vHome(){
   var nr=nextRound(), ms=S.matches.filter(function(m){return +m.round===nr;});
   if(ms.length) A.rd='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><span class="row" style="gap:14px">'+(nr===simRound()&&prModel()?'<button class="linkbtn" type="button" data-sim="1">Simula</button>':'')+'<button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></span></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
   var cell=function(k){ return A[k]?'<div class="dk-c dk-'+k+'">'+A[k]+'</div>':''; };
-  return h+'<div class="dk-home">'+cell('hero')+cell('tb')+cell('lr')+cell('fm')+cell('fx')+cell('sc')+cell('rd')+'</div>'+syncChip();
+  return h+'<div class="dk-home">'+cell('hero')+cell('tb')+cell('st')+cell('lr')+cell('fm')+cell('fx')+cell('sc')+cell('rd')+'</div>'+syncChip();
 }
 /* "Apri" sulla giornata: va in Partite e mostra quella giornata a destra */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('[data-act="dkRound"]'); if(!b) return; e.preventDefault(); e.stopPropagation();
@@ -157,7 +173,7 @@ vClassifica=(function(orig){ return function(){
       +lm.map(function(m){ var hw=+m.hg>+m.ag, aw=+m.ag>+m.hg, cl=function(id,w){ return (w?' w':(hw||aw)?' lo':'')+(id===my?' mi':''); };
         return '<button type="button" class="dk-lg-r'+(involves(m,my)?' me':'')+'" data-view="'+m.id+'"><span class="dk-lg-t l'+cl(m.homeId,hw)+'"><span class="ellipsis">'+esc(tname(m.homeId))+'</span>'+crest(m.homeId,20)+'</span>'
           +'<b class="num dk-lg-s"><span'+(hw?' class="w"':'')+'>'+esc(m.hg)+'</span><i>–</i><span'+(aw?' class="w"':'')+'>'+esc(m.ag)+'</span></b><span class="dk-lg-t'+cl(m.awayId,aw)+'">'+crest(m.awayId,20)+'<span class="ellipsis">'+esc(tname(m.awayId))+'</span></span></button>'; }).join('')+'</div></section>'; }
-  return h.slice(0,i)+'<div class="dk-cls"><div class="dk-cls-m">'+h.slice(i)+'</div>'+(aside?'<aside class="dk-cls-a">'+aside+'</aside>':'')+'</div>';
+  return h.slice(0,i)+'<div class="dk-cls"><div class="dk-cls-m">'+h.slice(i)+'</div>'+(aside?'<aside class="dk-cls-a">'+aside+'</aside>':'')+'</div>'+dkRace();
 }; })(vClassifica);
 /* Classifica sul computer: il riquadro a lato finisce esattamente dove finisce la tabella,
    e i marcatori stanno sulle stesse righe della tabella (stessa altezza, stesse linee).
@@ -204,7 +220,7 @@ teamCards=function(tid){ var my=me(), L='', R='';
       +c(d>0?'▲'+d:d<0?'▼'+(-d):'=','Ultime 5 giornate',d>0?(d===1?'una posizione su':d+' posizioni su'):d<0?(d===-1?'una posizione giù':(-d)+' posizioni giù'):'da '+st5.pos+'° a '+cur.pos+'°',d>0?'up':d<0?'dn':'')+'</div>'; }
   L+=formCard(tid)+teamCalCard(tid)+'<section class="card dk-andc"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+sm+posChart(tid)+'</section>';
   R+=prjTeamCard(tid)+streakCard(tid)+leadersCard(tid)+campoCard(tid);
-  return '<div class="dk-pan"><div class="dk-pan-l">'+L+'</div><div class="dk-pan-r">'+R+'</div></div>'; };
+  return dkSeason(tid)+'<div class="dk-pan"><div class="dk-pan-l">'+L+'</div><div class="dk-pan-r">'+R+'</div></div>'; };
 teamMatches=(function(orig){ return function(tid){ return '<div class="dk-g2">'+orig(tid)+'</div>'; }; })(teamMatches);
 teamNumbers=(function(orig){ return function(tid){ return '<div class="dk-g2 dk-num">'+orig(tid)+'</div>'; }; })(teamNumbers);
 
@@ -246,13 +262,18 @@ function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!n
   if(cur==="rosa") sub=[["rtab","pan","Panoramica",rosaTab],["rtab","par","Partite",rosaTab],["rtab","ros","Rosa",rosaTab],["rtab","num","Numeri",rosaTab]];
   var a=t.querySelector('[aria-current="page"]');
   if(sub&&a){ var d=document.createElement("div"); d.className="dk-sub"; d.innerHTML=sub.map(function(x){ return '<button type="button" data-'+x[0]+'="'+x[1]+'" aria-pressed="'+(x[3]===x[1])+'">'+x[2]+'</button>'; }).join(""); a.parentNode.insertBefore(d,a.nextSibling); }
+  /* prossima partita, sempre visibile in barra laterale */
+  var nxb=nav.querySelector(".dk-nx"); if(!nxb){ nxb=document.createElement("div"); nxb.className="dk-nx"; nav.appendChild(nxb); }
+  var nxm=S.matches.filter(function(m){ return involves(m,me())&&!played(m); }).sort(sortMatches)[0];
+  nxb.innerHTML=nxm?'<span class="dk-nx-h">Prossima partita · '+nxm.round+'ª</span><button type="button" class="dk-nx-b" data-view="'+nxm.id+'">'+crest(nxm.homeId,30)+'<span class="dk-nx-m"><b class="num">'+esc(nxm.time||'–')+'</b><small>'+esc(nxm.date?fmtDate(nxm.date):'da fissare')+'</small></span>'+crest(nxm.awayId,30)+'</button><span class="dk-nx-cd" data-cd="'+esc((nxm.date||'')+' '+(nxm.time||''))+'"></span>':'';
+  nxb.hidden=!nxm;
   /* le tue squadre: si passa da una all'altra con un clic, come le cartelle di un programma */
   var fl=nav.querySelector(".dk-fol"); if(!fl){ fl=document.createElement("div"); fl.className="dk-fol"; nav.appendChild(fl); }
   var my=me(), ids=FOL.filter(function(id){ return IDX[id]; }); if(ids.indexOf(my)<0&&IDX[my]) ids.unshift(my);
   fl.innerHTML='<div class="dk-fol-h"><span>Le tue squadre</span><button type="button" data-act="addFollow" aria-label="Segui un\'altra squadra" title="Segui un\'altra squadra">'+icon("plus")+'</button></div>'
     +ids.map(function(id){ var g=gir(IDX[id].g); return '<button type="button" class="dk-fol-r'+(id===my?' on':'')+'" data-myteam="'+id+'"'+(id===my?' aria-current="true"':'')+'>'+crest(id,22)+'<span><b>'+esc(tname(id))+'</b><small>'+esc(g.cat+' · '+g.name)+'</small></span></button>'; }).join("");
   var ft=nav.querySelector(".dk-foot"); if(!ft){ ft=document.createElement("div"); ft.className="dk-foot"; nav.appendChild(ft); }
-  if(fl.nextSibling!==ft) nav.insertBefore(fl,ft);
+  if(fl.nextSibling!==ft) nav.insertBefore(fl,ft); if(nxb.nextSibling!==fl) nav.insertBefore(nxb,fl); dkCountdown();
   ft.innerHTML=syncChip().replace(/ · salvati[^<]*/,'')+'<span class="dk-keys" role="button" tabindex="0" title="Tutti i tasti rapidi"><span><kbd>1</kbd>–<kbd>5</kbd> sezioni</span><span><kbd>←</kbd><kbd>→</kbd> giornate</span><span><kbd>?</kbd> tutti i tasti</span></span>'; }
 /* le sottosezioni in barra: si aggiorna quale è scelta (la pagina cambia con le sue animazioni) */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest(".dk-sub [data-cls],.dk-sub [data-rtab]"); if(!b) return;
@@ -328,3 +349,33 @@ document.addEventListener("keydown",function(e){ if(e.key!=="ArrowUp"&&e.key!=="
   all.forEach(function(x){ var v=x.getAttribute(k); if(!seen[v]||x===cur){ seen[v]=1; list.push(x); } });
   var i=list.indexOf(cur); if(i<0) return; var nx=list[i+(e.key==="ArrowDown"?1:-1)]; if(!nx) return;
   e.preventDefault(); nx.click(); try { nx.scrollIntoView({block:"nearest",behavior:"smooth"}); } catch(err){ nx.scrollIntoView(false); } });
+
+/* conto alla rovescia vero: nel riquadro della prossima partita e in barra laterale, si aggiorna da solo */
+function dkCdText(dt){ if(!dt) return ''; var p=dt.trim().split(' '), d=(p[0]||'').split('-'); if(d.length!==3) return ''; var t=(p[1]||'15:00').split(':');
+  var at=new Date(+d[0],+d[1]-1,+d[2],+t[0]||15,+t[1]||0), ms=at-new Date(), min=Math.round(ms/60000);
+  if(min<=-120) return ''; if(min<=0) return 'in corso'; if(min<60) return 'tra '+min+' min';
+  var h=Math.floor(min/60), g=Math.floor(h/24); if(g<1) return 'tra '+h+' h '+(min%60)+' min'; return 'tra '+g+(g===1?' giorno':' giorni')+(h%24?' '+(h%24)+' h':''); }
+function dkCountdown(){ var nx=DK_NEXT, ch=document.querySelector(".dk-home .hero .hm-when");
+  if(ch&&nx&&nx.date){ var tx=dkCdText(nx.date+' '+(nx.time||'')); if(tx){ ch.textContent=tx; ch.classList.add("dk-cd"); } }
+  Array.prototype.forEach.call(document.querySelectorAll(".dk-nx-cd"),function(x){ x.textContent=dkCdText(x.getAttribute("data-cd")); }); }
+setInterval(dkCountdown,30000);
+render=(function(orig){ return function(){ var r=orig.apply(this,arguments); dkCountdown(); return r; }; })(render);
+
+/* Classifica: la corsa del girone, posizione di ogni squadra dopo ogni giornata (passando il mouse su un nome si accende la sua linea) */
+function dkRace(){ var H=history(), by=H.by, L=0, ids=Object.keys(by); ids.forEach(function(id){ L=Math.max(L,by[id].length); }); if(L<3||ids.length<4) return '';
+  var n=ids.length, my=me(), W=1000, Hh=Math.max(300,n*26), pl=44, pr=190, pt=14, pb=30, x=function(i){ return pl+i*(W-pl-pr)/(L-1); }, y=function(p){ return pt+(p-1)*(Hh-pt-pb)/(n-1); };
+  var tb=currentTable(), cur={}; tb.rows.forEach(function(r){ cur[r.id]=r; });
+  var order=ids.slice().sort(function(a,b){ return (cur[a]?cur[a].pos:99)-(cur[b]?cur[b].pos:99); });
+  var col=function(id){ return id===my?'var(--brand)':'color-mix(in srgb,var(--fg) 30%,transparent)'; };
+  var g='';
+  for(var r=0;r<L;r++) g+='<line x1="'+x(r)+'" x2="'+x(r)+'" y1="'+pt+'" y2="'+(Hh-pb)+'" class="dk-rc-gl"/><text x="'+x(r)+'" y="'+(Hh-8)+'" class="dk-rc-ax">'+(r+1)+'ª</text>';
+  for(var p=1;p<=n;p++) g+='<text x="'+(pl-12)+'" y="'+(y(p)+4)+'" class="dk-rc-ax" text-anchor="end">'+p+'°</text>';
+  var lines=order.slice().reverse().map(function(id){ var hs=by[id], pts=hs.map(function(o,i){ return x(i).toFixed(1)+','+y(o.pos).toFixed(1); }).join(' '), last=hs[hs.length-1];
+    return '<g class="dk-rc-t'+(id===my?' me':'')+'" data-rc="'+id+'"><polyline points="'+pts+'" style="stroke:'+col(id)+'"/>'+hs.map(function(o,i){ return '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(o.pos).toFixed(1)+'" r="'+(i===hs.length-1?4.5:2.6)+'" style="fill:'+col(id)+'"><title>'+esc(tname(id))+' · '+o.r+'ª giornata: '+o.pos+'° con '+o.pts+' punti</title></circle>'; }).join('')
+      +'<text x="'+(x(hs.length-1)+12)+'" y="'+(y(last.pos)+4)+'" class="dk-rc-n">'+last.pos+'. '+esc(tname(id))+'</text></g>'; }).join('');
+  return '<section class="card dk-race"><div class="card-head"><h2>La corsa del girone</h2><span class="meta">posizione di ogni squadra dopo ogni giornata · passa sopra un nome per seguirla</span></div>'
+    +'<svg class="dk-rc" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Posizione in classifica di ogni squadra giornata per giornata">'+g+lines+'</svg></section>'; }
+document.addEventListener("mouseover",function(e){ var t=e.target.closest&&e.target.closest(".dk-rc-t"); var sv=e.target.closest&&e.target.closest(".dk-rc"); if(!sv) return;
+  Array.prototype.forEach.call(sv.querySelectorAll(".dk-rc-t.hov"),function(x){ if(x!==t) x.classList.remove("hov"); }); sv.classList.toggle("hov",!!t); if(t){ t.classList.add("hov"); t.parentNode.appendChild(t); } });
+document.addEventListener("mouseleave",function(e){ if(e.target&&e.target.classList&&e.target.classList.contains("dk-rc")){ e.target.classList.remove("hov"); Array.prototype.forEach.call(e.target.querySelectorAll(".hov"),function(x){ x.classList.remove("hov"); }); var me_=e.target.querySelector(".dk-rc-t.me"); if(me_) me_.parentNode.appendChild(me_); } },true);
+document.addEventListener("click",function(e){ var t=e.target.closest&&e.target.closest(".dk-rc-t"); if(!t) return; var id=t.getAttribute("data-rc"), b=document.createElement("button"); b.setAttribute("data-team",id); b.style.display="none"; document.body.appendChild(b); b.click(); b.remove(); });

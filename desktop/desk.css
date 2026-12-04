@@ -21,7 +21,8 @@ html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 .dk-kpis b{font-family:var(--display);font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .dk-kpis span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* tre righe: prossima partita | classifica; ultimo risultato, forma | classifica; prossime, marcatori, giornata */
-.dk-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 380px;grid-template-areas:"hero hero tb" "lr fm tb" "fx sc rd";gap:20px;align-items:stretch}
+.dk-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 380px;grid-template-areas:"hero hero tb" "lr fm tb" "st st st" "fx sc rd";gap:20px;align-items:stretch}
+.dk-st{grid-area:st}.dk-c.dk-st{display:flex}
 .dk-c{display:flex;flex-direction:column;min-width:0}
 .dk-c>.card,.dk-c>section{flex:1}
 .dk-hero{grid-area:hero}.dk-tb{grid-area:tb}.dk-lr{grid-area:lr}.dk-fm{grid-area:fm}.dk-fx{grid-area:fx}.dk-sc{grid-area:sc}.dk-rd{grid-area:rd}
@@ -554,3 +555,69 @@ html.dk dialog .btn:focus-visible,html.dk dialog .mx-ib:focus-visible{outline:2p
 /* righe della classifica: reagiscono al passaggio del mouse (il nome apre la squadra) */
 html.dk .card table tbody tr:has(.tbtn):hover>td{background:var(--surface-2)}
 html.dk .card table tbody tr.me:has(.tbtn):hover>td{background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
+
+/* ===== La stagione: andata e ritorno in caselle ===== */
+.dk-st .card-head{margin-bottom:2px}
+.dk-st-sum{display:flex;align-items:baseline;gap:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.dk-st-sum .r-V{color:var(--win-ink)}.dk-st-sum .r-N{color:var(--draw-ink)}.dk-st-sum .r-P{color:var(--loss-ink)}
+.dk-st-row{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:8px}
+.dk-st-l{font-size:12px;font-weight:600;color:var(--muted)}
+.dk-st-g{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.dk-st-c{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:6px 0 5px;border:0;border-radius:8px;background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;position:relative}
+.dk-st-c .crest{flex:none}
+.dk-st-c b{font-family:var(--num);font-size:15px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.dk-st-c small{font-size:10.5px;line-height:1;color:var(--muted);white-space:nowrap}
+.dk-st-c.r-V{background:var(--win-bg)}.dk-st-c.r-V b{color:var(--win-ink)}
+.dk-st-c.r-N{background:var(--draw-bg)}.dk-st-c.r-N b{color:var(--draw-ink)}
+.dk-st-c.r-P{background:var(--loss-bg)}.dk-st-c.r-P b{color:var(--loss-ink)}
+.dk-st-c.fu{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.dk-st-c.fu .crest{opacity:.55}
+.dk-st-c.fu b{color:var(--muted);font-size:14px}
+.dk-st-c.nx{box-shadow:inset 0 0 0 2px var(--brand);background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.dk-st-c.nx .crest{opacity:1}
+.dk-st-c.nx b{color:var(--brand)}
+.dk-st-c.nx small{color:var(--brand);font-weight:600}
+.dk-st-c.off{cursor:default;background:transparent;opacity:.6}
+.dk-st-c.off .dk-st-cr{width:22px;height:22px;border-radius:50%;border:1px dashed var(--line)}
+.dk-st-c:not(.off):hover{transform:translateY(-1px);box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
+.dk-st-c.fu:not(.off):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 30%,transparent),0 4px 12px -6px rgba(0,0,0,.25)}
+.dk-st-c.dk-sel{box-shadow:inset 0 0 0 2px var(--fg)!important}
+@media (prefers-reduced-motion:no-preference){ .dk-st-c{transition:transform .15s ease,box-shadow .15s ease} }
+@media (max-width:1279px){ .dk-st-c small{display:none} .dk-st-c b{font-size:13.5px} .dk-st-row{grid-template-columns:50px minmax(0,1fr)} }
+/* conto alla rovescia nel riquadro */
+html.dk .hero .hm-when.dk-cd{font-variant-numeric:tabular-nums}
+/* ===== barra laterale: prossima partita ===== */
+.dk-nx{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--sb-line,var(--line));align-self:stretch}
+.dk-nx-h{padding:0 8px;font-size:12px;font-weight:600;color:var(--sb-mut,var(--muted))}
+.dk-nx-b{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;width:100%;padding:10px;border:0;border-radius:10px;background:rgba(0,0,0,.16);color:#FFFFFF;font:inherit;cursor:pointer}
+.dk-nx-b:hover{background:rgba(0,0,0,.24)}
+.dk-nx-b .crest{background:#FFFFFF;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.dk-nx-m{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.dk-nx-m b{font-family:var(--num);font-size:22px;font-weight:700;letter-spacing:.01em}
+.dk-nx-m small{font-size:11.5px;color:var(--sb-mut,var(--muted))}
+.dk-nx-cd{padding:0 8px;font-size:12px;font-weight:600;color:#FFFFFF;text-align:center}
+.dk-nx-cd:empty{display:none}
+.dk-st-c{padding:8px 0 7px;gap:4px}
+.dk-st-c .crest{--s:26px!important}
+.dk-st-c b{font-size:17px}
+.dk-st-g{gap:6px}
+.dk-st{gap:10px}
+html.dk [data-rpanel="pan"]>.dk-st{margin-bottom:20px}
+
+/* ===== La corsa del girone ===== */
+.dk-race{margin-top:20px}
+.dk-rc{width:100%;height:auto;display:block;overflow:visible}
+.dk-rc-gl{stroke:var(--line);stroke-width:1}
+.dk-rc-ax{font:500 11px var(--body);fill:var(--muted);text-anchor:middle}
+.dk-rc-t polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dk-rc-t.me polyline{stroke-width:3.5}
+.dk-rc-t{cursor:pointer}
+.dk-rc-n{font:500 12px var(--body);fill:var(--muted)}
+.dk-rc-t.me .dk-rc-n{fill:var(--brand);font-weight:700}
+.dk-rc.hov .dk-rc-t:not(.hov){opacity:.18}
+.dk-rc-t.hov polyline{stroke:var(--fg)!important;stroke-width:3}
+.dk-rc-t.me.hov polyline{stroke:var(--brand)!important;stroke-width:3.5}
+.dk-rc-t.hov circle{fill:var(--fg)!important}
+.dk-rc-t.me.hov circle{fill:var(--brand)!important}
+.dk-rc-t.hov .dk-rc-n{fill:var(--fg);font-weight:700}
+@media (prefers-reduced-motion:no-preference){ .dk-rc-t{transition:opacity .18s ease} }
