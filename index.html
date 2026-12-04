@@ -1525,7 +1525,7 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 /* testata nel rosso scuro della squadra, a tutta larghezza, dietro titolo e primo riquadro */
 :root.nv .view{position:relative;isolation:isolate}
 :root.nv .view::before{content:"";position:absolute;z-index:-1;left:calc(-1*max(16px,env(safe-area-inset-left,0px)));right:calc(-1*max(16px,env(safe-area-inset-right,0px)));top:calc(-80px - env(safe-area-inset-top,0px));height:calc(var(--band,0px) + 80px + env(safe-area-inset-top,0px));
-  background:linear-gradient(180deg,var(--brand-deep),color-mix(in srgb,var(--brand-deep) 78%,#000));border-radius:0 0 30px 30px}
+  background:linear-gradient(180deg,var(--brand-deep) calc(130px + env(safe-area-inset-top,0px)),color-mix(in srgb,var(--brand-deep) 86%,#000));border-radius:0 0 30px 30px}
 :root.nv body{background:var(--bg)}
 :root.nv .view>div:first-of-type h1,:root.nv .view>header.top h1{color:#FFFFFF}
 :root.nv .view>header.top .hm-gir{color:rgba(255,255,255,.78)}
@@ -1562,7 +1562,7 @@ a.hm-mdc:active{background:rgba(255,255,255,.18)}
 :root.nv[data-theme="dark"] .oth{--tb:var(--tbD);--tbd:var(--tbdD)}
 :root.nv .team-hero.oth{background:linear-gradient(165deg,color-mix(in srgb,var(--tb) 92%,#FFFFFF),var(--tb) 55%,color-mix(in srgb,var(--tb) 88%,#000));color:#FFFFFF;--night-line:rgba(255,255,255,.16);--on-night-muted:rgba(255,255,255,.82);--night-2:rgba(0,0,0,.18);outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
 :root.nv .team-hero.oth .crest{box-shadow:0 0 0 3px #FFFFFF,0 4px 14px -4px rgba(0,0,0,.45)}
-:root.nv .view.oth::before{background:linear-gradient(180deg,var(--tbd),color-mix(in srgb,var(--tbd) 78%,#000))}
+:root.nv .view.oth::before{background:linear-gradient(180deg,var(--tbd) calc(130px + env(safe-area-inset-top,0px)),color-mix(in srgb,var(--tbd) 86%,#000))}
 /* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
 :root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
 :root.nv .view .card-head h2{font-size:23px}
