@@ -391,3 +391,5 @@ html.dk .dk-pt .board.is-me .dk-12>span.on{background:color-mix(in srgb,var(--br
 html.dk .dk-pt .rc-card .list.dk-t1 .board.dk-bd{padding:3px 12px}
 .list.dk-t1 .dk-bx{display:block;white-space:nowrap;text-overflow:ellipsis}
 .list.dk-t2 .dk-bx,.list.dk-t2 .dk-12,.list.dk-t2 .dk-12h{display:none}
+
+html.dk{--num:var(--display)}
