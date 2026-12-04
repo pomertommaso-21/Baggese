@@ -244,7 +244,13 @@ function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!n
   if(cur==="rosa") sub=[["rtab","pan","Panoramica",rosaTab],["rtab","par","Partite",rosaTab],["rtab","ros","Rosa",rosaTab],["rtab","num","Numeri",rosaTab]];
   var a=t.querySelector('[aria-current="page"]');
   if(sub&&a){ var d=document.createElement("div"); d.className="dk-sub"; d.innerHTML=sub.map(function(x){ return '<button type="button" data-'+x[0]+'="'+x[1]+'" aria-pressed="'+(x[3]===x[1])+'">'+x[2]+'</button>'; }).join(""); a.parentNode.insertBefore(d,a.nextSibling); }
+  /* le tue squadre: si passa da una all'altra con un clic, come le cartelle di un programma */
+  var fl=nav.querySelector(".dk-fol"); if(!fl){ fl=document.createElement("div"); fl.className="dk-fol"; nav.appendChild(fl); }
+  var my=me(), ids=FOL.filter(function(id){ return IDX[id]; }); if(ids.indexOf(my)<0&&IDX[my]) ids.unshift(my);
+  fl.innerHTML='<div class="dk-fol-h"><span>Le tue squadre</span><button type="button" data-act="addFollow" aria-label="Segui un\'altra squadra" title="Segui un\'altra squadra">'+icon("plus")+'</button></div>'
+    +ids.map(function(id){ var g=gir(IDX[id].g); return '<button type="button" class="dk-fol-r'+(id===my?' on':'')+'" data-myteam="'+id+'"'+(id===my?' aria-current="true"':'')+'>'+crest(id,22)+'<span><b>'+esc(tname(id))+'</b><small>'+esc(g.cat+' · '+g.name)+'</small></span></button>'; }).join("");
   var ft=nav.querySelector(".dk-foot"); if(!ft){ ft=document.createElement("div"); ft.className="dk-foot"; nav.appendChild(ft); }
+  if(fl.nextSibling!==ft) nav.insertBefore(fl,ft);
   ft.innerHTML=syncChip().replace(/ · salvati[^<]*/,'')+'<span class="dk-keys" role="button" tabindex="0" title="Tutti i tasti rapidi"><span><kbd>1</kbd>–<kbd>5</kbd> sezioni</span><span><kbd>←</kbd><kbd>→</kbd> giornate</span><span><kbd>?</kbd> tutti i tasti</span></span>'; }
 /* le sottosezioni in barra: si aggiorna quale è scelta (la pagina cambia con le sue animazioni) */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest(".dk-sub [data-cls],.dk-sub [data-rtab]"); if(!b) return;
@@ -299,6 +305,7 @@ var DK_INSP=false;
 openMatchView=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openMatchView);
 openPlayerView=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openPlayerView);
 openTop11=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openTop11);
+openSim=(function(o){ return function(){ DK_INSP=true; try { return o.apply(this,arguments); } finally { DK_INSP=false; } }; })(openSim);
 showDlg=(function(orig){ return function(){ var d=$("dlg"), insp=DK_INSP;
   if(d.open&&d.classList.contains("dk-insp")!==insp){ clearTimeout(closeDlg._t); d.classList.remove("closing"); d.close(); }
   d.classList.toggle("dk-insp",insp); document.documentElement.classList.toggle("dk-io",insp);

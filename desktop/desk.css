@@ -509,3 +509,21 @@ html.dk .team-hero.oth{box-shadow:inset 4px 0 0 var(--tbL)}
 @media (prefers-color-scheme: dark){ html.dk:not([data-theme="light"]) .team-hero.oth{box-shadow:inset 4px 0 0 var(--tbD)} }
 html.dk[data-theme="dark"] .team-hero.oth{box-shadow:inset 4px 0 0 var(--tbD)}
 html.dk .team-hero.hero{box-shadow:inset 4px 0 0 var(--brand)}
+
+/* barra laterale: le tue squadre */
+.dk-fol{display:flex;flex-direction:column;gap:1px;margin-top:6px;padding-top:12px;border-top:1px solid var(--sb-line,var(--line))}
+.dk-fol-h{display:flex;align-items:center;justify-content:space-between;padding:0 8px 4px;font-size:12px;font-weight:600;color:var(--sb-mut,var(--muted))}
+.dk-fol-h button{display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer}
+.dk-fol-h button:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.dk-fol-h svg.i{width:14px;height:14px}
+.dk-fol-r{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--sb-ink,var(--fg));font:inherit;text-align:left;cursor:pointer}
+.dk-fol-r:hover{background:rgba(255,255,255,.09)}
+.dk-fol-r.on{background:var(--sb-sel,var(--sel))}
+.dk-fol-r .crest{flex:none;background:#FFFFFF;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.dk-fol-r>span:not(.crest){display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.dk-fol-r b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-fol-r small{font-size:11.5px;color:var(--sb-mut,var(--muted));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* pannello a destra: una linea nel colore della squadra in cima */
+html.dk dialog.dk-insp{border-top:3px solid var(--brand)}
+.dk-fol,.dk-fol-h{align-self:stretch;width:100%;box-sizing:border-box}
+.dk-fol-h span{white-space:nowrap}
