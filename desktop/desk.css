@@ -21,7 +21,7 @@ html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 .dk-kpis b{font-family:var(--display);font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .dk-kpis span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* tre righe: prossima partita | classifica; ultimo risultato, forma | classifica; prossime, marcatori, giornata */
-.dk-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 380px;grid-template-areas:"hero hero tb" "lr fm tb" "st st st" "fx sc rd";gap:20px;align-items:stretch}
+.dk-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 380px;grid-template-areas:"hero hero tb" "lr fm tb" "st st st" "sc rd rd";gap:20px;align-items:stretch}
 .dk-st{grid-area:st}.dk-c.dk-st{display:flex}
 .dk-c{display:flex;flex-direction:column;min-width:0}
 .dk-c>.card,.dk-c>section{flex:1}
@@ -621,3 +621,11 @@ html.dk [data-rpanel="pan"]>.dk-st{margin-bottom:20px}
 .dk-rc-t.me.hov circle{fill:var(--brand)!important}
 .dk-rc-t.hov .dk-rc-n{fill:var(--fg);font-weight:700}
 @media (prefers-reduced-motion:no-preference){ .dk-rc-t{transition:opacity .18s ease} }
+
+/* Home: andamento al posto della forma (le ultime 5 sono nella stagione) */
+.dk-fm2{display:flex;flex-direction:column}
+.dk-fm2-c{flex:1;display:flex;flex-direction:column;justify-content:center}
+.dk-fm2 .dk-stk{margin-top:8px}
+.dk-ands{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.dk-nx[hidden]{display:none}
+.dk-fm2 .pchart svg{width:100%;height:auto}

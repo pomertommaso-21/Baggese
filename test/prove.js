@@ -203,7 +203,7 @@ function server() {
     const p = await c.newPage(); p.on('pageerror', e => errori.push('desktop: ' + e.message)); await p.goto(BASE + 'desktop.html'); await p.waitForTimeout(3000);
     await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); });
     const v = await p.evaluate(() => { const q = s => document.querySelector(s), r = s => q(s) && q(s).getBoundingClientRect();
-      return { home: !!q('.dk-home'), righe: document.querySelectorAll('.dk-tb-r').length, allineati: r('.dk-c.dk-fm') && r('.dk-c.dk-tb') && Math.abs(r('.dk-c.dk-fm').bottom - r('.dk-c.dk-tb').bottom) < 2 && Math.abs(r('.dk-c.dk-lr').bottom - r('.dk-c.dk-fm').bottom) < 2 && Math.abs(r('.dk-c.dk-fx').bottom - r('.dk-c.dk-rd').bottom) < 2 }; });
+      return { home: !!q('.dk-home'), righe: document.querySelectorAll('.dk-tb-r').length, allineati: r('.dk-c.dk-fm') && r('.dk-c.dk-tb') && Math.abs(r('.dk-c.dk-fm').bottom - r('.dk-c.dk-tb').bottom) < 2 && Math.abs(r('.dk-c.dk-lr').bottom - r('.dk-c.dk-fm').bottom) < 2 && Math.abs(r('.dk-c.dk-sc').bottom - r('.dk-c.dk-rd').bottom) < 2 }; });
     ok(v.home && v.righe > 1 && v.allineati, 'panoramica con classifica e schede allineate', v);
     await p.evaluate(() => document.querySelector('.dk-lr-b, .dk-rd .board').click()); await p.waitForTimeout(900);
     const dr = await p.evaluate(() => { const d = document.getElementById('dlg'), r = d.getBoundingClientRect(); return d.open && Math.round(r.right) === innerWidth; });

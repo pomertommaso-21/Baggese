@@ -16,8 +16,8 @@ function dkSeason(tid){ var mine=S.matches.filter(function(m){return involves(m,
     var d=m.date?fmtDate(m.date).split(' '):null;
     return '<button type="button" class="dk-st-c fu'+(isN?' nx':'')+'" data-view="'+m.id+'" title="'+esc(tt+(m.date?' · '+fmtDate(m.date,m.time):''))+'">'+crest(opp,22)+'<b class="num">'+(isN&&m.time?esc(m.time):d?esc(d[1]):r+'ª')+'</b><small>'+(isN?'prossima':d?esc(d[2]):'da fissare')+'</small></button>'; };
   var stRow=function(a,b,l){ var c=''; for(var r=a;r<=b;r++) c+=stC(r); return '<div class="dk-st-row"><span class="dk-st-l">'+l+'</span><div class="dk-st-g" style="--n:'+(b-a+1)+'">'+c+'</div></div>'; };
-  var pl=mine.filter(played), vv=0, nn=0, pp=0; pl.forEach(function(m){ var x=resultFor(m,tid); if(x==="V") vv++; else if(x==="N") nn++; else pp++; });
-  return '<section class="card dk-st"><div class="card-head"><h2>La stagione</h2><span class="dk-st-sum"><span class="r-V">'+vv+(vv===1?' vinta':' vinte')+'</span><span class="r-N">'+nn+' pari</span><span class="r-P">'+pp+(pp===1?' persa':' perse')+'</span><span class="meta">'+(mine.length-pl.length)+' da giocare</span></span></div>'
+  var pl=mine.filter(played), pc=0, pf=0; pl.forEach(function(m){ var x=resultFor(m,tid), v=x==="V"?3:x==="N"?1:0; if(m.homeId===tid) pc+=v; else pf+=v; });
+  return '<section class="card dk-st"><div class="card-head"><h2>La stagione</h2><span class="dk-st-sum"><span>'+pc+' punti in casa</span><span>'+pf+' in trasferta</span><span class="meta">'+(mine.length-pl.length)+' da giocare</span></span></div>'
     +stRow(1,half,'Andata')+stRow(half+1,maxR,'Ritorno')+'</section>'; }
 var DK_NEXT=null;
 /* ---------- Home: griglia ordinata, ogni riga con schede della stessa altezza ---------- */
@@ -53,17 +53,10 @@ function vHome(){
     A.lr='<section class="card dk-lr"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta">'+(Lr?Lr+'ª giornata · ':'')+esc(fmtDate(last.date))+'</span></div>'
       +'<button type="button" class="dk-lr-b" data-view="'+last.id+'">'+team(last.homeId)+'<span class="dk-lr-c"><b class="num">'+esc(last.hg)+'–'+esc(last.ag)+'</b><span class="res-pill r-'+r+'">'+resLabel(r)+'</span></span>'+team(last.awayId)
       +'</button><div class="dk-lr-sc"><ul class="dk-lr-s l">'+scl(last.homeId)+'</ul><span class="dk-lr-sk">'+IC_BALL+'</span><ul class="dk-lr-s r">'+scl(last.awayId)+'</ul></div>'
-      +(aft?'<div class="dk-lr-k">'+kp(aft.pos+'°<em class="'+(mv>0?'up':mv<0?'dn':'eq')+'">'+(mv>0?'▲'+mv:mv<0?'▼'+(-mv):'=')+'</em>','in classifica')+kp(aft.pts,'punti')
-        +(fr.length?kp((aft.pts/fr.length).toFixed(2).replace('.',','),'punti a partita'):'')+'</div>':'')
       +(L?(t11Teaser(L)?'<div class="dk-t11w">'+t11Teaser(L)+'</div>':'<button type="button" class="dk-lnk" data-top11="'+L+'">'+icon("trophy")+'<span>Top 11 della '+L+'ª giornata</span>'+icon("right")+'</button>'):'')+'</section>';
   }
-  var fc=formCard(my); if(fc){ var sl=streakLine(my), hs=history().by[my];
-    A.fm=fc.replace(/<\/section>$/,(hs&&hs.length>1?'<div class="dk-and"><span class="dk-and-l">Andamento <span class="meta">posizione dopo ogni giornata</span></span>'+posChart(my,true)+'</div>':'')+(sl?'<div class="dk-stk">'+sl+'</div>':'')+'</section>'); }
-  var up=mine.filter(function(m){return !played(m);}).slice(0,6);
-  if(up.length) A.fx='<section class="card"><div class="card-head"><h2>Prossime partite</h2><button class="linkbtn" type="button" data-tab="partite">Calendario</button></div><div class="dk-fx">'
-    +up.map(function(m){ var opp=m.homeId===my?m.awayId:m.homeId, d=m.date?fmtDate(m.date).split(' '):['',''];
-      return '<button type="button" class="dk-fx-r" data-view="'+m.id+'"><span class="dk-fx-d"><b class="num">'+esc(d[1]||'')+'</b><span>'+esc(d[2]||'')+'</span></span>'+crest(opp,28)
-        +'<span class="col grow"><b class="ellipsis">'+esc(tname(opp))+'</b><span class="meta">'+m.round+'ª · '+(m.homeId===my?'in casa':'in trasferta')+(m.time?' · '+esc(m.time):'')+'</span></span></button>'; }).join('')+'</div></section>';
+  var sl=streakLine(my), hs=history().by[my];
+  if(hs&&hs.length>1) A.fm='<section class="card dk-fm2"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div><div class="dk-fm2-c">'+posChart(my,true)+'</div>'+(sl?'<div class="dk-stk">'+sl+'</div>':'')+'</section>';
   var top=topScorers(my,6);
   if(top.length) A.sc='<section class="card"><div class="card-head"><h2>Marcatori</h2><button class="linkbtn" type="button" data-tab="classifica" data-cv="marcatori">Girone</button></div><div class="dk-sc">'
     +top.map(function(o,i){ return '<button type="button" class="dk-sc-r'+(i?'':' first')+'" data-player="'+o.p.id+'"><span class="num dk-sc-n">'+o.g+'</span><span class="ellipsis">'+esc(o.p.name)+'</span><span class="meta dk-role">'+esc(o.p.role||'')+'</span></button>'; }).join('')+'</div></section>';
@@ -77,7 +70,7 @@ function vHome(){
   var nr=nextRound(), ms=S.matches.filter(function(m){return +m.round===nr;});
   if(ms.length) A.rd='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><span class="row" style="gap:14px">'+(nr===simRound()&&prModel()?'<button class="linkbtn" type="button" data-sim="1">Simula</button>':'')+'<button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></span></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
   var cell=function(k){ return A[k]?'<div class="dk-c dk-'+k+'">'+A[k]+'</div>':''; };
-  return h+'<div class="dk-home">'+cell('hero')+cell('tb')+cell('st')+cell('lr')+cell('fm')+cell('fx')+cell('sc')+cell('rd')+'</div>'+syncChip();
+  return h+'<div class="dk-home">'+cell('hero')+cell('tb')+cell('st')+cell('lr')+cell('fm')+cell('sc')+cell('rd')+'</div>'+syncChip();
 }
 /* "Apri" sulla giornata: va in Partite e mostra quella giornata a destra */
 document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest('[data-act="dkRound"]'); if(!b) return; e.preventDefault(); e.stopPropagation();
@@ -210,15 +203,14 @@ vRosa=(function(orig){ return function(){
    A sinistra quello che riguarda le partite (prossima, forma, calendario, andamento), a destra i numeri (fine stagione, serie, leader, campo) */
 teamCards=function(tid){ var my=me(), L='', R='';
   if(tid!==my){ var nx=S.matches.filter(function(m){return involves(m,tid)&&!played(m);}).sort(sortMatches)[0];
-    if(nx&&!involves(nx,my)) L+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Prossima partita</h2><span class="meta">'+nx.round+'ª giornata</span></div><div class="list">'+boardRow(nx)+'</div></section>';
     var ms=S.matches.filter(function(m){return involves(m,my)&&involves(m,tid);}).sort(sortMatches);
     if(ms.length) L+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Contro '+esc(tname(my))+'</h2><span class="meta">andata e ritorno</span></div><div class="list">'+ms.map(boardRow).join("")+'</div></section>'; }
   var hs=history().by[tid]||[], sm='';
   if(hs.length>1){ var best=hs.reduce(function(a,x){ return x.pos<a.pos?x:a; },hs[0]), worst=hs.reduce(function(a,x){ return x.pos>=a.pos?x:a; },hs[0]), cur=hs[hs.length-1], st5=hs.length>5?hs[hs.length-6]:hs[0], d=st5.pos-cur.pos;
     var c=function(v,l,sub,cl){ return '<div'+(cl?' class="'+cl+'"':'')+'><span>'+l+'</span><b class="num">'+v+'</b><small>'+sub+'</small></div>'; };
-    sm='<div class="dk-ands">'+c(cur.pos+'°','Oggi',cur.pts+' punti, '+cur.r+'ª giornata','cur')+c(best.pos+'°','Migliore','alla '+best.r+'ª giornata','up')+c(worst.pos+'°','Peggiore','alla '+worst.r+'ª giornata','dn')
+    sm='<div class="dk-ands">'+c(best.pos+'°','Migliore','alla '+best.r+'ª giornata','up')+c(worst.pos+'°','Peggiore','alla '+worst.r+'ª giornata','dn')
       +c(d>0?'▲'+d:d<0?'▼'+(-d):'=','Ultime 5 giornate',d>0?(d===1?'una posizione su':d+' posizioni su'):d<0?(d===-1?'una posizione giù':(-d)+' posizioni giù'):'da '+st5.pos+'° a '+cur.pos+'°',d>0?'up':d<0?'dn':'')+'</div>'; }
-  L+=formCard(tid)+teamCalCard(tid)+'<section class="card dk-andc"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+sm+posChart(tid)+'</section>';
+  L+=teamCalCard(tid)+'<section class="card dk-andc"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+sm+posChart(tid)+'</section>';
   R+=prjTeamCard(tid)+streakCard(tid)+leadersCard(tid)+campoCard(tid);
   return dkSeason(tid)+'<div class="dk-pan"><div class="dk-pan-l">'+L+'</div><div class="dk-pan-r">'+R+'</div></div>'; };
 teamMatches=(function(orig){ return function(tid){ return '<div class="dk-g2">'+orig(tid)+'</div>'; }; })(teamMatches);
@@ -266,12 +258,12 @@ function dkNav(){ var nav=document.querySelector("nav.tabs"), t=$("tabs"); if(!n
   var nxb=nav.querySelector(".dk-nx"); if(!nxb){ nxb=document.createElement("div"); nxb.className="dk-nx"; nav.appendChild(nxb); }
   var nxm=S.matches.filter(function(m){ return involves(m,me())&&!played(m); }).sort(sortMatches)[0];
   nxb.innerHTML=nxm?'<span class="dk-nx-h">Prossima partita · '+nxm.round+'ª</span><button type="button" class="dk-nx-b" data-view="'+nxm.id+'">'+crest(nxm.homeId,30)+'<span class="dk-nx-m"><b class="num">'+esc(nxm.time||'–')+'</b><small>'+esc(nxm.date?fmtDate(nxm.date):'da fissare')+'</small></span>'+crest(nxm.awayId,30)+'</button><span class="dk-nx-cd" data-cd="'+esc((nxm.date||'')+' '+(nxm.time||''))+'"></span>':'';
-  nxb.hidden=!nxm;
+  nxb.hidden=!nxm||tab==="home";
   /* le tue squadre: si passa da una all'altra con un clic, come le cartelle di un programma */
   var fl=nav.querySelector(".dk-fol"); if(!fl){ fl=document.createElement("div"); fl.className="dk-fol"; nav.appendChild(fl); }
   var my=me(), ids=FOL.filter(function(id){ return IDX[id]; }); if(ids.indexOf(my)<0&&IDX[my]) ids.unshift(my);
   fl.innerHTML='<div class="dk-fol-h"><span>Le tue squadre</span><button type="button" data-act="addFollow" aria-label="Segui un\'altra squadra" title="Segui un\'altra squadra">'+icon("plus")+'</button></div>'
-    +ids.map(function(id){ var g=gir(IDX[id].g); return '<button type="button" class="dk-fol-r'+(id===my?' on':'')+'" data-myteam="'+id+'"'+(id===my?' aria-current="true"':'')+'>'+crest(id,22)+'<span><b>'+esc(tname(id))+'</b><small>'+esc(g.cat+' · '+g.name)+'</small></span></button>'; }).join("");
+    +(ids.length<2?'':ids.map(function(id){ var g=gir(IDX[id].g); return '<button type="button" class="dk-fol-r'+(id===my?' on':'')+'" data-myteam="'+id+'"'+(id===my?' aria-current="true"':'')+'>'+crest(id,22)+'<span><b>'+esc(tname(id))+'</b><small>'+esc(g.cat+' · '+g.name)+'</small></span></button>'; }).join(""));
   var ft=nav.querySelector(".dk-foot"); if(!ft){ ft=document.createElement("div"); ft.className="dk-foot"; nav.appendChild(ft); }
   if(fl.nextSibling!==ft) nav.insertBefore(fl,ft); if(nxb.nextSibling!==fl) nav.insertBefore(nxb,fl); dkCountdown();
   ft.innerHTML=syncChip().replace(/ · salvati[^<]*/,'')+'<span class="dk-keys" role="button" tabindex="0" title="Tutti i tasti rapidi"><span><kbd>1</kbd>–<kbd>5</kbd> sezioni</span><span><kbd>←</kbd><kbd>→</kbd> giornate</span><span><kbd>?</kbd> tutti i tasti</span></span>'; }
