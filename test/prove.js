@@ -148,7 +148,10 @@ function server() {
     await p.evaluate(() => document.querySelector('[data-simtab="s"]').click()); await p.waitForTimeout(500);
     const prima = await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent);
     await p.evaluate(() => { const ed = document.querySelector('.sim-ed.me') || document.querySelector('.sim-ed'); for (let i = 0; i < 6; i++) { const x = ed.querySelector('[data-simstep$="|0|-1"]'); if (x && !x.disabled) x.click(); } ed.querySelector('[data-simstep$="|1|1"]').click(); }); await p.waitForTimeout(300);
-    const dopo = await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent);
+    let dopo = await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent);
+    if (dopo === prima) { // se la squadra seguita gioca in trasferta il risultato non cambia: allora fa vincere la squadra di casa
+      await p.evaluate(() => { const ed = document.querySelector('.sim-ed.me') || document.querySelector('.sim-ed'); for (let i = 0; i < 8; i++) ed.querySelector('[data-simstep$="|0|1"]').click(); }); await p.waitForTimeout(300);
+      dopo = await p.evaluate(() => document.querySelector('#dlg .sim-tw .sim-r.me b').textContent); }
     ok(prima !== dopo || !(await p.$('.sim-ed.me')), 'cambiando i gol la classifica si aggiorna', prima + ' → ' + dopo);
     await p.evaluate(() => document.querySelector('[data-simreset]').click()); await p.waitForTimeout(300);
     await p.evaluate(() => { const b = document.querySelector('[data-simn="3"]'); if (b) b.click(); }); await p.waitForTimeout(500);
