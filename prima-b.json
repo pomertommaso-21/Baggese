@@ -3291,9 +3291,39 @@
    "time": "18:00",
    "homeId": "pb_giussano",
    "awayId": "pb_briantea",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 6,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pb_giussano",
+     "playerId": "pb_giussano_1"
+    },
+    {
+     "teamId": "pb_giussano",
+     "playerId": "pb_giussano_1"
+    },
+    {
+     "teamId": "pb_giussano",
+     "name": "Zanovello Riccardo"
+    },
+    {
+     "teamId": "pb_giussano",
+     "name": "Zanovello Riccardo"
+    },
+    {
+     "teamId": "pb_giussano",
+     "name": "Perrone Ivan"
+    },
+    {
+     "teamId": "pb_giussano",
+     "playerId": "pb_giussano_12"
+    },
+    {
+     "teamId": "pb_briantea",
+     "playerId": "pb_briantea_24",
+     "min": "25' 1T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3303,21 +3333,37 @@
    "time": "14:30",
    "homeId": "pb_cassina",
    "awayId": "pb_schiaffino",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "pb_cassina",
+     "playerId": "pb_cassina_1",
+     "pen": true
+    }
+   ],
    "cards": []
   },
   {
    "id": "m13_3",
    "round": 13,
    "date": "2026-12-06",
-   "time": "14:30",
+   "time": "15:00",
    "homeId": "pb_itala",
    "awayId": "pb_lomazzo",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pb_itala",
+     "playerId": "pb_itala_16"
+    },
+    {
+     "teamId": "pb_lomazzo",
+     "playerId": "pb_lomazzo_9",
+     "pen": true
+    }
+   ],
    "cards": []
   },
   {
@@ -3327,9 +3373,15 @@
    "time": "14:30",
    "homeId": "pb_dominante",
    "awayId": "pb_zeta",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 0,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pb_zeta",
+     "playerId": "pb_zeta_6",
+     "min": "47' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3339,9 +3391,30 @@
    "time": "14:30",
    "homeId": "pb_cadorago",
    "awayId": "pb_leoteam",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pb_cadorago",
+     "playerId": "pb_cadorago_5",
+     "min": "5' 1T",
+     "pen": true
+    },
+    {
+     "teamId": "pb_cadorago",
+     "playerId": "pb_cadorago_17",
+     "min": "11' 2T"
+    },
+    {
+     "teamId": "pb_cadorago",
+     "playerId": "pb_cadorago_14",
+     "min": "32' 2T"
+    },
+    {
+     "teamId": "pb_leoteam",
+     "playerId": "pb_leoteam_20"
+    }
+   ],
    "cards": []
   },
   {
@@ -3351,9 +3424,24 @@
    "time": "14:30",
    "homeId": "pb_triuggese",
    "awayId": "pb_luisago",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 2,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pb_triuggese",
+     "playerId": "pb_triuggese_6",
+     "min": "7' 1T"
+    },
+    {
+     "teamId": "pb_triuggese",
+     "playerId": "pb_triuggese_6"
+    },
+    {
+     "teamId": "pb_luisago",
+     "playerId": "pb_luisago_7",
+     "min": "35' 1T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3363,9 +3451,15 @@
    "time": "14:30",
    "homeId": "pb_cermenate",
    "awayId": "pb_lissone",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 0,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pb_lissone",
+     "playerId": "pb_lissone_4",
+     "min": "35' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3375,16 +3469,50 @@
    "time": "15:00",
    "homeId": "pb_cantu",
    "awayId": "pb_montesolaro",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 4,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "pb_cantu",
+     "playerId": "pb_cantu_6"
+    },
+    {
+     "teamId": "pb_cantu",
+     "playerId": "pb_cantu_1"
+    },
+    {
+     "teamId": "pb_cantu",
+     "playerId": "pb_cantu_1"
+    },
+    {
+     "teamId": "pb_cantu",
+     "playerId": "pb_cantu_12"
+    },
+    {
+     "teamId": "pb_montesolaro",
+     "playerId": "pb_montesolaro_2"
+    },
+    {
+     "teamId": "pb_montesolaro",
+     "playerId": "pb_montesolaro_11",
+     "pen": true
+    },
+    {
+     "teamId": "pb_montesolaro",
+     "name": "Pereira do Nascimento Rodrigo"
+    },
+    {
+     "teamId": "pb_montesolaro",
+     "playerId": "pb_montesolaro_16"
+    }
+   ],
    "cards": []
   },
   {
    "id": "m14_1",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "13:00",
    "homeId": "pb_zeta",
    "awayId": "pb_giussano",
    "hg": null,
@@ -3396,7 +3524,7 @@
    "id": "m14_2",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "pb_cassina",
    "awayId": "pb_briantea",
    "hg": null,
@@ -3408,7 +3536,7 @@
    "id": "m14_3",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "pb_leoteam",
    "awayId": "pb_dominante",
    "hg": null,
@@ -3420,7 +3548,7 @@
    "id": "m14_4",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "pb_lomazzo",
    "awayId": "pb_cadorago",
    "hg": null,
@@ -3432,7 +3560,7 @@
    "id": "m14_5",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "pb_luisago",
    "awayId": "pb_cantu",
    "hg": null,
@@ -3444,7 +3572,7 @@
    "id": "m14_6",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "pb_montesolaro",
    "awayId": "pb_cermenate",
    "hg": null,
@@ -3456,7 +3584,7 @@
    "id": "m14_7",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "pb_lissone",
    "awayId": "pb_itala",
    "hg": null,
@@ -3468,7 +3596,7 @@
    "id": "m14_8",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "15:30",
    "homeId": "pb_schiaffino",
    "awayId": "pb_triuggese",
    "hg": null,
@@ -10437,190 +10565,190 @@
   }
  ],
  "imported": {
-  "at": "2026-11-30T09:38:42+00:00",
-  "round": 12,
-  "source": "Tuttocampo, dopo la 12ª giornata",
+  "at": "2026-12-06T19:35:24+00:00",
+  "round": 13,
+  "source": "Tuttocampo, dopo la 13ª giornata",
   "rows": [
    {
     "teamId": "pb_lissone",
     "pos": 1,
-    "pts": 29,
-    "g": 12,
-    "v": 9,
+    "pts": 32,
+    "g": 13,
+    "v": 10,
     "n": 2,
     "p": 1,
-    "gf": 37,
+    "gf": 38,
     "gs": 11
    },
    {
     "teamId": "pb_luisago",
     "pos": 2,
     "pts": 27,
-    "g": 12,
+    "g": 13,
     "v": 9,
     "n": 0,
-    "p": 3,
-    "gf": 30,
-    "gs": 18
+    "p": 4,
+    "gf": 31,
+    "gs": 20
    },
    {
     "teamId": "pb_cantu",
     "pos": 3,
-    "pts": 25,
-    "g": 12,
+    "pts": 26,
+    "g": 13,
     "v": 7,
-    "n": 4,
+    "n": 5,
     "p": 1,
-    "gf": 32,
-    "gs": 13
+    "gf": 36,
+    "gs": 17
    },
    {
     "teamId": "pb_itala",
     "pos": 4,
-    "pts": 23,
-    "g": 12,
+    "pts": 24,
+    "g": 13,
     "v": 7,
-    "n": 2,
+    "n": 3,
     "p": 3,
-    "gf": 32,
-    "gs": 17
-   },
-   {
-    "teamId": "pb_cermenate",
-    "pos": 5,
-    "pts": 20,
-    "g": 12,
-    "v": 6,
-    "n": 2,
-    "p": 4,
-    "gf": 17,
-    "gs": 15
-   },
-   {
-    "teamId": "pb_leoteam",
-    "pos": 6,
-    "pts": 19,
-    "g": 12,
-    "v": 6,
-    "n": 1,
-    "p": 5,
-    "gf": 21,
-    "gs": 24
+    "gf": 33,
+    "gs": 18
    },
    {
     "teamId": "pb_zeta",
-    "pos": 7,
-    "pts": 18,
-    "g": 12,
-    "v": 5,
+    "pos": 5,
+    "pts": 21,
+    "g": 13,
+    "v": 6,
     "n": 3,
     "p": 4,
-    "gf": 23,
+    "gf": 24,
     "gs": 19
    },
    {
-    "teamId": "pb_montesolaro",
-    "pos": 8,
-    "pts": 17,
-    "g": 12,
-    "v": 4,
-    "n": 5,
-    "p": 3,
-    "gf": 19,
-    "gs": 15
+    "teamId": "pb_cermenate",
+    "pos": 6,
+    "pts": 20,
+    "g": 13,
+    "v": 6,
+    "n": 2,
+    "p": 5,
+    "gf": 17,
+    "gs": 16
    },
    {
     "teamId": "pb_giussano",
-    "pos": 9,
-    "pts": 17,
-    "g": 12,
-    "v": 5,
+    "pos": 7,
+    "pts": 20,
+    "g": 13,
+    "v": 6,
     "n": 2,
     "p": 5,
-    "gf": 18,
-    "gs": 23
+    "gf": 24,
+    "gs": 24
    },
    {
     "teamId": "pb_triuggese",
-    "pos": 10,
-    "pts": 16,
-    "g": 12,
-    "v": 4,
+    "pos": 8,
+    "pts": 19,
+    "g": 13,
+    "v": 5,
     "n": 4,
     "p": 4,
-    "gf": 20,
+    "gf": 22,
+    "gs": 20
+   },
+   {
+    "teamId": "pb_leoteam",
+    "pos": 9,
+    "pts": 19,
+    "g": 13,
+    "v": 6,
+    "n": 1,
+    "p": 6,
+    "gf": 22,
+    "gs": 27
+   },
+   {
+    "teamId": "pb_montesolaro",
+    "pos": 10,
+    "pts": 18,
+    "g": 13,
+    "v": 4,
+    "n": 6,
+    "p": 3,
+    "gf": 23,
     "gs": 19
    },
    {
     "teamId": "pb_cassina",
     "pos": 11,
-    "pts": 14,
-    "g": 12,
-    "v": 4,
+    "pts": 17,
+    "g": 13,
+    "v": 5,
     "n": 2,
     "p": 6,
-    "gf": 17,
+    "gf": 18,
     "gs": 27
    },
    {
-    "teamId": "pb_schiaffino",
-    "pos": 12,
-    "pts": 13,
-    "g": 12,
-    "v": 4,
-    "n": 1,
-    "p": 7,
-    "gf": 19,
-    "gs": 20
-   },
-   {
     "teamId": "pb_cadorago",
-    "pos": 13,
-    "pts": 12,
-    "g": 12,
-    "v": 3,
+    "pos": 12,
+    "pts": 15,
+    "g": 13,
+    "v": 4,
     "n": 3,
     "p": 6,
-    "gf": 16,
-    "gs": 28
+    "gf": 19,
+    "gs": 29
+   },
+   {
+    "teamId": "pb_schiaffino",
+    "pos": 13,
+    "pts": 13,
+    "g": 13,
+    "v": 4,
+    "n": 1,
+    "p": 8,
+    "gf": 19,
+    "gs": 21
    },
    {
     "teamId": "pb_dominante",
     "pos": 14,
     "pts": 11,
-    "g": 12,
+    "g": 13,
     "v": 3,
     "n": 2,
-    "p": 7,
+    "p": 8,
     "gf": 15,
-    "gs": 23
+    "gs": 24
    },
    {
     "teamId": "pb_lomazzo",
     "pos": 15,
-    "pts": 8,
-    "g": 12,
+    "pts": 9,
+    "g": 13,
     "v": 1,
-    "n": 5,
+    "n": 6,
     "p": 6,
-    "gf": 11,
-    "gs": 18
+    "gf": 12,
+    "gs": 19
    },
    {
     "teamId": "pb_briantea",
     "pos": 16,
     "pts": 0,
-    "g": 12,
+    "g": 13,
     "v": 0,
     "n": 0,
-    "p": 12,
-    "gf": 6,
-    "gs": 43
+    "p": 13,
+    "gf": 7,
+    "gs": 49
    }
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-11-30T09:51:21.319371+00:00",
+ "updatedAt": "2026-12-06T19:35:25+00:00",
  "lineupPres": [
   "m11_2",
   "m11_3",

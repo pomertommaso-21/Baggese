@@ -4685,9 +4685,31 @@
    "time": "14:30",
    "homeId": "t_villapizzone",
    "awayId": "t_cesano",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 5,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "t_villapizzone",
+     "playerId": "p_vil_11"
+    },
+    {
+     "teamId": "t_villapizzone",
+     "playerId": "p_vil_6"
+    },
+    {
+     "teamId": "t_villapizzone",
+     "playerId": "p_vil_5"
+    },
+    {
+     "teamId": "t_villapizzone",
+     "playerId": "p_vil_3",
+     "pen": true
+    },
+    {
+     "teamId": "t_villapizzone",
+     "playerId": "p_vil_3"
+    }
+   ],
    "cards": []
   },
   {
@@ -4709,9 +4731,39 @@
    "time": "14:30",
    "homeId": "t_novella",
    "awayId": "t_concept",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 4,
+   "ag": 2,
+   "scorers": [
+    {
+     "teamId": "t_novella",
+     "playerId": "p_nov_4",
+     "min": "21' 1T"
+    },
+    {
+     "teamId": "t_novella",
+     "name": "Melziade",
+     "min": "35' 1T"
+    },
+    {
+     "teamId": "t_novella",
+     "playerId": "p_nov_9",
+     "min": "37' 1T"
+    },
+    {
+     "teamId": "t_novella",
+     "playerId": "p_nov_22",
+     "min": "44' 1T",
+     "pen": true
+    },
+    {
+     "teamId": "t_concept",
+     "playerId": "p_con_13"
+    },
+    {
+     "teamId": "t_concept",
+     "playerId": "p_con_13"
+    }
+   ],
    "cards": []
   },
   {
@@ -4733,9 +4785,36 @@
    "time": "14:30",
    "homeId": "t_triestina",
    "awayId": "t_vercellese",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 6,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "t_triestina",
+     "playerId": "p_tri_26",
+     "min": "10' 1T"
+    },
+    {
+     "teamId": "t_triestina",
+     "playerId": "p_tri_28"
+    },
+    {
+     "teamId": "t_triestina",
+     "playerId": "p_tri_13"
+    },
+    {
+     "teamId": "t_triestina",
+     "playerId": "p_tri_19",
+     "pen": true
+    },
+    {
+     "teamId": "t_triestina",
+     "playerId": "p_tri_8"
+    },
+    {
+     "teamId": "t_triestina",
+     "playerId": "p_tri_30"
+    }
+   ],
    "cards": []
   },
   {
@@ -4757,9 +4836,41 @@
    "time": "14:30",
    "homeId": "t_bonola",
    "awayId": "t_trezzano",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 6,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "t_bonola",
+     "playerId": "p_bon_25",
+     "min": "32' 1T"
+    },
+    {
+     "teamId": "t_bonola",
+     "playerId": "p_bon_4",
+     "min": "44' 1T"
+    },
+    {
+     "teamId": "t_bonola",
+     "playerId": "p_bon_17",
+     "min": "45' 1T"
+    },
+    {
+     "teamId": "t_bonola",
+     "playerId": "p_bon_6",
+     "min": "5' 2T",
+     "pen": true
+    },
+    {
+     "teamId": "t_bonola",
+     "playerId": "p_bon_22",
+     "min": "21' 2T"
+    },
+    {
+     "teamId": "t_bonola",
+     "name": "Khan Shahan",
+     "min": "39' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -4781,9 +4892,18 @@
    "time": "14:30",
    "homeId": "t_vige",
    "awayId": "t_corsico",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 1,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "t_vige",
+     "playerId": "p_vig_24"
+    },
+    {
+     "teamId": "t_corsico",
+     "playerId": "p_cor_11"
+    }
+   ],
    "cards": []
   },
   {
@@ -4805,9 +4925,26 @@
    "time": "16:30",
    "homeId": "t_seguro",
    "awayId": "t_ardor",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 0,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "t_ardor",
+     "playerId": "p_ard_24"
+    },
+    {
+     "teamId": "t_ardor",
+     "playerId": "p_ard_24"
+    },
+    {
+     "teamId": "t_ardor",
+     "playerId": "p_ard_2"
+    },
+    {
+     "teamId": "t_ardor",
+     "playerId": "p_ard_10"
+    }
+   ],
    "cards": []
   },
   {
@@ -4826,12 +4963,45 @@
    "id": "m13_7",
    "round": 13,
    "date": "2026-12-06",
-   "time": "17:30",
+   "time": "16:30",
    "homeId": "t_baggese",
    "awayId": "t_viscontini",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 8,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_16"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_16"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_16"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_27"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_19"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_24"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_18"
+    },
+    {
+     "teamId": "t_baggese",
+     "playerId": "p_bag_1"
+    }
+   ],
    "cards": []
   },
   {
@@ -4853,9 +5023,30 @@
    "time": "18:30",
    "homeId": "t_velasca",
    "awayId": "t_artemide",
-   "hg": "",
-   "ag": "",
-   "scorers": [],
+   "hg": 1,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "t_velasca",
+     "playerId": "p_vel_27",
+     "min": "5' 1T"
+    },
+    {
+     "teamId": "t_artemide",
+     "playerId": "p_art_10",
+     "min": "3' 1T"
+    },
+    {
+     "teamId": "t_artemide",
+     "playerId": "p_art_7",
+     "min": "26' 2T"
+    },
+    {
+     "teamId": "t_artemide",
+     "playerId": "p_art_14",
+     "min": "31' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -4874,7 +5065,7 @@
    "id": "m14_1",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "16:30",
    "homeId": "t_cesano",
    "awayId": "t_novella",
    "hg": "",
@@ -4898,7 +5089,7 @@
    "id": "m14_2",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "t_corsico",
    "awayId": "t_velasca",
    "hg": "",
@@ -4922,7 +5113,7 @@
    "id": "m14_3",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "t_viscontini",
    "awayId": "t_bonola",
    "hg": "",
@@ -4946,7 +5137,7 @@
    "id": "m14_4",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "t_vercellese",
    "awayId": "t_baggese",
    "hg": "",
@@ -4970,7 +5161,7 @@
    "id": "m14_5",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "14:30",
    "homeId": "t_villapizzone",
    "awayId": "t_artemide",
    "hg": "",
@@ -4994,7 +5185,7 @@
    "id": "m14_6",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "15:00",
    "homeId": "t_trezzano",
    "awayId": "t_seguro",
    "hg": "",
@@ -5018,7 +5209,7 @@
    "id": "m14_7",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "15:00",
    "homeId": "t_concept",
    "awayId": "t_triestina",
    "hg": "",
@@ -5042,7 +5233,7 @@
    "id": "m14_8",
    "round": 14,
    "date": "2026-12-13",
-   "time": "",
+   "time": "16:00",
    "homeId": "t_ardor",
    "awayId": "t_vige",
    "hg": "",
@@ -11459,189 +11650,189 @@
   }
  ],
  "imported": {
-  "at": "2026-11-30T09:38:42+00:00",
-  "round": 12,
-  "source": "Tuttocampo, dopo la 12ª giornata",
+  "at": "2026-12-06T19:35:24+00:00",
+  "round": 13,
+  "source": "Tuttocampo, dopo la 13ª giornata",
   "rows": [
    {
     "teamId": "t_triestina",
     "pos": 1,
-    "pts": 28,
-    "g": 12,
-    "v": 8,
+    "pts": 31,
+    "g": 13,
+    "v": 9,
     "n": 4,
     "p": 0,
-    "gf": 32,
-    "gs": 7
+    "gf": 38,
+    "gs": 8
    },
    {
     "teamId": "t_bonola",
     "pos": 2,
-    "pts": 27,
-    "g": 12,
-    "v": 8,
+    "pts": 30,
+    "g": 13,
+    "v": 9,
     "n": 3,
     "p": 1,
-    "gf": 34,
+    "gf": 40,
     "gs": 11
    },
    {
     "teamId": "t_ardor",
     "pos": 3,
-    "pts": 23,
-    "g": 12,
-    "v": 7,
+    "pts": 26,
+    "g": 13,
+    "v": 8,
     "n": 2,
     "p": 3,
-    "gf": 33,
+    "gf": 37,
     "gs": 15
    },
    {
-    "teamId": "t_velasca",
+    "teamId": "t_artemide",
     "pos": 4,
-    "pts": 23,
-    "g": 12,
+    "pts": 24,
+    "g": 13,
     "v": 7,
-    "n": 2,
+    "n": 3,
     "p": 3,
-    "gf": 20,
+    "gf": 26,
     "gs": 16
    },
    {
     "teamId": "t_vige",
     "pos": 5,
-    "pts": 22,
-    "g": 12,
+    "pts": 23,
+    "g": 13,
     "v": 6,
-    "n": 4,
+    "n": 5,
     "p": 2,
-    "gf": 31,
-    "gs": 18
+    "gf": 32,
+    "gs": 19
    },
    {
-    "teamId": "t_artemide",
+    "teamId": "t_velasca",
     "pos": 6,
-    "pts": 21,
-    "g": 12,
-    "v": 6,
-    "n": 3,
-    "p": 3,
-    "gf": 23,
-    "gs": 15
+    "pts": 23,
+    "g": 13,
+    "v": 7,
+    "n": 2,
+    "p": 4,
+    "gf": 21,
+    "gs": 19
    },
    {
     "teamId": "t_corsico",
     "pos": 7,
-    "pts": 21,
-    "g": 12,
+    "pts": 22,
+    "g": 13,
     "v": 7,
-    "n": 0,
+    "n": 1,
     "p": 5,
-    "gf": 28,
-    "gs": 21
+    "gf": 29,
+    "gs": 22
    },
    {
     "teamId": "t_baggese",
     "pos": 8,
-    "pts": 16,
-    "g": 12,
-    "v": 4,
+    "pts": 19,
+    "g": 13,
+    "v": 5,
     "n": 4,
     "p": 4,
-    "gf": 25,
-    "gs": 28
-   },
-   {
-    "teamId": "t_seguro",
-    "pos": 9,
-    "pts": 16,
-    "g": 12,
-    "v": 5,
-    "n": 1,
-    "p": 6,
-    "gf": 19,
+    "gf": 33,
     "gs": 28
    },
    {
     "teamId": "t_villapizzone",
-    "pos": 10,
-    "pts": 15,
-    "g": 12,
-    "v": 4,
+    "pos": 9,
+    "pts": 18,
+    "g": 13,
+    "v": 5,
     "n": 3,
     "p": 5,
-    "gf": 23,
-    "gs": 21
+    "gf": 28,
+    "gs": 22
    },
    {
-    "teamId": "t_vercellese",
-    "pos": 11,
-    "pts": 14,
-    "g": 12,
-    "v": 4,
-    "n": 2,
-    "p": 6,
-    "gf": 18,
-    "gs": 18
-   },
-   {
-    "teamId": "t_trezzano",
-    "pos": 12,
-    "pts": 13,
-    "g": 12,
-    "v": 4,
+    "teamId": "t_seguro",
+    "pos": 10,
+    "pts": 16,
+    "g": 13,
+    "v": 5,
     "n": 1,
     "p": 7,
-    "gf": 18,
-    "gs": 25
+    "gf": 19,
+    "gs": 32
    },
    {
     "teamId": "t_novella",
-    "pos": 13,
-    "pts": 12,
-    "g": 12,
-    "v": 4,
+    "pos": 11,
+    "pts": 15,
+    "g": 13,
+    "v": 5,
     "n": 0,
     "p": 8,
-    "gf": 16,
-    "gs": 29
+    "gf": 20,
+    "gs": 31
+   },
+   {
+    "teamId": "t_vercellese",
+    "pos": 12,
+    "pts": 14,
+    "g": 13,
+    "v": 4,
+    "n": 2,
+    "p": 7,
+    "gf": 19,
+    "gs": 24
+   },
+   {
+    "teamId": "t_trezzano",
+    "pos": 13,
+    "pts": 13,
+    "g": 13,
+    "v": 4,
+    "n": 1,
+    "p": 8,
+    "gf": 18,
+    "gs": 31
    },
    {
     "teamId": "t_cesano",
     "pos": 14,
     "pts": 11,
-    "g": 12,
+    "g": 13,
     "v": 3,
     "n": 2,
-    "p": 7,
-    "gf": 24,
-    "gs": 31
+    "p": 8,
+    "gf": 25,
+    "gs": 36
    },
    {
     "teamId": "t_concept",
     "pos": 15,
     "pts": 9,
-    "g": 12,
+    "g": 13,
     "v": 3,
     "n": 0,
-    "p": 9,
-    "gf": 23,
-    "gs": 34
+    "p": 10,
+    "gf": 25,
+    "gs": 38
    },
    {
     "teamId": "t_viscontini",
     "pos": 16,
     "pts": 1,
-    "g": 12,
+    "g": 13,
     "v": 0,
     "n": 1,
-    "p": 11,
+    "p": 12,
     "gf": 7,
-    "gs": 57
+    "gs": 65
    }
   ]
  },
- "updatedAt": "2026-11-30T09:51:21.188093+00:00",
+ "updatedAt": "2026-12-06T19:35:24+00:00",
  "tcRound": 10,
  "lineupPres": [
   "m11_1",
