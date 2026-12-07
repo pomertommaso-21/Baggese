@@ -2,7 +2,8 @@
 Uso: python3 strumento_formazioni_in_dati.py righe-formazioni.txt <file del girone .json> [--scrivi]
 - Formazione: in matches[].lineup = {"h": [id...], "a": [id...], "src": "tc"} (titolari + entrati dalla panchina).
 - Presenze: +1 nei totali del giocatore (players[].tc.pres) per ogni partita giocata. Le partite già contate sono
-  in "lineupPres" del file, così rilanciare non conta due volte. Quando si rileggono le rose (totali di Tuttocampo)
+  in "lineupPres" del file (per squadra: "m13_4:h", "m13_4:a"), così rilanciare non conta due volte e, se una
+  squadra pubblica la formazione più tardi, rileggendo la partita si contano solo le sue presenze. Quando si rileggono le rose (totali di Tuttocampo)
   i totali vengono sostituiti e il conteggio riparte da lì.
 - Cartellini: AMMONITI ed ESPULSI del tabellino in matches[].cards (i totali dell'app li contano dalle partite).
 I nomi del tabellino sono "N. Cognome": si cercano tra i giocatori della squadra per cognome e iniziale.
@@ -59,10 +60,12 @@ def main():
             if pid: cards.append({"playerId": pid, "type": "r" if c[0] == "X" else "y", "src": "tc"})
             else: nuovi.append(f"cartellino non abbinato: {c[3]} ({c[4]})")
         m["cards"] = [x for x in (m.get("cards") or []) if x.get("src") != "tc"] + cards; cart += len(cards)
-        if key in F and m["id"] not in done:
-            for pid in set(lu["h"] + lu["a"]):
-                t2 = P[pid].setdefault("tc", {}); t2["pres"] = (t2.get("pres") or 0) + 1; pres_add += 1
-            done.add(m["id"])
+        if key in F and m["id"] not in done:   # "m13_4" = partita già contata per intero (vecchio modo)
+            for side in ("h", "a"):            # "m13_4:h" = contata solo la squadra di casa: l'altra si conta quando pubblica la formazione
+                if not lu[side] or f"{m['id']}:{side}" in done: continue
+                for pid in set(lu[side]):
+                    t2 = P[pid].setdefault("tc", {}); t2["pres"] = (t2.get("pres") or 0) + 1; pres_add += 1
+                done.add(f"{m['id']}:{side}")
     d["lineupPres"] = sorted(done)
     print(f"presenze aggiunte: {pres_add} · cartellini: {cart}")
     if mancanti: print("mancano:\n  " + "\n  ".join(mancanti))
