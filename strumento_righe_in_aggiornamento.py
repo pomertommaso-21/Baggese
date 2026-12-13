@@ -7,6 +7,14 @@ def data(s):
     mo = MESI[m.group(2)]; y = 2026 if mo >= 8 else 2027
     return f'{y}-{mo:02d}-{int(m.group(1)):02d}'
 src, code, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
+# Le partite iniziate da meno di 2 ore potrebbero essere ancora in corso: non si caricano (e nemmeno la classifica,
+# che le conterebbe già). Il ricontrollo veloce le prende dopo. Per provare con un'altra ora: --adesso 2026-12-13T19:05
+import datetime as dt
+from zoneinfo import ZoneInfo
+ROMA = ZoneInfo('Europe/Rome')
+ADESSO = (dt.datetime.fromisoformat(sys.argv[sys.argv.index('--adesso') + 1]).replace(tzinfo=ROMA)
+          if '--adesso' in sys.argv else dt.datetime.now(ROMA))
+IN_CORSO = []
 L = [l.strip() for l in open(src, encoding='utf-8') if l.strip()]
 S = {l.split('|')[1]: l.split('|', 2)[2] for l in L if l.startswith('S|')}
 byr = {}
@@ -19,6 +27,9 @@ for l in L:
     p = {'casa': casa, 'ospite': osp}
     if data(d): p['data'] = data(d)
     if re.match(r'^\d{1,2}:\d{2}$', ora): p['ora'] = ora
+    if gh != '-' and gv != '-' and p.get('data') and p.get('ora') and \
+            dt.datetime.fromisoformat(p['data'] + 'T' + p['ora']).replace(tzinfo=ROMA) + dt.timedelta(hours=2) > ADESSO:
+        IN_CORSO.append(f"{casa} {gh}-{gv} {osp} (iniziata alle {p['ora']})"); gh = gv = '-'   # forse non è finita: non la carico
     if gh != '-' and gv != '-':
         p['gol_casa'] = int(gh); p['gol_ospite'] = int(gv)
         if S.get(k): p['marcatori'] = re.sub(r'\.\s+Da segnalare.*$', '.', S[k])
@@ -29,6 +40,9 @@ for i, l in enumerate([l for l in L if l.startswith('C|')]):
     # celle: pos | (vuota) | squadra | pt | g | v | n | p | gf | gs | dr
     name = re.sub(r'\s*\(-\d+\)\s*$', '', c[2]); nums = c[3:10]
     C.append({'squadra': name, 'pos': i + 1, 'pt': int(nums[0]), 'g': int(nums[1]), 'v': int(nums[2]), 'n': int(nums[3]), 'p': int(nums[4]), 'gf': int(nums[5]), 'gs': int(nums[6])})
+if IN_CORSO:
+    print('ATTENZIONE, forse ancora in corso (non caricate, e niente classifica):\n  ' + '\n  '.join(IN_CORSO))
+    C = []
 rs = sorted(byr)
 for j, r in enumerate(rs):
     up = {'girone': code, 'giornata': r, 'partite': byr[r]}
