@@ -3868,9 +3868,23 @@
    "time": "14:30",
    "homeId": "pa_garibaldina193",
    "awayId": "pa_orpas",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "pa_garibaldina193",
+     "playerId": "pa_garibaldina193_12",
+     "pen": true
+    },
+    {
+     "teamId": "pa_garibaldina193",
+     "playerId": "pa_garibaldina193_29"
+    },
+    {
+     "teamId": "pa_garibaldina193",
+     "playerId": "pa_garibaldina193_27"
+    }
+   ],
    "cards": []
   },
   {
@@ -3880,9 +3894,32 @@
    "time": "14:30",
    "homeId": "pa_leonexiiisport",
    "awayId": "pa_buccinasco",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 2,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "pa_leonexiiisport",
+     "playerId": "pa_leonexiiisport_8"
+    },
+    {
+     "teamId": "pa_leonexiiisport",
+     "playerId": "pa_leonexiiisport_25"
+    },
+    {
+     "teamId": "pa_buccinasco",
+     "playerId": "pa_buccinasco_18",
+     "min": "8' 1T"
+    },
+    {
+     "teamId": "pa_buccinasco",
+     "playerId": "pa_buccinasco_18",
+     "min": "3' 2T"
+    },
+    {
+     "teamId": "pa_buccinasco",
+     "playerId": "pa_buccinasco_4"
+    }
+   ],
    "cards": []
   },
   {
@@ -3892,9 +3929,45 @@
    "time": "14:30",
    "homeId": "pa_nevadacalcio",
    "awayId": "pa_partizanbonola",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 6,
+   "scorers": [
+    {
+     "teamId": "pa_nevadacalcio",
+     "playerId": "pa_nevadacalcio_15",
+     "min": "35' 2T"
+    },
+    {
+     "teamId": "pa_partizanbonola",
+     "playerId": "pa_partizanbonola_7",
+     "min": "12' 1T"
+    },
+    {
+     "teamId": "pa_partizanbonola",
+     "playerId": "pa_partizanbonola_7",
+     "min": "36' 1T"
+    },
+    {
+     "teamId": "pa_partizanbonola",
+     "playerId": "pa_partizanbonola_7",
+     "min": "7' 2T"
+    },
+    {
+     "teamId": "pa_partizanbonola",
+     "playerId": "pa_partizanbonola_22",
+     "min": "15' 1T"
+    },
+    {
+     "teamId": "pa_partizanbonola",
+     "playerId": "pa_partizanbonola_24",
+     "min": "47' 1T"
+    },
+    {
+     "teamId": "pa_partizanbonola",
+     "playerId": "pa_partizanbonola_19",
+     "min": "45' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3904,9 +3977,28 @@
    "time": "14:30",
    "homeId": "pa_polisportivadi",
    "awayId": "pa_ausonia1931",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 3,
+   "scorers": [
+    {
+     "teamId": "pa_polisportivadi",
+     "playerId": "pa_polisportivadi_16",
+     "min": "35' 1T"
+    },
+    {
+     "teamId": "pa_ausonia1931",
+     "playerId": "pa_ausonia1931_25",
+     "min": "46' 2T"
+    },
+    {
+     "teamId": "pa_ausonia1931",
+     "playerId": "pa_ausonia1931_2"
+    },
+    {
+     "teamId": "pa_ausonia1931",
+     "playerId": "pa_ausonia1931_16"
+    }
+   ],
    "cards": []
   },
   {
@@ -3916,9 +4008,15 @@
    "time": "14:30",
    "homeId": "pa_quintoromano",
    "awayId": "pa_iris1914",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 0,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pa_iris1914",
+     "playerId": "pa_iris1914_25",
+     "min": "13' 1T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3928,9 +4026,30 @@
    "time": "14:30",
    "homeId": "pa_sangiulianocvs",
    "awayId": "pa_frogmilano",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 0,
+   "ag": 4,
+   "scorers": [
+    {
+     "teamId": "pa_frogmilano",
+     "playerId": "pa_frogmilano_8",
+     "min": "1' 1T"
+    },
+    {
+     "teamId": "pa_frogmilano",
+     "name": "Mura Nicolò",
+     "min": "34' 1T"
+    },
+    {
+     "teamId": "pa_frogmilano",
+     "playerId": "pa_frogmilano_2",
+     "min": "45' 1T"
+    },
+    {
+     "teamId": "pa_frogmilano",
+     "playerId": "pa_frogmilano_2",
+     "min": "18' 2T"
+    }
+   ],
    "cards": []
   },
   {
@@ -3940,9 +4059,25 @@
    "time": "14:30",
    "homeId": "pa_settimomilanes",
    "awayId": "pa_propeschierabo",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 3,
+   "ag": 0,
+   "scorers": [
+    {
+     "teamId": "pa_settimomilanes",
+     "playerId": "pa_settimomilanes_10",
+     "min": "12' 1T"
+    },
+    {
+     "teamId": "pa_settimomilanes",
+     "playerId": "pa_settimomilanes_10",
+     "min": "34' 1T"
+    },
+    {
+     "teamId": "pa_settimomilanes",
+     "playerId": "pa_settimomilanes_20",
+     "pen": true
+    }
+   ],
    "cards": []
   },
   {
@@ -3952,9 +4087,15 @@
    "time": "15:00",
    "homeId": "pa_villa",
    "awayId": "pa_centroschuster",
-   "hg": null,
-   "ag": null,
-   "scorers": [],
+   "hg": 1,
+   "ag": 1,
+   "scorers": [
+    {
+     "teamId": "pa_centroschuster",
+     "playerId": "pa_centroschuster_22",
+     "min": "38' 1T"
+    }
+   ],
    "cards": []
   },
   {
@@ -11555,190 +11696,190 @@
   }
  ],
  "imported": {
-  "at": "2026-12-06T19:35:24+00:00",
-  "round": 13,
-  "source": "Tuttocampo, dopo la 13ª giornata",
+  "at": "2026-12-13T18:16:42+00:00",
+  "round": 14,
+  "source": "Tuttocampo, dopo la 14ª giornata",
   "rows": [
    {
     "teamId": "pa_ausonia1931",
     "pos": 1,
-    "pts": 28,
-    "g": 13,
-    "v": 8,
+    "pts": 31,
+    "g": 14,
+    "v": 9,
     "n": 4,
     "p": 1,
-    "gf": 32,
-    "gs": 15
+    "gf": 35,
+    "gs": 16
    },
    {
     "teamId": "pa_partizanbonola",
     "pos": 2,
-    "pts": 25,
-    "g": 13,
-    "v": 7,
+    "pts": 28,
+    "g": 14,
+    "v": 8,
     "n": 4,
     "p": 2,
-    "gf": 31,
-    "gs": 25
+    "gf": 37,
+    "gs": 26
    },
    {
     "teamId": "pa_settimomilanes",
     "pos": 3,
-    "pts": 24,
-    "g": 13,
-    "v": 7,
+    "pts": 27,
+    "g": 14,
+    "v": 8,
     "n": 3,
     "p": 3,
-    "gf": 29,
+    "gf": 32,
     "gs": 17
    },
    {
-    "teamId": "pa_buccinasco",
+    "teamId": "pa_frogmilano",
     "pos": 4,
-    "pts": 23,
-    "g": 13,
-    "v": 6,
+    "pts": 26,
+    "g": 14,
+    "v": 7,
     "n": 5,
     "p": 2,
-    "gf": 25,
-    "gs": 16
+    "gf": 26,
+    "gs": 14
    },
    {
-    "teamId": "pa_frogmilano",
+    "teamId": "pa_buccinasco",
     "pos": 5,
-    "pts": 23,
-    "g": 13,
-    "v": 6,
+    "pts": 26,
+    "g": 14,
+    "v": 7,
     "n": 5,
     "p": 2,
-    "gf": 22,
-    "gs": 14
+    "gf": 28,
+    "gs": 18
    },
    {
     "teamId": "pa_villa",
     "pos": 6,
-    "pts": 23,
-    "g": 13,
+    "pts": 24,
+    "g": 14,
     "v": 6,
-    "n": 5,
+    "n": 6,
     "p": 2,
-    "gf": 23,
-    "gs": 18
-   },
-   {
-    "teamId": "pa_polisportivadi",
-    "pos": 7,
-    "pts": 20,
-    "g": 13,
-    "v": 4,
-    "n": 8,
-    "p": 1,
-    "gf": 28,
-    "gs": 20
+    "gf": 24,
+    "gs": 19
    },
    {
     "teamId": "pa_garibaldina193",
-    "pos": 8,
-    "pts": 19,
-    "g": 13,
-    "v": 5,
+    "pos": 7,
+    "pts": 22,
+    "g": 14,
+    "v": 6,
     "n": 4,
     "p": 4,
-    "gf": 24,
+    "gf": 27,
     "gs": 19
+   },
+   {
+    "teamId": "pa_polisportivadi",
+    "pos": 8,
+    "pts": 20,
+    "g": 14,
+    "v": 4,
+    "n": 8,
+    "p": 2,
+    "gf": 29,
+    "gs": 23
    },
    {
     "teamId": "pa_nevadacalcio",
     "pos": 9,
     "pts": 18,
-    "g": 13,
+    "g": 14,
     "v": 5,
     "n": 3,
-    "p": 5,
-    "gf": 18,
-    "gs": 20
+    "p": 6,
+    "gf": 19,
+    "gs": 26
    },
    {
     "teamId": "pa_centroschuster",
     "pos": 10,
-    "pts": 15,
-    "g": 13,
+    "pts": 16,
+    "g": 14,
     "v": 4,
-    "n": 3,
+    "n": 4,
     "p": 6,
-    "gf": 23,
-    "gs": 23
+    "gf": 24,
+    "gs": 24
    },
    {
     "teamId": "pa_quintoromano",
     "pos": 11,
     "pts": 15,
-    "g": 13,
+    "g": 14,
     "v": 4,
     "n": 3,
-    "p": 6,
-    "gf": 18,
-    "gs": 21
-   },
-   {
-    "teamId": "pa_propeschierabo",
-    "pos": 12,
-    "pts": 12,
-    "g": 13,
-    "v": 2,
-    "n": 6,
-    "p": 5,
-    "gf": 21,
-    "gs": 28
-   },
-   {
-    "teamId": "pa_orpas",
-    "pos": 13,
-    "pts": 12,
-    "g": 13,
-    "v": 3,
-    "n": 3,
     "p": 7,
-    "gf": 21,
-    "gs": 33
+    "gf": 18,
+    "gs": 22
    },
    {
     "teamId": "pa_iris1914",
-    "pos": 14,
-    "pts": 10,
-    "g": 13,
-    "v": 3,
+    "pos": 12,
+    "pts": 13,
+    "g": 14,
+    "v": 4,
     "n": 1,
     "p": 9,
-    "gf": 14,
+    "gf": 15,
     "gs": 28
+   },
+   {
+    "teamId": "pa_propeschierabo",
+    "pos": 13,
+    "pts": 12,
+    "g": 14,
+    "v": 2,
+    "n": 6,
+    "p": 6,
+    "gf": 21,
+    "gs": 31
+   },
+   {
+    "teamId": "pa_orpas",
+    "pos": 14,
+    "pts": 12,
+    "g": 14,
+    "v": 3,
+    "n": 3,
+    "p": 8,
+    "gf": 21,
+    "gs": 36
    },
    {
     "teamId": "pa_sangiulianocvs",
     "pos": 15,
     "pts": 7,
-    "g": 13,
+    "g": 14,
     "v": 1,
     "n": 4,
-    "p": 8,
+    "p": 9,
     "gf": 16,
-    "gs": 31
+    "gs": 35
    },
    {
     "teamId": "pa_leonexiiisport",
     "pos": 16,
     "pts": 6,
-    "g": 13,
+    "g": 14,
     "v": 1,
     "n": 3,
-    "p": 9,
-    "gf": 15,
-    "gs": 32
+    "p": 10,
+    "gf": 17,
+    "gs": 35
    }
   ]
  },
  "tcRound": 10,
- "updatedAt": "2026-12-07T15:04:05.798320+00:00",
+ "updatedAt": "2026-12-13T18:16:42+00:00",
  "lineupPres": [
   "m11_2",
   "m11_3",
