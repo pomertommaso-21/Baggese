@@ -10,16 +10,16 @@ function n3Shirt(id){ var k=kit(id), n="n3s"+(++shirtN);
     +'<path d="'+P+'" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
 /* card stile FC: numero grande, maglia, cognome; oro/argento/bronzo per i primi tre */
 function n3Card(pid,tier,big,lab,sub,w,tag){ var p=S.players.filter(function(x){return x.id===pid;})[0]; if(!p) return '';
-  return '<'+(tag||'button type="button"')+' class="n3-fc'+(tier?' '+tier:'')+(String(big).length>2?' long':'')+'" data-player="'+esc(pid)+'" style="--w:'+(w||113)+'px" aria-label="'+esc(p.name+': '+big+' '+lab.toLowerCase())+'">'
+  return '<'+(tag||'button type="button"')+' class="n3-fc'+(tier?' '+tier:'')+(String(big).length>3?' long xl':String(big).length>2?' long':'')+'" data-player="'+esc(pid)+'" style="--w:'+(w||113)+'px" aria-label="'+esc(p.name+': '+big+' '+lab.toLowerCase())+'">'
     +'<span class="n"><b class="num">'+esc(big)+'</b><span>'+esc(lab)+'</span></span>'+n3Shirt(pTeam(p))+'<span class="nm">'+esc(t11Surname(p.name))+'</span>'+(sub!=null?'<span class="sb">'+sub+'</span>':'')+'</'+((tag||'button').split(' ')[0])+'>'; }
 function n3Tier(i){ return ["oro","arg","brz"][i]||""; }
 function n3Cards(s){ return (s.y?'<i class="cd y"></i>'+s.y:'')+(s.r?'<i class="cd r"></i>'+s.r:''); }
-function n3Ic(k,bg){ return '<span class="n3-ic" style="background:'+bg+'">'+icon(k)+'</span>'; }
+function n3Ic(k,bg){ return '<span class="n3-ic"'+(bg?' style="background:'+bg+'"':'')+'>'+icon(k)+'</span>'; }
 
 /* ===== Home ===== */
 function vHomeN3(){
   var my=me();
-  var h='<header class="top n3-top"><div class="col grow n3-tt"><h1>'+esc(tname(my))+'</h1>'+girSel()+'</div><button type="button" class="n3-av" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,30)+'</button></header>';
+  var h='<header class="top n3-top"><button type="button" class="n3-av" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,44)+'</button><div class="col grow n3-tt"><h1>'+esc(tname(my))+'</h1>'+girSel()+'</div></header>';
   if(S.teams.length<2 && !S.matches.length){
     return h+'<div class="empty"><h2>Prepara il girone</h2><ol class="steps small"><li>Apri la classifica del girone su Tuttocampo o il comunicato del giovedì.</li><li>Seleziona tutto e copia.</li><li>Incolla in Gestione: squadre, risultati e classifica si creano da soli.</li></ol><button class="btn primary" type="button" data-go="import">'+icon("paste")+'Incolla i dati</button></div>';
   }
@@ -60,7 +60,7 @@ function n3Next(next){
   var my=me(), H=next.homeId, A=next.awayId, wl=whenLabel(next.date), md=mdState(next);
   var cdl=md&&md.ko&&md.day===0?'<b class="hm-cd" data-cd="'+md.ko.getTime()+'">'+cdText(md.ko)+'</b>':(wl?'<b>'+wl+'</b>':'');
   var dots=function(t){ return '<span class="n3-dots">'+formOf(t,5).map(function(m){ return '<i class="r-'+resultFor(m,t)+'"></i>'; }).join("")+'</span>'; };
-  var sd=function(id){ return '<span class="n3-tm'+(id===my?' me':'')+'">'+crest(id,76)+'<b>'+esc(tname(id))+'</b>'+dots(id)+'</span>'; };
+  var sd=function(id){ return '<span class="n3-tm'+(id===my?' me':'')+'">'+crest(id,62)+'<b>'+esc(tname(id))+'</b>'+dots(id)+'</span>'; };
   var mdb='', cf=md&&campoOf(H);
   if(cf){ setTimeout(function(){ wxLoad(next); },0);
     mdb='<div class="hm-md"><div class="hm-mdc" data-wx><span class="col"><b>Meteo</b><span>in arrivo…</span></span></div>'
@@ -89,10 +89,10 @@ function n3Discover(){
   var t=function(attr,ic,bg,ti,sub){ return '<button type="button" class="n3-ds" '+attr+'>'+n3Ic(ic,bg)+'<b>'+ti+'</b><small>'+sub+'</small></button>'; };
   var sr=simRound();
   return '<div class="n3-sh"><h2>Da scoprire</h2></div><div class="n3-dsg">'
-    +(sr&&prModel()?t('data-sim="1"','sim','#AF52DE','Simula la '+sr+'ª','Pronostico e classifica'):'')
-    +t('data-top11="'+L+'"','trophy','#FF9F0A','Top 11 della '+L+'ª','Il migliore di ogni ruolo')
-    +t('data-tab="classifica" data-cv="stats"','chart','#0A84FF','Statistiche','Sorprese e fattore campo')
-    +t('data-tab="classifica" data-cv="squadre" data-cs="prj"','flash','#FF453A','Fine stagione','Dove arriva ognuna')+'</div>';
+    +(sr&&prModel()?t('data-sim="1"','sim','','Simula la '+sr+'ª','Pronostico e classifica'):'')
+    +t('data-top11="'+L+'"','trophy','','Top 11 della '+L+'ª','Il migliore di ogni ruolo')
+    +t('data-tab="classifica" data-cv="stats"','chart','','Statistiche','Record e sorprese')
+    +t('data-tab="classifica" data-cv="squadre" data-cs="prj"','flash','','Fine stagione','Dove arriva ognuna')+'</div>';
 }
 
 /* ===== Squadre › Rosa: una card per giocatore ===== */
@@ -101,14 +101,14 @@ function rosaN3(tid,list,st,gol){
   if(!list.length) return '<div class="empty"><span class="muted">Nessun giocatore per questa squadra.</span></div>';
   var rank=list.filter(function(p){ return st[p.id].gol>0; }).sort(function(a,b){ return st[b.id].gol-st[a.id].gol||st[a.id].pres-st[b.id].pres; }), tier={};
   rank.slice(0,3).forEach(function(p,i){ tier[p.id]=n3Tier(i); });
-  var card=function(p){ var s=st[p.id], g=rosaSort==="pres"?false:s.gol>0, big=rosaSort==="cart"?(s.y+s.r):g?s.gol:(s.pres||0), lab=rosaSort==="cart"?'CART':g?'GOL':'PRES';
-    var sub=(s.pres||0)+' pres'+(lab!=="GOL"&&s.gol?' · '+s.gol+' gol':'')+(s.y||s.r?' '+n3Cards(s):'');
+  var card=function(p){ var s=st[p.id], big=rosaSort==="cart"?(s.y+s.r):rosaSort==="gol"?s.gol:(s.pres||0), lab=rosaSort==="cart"?'CART':rosaSort==="gol"?'GOL':'PRES';
+    var sub=[lab!=="PRES"?(s.pres||0)+' pres':'', lab!=="GOL"&&s.gol?s.gol+' gol':''].filter(Boolean).join(' · ')+(lab!=="CART"&&(s.y||s.r)?' '+n3Cards(s):'');
     return n3Card(p.id,tier[p.id]||'',big,lab,sub,0); };
   var by=function(f){ return list.slice().sort(function(a,b){ return f(st[b.id])-f(st[a.id]) || st[b.id].pres-st[a.id].pres || a.name.localeCompare(b.name); }); };
   var out='<div class="n3-srt seg sm" role="group" aria-label="Ordina la rosa">'+[["ruolo","Per ruolo"],["gol","Gol"],["pres","Presenze"],["cart","Cartellini"]].map(function(x){ return '<button type="button" data-rsort="'+x[0]+'" aria-pressed="'+(rosaSort===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div>';
   if(rosaSort==="ruolo"){
     [["Portiere","Portieri"],["Difensore","Difensori"],["Centrocampista","Centrocampisti"],["Attaccante","Attaccanti"],["","Altri"]].forEach(function(g){
-      var ps=list.filter(function(p){ return g[0]?p.role===g[0]:["Portiere","Difensore","Centrocampista","Attaccante"].indexOf(p.role)<0; }).sort(function(a,b){ return st[b.id].gol-st[a.id].gol || st[b.id].pres-st[a.id].pres || a.name.localeCompare(b.name); });
+      var ps=list.filter(function(p){ return g[0]?p.role===g[0]:["Portiere","Difensore","Centrocampista","Attaccante"].indexOf(p.role)<0; }).sort(function(a,b){ return st[b.id].pres-st[a.id].pres || st[b.id].gol-st[a.id].gol || a.name.localeCompare(b.name); });
       if(ps.length) out+='<div class="n3-cap">'+g[1]+' · '+ps.length+'</div><div class="n3-grid">'+ps.map(card).join("")+'</div>'; });
   } else {
     var f=rosaSort==="gol"?function(s){return s.gol;}:rosaSort==="pres"?function(s){return s.pres;}:function(s){return s.y+2*s.r;};
