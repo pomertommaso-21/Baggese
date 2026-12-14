@@ -29,7 +29,7 @@ function hasLook(){ var c=document.documentElement.classList; return c.contains(
 function setLook(v){ var c=document.documentElement.classList; try { localStorage.setItem("baggese-look",v); } catch(e){}
   LOOK_C.concat(LOOK_N).forEach(function(k){ c.remove(k); }); (v==="classica"?LOOK_C:LOOK_N).forEach(function(k){ c.add(k); });
   document.documentElement.style.removeProperty("--band"); }
-var APP_VERSION="2026-12-14.48";
+var APP_VERSION="2026-12-14.49";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
