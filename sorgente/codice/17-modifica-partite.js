@@ -92,6 +92,7 @@ function careerBlock(p,s){
   return '<div class="fold car-fd'+(op?' open':'')+'"><button type="button" class="fold-head" data-fold="car" aria-expanded="'+op+'"><span class="fold-ic">'+icon("trophy")+'</span><span class="fold-tx"><b>Carriera</b><span class="fold-sub">'+sub+'</span></span><span class="fold-chev">'+icon("chev")+'</span></button><div class="fold-body"><div class="fold-in">'+h+'</div></div></div></div>';
 }
 function openPlayerView(id){
+  if(N3()) return openPlayerViewN3(id);
   var p=S.players.filter(function(x){return x.id===id;})[0]; if(!p) return;
   var st=playerStats(), s=st[id], tid=pTeam(p);
   var pa=accOf(tid);

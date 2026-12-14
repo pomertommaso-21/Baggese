@@ -2,7 +2,7 @@
 document.addEventListener("click", function(e){
   var b=e.target.closest("button,[data-tab],[data-go],[data-view]"); if(!b||b===document.documentElement||b===document.body) return;
   var ds=b.dataset;
-  if((ds.tab&&ds.tab!==tab) || (b.matches("[data-cls],[data-srt],[data-scope],[data-stk],[data-rtab],[data-pv],[data-cmode],[data-pv2],[data-pr],[data-fside],[data-filter],[data-themeset]") && b.getAttribute("aria-pressed")!=="true")) haptic();
+  if((ds.tab&&ds.tab!==tab) || (b.matches("[data-cls],[data-srt],[data-scope],[data-stk],[data-rtab],[data-pv],[data-cmode],[data-pv2],[data-pr],[data-fside],[data-filter],[data-themeset],[data-look],[data-rsort]") && b.getAttribute("aria-pressed")!=="true")) haptic();
   if(ds.navback){ navBack(); return; }
   if(ds.tab&&b.closest("nav.tabs")) NAVBACK=null;
   if(ds.tab){ var nt=ds.tab, ti=function(k){ for(var q=0;q<TABS.length;q++) if(TABS[q][0]===k) return q;
@@ -30,6 +30,10 @@ document.addEventListener("click", function(e){
     segInd(sgk.parentNode); }
     haptic(); }
     return; }
+  if(ds.rsort){ if(ds.rsort!==rosaSort){ rosaSort=ds.rsort; var rpn=document.querySelector('[data-rpanel="ros"]'); if(rpn){ var rtid=curRosaTeam(), rst=playerStats(), rlist=S.players.filter(function(p){return pTeam(p)===rtid;});
+      rpn.innerHTML=rosaHtml(rtid,rlist,rst,rlist.reduce(function(a,p){return a+rst[p.id].gol;},0)); segInd(rpn); } } return; }
+  if(ds.luside){ var lm=S.matches.filter(function(x){return x.id===ds.lum;})[0], lbox=b.closest("[data-lu]"); if(lm&&lbox&&b.getAttribute("aria-pressed")!=="true"){ haptic(); lbox.outerHTML=lineupPitch(lm,ds.luside); segInd($("dlgBody")); } return; }
+  if(ds.look){ var lv=ds.look; if(lv!==(N3()?"nuova":"classica")){ smooth(function(){ setLook(lv); render(); window.scrollTo(0,0); }); toast(lv==="nuova"?"Versione nuova dell’app":"Versione classica dell’app"); } return; }
   if(ds.themeset){ try { localStorage.setItem("baggese-theme",ds.themeset); } catch(e){} var tv=ds.themeset; smooth(function(){ applyTheme(tv); render(); }); return; }
   if(ds.go){ GOPEN[ds.go==="teams"?"teams":"import"]=true; tab="gestione"; render(); var target=$(ds.go==="teams"?"newTeam":"pasteBox"); if(target){ target.scrollIntoView({block:"center"}); target.focus(); } return; }
   if(ds.src){ tableSrc=ds.src; render(); return; }

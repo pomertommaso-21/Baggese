@@ -11,6 +11,7 @@ function hmDiscover(){
     +row('data-tab="classifica" data-cv="squadre" data-cs="prj"','flash','Classifica a fine stagione','Dove arriva ogni squadra')+'</section>';
 }
 function vHome(){
+  if(N3()) return vHomeN3();
   var my=me(), myName=tname(my), myRow=tableRow(my);
   var gir=String(S.settings.girone||'').replace(/\s*Categoria\s*/i,' ').replace(/\s+/g,' ').trim();
   var h='<header class="top hm-top"><button type="button" class="crestbtn" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,44)+'</button><div class="col grow hm-tt"><h1>'+esc(myName)+'</h1><span class="hm-gir">'+esc(gir)+'</span></div>'+(myRow&&myRow.g?'<div class="pos-chip"><b>'+myRow.pos+'°</b><span>'+myRow.pts+' pt</span></div>':'')+'</header>';
