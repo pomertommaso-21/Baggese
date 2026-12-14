@@ -50,6 +50,31 @@ def words(s):
     return [w for w in norm(s).split() if w not in GENERIC and not w.isdigit()]
 
 
+def pulito(nome):
+    nome = re.sub(r"\s+", " ", str(nome)).strip(" .")
+    if nome.isupper():
+        nome = nome.title()
+    m = re.match(r"^([A-Za-zÀ-ÿ])\.\s*(.+)$", nome)          # "Z. Elkersh" -> "Elkersh Z."
+    return f"{m.group(2)} {m.group(1).upper()}." if m else nome
+
+
+def simile(a, b):
+    """Stessa persona scritta in due modi: ogni parola del nome più corto è nell'altro, intera o come iniziale
+    ("elkersh z" e "elkersh zeyad", "toma nikolas" e "toma nikolas conrad"); serve almeno una parola intera di 3+ lettere."""
+    if not a or not b:
+        return False
+    corto, lungo = (a, b) if len(a) <= len(b) else (b, a)
+    resto, intere = list(lungo), 0
+    for w in corto:
+        if w in resto:
+            resto.remove(w); intere += len(w) >= 3; continue
+        x = next((y for y in resto if (len(w) == 1 and y.startswith(w)) or (len(y) == 1 and w.startswith(y))), None)
+        if x is None:
+            return False
+        resto.remove(x)
+    return intere >= 1
+
+
 class Book:
     def __init__(self, d):
         self.d = d
@@ -72,9 +97,16 @@ class Book:
             raise SystemExit(f"Squadra non riconosciuta: {name!r}")
         return best
 
+    def tname(self, tid):
+        return next((t["name"] for t in self.teams if t["id"] == tid), tid)
+
     def player(self, team_id, name):
+        """Giocatore della squadra con questo nome: uguale, con nome e cognome invertiti, oppure scritto in modo
+        simile ("Pereira do Nascimento Rodrigo" e "Pereira Rodrigo"). Se i possibili sono più d'uno non si indovina."""
         n = norm(name)
         parts = n.split()
+        if not parts:
+            return None
         cands = [p for p in self.players if p["teamId"] == team_id]
         for p in cands:
             if norm(p["name"]) == n:
@@ -83,7 +115,21 @@ class Book:
         for p in cands:
             if sorted(norm(p["name"]).split()) == sorted(parts):
                 return p["id"]
-        return None
+        sim = [p for p in cands if simile(norm(p["name"]).split(), parts)]
+        return sim[0]["id"] if len(sim) == 1 else None
+
+
+def collega_marcatori(d, book):
+    """Marcatori salvati solo col nome (non trovati in rosa): se ora il giocatore si riconosce, li collega a lui."""
+    n = 0
+    for m in d["matches"]:
+        for s in m.get("scorers") or []:
+            if s.get("og") or s.get("playerId") or not s.get("name"):
+                continue
+            pid = book.player(s["teamId"], s["name"])
+            if pid:
+                s["playerId"] = pid; s.pop("name", None); n += 1
+    return n
 
 
 def parse_list(book, team, txt):
@@ -130,7 +176,7 @@ def parse_list(book, team, txt):
                 if pid:
                     s["playerId"] = pid
                 else:
-                    s["name"] = name
+                    s["name"] = pulito(name)
             if j < len(mins):
                 s["min"] = f"{mins[j][0]}' {'1T' if mins[j][1] == 'pt' else '2T'}"
             if j < pens:
@@ -180,18 +226,9 @@ def write_ics(d):
     open(ICS, "w", newline="").write("\r\n".join(L) + "\r\n")
 
 
-def main():
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
-    global DATA
-    up = json.load(open(sys.argv[1], encoding="utf-8"))
-    write = "--scrivi" in sys.argv
-    g = str(up.get("girone", "O")).upper()
-    if g not in GIRONI:
-        raise SystemExit(f"Girone sconosciuto: {g} (validi: {', '.join(GIRONI)})")
-    DATA = GIRONI[g]
-    d = json.load(open(DATA, encoding="utf-8"))
-    book = Book(d)
+def applica(d, up, book=None):
+    """Applica un aggiornamento (vedi in cima) ai dati del girone già caricati; non scrive nulla. Torna le righe del resoconto."""
+    book = book or Book(d)
     T = {t["id"]: t["name"] for t in d["teams"]}
     rnd = up.get("giornata")
     report = []
@@ -207,7 +244,7 @@ def main():
             new = (int(p["gol_casa"]), int(p["gol_ospite"]))
             old = (m.get("hg"), m.get("ag"))
             if old != new:
-                line += f" risultato {old[0] if old[0] != '' else '-'}–{old[1] if old[1] != '' else '-'} → {new[0]}–{new[1]}"
+                line += f" risultato {old[0] if old[0] not in ('', None) else '-'}–{old[1] if old[1] not in ('', None) else '-'} → {new[0]}–{new[1]}"
             m["hg"], m["ag"] = new
         for k_in, k_out in (("data", "date"), ("ora", "time")):
             if p.get(k_in) and p[k_in] != m.get(k_out):
@@ -277,14 +314,30 @@ def main():
     if d.get("tcRound") is None and d.get("imported"):
         d["tcRound"] = d["imported"].get("round")
     d["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    return report
+
+
+def scrivi(d, fn):
+    json.dump(d, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if fn == "data.json":
+        write_ics(d)
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    up = json.load(open(sys.argv[1], encoding="utf-8"))
+    write = "--scrivi" in sys.argv
+    g = str(up.get("girone", "O")).upper()
+    if g not in GIRONI:
+        raise SystemExit(f"Girone sconosciuto: {g} (validi: {', '.join(GIRONI)})")
+    fn = GIRONI[g]
+    d = json.load(open(fn, encoding="utf-8"))
+    report = applica(d, up)
     print("\n".join(report) or "Niente da aggiornare")
     if write:
-        json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        if DATA == "data.json":
-            write_ics(d)
-            print(f"\nScritti {DATA} e {ICS}.")
-        else:
-            print(f"\nScritto {DATA}.")
+        scrivi(d, fn)
+        print(f"\nScritto {fn}" + (f" e {ICS}." if fn == "data.json" else "."))
     else:
         print("\nProva: nessun file modificato. Aggiungi --scrivi per salvare.")
 
