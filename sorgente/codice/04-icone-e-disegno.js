@@ -71,12 +71,17 @@ function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerW
   if(/^#[0-9a-f]{6}$/i.test(col)){ document.documentElement.style.setProperty("--nvbar",col);
     var ms=document.querySelectorAll('meta[name="theme-color"]'); for(var i=0;i<ms.length;i++){ if(ms[i].dataset.undim) ms[i].dataset.undim=col; else ms[i].setAttribute("content",col); } } }
 addEventListener("resize",function(){ nvBand(); }); try { document.fonts.ready.then(function(){ nvBand(); }); } catch(e){}
+/* stemma che non arriva (rete lenta all'apertura, copia rovinata sul telefono): si riprova una volta
+   direttamente dalla rete, saltando la copia salvata; solo se fallisce ancora si disegna lo scudetto */
+window.crestErr=function(im){ var s=im.getAttribute("src")||"";
+  if(!im.dataset.rt && s && !/^data:/.test(s)){ im.dataset.rt="1"; setTimeout(function(){ im.src=s+(s.indexOf("?")<0?"?":"&")+"v="+Date.now(); },600); return; }
+  im.style.display="none"; if(im.nextSibling) im.nextSibling.style.display="contents"; };
 function crestSrc(id){ var src=LOGOS[id]; if(!src&&IDX[id]&&IDX[id].logo) src=IDX[id].logo; if(!src&&LOCALCREST&&IDX[id]) src=id+".png"; return src||""; }
 function crest(id,size,extra){ var src=LOGOS[id], rem=!src&&IDX[id]&&IDX[id].logo;
   if(rem) src=IDX[id].logo;
   if(!src&&LOCALCREST&&IDX[id]){ src=id+".png";
   rem=true; }
-  return '<span class="crest'+(extra?' '+extra:'')+'" style="--s:'+(size||32)+'px">'+(src?'<img src="'+esc(src)+'" alt="" decoding="async"'+(rem?' referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'contents\'"':'')+'>'+(rem?'<span style="display:none">'+crestSvg(id)+'</span>':''):crestSvg(id))+'</span>'; }
+  return '<span class="crest'+(extra?' '+extra:'')+'" style="--s:'+(size||32)+'px">'+(src?'<img src="'+esc(src)+'" alt="" decoding="async"'+(rem?' referrerpolicy="no-referrer" onerror="crestErr(this)"':'')+'>'+(rem?'<span style="display:none">'+crestSvg(id)+'</span>':''):crestSvg(id))+'</span>'; }
 
 /* helpers */
 var TABS=[["home","Home","home"],["partite","Partite","cal"],["classifica","Classifica","table"],["rosa","Squadre","team"],["gestione","Gestione","gear"]];
