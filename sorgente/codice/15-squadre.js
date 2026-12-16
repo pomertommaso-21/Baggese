@@ -104,12 +104,10 @@ function teamCards(tid){
     var ms=S.matches.filter(function(m){return involves(m,my)&&involves(m,tid);}).sort(sortMatches);
     if(ms.length) out+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Contro '+esc(tname(my))+'</h2><span class="meta">andata e ritorno</span></div><div class="list">'+ms.map(boardRow).join("")+'</div></section>';
   }
-  out+=teamCalCard(tid);
-  out+=streakCard(tid);
-  out+=prjTeamCard(tid);
-  out+=leadersCard(tid);
-  out+='<section class="card"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+andStrip(tid)+posChart(tid,true)+'</section>';
-  out+=campoCard(tid);
+  /* telefono: per importanza (forma, prossime partite, leader, serie, andamento, proiezione, campo); sul computer com'era */
+  var dk=document.documentElement.classList.contains("dk"), and='<section class="card"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+andStrip(tid)+posChart(tid,true)+'</section>';
+  out+=dk?teamCalCard(tid)+streakCard(tid)+prjTeamCard(tid)+leadersCard(tid)+and+campoCard(tid)
+         :teamCalCard(tid)+leadersCard(tid)+streakCard(tid)+and+prjTeamCard(tid)+campoCard(tid);
   return '<div class="two">'+out+'</div>';
 }
 

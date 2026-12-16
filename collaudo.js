@@ -57,7 +57,10 @@ CONF.push({ g: GIRONI[0].id, team: GIRONI[0].teams[2][0], vw: 1280, vh: 820, sch
     async function closeDlg() { await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); }); await p.waitForTimeout(150); }
     await check('Home');
     if (await tap('[data-view]')) { await p.waitForTimeout(400); await closeDlg(); }
-    for (const t of ['partite', 'classifica', 'rosa', 'gestione']) { await tap(`nav.tabs [data-tab="${t}"]`); await check(t); }
+    for (const t of ['partite', 'classifica', 'rosa', 'gestione']) {
+      if (t === 'gestione' && !(await p.locator('nav.tabs [data-tab="gestione"]').count())) { await tap('nav.tabs [data-tab="home"]'); await p.waitForTimeout(500); await tap('#app [data-act="openSet"]'); }
+      else await tap(`nav.tabs [data-tab="${t}"]`);
+      await check(t); }
     await tap('nav.tabs [data-tab="classifica"]'); await p.waitForTimeout(400);
     if (await tap('[data-act="prog"]')) { await p.waitForTimeout(400); await closeDlg(); }
     /* Partite per giornata: dopo il cambio giornata le schede accanto devono restare fuori dallo schermo */

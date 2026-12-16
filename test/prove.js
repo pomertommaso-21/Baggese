@@ -43,7 +43,9 @@ function server() {
     p.trascina = async (x0, x1, y, passi, pausa) => { passi = passi || 16; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y }] });
       for (let i = 1; i <= passi; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * i / passi, y }] }); await p.waitForTimeout(16); }
       if (pausa) await p.waitForTimeout(pausa); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
-    p.tab = async t => { await p.evaluate(t => document.querySelector('nav.tabs [data-tab="' + t + '"]').click(), t); await p.waitForTimeout(1400); };
+    /* sul telefono le Impostazioni si aprono dall'ingranaggio in Home (non sono più nella barra in basso) */
+    p.tab = async t => { const nav = await p.evaluate(t => { const b = document.querySelector('nav.tabs [data-tab="' + t + '"]'); if (b) { b.click(); return true; } document.querySelector('nav.tabs [data-tab="home"]').click(); return false; }, t);
+      if (!nav) { await p.waitForTimeout(900); await p.evaluate(() => document.querySelector('[data-act="openSet"]').click()); } await p.waitForTimeout(1400); };
     p.premi = async (attr, val) => { await p.evaluate(([a, v]) => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); const x = document.createElement('button'); x.setAttribute(a, v); document.body.appendChild(x); x.click(); x.remove(); }, [attr, val]); await p.waitForTimeout(900); };
     p.cdp = cdp; p.ctx = c; return p; }
   function meteoFinto(u) { const d = (u.match(/start_date=([\d-]+)/) || [])[1] || '2026-01-01', t = [], T = [], P = [], W = [];
@@ -74,11 +76,11 @@ function server() {
     await p.evaluate(() => { window.__v = document.querySelector('#app .view'); window.__vt = 0; const o = document.startViewTransition; if (o) document.startViewTransition = function (f) { window.__vt++; return o.call(document, f); }; });
     const st = () => p.evaluate(() => { const sg = document.querySelector('#app .seg[aria-label="Vista partite"]'), i = sg.querySelector('.seg-ind').getBoundingClientRect(), on = sg.querySelector('[aria-pressed="true"]'), o = on.getBoundingClientRect();
       return { vista: on.dataset.pv, giornata: +((document.querySelector('#roundChips .rchip[aria-pressed="true"]') || {}).dataset || {}).round || 0, stessa: document.querySelector('#app .view') === __v, vt: __vt, pillola: Math.abs(i.left - o.left) < 2 && Math.abs(i.width - o.width) < 2 }; });
-    const s0 = await st(); ok(s0.vista === 'mine' && s0.pillola, 'si parte dalla vista della squadra', s0);
-    await p.trascina(330, 80, 500); await p.waitForTimeout(1300); const s1 = await st(); ok(s1.vista === 'round' && s1.stessa && !s1.vt && s1.pillola, 'scorrimento verso Per giornata, senza dissolvenza', s1);
+    const s1 = await st(); ok(s1.vista === 'round' && s1.pillola, 'Giornate si apre su tutto il girone', s1);
     await p.trascina(330, 90, 400); await p.waitForTimeout(1300); const s2 = await st(); ok(s2.vista === 'round' && s2.giornata === s1.giornata + 1, 'sulla giornata lo scorrimento cambia giornata', s2);
     await p.trascina(90, 330, 400); await p.waitForTimeout(1300); const s3 = await st(); ok(s3.giornata === s1.giornata, 'e torna indietro', s3);
-    await p.trascina(8, 280, 450); await p.waitForTimeout(1300); const s4 = await st(); ok(s4.vista === 'mine' && s4.pillola, 'dal bordo si torna alla vista della squadra', s4);
+    await p.tap('#app [data-pv="mine"]'); await p.waitForTimeout(1300); const s4 = await st(); ok(s4.vista === 'mine' && s4.stessa && s4.pillola, 'tocco sulla tua squadra: calendario, senza ridisegnare la pagina', s4);
+    await p.trascina(90, 330, 500); await p.waitForTimeout(1300); const s5 = await st(); ok(s5.vista === 'round' && s5.stessa && !s5.vt && s5.pillola, 'scorrendo si torna a tutto il girone, senza dissolvenza', s5);
     await p.ctx.close(); });
 
   await sezione('Classifica: viste e pillola', async () => {
@@ -96,7 +98,11 @@ function server() {
   await sezione('Barra in basso', async () => {
     const p = await apri(); const cur = () => p.evaluate(() => document.querySelector('nav.tabs [aria-current="page"]').dataset.tab);
     const xy = t => p.evaluate(t => { const r = document.querySelector('nav.tabs [data-tab="' + t + '"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, t);
-    for (const t of ['partite', 'classifica', 'rosa', 'gestione', 'home']) { await p.tap('nav.tabs [data-tab="' + t + '"]'); await p.waitForTimeout(900); ok(await cur() === t, 'tocco su ' + t); }
+    for (const t of ['partite', 'classifica', 'rosa', 'home']) { await p.tap('nav.tabs [data-tab="' + t + '"]'); await p.waitForTimeout(900); ok(await cur() === t, 'tocco su ' + t); }
+    ok(await p.evaluate(() => document.querySelectorAll('nav.tabs [data-tab]').length) === 4, 'quattro schede in basso');
+    await p.tap('#app [data-act="openSet"]'); await p.waitForTimeout(1300);
+    ok(await p.evaluate(() => document.documentElement.getAttribute('data-curtab') === 'gestione' && !!document.querySelector('#app .navback')), 'ingranaggio in Home: si aprono le Impostazioni con Indietro');
+    await p.tap('#app .navback'); await p.waitForTimeout(1300); ok(await cur() === 'home', 'Indietro riporta alla Home');
     let [x, y] = await xy('classifica'); const hx = (await xy('home'))[0]; await p.trascina(x, hx, y, 30, 250); await p.waitForTimeout(1000); ok(await cur() === 'home', 'trascinando la pillola fino a Home');
     await p.ctx.close(); });
 
@@ -235,7 +241,7 @@ function server() {
     ok(await p.evaluate(k1 => document.documentElement.getAttribute('data-curtab') === 'partite' && document.getElementById('roundCard').dataset.r === String(+k1 + 1), k1), 'tastiera: 2 apre Partite, → giornata dopo');
     await p.keyboard.press('3'); await p.waitForTimeout(1200);
     await p.evaluate(() => document.querySelector('.dk-sub [data-cls="marcatori"]').click()); await p.waitForTimeout(1400);
-    ok(await p.evaluate(() => !!document.querySelector('#app .mk') && document.querySelector('.dk-sub [data-cls="marcatori"]').getAttribute('aria-pressed') === 'true'), 'barra laterale: Classifica › Marcatori');
+    ok(await p.evaluate(() => !!document.querySelector('#app .mk, #app .mk-r, #app .mk-pc') && document.querySelector('.dk-sub [data-cls="marcatori"]').getAttribute('aria-pressed') === 'true'), 'barra laterale: Classifica › Marcatori');
     for (const t of ['partite', 'classifica', 'rosa', 'gestione']) { await p.evaluate(t => document.querySelector('nav.tabs [data-tab="' + t + '"]').click(), t); await p.waitForTimeout(900); ok(await p.evaluate(t => document.querySelector('nav.tabs [aria-current="page"]').dataset.tab === t, t), 'desktop: ' + t); }
     await c.close(); });
 

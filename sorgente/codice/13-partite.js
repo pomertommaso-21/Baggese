@@ -1,8 +1,9 @@
 /* ---------- partite ---------- */
 function vPartite(){
   var my=me();
-  var h=header("Partite",1);
-  h+='<div class="seg" role="group" aria-label="Vista partite"><button type="button" data-pv="mine" aria-pressed="'+(partView==="mine")+'">'+esc(tname(my))+'</button><button type="button" data-pv="round" aria-pressed="'+(partView==="round")+'">Per giornata</button></div>';
+  var dk=document.documentElement.classList.contains("dk"), bm='<button type="button" data-pv="mine" aria-pressed="'+(partView==="mine")+'">'+esc(tname(my))+'</button>', br='<button type="button" data-pv="round" aria-pressed="'+(partView==="round")+'">'+(dk?'Per giornata':'Tutto il girone')+'</button>';
+  var h=header(dk?"Partite":"Giornate",1);
+  h+='<div class="seg" role="group" aria-label="Vista partite">'+(dk?bm+br:br+bm)+'</div>';
   if(!S.matches.length) return h+'<div class="empty"><span class="muted">Nessuna partita ancora. Incolla risultati o calendario in Impostazioni, oppure aggiungi una partita.</span><button class="btn" type="button" data-go="import">'+icon("paste")+'Incolla i dati</button></div>';
   if (partView==="round"){
     var rs=rounds(), nr=nextRound(); if(selRound===null||rs.indexOf(selRound)<0) selRound=nr;

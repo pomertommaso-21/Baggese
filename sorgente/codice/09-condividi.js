@@ -81,6 +81,41 @@ function tableImage(){
     return c;
   });
 }
+/* marcatori come immagine: podio dei primi tre e i sette dopo, con il filtro scelto (tutti, una squadra, su azione) */
+function scorersImage(){
+  var st=playerStats(), my=me(), T=MK_F==="team"&&team(MK_T)?MK_T:null, pen={};
+  S.matches.forEach(function(m){ if(!played(m)) return; (m.scorers||[]).forEach(function(z){ if(z.pen&&z.playerId&&!z.og) pen[z.playerId]=(pen[z.playerId]||0)+1; }); });
+  var val=function(p){ var g=st[p.id].gol; return MK_F==="az"?Math.max(0,g-(pen[p.id]||0)):g; };
+  var list=S.players.filter(function(p){ return val(p)>0&&(!T||pTeam(p)===T); }).sort(function(a,b){ return val(b)-val(a)||a.name.localeCompare(b.name); }).slice(0,10);
+  var rank=0, prev=null, rk=list.map(function(p,i){ var g=val(p); if(g!==prev){ rank=i+1; prev=g; } return rank; });
+  return Promise.all([shrFonts()].concat(list.map(function(p){ return shrCrest(pTeam(p)); }))).then(function(a){
+    var W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); shrBg(x,W,H);
+    x.textAlign='center'; x.textBaseline='alphabetic';
+    x.font='700 27px '+SF; x.fillStyle='rgba(255,255,255,.62)'; shrSpaced(x,girLabel().toUpperCase(),W/2,104,3);
+    x.font='800 64px '+SD; x.fillStyle='#FFFFFF'; x.fillText(T?'Marcatori · '+tname(T):'Marcatori',W/2,176);
+    var L=lastPlayedRound(); x.font='600 28px '+SF; x.fillStyle='rgba(255,255,255,.55)'; x.fillText((MK_F==="az"?'gol su azione · ':'')+(L?'dopo la '+L+'ª giornata':''),W/2,216);
+    var spots=[[0,540,88],[1,270,66],[2,810,66]], base=815, stepH={1:150,2:108,3:76};
+    spots.forEach(function(s){ var i=s[0], p=list[i]; if(!p) return; var cx=s[1], r=s[2], R=Math.min(rk[i],3), top=base-stepH[R], me_=pTeam(p)===my&&!T;
+      var g=x.createLinearGradient(0,top,0,base); g.addColorStop(0,R===1?shrBrand():R===2?'rgba(205,212,224,.34)':'rgba(201,139,85,.42)'); g.addColorStop(1,R===1?'rgba(200,32,42,.55)':'rgba(255,255,255,.06)');
+      x.fillStyle=g; x.beginPath(); if(x.roundRect) x.roundRect(cx-120,top,240,base-top,[18,18,0,0]); else x.rect(cx-120,top,240,base-top); x.fill();
+      x.font='800 '+(R===1?52:42)+'px '+SD; x.fillStyle='#FFFFFF'; x.fillText(rk[i]+'°',cx,top+(R===1?62:52));
+      var ny=top-34, nm=shrWrap((x.font='700 32px '+SF,x),p.name,250,2);
+      x.font='500 25px '+SF; x.fillStyle='rgba(255,255,255,.55)'; x.fillText(shrWrap(x,tname(pTeam(p)),250,1)[0],cx,ny);
+      x.font='700 32px '+SF; x.fillStyle=me_?'#FFB4B4':'#FFFFFF'; nm.slice().reverse().forEach(function(l,k){ x.fillText(l,cx,ny-38-k*38); });
+      var gy=ny-38-(nm.length-1)*38-48; x.font='800 '+(i?96:124)+'px '+SD; x.fillStyle=i?'#FFFFFF':shrBrand(); if(!i) x.fillStyle='#FFFFFF'; x.fillText(String(val(p)),cx,gy);
+      shrCircleCrest(x,a[i+1],cx,gy-(i?96:124)-r+6,r); });
+    var y0=860, rh=56;
+    list.slice(3,10).forEach(function(p,k){ var i=k+3, y=y0+k*rh, cy=y+rh/2, me_=pTeam(p)===my&&!T;
+      if(k){ x.strokeStyle='rgba(255,255,255,.08)'; x.lineWidth=1.5; x.beginPath(); x.moveTo(150,y); x.lineTo(1000,y); x.stroke(); }
+      x.textAlign='right'; x.font='700 28px '+SF; x.fillStyle='rgba(255,255,255,.55)'; x.fillText(rk[i],118,cy+10);
+      shrCircleCrest(x,a[i+1],170,cy,20);
+      x.textAlign='left'; x.font=(me_?'800 ':'600 ')+'29px '+SF; x.fillStyle=me_?'#FFB4B4':'#FFFFFF'; x.fillText(shrWrap(x,p.name,500,1)[0],210,cy+10);
+      x.font='500 24px '+SF; x.fillStyle='rgba(255,255,255,.5)'; x.textAlign='right'; x.fillText(shrWrap(x,tname(pTeam(p)),230,1)[0],900,cy+9);
+      x.font='800 34px '+SD; x.fillStyle='#FFFFFF'; x.fillText(String(val(p)),1000,cy+12); });
+    x.textAlign='center'; shrFooter(x,W,H);
+    return c;
+  });
+}
 function openShare(kind,id){
   haptic();
   $("dlgBody").innerHTML='<div class="row between"><span class="eyebrow muted">Condividi come immagine</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")
@@ -89,10 +124,10 @@ function openShare(kind,id){
   showDlg();
   var m=kind==="match"?S.matches.filter(function(z){return z.id===id;})[0]:null;
   /* l'immagine si disegna dopo che il foglio è salito: così l'animazione non scatta */
-  new Promise(function(r){ setTimeout(r,480); }).then(function(){ return m?matchImage(m):tableImage(); }).then(function(c){
+  new Promise(function(r){ setTimeout(r,480); }).then(function(){ return kind==="scorers"?scorersImage():m?matchImage(m):tableImage(); }).then(function(c){
     c.toBlob(function(b){ if(!b){ toast("Non riesco a creare l’immagine"); return; }
       if(SHR.url) URL.revokeObjectURL(SHR.url); SHR.url=URL.createObjectURL(b);
-      var nm=(m?('baggese-'+tname(m.homeId)+'-'+tname(m.awayId)):('classifica-'+G)).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
+      var nm=(m?('baggese-'+tname(m.homeId)+'-'+tname(m.awayId)):kind==="scorers"?('marcatori-'+G):('classifica-'+G)).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
       SHR.file=new File([b],nm,{type:'image/png'}); SHR.name=nm;
       var p=$("shrPrev"); if(p) p.innerHTML='<img src="'+SHR.url+'" alt="Anteprima dell’immagine da condividere">';
       document.querySelectorAll('[data-shrgo],[data-shrsave]').forEach(function(el){ el.disabled=false; });

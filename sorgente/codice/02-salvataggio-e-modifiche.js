@@ -53,7 +53,7 @@ function subscribeDoc(cb){
 /* cambia il girone che stai guardando */
 function switchGirone(g,cb){
   if(g===G && S.teams.length){ if(cb) cb(); return; }
-  G=g; rosaTeam=null; clsF={from:0,to:0,side:"all"}; selRound=null; partView=(G===MYG?"mine":"round"); calSide="all"; tableSrc=null;
+  G=g; rosaTeam=null; clsF={from:0,to:0,side:"all"}; selRound=null; partView=(G===MYG&&document.documentElement.classList.contains("dk")?"mine":"round"); calSide="all"; tableSrc=null;
   if(mode==="db"){ subscribeDoc(cb); return; }
   var raw=null; try { raw=localStorage.getItem(lsKey()); } catch(e){}
   if(raw){ try { S=normalize(JSON.parse(raw)); ensureMyTeam(); loadLocalLogos(); if(cb) cb(); else render(); checkNewer(); return; } catch(e){} }

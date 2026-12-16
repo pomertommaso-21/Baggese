@@ -22,7 +22,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-16.52";
+var APP_VERSION="2026-12-16.53";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -103,7 +103,7 @@ function toggleFav(id){ haptic();
     toast(tname(id)+" tolta dalle preferite");
   } else {
     FOL.push(id); saveFol(); toast(tname(id)+" tra le preferite");
-    if(!MYT||openTeamPicker.first){ openTeamPicker.first=false; closeDlg(); setMyTeam(id); switchGirone(IDX[id].g,function(){ tab="home"; partView="mine"; render(); window.scrollTo(0,0); }); return; }
+    if(!MYT||openTeamPicker.first){ openTeamPicker.first=false; closeDlg(); setMyTeam(id); switchGirone(IDX[id].g,function(){ tab="home"; partView=document.documentElement.classList.contains("dk")?"mine":"round"; render(); window.scrollTo(0,0); }); return; }
   }
   if($("tpList")) drawPicker(); else if($("folList")) openFollow();
   if(tab==="home"&&G!==MYG) switchGirone(MYG,render); else render();

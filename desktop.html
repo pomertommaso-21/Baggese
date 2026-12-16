@@ -1728,6 +1728,33 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root:not(.dk) :is(.mk-pc,.mk-r,.mk-r2) .crest{flex:none;background:none;box-shadow:none;border-radius:0;overflow:visible}
 :root:not(.dk) :is(.mk-pc,.mk-r,.mk-r2) .crest img{width:100%;height:100%}
 
+/* ===== Impostazioni dall'ingranaggio in Home (telefono) ===== */
+.set-b{position:absolute;top:0;right:46px;z-index:3;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--fg);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.set-b svg.i{width:19px;height:19px;stroke-width:2.1}
+@media (max-width:959px){ :root.nv .set-b{background:rgba(255,255,255,.16);color:#FFFFFF} }
+.view:has(>.set-b)>header.top{padding-right:92px}
+
+/* ===== Stemmi senza cerchio in tutta l'app (telefono), come nella classifica =====
+   Il cerchio bianco resta dove lo stemma sta su un fondo colorato (testata rossa, card rosse, campo della Top 11). */
+:root:not(.dk) .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
+:root:not(.dk) .crest img{width:100%;height:100%}
+:root:not(.dk) .crest svg{width:86%;height:94%}
+:root:not(.dk) :is(.hero,.night,.hm-top,.t11-p,.t11-md,.pitch,.sh-band) .crest{background:#FFFFFF;box-shadow:0 0 0 1px var(--ring);border-radius:50%;overflow:hidden}
+:root:not(.dk) :is(.hero,.night,.hm-top,.t11-p,.t11-md,.pitch,.sh-band) .crest img{width:78%;height:78%}
+:root:not(.dk) :is(.hero,.night,.hm-top,.t11-p,.t11-md,.pitch,.sh-band) .crest svg{width:70%;height:80%}
+
+/* ===== Testata rossa più bassa fuori dalla Home (telefono): titolo e girone più compatti ===== */
+@media (max-width:959px){
+  :root.nv .view>div:first-of-type h1{font-size:32px;line-height:1}
+  :root.nv .view>div:first-of-type .col,:root.nv .view>div.col:first-of-type{gap:4px!important}
+  :root.nv .view>div:first-of-type .gsel{min-height:26px;font-size:12px;padding:0 8px 0 10px}
+  :root.nv .view>div:first-of-type .cls-tools .iconbtn{width:36px;height:36px}
+}
+
+/* condividi i marcatori: in alto a destra nel podio */
+.mk-pod{position:relative}
+.mk-shr{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;color:var(--muted)}
+
 /* ===== Versione desktop: layout dedicato ===== */
 html.dk body{min-width:1024px}
 html.dk #app{max-width:1440px;margin:0 auto;padding-left:clamp(28px,3vw,48px);padding-right:clamp(28px,3vw,48px)}
@@ -2359,6 +2386,25 @@ html.dk [data-rpanel="pan"]>.dk-st{margin-bottom:20px}
 .dk-ands{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .dk-nx[hidden]{display:none}
 .dk-fm2 .pchart svg{width:100%;height:auto}
+
+/* ===== Marcatori col podio e classifica più pulita, anche sul computer ===== */
+html.dk .mk-dk{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:20px;align-items:start}
+html.dk .mk-dk>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+html.dk .mk-dl{position:sticky;top:96px}
+html.dk .mk-pod{padding-top:22px}
+html.dk .mk-tab{max-width:none}
+html.dk .view .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
+html.dk .view .crest img{width:100%;height:100%}
+html.dk .view .crest svg{width:86%;height:94%}
+html.dk .view :is(.pitch,.t11-p,.t11-md) .crest{background:#FFFFFF;box-shadow:0 0 0 1px var(--ring);border-radius:50%;overflow:hidden}
+html.dk .view :is(.pitch,.t11-p,.t11-md) .crest img{width:78%;height:78%}
+html.dk dialog .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
+html.dk dialog .crest img{width:100%;height:100%}
+html.dk dialog .crest svg{width:86%;height:94%}
+html.dk .card table tbody tr.me>td{background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--fg)}
+html.dk .card table tbody tr.me>td:first-child{border-radius:10px 0 0 10px}
+html.dk .card table tbody tr.me>td:last-child{border-radius:0 10px 10px 0}
+html.dk .card table tbody tr.me :is(.posn,.tbtn,.pts){color:var(--brand)}
 </style>
 <script>document.documentElement.classList.add("segjs");</script>
 </head>
@@ -2398,7 +2444,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-16.52";
+var APP_VERSION="2026-12-16.53";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -2479,7 +2525,7 @@ function toggleFav(id){ haptic();
     toast(tname(id)+" tolta dalle preferite");
   } else {
     FOL.push(id); saveFol(); toast(tname(id)+" tra le preferite");
-    if(!MYT||openTeamPicker.first){ openTeamPicker.first=false; closeDlg(); setMyTeam(id); switchGirone(IDX[id].g,function(){ tab="home"; partView="mine"; render(); window.scrollTo(0,0); }); return; }
+    if(!MYT||openTeamPicker.first){ openTeamPicker.first=false; closeDlg(); setMyTeam(id); switchGirone(IDX[id].g,function(){ tab="home"; partView=document.documentElement.classList.contains("dk")?"mine":"round"; render(); window.scrollTo(0,0); }); return; }
   }
   if($("tpList")) drawPicker(); else if($("folList")) openFollow();
   if(tab==="home"&&G!==MYG) switchGirone(MYG,render); else render();
@@ -2606,7 +2652,7 @@ function subscribeDoc(cb){
 /* cambia il girone che stai guardando */
 function switchGirone(g,cb){
   if(g===G && S.teams.length){ if(cb) cb(); return; }
-  G=g; rosaTeam=null; clsF={from:0,to:0,side:"all"}; selRound=null; partView=(G===MYG?"mine":"round"); calSide="all"; tableSrc=null;
+  G=g; rosaTeam=null; clsF={from:0,to:0,side:"all"}; selRound=null; partView=(G===MYG&&document.documentElement.classList.contains("dk")?"mine":"round"); calSide="all"; tableSrc=null;
   if(mode==="db"){ subscribeDoc(cb); return; }
   var raw=null; try { raw=localStorage.getItem(lsKey()); } catch(e){}
   if(raw){ try { S=normalize(JSON.parse(raw)); ensureMyTeam(); loadLocalLogos(); if(cb) cb(); else render(); checkNewer(); return; } catch(e){} }
@@ -2996,7 +3042,7 @@ var IC={
 function icon(k){ return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'; }
 
 /* ---------- render ---------- */
-var clsSort = "pts", MVR = null, partView = "mine", calSide = "all", selRound = null, slideDir = 0, calJump = false, autoUntil = 0;
+var clsSort = "pts", MVR = null, partView = (document.documentElement.classList.contains("dk")?"mine":"round"), calSide = "all", selRound = null, slideDir = 0, calJump = false, autoUntil = 0;
 
 /* stemmi: stessa cornice tonda per tutti; logo caricato o scudetto generato con i colori sociali */
 var KITS={t_baggese:["#C8202A","#FFFFFF","stripes"],t_ardor:["#1A1A1A","#F08A24","sleeves"],t_artemide:["#F2D21B","#111111","sleeves"],t_bonola:["#178F4A","#F2D43A","sleeves"],t_cesano:["#2A1FA8","#F2E21B","sleeves"],t_concept:["#4B5563","#FFFFFF","sleeves"],t_corsico:["#5A1430","#FFFFFF","sleeves"],t_novella:["#C81E2B","#1A1A1A","sleeves"],t_trezzano:["#A77BC0","#FFFFFF","sleeves"],t_seguro:["#5AA9D6","#FFFFFF","sleeves"],t_triestina:["#D52B32","#FFFFFF","sleeves"],t_velasca:["#D9161B","#FFFFFF","sleeves"],t_vercellese:["#D9262B","#23439A","halves"],t_vige:["#1F2A5C","#D62B35","sleeves"],t_villapizzone:["#F7D90A","#5E1C78","sleeves"],t_viscontini:["#0E4A78","#F2D43A","sleeves"],"pb_schiaffino":["#E02020","#FFFFFF","sleeves"],"pb_briantea":["#111111","#C8A26A","sleeves"],"pb_cassina":["#1F2366","#F2D21B","sleeves"],"pb_cantu":["#F5DC0A","#0B3D63","sleeves"],"pb_zeta":["#111111","#D9201E","sleeves"],"pb_giussano":["#FFFFFF","#E01E1E","halves"],"pb_itala":["#FFFFFF","#111111","sleeves"],"pb_dominante":["#111111","#2E7DC0","stripes"],"pb_leoteam":["#FFFFFF","#E01E1E","sleeves"],"pb_lomazzo":["#FFFFFF","#2060C0","sleeves"],"pb_luisago":["#F5D90A","#111111","sleeves"],"pb_montesolaro":["#9CC3EF","#1F5F9F","sleeves"],"pb_cadorago":["#1C1F45","#F5D90A","sleeves"],"pb_lissone":["#0B2463","#FFFFFF","sleeves"],"pb_triuggese":["#E01E1E","#FFFFFF","sleeves"],"pb_cermenate":["#FFFFFF","#111111","sleeves"],"pa_ausonia1931":["#111111", "#1E7A3E", "stripes"],"pa_buccinasco":["#D2232A", "#1F3F8F", "sleeves"],"pa_centroschuster":["#1E8F4E", "#111111", "quarters"],"pa_frogmilano":["#F2D21B", "#1E7A3E", "sleeves"],"pa_garibaldina193":["#D2232A", "#1E8F4E", "halves"],"pa_iris1914":["#FFFFFF", "#111111", "halves"],"pa_leonexiiisport":["#FFFFFF", "#C8A23C", "sleeves"],"pa_nevadacalcio":["#FFFFFF", "#111111", "sleeves"],"pa_orpas":["#2E9E3E", "#F2D21B", "sleeves"],"pa_partizanbonola":["#111111", "#FFFFFF", "sleeves"],"pa_polisportivadi":["#F26A1B", "#FFFFFF", "sleeves"],"pa_propeschierabo":["#7A1F2B", "#3A8FD0", "sleeves"],"pa_quintoromano":["#1E8F4E", "#FFFFFF", "sleeves"],"pa_sangiulianocvs":["#1F3F8F", "#D2232A", "sleeves"],"pa_settimomilanes":["#D2232A", "#FFFFFF", "stripes"],"pa_villa":["#FFFFFF", "#111111", "sleeves"],"pg_albuzzano":["#7A1F2B", "#FFFFFF", "sleeves"],"pg_asvarzi":["#FFFFFF", "#7A1F2B", "stripes"],"pg_casorateprimo":["#2A6FD0", "#F2D21B", "sleeves"],"pg_cassolese":["#5AA9D6", "#FFFFFF", "stripes"],"pg_castelnovetto":["#7EC8E3", "#0F1E3D", "sleeves"],"pg_gropellosangio":["#FFFFFF", "#6A3FA0", "halves"],"pg_nizzacalcio":["#E01E1E", "#F2D21B", "sleeves"],"pg_oratoriostrade":["#F2D21B", "#111111", "stripes"],"pg_psabressana191":["#1E8F4E", "#FFFFFF", "stripes"],"pg_realcertosa":["#7A1F2B", "#FFFFFF", "sleeves"],"pg_realtrezzano":["#111111", "#F2D21B", "sleeves"],"pg_rondine1924":["#D2232A", "#FFFFFF", "sleeves"],"pg_rozzanocalcio":["#2E9E3E", "#F2D21B", "sleeves"],"pg_valversa":["#1E7A3E", "#FFFFFF", "sleeves"],"pg_virtusbinasco":["#1F3F8F", "#D2232A", "halves"],"pg_zibidosangiaco":["#D2232A", "#F2D21B", "stripes"],"tc_alzaiamilano":["#6A3FA0", "#FFFFFF", "sleeves"],"tc_cavallinobianc":["#FFFFFF", "#C8202A", "sleeves"],"tc_corvettofc":["#7A1F2B", "#111111", "sleeves"],"tc_enotria1908":["#C8202A", "#1F3F8F", "stripes"],"tc_futuracalciope":["#1F3F8F", "#D2232A", "stripes"],"tc_labomba":["#E8308A", "#FFFFFF", "sleeves"],"tc_liscatecalcio":["#D2232A", "#FFFFFF", "sleeves"],"tc_nuovabolgiano":["#FFFFFF", "#2A4FB0", "sleeves"],"tc_pioltellese196":["#1F3F8F", "#F2D21B", "stripes"],"tc_polisportivaom":["#1A2F6B", "#FFFFFF", "sleeves"],"tc_realcrescenzag":["#FFFFFF", "#C8202A", "sleeves"],"tc_unionmulazzano":["#F2D21B", "#D2232A", "sleeves"],"tc_unionotg":["#1A2F6B", "#E0B020", "sleeves"],"tc_vllaznialelite":["#C8202A", "#1F3F8F", "stripes"],"tc_yousport":["#E8492A", "#1F4E5A", "sleeves"],"sp_agape":["#8A6AA8", "#111111", "sleeves"],"sp_cassinanuova":["#8E1F2E", "#FFFFFF", "sleeves"],"sp_circologiovani":["#FFFFFF", "#1E9A4A", "sleeves"],"sp_cittadicinisel":["#7FB8E6", "#FFFFFF", "stripes"],"sp_cologno":["#1E6B3A", "#F2C21B", "sleeves"],"sp_cusunimib":["#111111", "#FFFFFF", "sleeves"],"sp_fcatleticobico":["#D2232A", "#111111", "stripes"],"sp_jcusano1913":["#FFFFFF", "#111111", "sleeves"],"sp_niguardacalcio":["#D2232A", "#1F3F8F", "stripes"],"sp_pero":["#FFFFFF", "#1F5F8F", "halves"],"sp_pioxisperanza":["#2E9A3A", "#F2D21B", "sleeves"],"sp_pronovate":["#FFFFFF", "#D2232A", "sleeves"],"sp_rondinella":["#1F4FA0", "#F2A01B", "sleeves"],"sp_sangiorgio1980":["#FFFFFF", "#C8202A", "sleeves"],"sp_solese":["#F2D21B", "#1E7A3A", "stripes"],"sp_vigorfc":["#1F4FA0", "#FFFFFF", "sleeves"]};
@@ -3042,7 +3088,7 @@ function shirtSvg(id){
 }
 /* nuovo aspetto: la testata colorata in cima alla pagina arriva a metà del primo riquadro */
 function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerWidth>=960) return; var v=document.querySelector("#app>.view"); if(!v) return;
-  var hd=v.firstElementChild; while(hd&&(hd.classList.contains("navback")||hd.classList.contains("ric-b"))) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
+  var hd=v.firstElementChild; while(hd&&(hd.classList.contains("navback")||hd.classList.contains("ric-b")||hd.classList.contains("set-b"))) hd=hd.nextElementSibling; if(!hd) return; var nx=hd.nextElementSibling; while(nx&&!nx.offsetHeight) nx=nx.nextElementSibling;
   if(nx&&nx.classList.contains("home-grid")) nx=nx.firstElementChild; if(!nx) return;
   var th=v.querySelector(":scope>.team-hero.oth"); if(th){ v.classList.add("oth"); ["--tbL","--tbdL","--tbD","--tbdD"].forEach(function(k){ v.style.setProperty(k,th.style.getPropertyValue(k)); }); }
   var vt=v.getBoundingClientRect().top, r=nx.getBoundingClientRect(); v.style.setProperty("--band",Math.round(r.top-vt+Math.min(58,r.height/2))+"px");
@@ -3081,7 +3127,7 @@ function header(title,sub,right){ if(sub===1) return '<div class="row between" s
   return '<div class="row between" style="align-items:flex-end;flex-wrap:wrap"><div class="col" style="gap:6px">'+(sub?'<span class="eyebrow muted">'+esc(sub)+'</span>':'')+'<h1>'+esc(title)+'</h1></div>'+(right||'')+'</div>'; }
 
 /* "Indietro": quando si apre una squadra (o la proiezione) da un'altra pagina, si ricorda da dove si veniva */
-var NAVBACK=null, TABLAB={home:"Home",partite:"Partite",classifica:"Classifica",rosa:"Squadre",gestione:"Impostazioni"};
+var NAVBACK=null, TABLAB={home:"Home",partite:"Giornate",classifica:"Classifica",rosa:"Squadre",gestione:"Impostazioni"};
 function navPush(to){ NAVBACK={to:to,tab:tab,y:window.scrollY||0,clsView:clsView,clsSort:clsSort,clsScope:clsScope,partView:partView,selRound:selRound,rosaTeam:rosaTeam,rosaTab:rosaTab}; }
 function navLabel(){ if(!NAVBACK) return ''; return NAVBACK.tab==="rosa"?tname(NAVBACK.rosaTeam||curRosaTeam()):TABLAB[NAVBACK.tab]; }
 function navBack(){ var nb=NAVBACK; if(!nb) return; NAVBACK=null; haptic();
@@ -3176,14 +3222,15 @@ function render(){
   if(!askedTeam && S.teams.length>1 && mode!=="loading"){ askedTeam=true; var seen=null; try { seen=localStorage.getItem("baggese-myteam"); } catch(e){ seen="x"; } if(!seen) setTimeout(function(){ openTeamPicker(true); },400); }
   if(calJump){ calJump=false; requestAnimationFrame(function(){ requestAnimationFrame(calJumpNow); }); }
   /* NB: non "data-tab", che è il segnale dei pulsanti delle schede in basso */ document.documentElement.setAttribute("data-curtab",tab);
-  $("tabs").innerHTML=TABS.map(function(t){ return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'><span>'+icon(t[2])+'</span>'+t[1]+'</button>'; }).join("");
+  var TB=document.documentElement.classList.contains("dk")?TABS:TABS.filter(function(t){ return t[0]!=="gestione"; }).map(function(t){ return t[0]==="partite"?["partite","Giornate","cal"]:t; });   /* telefono: 4 schede, Impostazioni dall'ingranaggio in Home */
+  $("tabs").innerHTML=TB.map(function(t){ return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'><span>'+icon(t[2])+'</span>'+t[1]+'</button>'; }).join("");
   $("brand").innerHTML=crest(me(),36)+'<b class="ellipsis" style="min-width:0">'+esc(tname(me()))+'<br><span class="tiny muted" style="font-family:var(--body);font-weight:600;text-transform:none">'+esc(S.settings.season)+'</span></b>';
   var v={home:vHome,partite:vPartite,classifica:vClassifica,rosa:vRosa,gestione:vGestione}[tab];
   if(NAVBACK&&NAVBACK.to!==tab) NAVBACK=null;
   $("app").innerHTML='<div class="view">'+(NAVBACK?'<button type="button" class="navback" data-navback="1">'+icon("left")+'<span>'+esc(navLabel())+'</span></button>':'')+v()+'</div>';
   if(tab==="partite" && partView==="mine") sideApply();
   document.body.classList.remove("navhide");
-  var tt={home:[me(),tname(me())],partite:[null,"Partite"],classifica:[null,"Classifica"],rosa:[curRosaTeam(),tname(curRosaTeam())],gestione:[null,"Impostazioni"]}[tab];
+  var tt={home:[me(),tname(me())],partite:[null,document.documentElement.classList.contains("dk")?"Partite":"Giornate"],classifica:[null,"Classifica"],rosa:[curRosaTeam(),tname(curRosaTeam())],gestione:[null,"Impostazioni"]}[tab];
   $("topbar").innerHTML=(tt[0]?crest(tt[0],26):'')+'<span class="ellipsis">'+esc(tt[1])+'</span>'; document.body.classList.remove("segup");
   /* la barra che compare risalendo si attacca sotto quella in alto: la misura va presa adesso (con o senza stemma l'altezza cambierebbe) */
   document.documentElement.style.setProperty("--tbh",$("topbar").offsetHeight+"px");
@@ -3889,6 +3936,41 @@ function tableImage(){
     return c;
   });
 }
+/* marcatori come immagine: podio dei primi tre e i sette dopo, con il filtro scelto (tutti, una squadra, su azione) */
+function scorersImage(){
+  var st=playerStats(), my=me(), T=MK_F==="team"&&team(MK_T)?MK_T:null, pen={};
+  S.matches.forEach(function(m){ if(!played(m)) return; (m.scorers||[]).forEach(function(z){ if(z.pen&&z.playerId&&!z.og) pen[z.playerId]=(pen[z.playerId]||0)+1; }); });
+  var val=function(p){ var g=st[p.id].gol; return MK_F==="az"?Math.max(0,g-(pen[p.id]||0)):g; };
+  var list=S.players.filter(function(p){ return val(p)>0&&(!T||pTeam(p)===T); }).sort(function(a,b){ return val(b)-val(a)||a.name.localeCompare(b.name); }).slice(0,10);
+  var rank=0, prev=null, rk=list.map(function(p,i){ var g=val(p); if(g!==prev){ rank=i+1; prev=g; } return rank; });
+  return Promise.all([shrFonts()].concat(list.map(function(p){ return shrCrest(pTeam(p)); }))).then(function(a){
+    var W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); shrBg(x,W,H);
+    x.textAlign='center'; x.textBaseline='alphabetic';
+    x.font='700 27px '+SF; x.fillStyle='rgba(255,255,255,.62)'; shrSpaced(x,girLabel().toUpperCase(),W/2,104,3);
+    x.font='800 64px '+SD; x.fillStyle='#FFFFFF'; x.fillText(T?'Marcatori · '+tname(T):'Marcatori',W/2,176);
+    var L=lastPlayedRound(); x.font='600 28px '+SF; x.fillStyle='rgba(255,255,255,.55)'; x.fillText((MK_F==="az"?'gol su azione · ':'')+(L?'dopo la '+L+'ª giornata':''),W/2,216);
+    var spots=[[0,540,88],[1,270,66],[2,810,66]], base=815, stepH={1:150,2:108,3:76};
+    spots.forEach(function(s){ var i=s[0], p=list[i]; if(!p) return; var cx=s[1], r=s[2], R=Math.min(rk[i],3), top=base-stepH[R], me_=pTeam(p)===my&&!T;
+      var g=x.createLinearGradient(0,top,0,base); g.addColorStop(0,R===1?shrBrand():R===2?'rgba(205,212,224,.34)':'rgba(201,139,85,.42)'); g.addColorStop(1,R===1?'rgba(200,32,42,.55)':'rgba(255,255,255,.06)');
+      x.fillStyle=g; x.beginPath(); if(x.roundRect) x.roundRect(cx-120,top,240,base-top,[18,18,0,0]); else x.rect(cx-120,top,240,base-top); x.fill();
+      x.font='800 '+(R===1?52:42)+'px '+SD; x.fillStyle='#FFFFFF'; x.fillText(rk[i]+'°',cx,top+(R===1?62:52));
+      var ny=top-34, nm=shrWrap((x.font='700 32px '+SF,x),p.name,250,2);
+      x.font='500 25px '+SF; x.fillStyle='rgba(255,255,255,.55)'; x.fillText(shrWrap(x,tname(pTeam(p)),250,1)[0],cx,ny);
+      x.font='700 32px '+SF; x.fillStyle=me_?'#FFB4B4':'#FFFFFF'; nm.slice().reverse().forEach(function(l,k){ x.fillText(l,cx,ny-38-k*38); });
+      var gy=ny-38-(nm.length-1)*38-48; x.font='800 '+(i?96:124)+'px '+SD; x.fillStyle=i?'#FFFFFF':shrBrand(); if(!i) x.fillStyle='#FFFFFF'; x.fillText(String(val(p)),cx,gy);
+      shrCircleCrest(x,a[i+1],cx,gy-(i?96:124)-r+6,r); });
+    var y0=860, rh=56;
+    list.slice(3,10).forEach(function(p,k){ var i=k+3, y=y0+k*rh, cy=y+rh/2, me_=pTeam(p)===my&&!T;
+      if(k){ x.strokeStyle='rgba(255,255,255,.08)'; x.lineWidth=1.5; x.beginPath(); x.moveTo(150,y); x.lineTo(1000,y); x.stroke(); }
+      x.textAlign='right'; x.font='700 28px '+SF; x.fillStyle='rgba(255,255,255,.55)'; x.fillText(rk[i],118,cy+10);
+      shrCircleCrest(x,a[i+1],170,cy,20);
+      x.textAlign='left'; x.font=(me_?'800 ':'600 ')+'29px '+SF; x.fillStyle=me_?'#FFB4B4':'#FFFFFF'; x.fillText(shrWrap(x,p.name,500,1)[0],210,cy+10);
+      x.font='500 24px '+SF; x.fillStyle='rgba(255,255,255,.5)'; x.textAlign='right'; x.fillText(shrWrap(x,tname(pTeam(p)),230,1)[0],900,cy+9);
+      x.font='800 34px '+SD; x.fillStyle='#FFFFFF'; x.fillText(String(val(p)),1000,cy+12); });
+    x.textAlign='center'; shrFooter(x,W,H);
+    return c;
+  });
+}
 function openShare(kind,id){
   haptic();
   $("dlgBody").innerHTML='<div class="row between"><span class="eyebrow muted">Condividi come immagine</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")
@@ -3897,10 +3979,10 @@ function openShare(kind,id){
   showDlg();
   var m=kind==="match"?S.matches.filter(function(z){return z.id===id;})[0]:null;
   /* l'immagine si disegna dopo che il foglio è salito: così l'animazione non scatta */
-  new Promise(function(r){ setTimeout(r,480); }).then(function(){ return m?matchImage(m):tableImage(); }).then(function(c){
+  new Promise(function(r){ setTimeout(r,480); }).then(function(){ return kind==="scorers"?scorersImage():m?matchImage(m):tableImage(); }).then(function(c){
     c.toBlob(function(b){ if(!b){ toast("Non riesco a creare l’immagine"); return; }
       if(SHR.url) URL.revokeObjectURL(SHR.url); SHR.url=URL.createObjectURL(b);
-      var nm=(m?('baggese-'+tname(m.homeId)+'-'+tname(m.awayId)):('classifica-'+G)).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
+      var nm=(m?('baggese-'+tname(m.homeId)+'-'+tname(m.awayId)):kind==="scorers"?('marcatori-'+G):('classifica-'+G)).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
       SHR.file=new File([b],nm,{type:'image/png'}); SHR.name=nm;
       var p=$("shrPrev"); if(p) p.innerHTML='<img src="'+SHR.url+'" alt="Anteprima dell’immagine da condividere">';
       document.querySelectorAll('[data-shrgo],[data-shrsave]').forEach(function(el){ el.disabled=false; });
@@ -4203,8 +4285,9 @@ function campoCard(tid){ var c=campoOf(tid); if(!c) return '';
 /* ---------- partite ---------- */
 function vPartite(){
   var my=me();
-  var h=header("Partite",1);
-  h+='<div class="seg" role="group" aria-label="Vista partite"><button type="button" data-pv="mine" aria-pressed="'+(partView==="mine")+'">'+esc(tname(my))+'</button><button type="button" data-pv="round" aria-pressed="'+(partView==="round")+'">Per giornata</button></div>';
+  var dk=document.documentElement.classList.contains("dk"), bm='<button type="button" data-pv="mine" aria-pressed="'+(partView==="mine")+'">'+esc(tname(my))+'</button>', br='<button type="button" data-pv="round" aria-pressed="'+(partView==="round")+'">'+(dk?'Per giornata':'Tutto il girone')+'</button>';
+  var h=header(dk?"Partite":"Giornate",1);
+  h+='<div class="seg" role="group" aria-label="Vista partite">'+(dk?bm+br:br+bm)+'</div>';
   if(!S.matches.length) return h+'<div class="empty"><span class="muted">Nessuna partita ancora. Incolla risultati o calendario in Impostazioni, oppure aggiungi una partita.</span><button class="btn" type="button" data-go="import">'+icon("paste")+'Incolla i dati</button></div>';
   if (partView==="round"){
     var rs=rounds(), nr=nextRound(); if(selRound===null||rs.indexOf(selRound)<0) selRound=nr;
@@ -4477,7 +4560,6 @@ function mkGroup(){ try { return localStorage.getItem("baggese-mkgroup")==="1"; 
 var MK_ALL=false, MK_F="all", MK_T=null;   /* Marcatori: tutti o solo i primi 40; filtro: tutti, una squadra (MK_T), solo gol su azione */
 function vMarcatori(){
   var st=playerStats(), my=me(), dk=document.documentElement.classList.contains("dk");
-  if(dk) MK_F="all";
   if(MK_F==="team"&&!team(MK_T)) MK_F="all";
   var T=MK_F==="team"?MK_T:null;
   /* rigori segnati e gol dell'ultima giornata giocata (dai marcatori delle partite) */
@@ -4490,7 +4572,7 @@ function vMarcatori(){
   var list=S.players.filter(function(p){ return val(p)>0 && (!T||pTeam(p)===T); }).sort(function(a,b){return val(b)-val(a) || a.name.localeCompare(b.name);});
   /* filtro: Tutti · una squadra (si sceglie dall'elenco) · Su azione */
   var tl=S.teams.slice().sort(function(a,b){ return (b.id===my)-(a.id===my) || tname(a.id).localeCompare(tname(b.id)); });
-  var flt=dk?'':'<div class="seg sm mk-flt" role="group" aria-label="Quali marcatori"><button type="button" data-act="mkF" data-f="all" aria-pressed="'+(MK_F==="all")+'">Tutti</button>'
+  var flt='<div class="seg sm mk-flt" role="group" aria-label="Quali marcatori"><button type="button" data-act="mkF" data-f="all" aria-pressed="'+(MK_F==="all")+'">Tutti</button>'
     +'<button type="button" class="mk-tb" tabindex="-1" aria-hidden="true" aria-pressed="'+(MK_F==="team")+'"><span>'+esc(tname(T||my))+'</span>'+icon("chev")+'</button>'
     +'<button type="button" data-act="mkF" data-f="az" aria-pressed="'+(MK_F==="az")+'">Su azione</button>'
     +'<select class="mk-ts" data-mkteam="1" aria-label="Marcatori di una squadra">'+(T?'':'<option value="" selected disabled>Scegli la squadra</option>')
@@ -4498,21 +4580,16 @@ function vMarcatori(){
   if(!list.length) return flt+'<div class="empty"><span class="muted">Nessun marcatore ancora.</span></div>';
   var note='<span class="tiny muted">Gol dalle schede dei giocatori. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
   var rank=0, prev=null, mx=st[list[0].id].gol, rk=list.map(function(p,i){ var g=val(p); if(g!==prev){ rank=i+1; prev=g; } return rank; });
-  if(dk) /* computer: elenco su due colonne, com'era */
-    return '<section class="card flush"><div class="list">'+list.slice(0,40).map(function(p,i){ var g=st[p.id].gol, t=pTeam(p);
-      return '<div class="mk'+(t===my?' me':'')+'"><span class="posn" style="text-align:center">'+rk[i]+'</span><span class="who"><button type="button" class="plink ellipsis" data-player="'
-        +p.id+'">'+esc(p.name)+'</button><span class="tm">'+crest(t,20)+'<span>'+esc(tname(t))+'</span></span><span class="bar"><i style="width:'+Math.round(g/mx*100)+'%"></i></span></span><span class="pts">'
-        +g+'</span></div>'; }).join("")+'</div></section>'+note;
-  /* telefono: podio con i primi tre, una riga coi numeri, poi gli altri raggruppati per gol in un elenco semplice */
+  /* podio con i primi tre, una riga coi numeri, poi gli altri raggruppati per gol in un elenco semplice */
   var pod=list.slice(0,3), cut=MK_ALL?list.length:Math.min(40,list.length), hi=function(t){ return t===my&&!T?' me':''; };
   while(cut<list.length && val(list[cut])===val(list[cut-1])) cut++;
   var up=function(id){ return nowG[id]?'<i class="mk-up" title="Gol nella '+lastR+'ª giornata">+'+nowG[id]+'</i>':''; };
-  var h=flt+'<section class="card mk-pod">'+[1,0,2].filter(function(i){ return pod[i]; }).map(function(i){ var p=pod[i], t=pTeam(p), n=MK_F==="az"?0:pen[p.id];
+  var h=flt+'<section class="card mk-pod"><button type="button" class="iconbtn mk-shr" data-shr="k" aria-label="Condividi i marcatori come immagine">'+icon("share")+'</button>'+[1,0,2].filter(function(i){ return pod[i]; }).map(function(i){ var p=pod[i], t=pTeam(p), n=MK_F==="az"?0:pen[p.id];
       return '<button type="button" class="mk-pc r'+Math.min(rk[i],3)+hi(t)+'" data-player="'+p.id+'" aria-label="'+esc(rk[i]+'° '+p.name+', '+tname(t)+', '+val(p)+' gol')+'">'
         +crest(t,i?38:48)+'<span class="mk-gr"><b class="mk-g">'+val(p)+'</b>'+up(p.id)+'</span><span class="mk-nm">'+esc(p.name)+'</span><span class="mk-tm">'+esc(tname(t))+(n?' · '+n+' rig.':'')+'</span><span class="mk-step">'+rk[i]+'°</span></button>'; }).join("")+'</section>';
   h+='<p class="mk-sum">'+[[nG,"gol"],[list.length,MK_F==="az"?"in gol su azione":"marcatori"],[nPen,"su rigore"]].concat(T&&!nOg?[]:[[nOg,T?"autogol a favore":"autogol"]]).map(function(o){
       return '<span><b>'+o[0]+'</b> '+o[1]+'</span>'; }).join('<i>·</i>')+'</p>';
-  var rest=list.slice(pod.length,cut);
+  var hTop=h.length, rest=list.slice(pod.length,cut);
   /* gli altri: una tabella ordinata come la classifica (posizione, stemma, giocatore e squadra, gol);
      con «Raggruppa» posizione e gol si scrivono una volta sola per tutti quelli a pari gol */
   var grp=mkGroup(), row=function(p,k,cls){ var t=pTeam(p), g=val(p), r=rk[k+pod.length];
@@ -4531,6 +4608,8 @@ function vMarcatori(){
   if(lastR&&Object.keys(nowG).length) keys.push('<i class="mk-up">+1</i> gol nella '+lastR+'ª giornata');
   if(MK_F==="az") keys.push('Su azione: senza i gol su rigore');
   if(keys.length) h+='<span class="tiny muted mk-key">'+keys.join('<i class="mk-dot">·</i>')+'</span>';
+  /* computer: podio e numeri a sinistra, la tabella a destra */
+  if(dk) return '<div class="mk-dk"><div class="mk-dl">'+h.slice(0,hTop)+'</div><div class="mk-dr">'+h.slice(hTop)+note+'</div></div>';
   return h+note;
 }
 
@@ -4640,12 +4719,10 @@ function teamCards(tid){
     var ms=S.matches.filter(function(m){return involves(m,my)&&involves(m,tid);}).sort(sortMatches);
     if(ms.length) out+='<section class="card flush"><div class="card-head" style="padding:10px 6px 4px"><h2>Contro '+esc(tname(my))+'</h2><span class="meta">andata e ritorno</span></div><div class="list">'+ms.map(boardRow).join("")+'</div></section>';
   }
-  out+=teamCalCard(tid);
-  out+=streakCard(tid);
-  out+=prjTeamCard(tid);
-  out+=leadersCard(tid);
-  out+='<section class="card"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+andStrip(tid)+posChart(tid,true)+'</section>';
-  out+=campoCard(tid);
+  /* telefono: per importanza (forma, prossime partite, leader, serie, andamento, proiezione, campo); sul computer com'era */
+  var dk=document.documentElement.classList.contains("dk"), and='<section class="card"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div>'+andStrip(tid)+posChart(tid,true)+'</section>';
+  out+=dk?teamCalCard(tid)+streakCard(tid)+prjTeamCard(tid)+leadersCard(tid)+and+campoCard(tid)
+         :teamCalCard(tid)+leadersCard(tid)+streakCard(tid)+and+prjTeamCard(tid)+campoCard(tid);
   return '<div class="two">'+out+'</div>';
 }
 
@@ -5227,7 +5304,7 @@ document.addEventListener("click", function(e){
   if(ds.pv){ if(ds.pv!==partView&&document.querySelector('#app .seg[aria-label="Vista partite"]')) partSwitch(ds.pv, ds.pv==="round"?1:-1); else if(ds.pv!==partView){ var pv=ds.pv; if(pv==="mine") calJump=true; smooth(function(){ partView=pv; render(); }); } return; }
   if(ds.round){ rcJump(+ds.round); return; }
   if(ds.unlogo){ setLogo(ds.unlogo,null); return; }
-  if(ds.shr){ openShare(ds.shr==="t"?"table":"match",ds.shr.slice(2)); return; }
+  if(ds.shr){ openShare(ds.shr==="t"?"table":ds.shr==="k"?"scorers":"match",ds.shr.slice(2)); return; }
   if(ds.shrgo){ shareGo(); return; }
   if(ds.fold){ toggleFold(b); return; }
   if(ds.top11){ haptic(); openTop11(ds.top11); return; }
@@ -5309,6 +5386,7 @@ document.addEventListener("click", function(e){
     case "addFollow": openTeamPicker(false); break;
     case "pickGirone": openGironi(); break;
     case "prog": progRound=null; openProg(); break;
+    case "openSet": navPush("gestione"); smooth(function(){ tab="gestione"; render(); window.scrollTo(0,0); }); break;
     case "mkAll": MK_ALL=!MK_ALL; render(); break;
     case "mkGrp": try { localStorage.setItem("baggese-mkgroup",mkGroup()?"0":"1"); } catch(e){} render(); break;
     case "mkF": if(MK_F!==ds.f){ MK_F=ds.f; MK_ALL=false; render(); } break;
@@ -5802,13 +5880,14 @@ document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.
 $("dlg").addEventListener("close",function(){ this.classList.remove("ric"); });
 /* la lente: in alto a destra di ogni pagina (sul computer c'è già la ricerca nella barra laterale) */
 function ricLente(){ if(document.documentElement.classList.contains("dk")) return; var v=document.querySelector("#app>.view"); if(!v||v.querySelector(":scope>.ric-b")) return;
-  var b=document.createElement("button"); b.type="button"; b.className="ric-b"; b.setAttribute("data-act","cerca"); b.setAttribute("aria-label","Cerca una squadra o un giocatore"); b.innerHTML=icon("find"); v.insertBefore(b,v.firstChild); }
+  var b=document.createElement("button"); b.type="button"; b.className="ric-b"; b.setAttribute("data-act","cerca"); b.setAttribute("aria-label","Cerca una squadra o un giocatore"); b.innerHTML=icon("find"); v.insertBefore(b,v.firstChild);
+  if(tab==="home"&&!v.querySelector(":scope>.set-b")){ var g=document.createElement("button"); g.type="button"; g.className="set-b"; g.setAttribute("data-act","openSet"); g.setAttribute("aria-label","Impostazioni"); g.innerHTML=icon("gear"); v.insertBefore(g,v.firstChild); } }
 render=(function(orig){ return function(){ var r=orig.apply(this,arguments); ricLente(); return r; }; })(render);
 /* ===== Versione desktop (desktop.html) =====
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
    Sul computer: niente da scorrere fino in cima per cambiare vista, tutto quello che serve insieme sullo schermo. */
-document.documentElement.classList.add("dk");
+document.documentElement.classList.add("dk"); partView="mine";   /* sul computer Partite si apre sulla tua squadra, com'era */
 var IC_BALL='<svg class="dk-ball" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6 10.9 6.7 9.8 10.1H6.2L5.1 6.7Z" fill="currentColor"/></svg>';
 IC.find='<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
 

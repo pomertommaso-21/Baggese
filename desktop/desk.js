@@ -2,7 +2,7 @@
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
    Sul computer: niente da scorrere fino in cima per cambiare vista, tutto quello che serve insieme sullo schermo. */
-document.documentElement.classList.add("dk");
+document.documentElement.classList.add("dk"); partView="mine";   /* sul computer Partite si apre sulla tua squadra, com'era */
 var IC_BALL='<svg class="dk-ball" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6 10.9 6.7 9.8 10.1H6.2L5.1 6.7Z" fill="currentColor"/></svg>';
 IC.find='<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
 

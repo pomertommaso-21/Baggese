@@ -51,5 +51,6 @@ document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.
 $("dlg").addEventListener("close",function(){ this.classList.remove("ric"); });
 /* la lente: in alto a destra di ogni pagina (sul computer c'è già la ricerca nella barra laterale) */
 function ricLente(){ if(document.documentElement.classList.contains("dk")) return; var v=document.querySelector("#app>.view"); if(!v||v.querySelector(":scope>.ric-b")) return;
-  var b=document.createElement("button"); b.type="button"; b.className="ric-b"; b.setAttribute("data-act","cerca"); b.setAttribute("aria-label","Cerca una squadra o un giocatore"); b.innerHTML=icon("find"); v.insertBefore(b,v.firstChild); }
+  var b=document.createElement("button"); b.type="button"; b.className="ric-b"; b.setAttribute("data-act","cerca"); b.setAttribute("aria-label","Cerca una squadra o un giocatore"); b.innerHTML=icon("find"); v.insertBefore(b,v.firstChild);
+  if(tab==="home"&&!v.querySelector(":scope>.set-b")){ var g=document.createElement("button"); g.type="button"; g.className="set-b"; g.setAttribute("data-act","openSet"); g.setAttribute("aria-label","Impostazioni"); g.innerHTML=icon("gear"); v.insertBefore(g,v.firstChild); } }
 render=(function(orig){ return function(){ var r=orig.apply(this,arguments); ricLente(); return r; }; })(render);

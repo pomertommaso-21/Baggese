@@ -69,7 +69,7 @@ document.addEventListener("click", function(e){
   if(ds.pv){ if(ds.pv!==partView&&document.querySelector('#app .seg[aria-label="Vista partite"]')) partSwitch(ds.pv, ds.pv==="round"?1:-1); else if(ds.pv!==partView){ var pv=ds.pv; if(pv==="mine") calJump=true; smooth(function(){ partView=pv; render(); }); } return; }
   if(ds.round){ rcJump(+ds.round); return; }
   if(ds.unlogo){ setLogo(ds.unlogo,null); return; }
-  if(ds.shr){ openShare(ds.shr==="t"?"table":"match",ds.shr.slice(2)); return; }
+  if(ds.shr){ openShare(ds.shr==="t"?"table":ds.shr==="k"?"scorers":"match",ds.shr.slice(2)); return; }
   if(ds.shrgo){ shareGo(); return; }
   if(ds.fold){ toggleFold(b); return; }
   if(ds.top11){ haptic(); openTop11(ds.top11); return; }
@@ -151,6 +151,7 @@ document.addEventListener("click", function(e){
     case "addFollow": openTeamPicker(false); break;
     case "pickGirone": openGironi(); break;
     case "prog": progRound=null; openProg(); break;
+    case "openSet": navPush("gestione"); smooth(function(){ tab="gestione"; render(); window.scrollTo(0,0); }); break;
     case "mkAll": MK_ALL=!MK_ALL; render(); break;
     case "mkGrp": try { localStorage.setItem("baggese-mkgroup",mkGroup()?"0":"1"); } catch(e){} render(); break;
     case "mkF": if(MK_F!==ds.f){ MK_F=ds.f; MK_ALL=false; render(); } break;

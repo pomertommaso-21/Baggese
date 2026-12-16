@@ -629,3 +629,22 @@ html.dk [data-rpanel="pan"]>.dk-st{margin-bottom:20px}
 .dk-ands{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .dk-nx[hidden]{display:none}
 .dk-fm2 .pchart svg{width:100%;height:auto}
+
+/* ===== Marcatori col podio e classifica più pulita, anche sul computer ===== */
+html.dk .mk-dk{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:20px;align-items:start}
+html.dk .mk-dk>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+html.dk .mk-dl{position:sticky;top:96px}
+html.dk .mk-pod{padding-top:22px}
+html.dk .mk-tab{max-width:none}
+html.dk .view .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
+html.dk .view .crest img{width:100%;height:100%}
+html.dk .view .crest svg{width:86%;height:94%}
+html.dk .view :is(.pitch,.t11-p,.t11-md) .crest{background:#FFFFFF;box-shadow:0 0 0 1px var(--ring);border-radius:50%;overflow:hidden}
+html.dk .view :is(.pitch,.t11-p,.t11-md) .crest img{width:78%;height:78%}
+html.dk dialog .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
+html.dk dialog .crest img{width:100%;height:100%}
+html.dk dialog .crest svg{width:86%;height:94%}
+html.dk .card table tbody tr.me>td{background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--fg)}
+html.dk .card table tbody tr.me>td:first-child{border-radius:10px 0 0 10px}
+html.dk .card table tbody tr.me>td:last-child{border-radius:0 10px 10px 0}
+html.dk .card table tbody tr.me :is(.posn,.tbtn,.pts){color:var(--brand)}
