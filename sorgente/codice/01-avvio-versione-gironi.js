@@ -22,14 +22,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-/* versione dell'app: nuova (classe n3) o classica (nv), solo sul telefono; si cambia in Gestione › Aspetto */
-var LOOK_C=["g1","g2","g3","g4","g5","g6","nv"], LOOK_N=["n3","g4","g5"];
-function N3(){ return document.documentElement.classList.contains("n3"); }
-function hasLook(){ var c=document.documentElement.classList; return c.contains("n3")||c.contains("nv"); }
-function setLook(v){ var c=document.documentElement.classList; try { localStorage.setItem("baggese-look",v); } catch(e){}
-  LOOK_C.concat(LOOK_N).forEach(function(k){ c.remove(k); }); (v==="classica"?LOOK_C:LOOK_N).forEach(function(k){ c.add(k); });
-  document.documentElement.style.removeProperty("--band"); }
-var APP_VERSION="2026-12-14.50";
+var APP_VERSION="2026-12-16.51";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -159,7 +152,7 @@ function fmtDate(d,t){ if(!d) return t||"";
   return gg+" "+(+p[2])+" "+mm+(t? " · "+t : ""); }
 function sortMatches(a,b){ var ra=a.round||999, rb=b.round||999; if(ra!==rb) return ra-rb; return String(a.date||"9").localeCompare(String(b.date||"9")); }
 function resultFor(m,id){ if(!played(m)) return null; var g1=+(m.homeId===id? m.hg:m.ag), g2=+(m.homeId===id? m.ag:m.hg); return g1>g2?"V":g1<g2?"P":"N"; }
-var BK_KEYS=["baggese-follow","baggese-myteam","baggese-mygirone","baggese-theme","baggese-arrows","baggese-goal","baggese-acc","baggese-rk","baggese-look"];
+var BK_KEYS=["baggese-follow","baggese-myteam","baggese-mygirone","baggese-theme","baggese-arrows","baggese-goal","baggese-acc","baggese-rk"];
 function bkCode(){ var o={}; BK_KEYS.forEach(function(k){ try { var v=localStorage.getItem(k); if(v!=null) o[k.slice(8)]=v; } catch(e){} });
   if(!o.follow&&FOL.length) o.follow=JSON.stringify(FOL); if(!o.myteam&&MYT) o.myteam=MYT; if(!o.mygirone&&MYG) o.mygirone=MYG;
   return "BAGGESE-"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,""); }

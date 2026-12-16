@@ -47,12 +47,8 @@ function crestSvg(id){
 }
 var shirtN=0;
 function shirtSvg(id){
-  var k=kit(id), n="sh"+(++shirtN), b=kitBody(k);
+  var k=kit(id), c1=k.c1, c2=k.c2, n="sh"+(++shirtN), b;
   var P="M11 4 L6 6 L2 11 L5.5 15 L8 13.5 L8 28 L24 28 L24 13.5 L26.5 15 L30 11 L26 6 L21 4 Q16 8 11 4 Z";
-  return '<svg class="shirt" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="'+n+'"><path d="'+P+'"/></clipPath></defs><g clip-path="url(#'+n+')">'+b+'</g><path d="'+P+'" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1" stroke-linejoin="round"/></svg>';
-}
-/* il disegno della maglia (colori e righe della squadra), su un quadrato di 32 */
-function kitBody(k){ var c1=k.c1, c2=k.c2, b;
   switch(k.pat){
     case "stripes": b='<rect width="32" height="32" fill="'+c1+'"/><rect x="9.6" width="2.6" height="32" fill="'+c2+'"/><rect x="14.7" width="2.6" height="32" fill="'+c2+'"/><rect x="19.8" width="2.6" height="32" fill="'+c2+'"/>'; break;
     case "hoops": b='<rect width="32" height="32" fill="'+c1+'"/><rect y="12" width="32" height="3" fill="'+c2+'"/><rect y="18" width="32" height="3" fill="'+c2+'"/><rect y="24" width="32" height="3" fill="'+c2+'"/>'; break;
@@ -62,7 +58,7 @@ function kitBody(k){ var c1=k.c1, c2=k.c2, b;
     case "sleeves": b='<rect width="32" height="32" fill="'+c1+'"/><path d="M0 0 L8 0 L8 32 L0 32 Z M24 0 L32 0 L32 32 L24 32 Z" fill="'+c2+'"/><path d="M11 4 Q16 8 21 4" fill="none" stroke="'+c2+'" stroke-width="2.4"/>'; break;
     default: b='<rect width="32" height="32" fill="'+c1+'"/><path d="M11 4 Q16 8 21 4" fill="none" stroke="'+c2+'" stroke-width="2.4"/>';
   }
-  return b;
+  return '<svg class="shirt" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="'+n+'"><path d="'+P+'"/></clipPath></defs><g clip-path="url(#'+n+')">'+b+'</g><path d="'+P+'" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1" stroke-linejoin="round"/></svg>';
 }
 /* nuovo aspetto: la testata colorata in cima alla pagina arriva a metà del primo riquadro */
 function nvBand(){ if(!document.documentElement.classList.contains("nv")||innerWidth>=960) return; var v=document.querySelector("#app>.view"); if(!v) return;
@@ -100,7 +96,7 @@ function nextRound(){ var r=null; S.matches.forEach(function(m){ if(!played(m)&&
 function rounds(){ var o={}; S.matches.forEach(function(m){ if(m.round) o[+m.round]=1; }); return Object.keys(o).map(Number).sort(function(a,b){return a-b;}); }
 function resLabel(r){ return {V:"Vittoria",N:"Pareggio",P:"Sconfitta"}[r]; }
 function syncChip(){ if(!S.updatedAt) return ""; var d=new Date(S.updatedAt); return '<span class="chip"><i></i>Aggiornato il '+d.toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","")+(mode==="local"?" · salvati su questo dispositivo":"")+'</span>'; }
-function girSel(){ var gg=gir(G); return '<span class="gline"><button type="button" class="gsel" data-act="pickGirone" aria-label="Cambia girone">'+esc(N3()?gg.cat+' '+gg.area+' · '+gg.name:girLabel(G))+icon("chev")+'</button>'+(G!==MYG?'<button type="button" class="linkbtn gback" data-gir="'+MYG+'">Il tuo girone</button>':'')+'</span>'; }
+function girSel(){ return '<span class="gline"><button type="button" class="gsel" data-act="pickGirone" aria-label="Cambia girone">'+esc(girLabel(G))+icon("chev")+'</button>'+(G!==MYG?'<button type="button" class="linkbtn gback" data-gir="'+MYG+'">Il tuo girone</button>':'')+'</span>'; }
 function header(title,sub,right){ if(sub===1) return '<div class="row between" style="align-items:flex-end;flex-wrap:wrap"><div class="col" style="gap:4px">'+girSel()+'<h1>'+esc(title)+'</h1></div>'+(right||'')+'</div>';
   return '<div class="row between" style="align-items:flex-end;flex-wrap:wrap"><div class="col" style="gap:6px">'+(sub?'<span class="eyebrow muted">'+esc(sub)+'</span>':'')+'<h1>'+esc(title)+'</h1></div>'+(right||'')+'</div>'; }
 

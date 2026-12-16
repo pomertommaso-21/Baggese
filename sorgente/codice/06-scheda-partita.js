@@ -67,7 +67,6 @@ function openMatchView(id){
     var ch=ccol(m.homeId), ca=ccol(m.awayId);
     if(ch||ca) h+='<span class="eyebrow muted" style="margin-top:2px">Cartellini</span><div class="mv-cols mv-cds"><ul>'+ch+'</ul><ul class="r">'+ca+'</ul></div>';
   }
-  if(N3()) h+=lineupPitch(m);
   h+=matchField(m);
   if(!pl) h+=vsBlock(m);
   $("dlgBody").innerHTML=h;

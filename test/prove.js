@@ -31,7 +31,7 @@ function server() {
   async function apri(o) { o = o || {};
     const c = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', timezoneId: 'Europe/Rome', colorScheme: o.dark ? 'dark' : 'light' });
     if (o.ora) await c.clock.setFixedTime(new Date(o.ora));
-    await c.addInitScript(([t, g, extra, look]) => { try { localStorage.setItem('baggese-myteam', t); localStorage.setItem('baggese-mygirone', g); (extra || []).forEach(k => localStorage.removeItem(k)); if (look) localStorage.setItem('baggese-look', look); } catch (e) {} }, [o.team || 't_baggese', o.girone || 'O', o.togli, o.look]);
+    await c.addInitScript(([t, g, extra]) => { try { localStorage.setItem('baggese-myteam', t); localStorage.setItem('baggese-mygirone', g); (extra || []).forEach(k => localStorage.removeItem(k)); } catch (e) {} }, [o.team || 't_baggese', o.girone || 'O', o.togli]);
     if (o.dati) await c.route('**/data.json*', r => r.fulfill({ json: o.dati() }));
     await c.route(/open-meteo\.com/, r => o.meteo === false ? r.abort() : r.fulfill({ json: /geocoding/.test(r.request().url()) ? { results: [{ latitude: 45.46, longitude: 9.1 }] } : meteoFinto(r.request().url()) }));
     const p = await c.newPage();
@@ -101,30 +101,11 @@ function server() {
     await p.ctx.close(); });
 
   await sezione('Home: ogni tocco apre la sua scheda', async () => {
-    for (const [look, lista] of [['nuova', [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hm-lr'], ['obiettivo', '.hm-goal'], ['marcatore (card)', '.hm-sc .n3-fc'], ['forma', '.hm-fm .form-item'], ['da scoprire: Top 11', '.n3-ds[data-top11]']]],
-                                  ['classica', [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hm-lr'], ['obiettivo', '.hm-goal'], ['capocannoniere', '.hm-sc .ldr-1'], ['bomber', '.hm-ln .plink'], ['forma', '.hm-fm .form-item']]]]) {
-      const p = await apri({ look });
-      for (const [k, sel] of lista) {
-        await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); }); await p.waitForTimeout(300);
-        const el = await p.$(sel); if (!el) { ok(false, look + ': ' + k, 'elemento non trovato'); continue; }
-        await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), look + ': ' + k); }
-      await p.ctx.close(); } });
-
-  await sezione('Versione nuova e classica', async () => {
-    const p = await apri(); const cl = () => p.evaluate(() => ({ n3: document.documentElement.classList.contains('n3'), nv: document.documentElement.classList.contains('nv'), salvata: localStorage.getItem('baggese-look') }));
-    let s = await cl(); ok(s.n3 && !s.nv, 'si parte dalla versione nuova', s);
-    await p.tab('gestione'); await p.evaluate(() => document.querySelector('[data-look="classica"]').click()); await p.waitForTimeout(900);
-    s = await cl(); ok(!s.n3 && s.nv && s.salvata === 'classica' && await p.evaluate(() => document.querySelector('[data-look="classica"]').getAttribute('aria-pressed') === 'true'), 'Gestione › Versione classica', s);
-    await p.reload(); await p.waitForTimeout(2600); s = await cl(); ok(!s.n3 && s.nv, 'la scelta resta anche riaprendo l’app', s);
-    await p.tab('home'); ok(await p.evaluate(() => !!document.querySelector('.hm-sc .ldr-1') && !document.querySelector('.n3-fc')), 'la Home classica è quella di prima');
-    await p.tab('gestione'); await p.evaluate(() => document.querySelector('[data-look="nuova"]').click()); await p.waitForTimeout(900);
-    s = await cl(); ok(s.n3 && !s.nv && s.salvata === 'nuova', 'e si torna alla nuova', s);
-    await p.tab('rosa'); await p.evaluate(() => document.querySelector('[data-rtab="ros"]').click()); await p.waitForTimeout(900);
-    const n0 = await p.evaluate(() => document.querySelectorAll('[data-rpanel="ros"] .n3-fc').length); ok(n0 > 10, 'rosa a card', n0);
-    await p.evaluate(() => document.querySelector('[data-rsort="gol"]').click()); await p.waitForTimeout(500);
-    const g = await p.evaluate(() => [...document.querySelectorAll('[data-rpanel="ros"] .n3-fc .n b')].slice(0, 3).map(x => +x.textContent)); ok(g.length === 3 && g[0] >= g[1] && g[1] >= g[2], 'ordinata per gol', g);
-    await p.premi('data-view', 'm13_7'); const f = await p.evaluate(() => document.querySelectorAll('#dlg .n3-pitch .n3-pl').length); ok(f === 11, 'formazione in campo nella scheda partita', f);
-    await p.premi('data-player', 'p_bag_16'); ok(await p.evaluate(() => !!document.querySelector('#dlg .n3-big') && !!document.querySelector('#dlg .car-fd')), 'scheda giocatore nuova, con la carriera');
+    const p = await apri();
+    for (const [k, sel] of [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hm-lr'], ['obiettivo', '.hm-goal'], ['capocannoniere', '.hm-sc .ldr-1'], ['bomber', '.hm-ln .plink'], ['forma', '.hm-fm .form-item']]) {
+      await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); }); await p.waitForTimeout(300);
+      const el = await p.$(sel); if (!el) { ok(false, k, 'elemento non trovato'); continue; }
+      await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), k); }
     await p.ctx.close(); });
 
   await sezione('Proiezione punti uguale in Home e in Squadre', async () => {

@@ -154,17 +154,21 @@ function posGrid(){
     return '<tr'+(r.id===my?' class="me"':'')+'><th class="pg-n"><button type="button" class="pg-t" data-team="'+r.id+'">'+crest(r.id,18)+'<span>'+esc(tname(r.id))+'</span></button></th>'+a.map(function(x){ var z=zoneOf(x.pos);
     return '<td'+(z?' style="--zc:var(--z-'+z+')" class="z"':'')+'>'+x.pos+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody></table></div></section>';
 }
+function clsFull(){ try { return localStorage.getItem("baggese-clsfull")==="1"; } catch(e){ return false; } }
 function compactTable(tb,forms,sortable){
   var my=me(), th=function(k,l){ return sortable?'<button type="button" class="th'+(clsSort===k?' on':'')+'" data-srth="'+k+'" aria-pressed="'+(clsSort===k)+'" aria-label="Ordina per '+(k==="gf"?'gol fatti':k==="gs"?'gol subiti':'punti')+'">'+l+'</button>':'<span>'+l+'</span>'; };
   var gonly=sortable&&(clsSort==="gf"||clsSort==="gs"), vns=!gonly&&sortable&&(clsScope==="home"||clsScope==="away");   /* Attacco e Difesa: solo gol fatti, gol subiti e differenza reti */
-  return '<section class="card flush only-narrow'+(sortable&&clsSort!=="pts"?' srt-'+clsSort:'')+(vns?' vns':'')+(gonly?' gonly':'')+'"><div class="ct-head"><span>#</span><span style="text-align:left">Squadra</span>'+(gonly?(clsSort==="gs"?th("gs","GS")+th("gf","GF"):th("gf","GF")+th("gs","GS"))+'<span>DR</span>':(vns?'<span>V</span><span>N</span><span>S</span>':'<span>G</span>')+th("gf","GF")+th("gs","GS")+(vns?'':'<span>DR</span>')+th("pts","Pt"))+'</div><div class="list">'+tb.rows.map(function(r){
+  /* vista semplice (differenza reti e punti) o dettagliata (anche giocate, gol fatti e subiti): si sceglie col tasto Dettagli */
+  var full=clsFull(), tog=sortable&&!gonly&&!vns&&!document.documentElement.classList.contains("dk");
+  return '<section class="card flush only-narrow'+(sortable&&clsSort!=="pts"?' srt-'+clsSort:'')+(vns?' vns':'')+(gonly?' gonly':'')+(full?' full':'')+'"><div class="ct-head"><span>#</span><span class="ct-sq">Squadra'
+    +(tog?'<button type="button" class="ct-full" data-act="clsFull" aria-pressed="'+full+'" aria-label="'+(full?'Classifica semplice':'Classifica dettagliata')+'">'+icon("table")+'Dettagli</button>':'')+'</span>'+(gonly?(clsSort==="gs"?th("gs","GS")+th("gf","GF"):th("gf","GF")+th("gs","GS"))+'<span>DR</span>':(vns?'<span>V</span><span>N</span><span>S</span>':'<span>G</span>')+th("gf","GF")+th("gs","GS")+(vns?'':'<span>DR</span>')+th("pts","Pt"))+'</div><div class="list">'+tb.rows.map(function(r){
     var dr=(+r.gf||0)-(+r.gs||0), f=forms[r.id]||[];
     return '<div class="crow'+(r.id===my?' me':'')+'" data-tid="'+r.id+'"'+zAttr(r.pos)+'><button type="button" class="crow-main" data-exp="1" aria-expanded="false" aria-label="'
         +esc(r.pos+'° '+tname(r.id)+', '+r.pts+' punti')+'"><span class="pcell"><span class="posn">'+r.pos+'</span></span><span class="nm">'+crest(r.id,24)+'<span class="tn">'
         +esc(tname(r.id))+'</span>'+mvHtml(r.id,r.pos)+'</span>'+(gonly?(clsSort==="gs"?'<span class="c gsc">'+r.gs+'</span><span class="c gfc">'+r.gf+'</span>':'<span class="c gfc">'+r.gf+'</span><span class="c gsc">'+r.gs+'</span>')
         +'<span class="c dr">'+(dr>0?'+':dr<0?'−':'')+Math.abs(dr)+'</span>':(vns?'<span class="c">'+r.v+'</span><span class="c">'+r.n+'</span><span class="c">'+r.p+'</span>':'<span class="c">'+r.g+'</span>')+'<span class="c gfc">'+r.gf+'</span><span class="c gsc">'
         +r.gs+'</span>'+(vns?'':'<span class="c dr">'+(dr>0?'+':dr<0?'−':'')+Math.abs(dr)+'</span>')+'<span class="pts">'+r.pts+'</span>')
-        +'</button><div class="crow-det"><span class="box"><b>'+r.v+'</b> V · <b>'+r.n+'</b> N · <b>'+r.p+'</b> P</span>'+prevLabel(r.id,r.pos)+''+(f.length?'<span class="box fdots">'+f.map(function(x){return '<span class="r-'+x+'">'+x+'</span>';}).join("")+'</span>':'')
+        +'</button><div class="crow-det"><span class="box"><b>'+r.v+'</b> V · <b>'+r.n+'</b> N · <b>'+r.p+'</b> P</span><span class="box">Gol <b>'+r.gf+'</b> fatti · <b>'+r.gs+'</b> subiti</span>'+prevLabel(r.id,r.pos)+''+(f.length?'<span class="box fdots">'+f.map(function(x){return '<span class="r-'+x+'">'+x+'</span>';}).join("")+'</span>':'')
         +'<button type="button" class="linkbtn" data-team="'+r.id+'">Scheda squadra</button></div></div>';
   }).join("")+'</div></section>';
 }

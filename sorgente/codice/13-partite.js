@@ -91,10 +91,9 @@ function addToCalendar(which){
 }
 /* NB: boardRow si usa anche come ms.map(boardRow), che passa l'indice come secondo argomento: la misura dello stemma va in una funzione a parte */
 function boardRow(m){ return boardRowSz(m,30); }
-function boardRowSz(m,sz){ var my=me(), pl=played(m), lh=pl&&+m.hg<+m.ag, la=pl&&+m.ag<+m.hg;
-  /* "lo" (chi ha perso) e i due gol separati servono alla versione nuova, che li mette uno sotto l'altro */
-  return '<button type="button" class="board'+(involves(m,my)?' is-me':'')+'" data-view="'+m.id+'"><span class="b-team'+(m.homeId===my?' me':'')+(lh?' lo':'')+'"><span class="nm">'+esc(tname(m.homeId))
-      +'</span>'+crest(m.homeId,sz)+'</span><span class="b-score">'+(pl?'<span class="b-g'+(lh?' lo':'')+'">'+esc(m.hg)+'</span><i>–</i><span class="b-g'+(la?' lo':'')+'">'+esc(m.ag)+'</span>':'<small>'+esc(boardWhen(m))+'</small>')+'</span><span class="b-team away'
-      +(m.awayId===my?' me':'')+(la?' lo':'')+'">'+crest(m.awayId,sz)+'<span class="nm">'+esc(tname(m.awayId))+'</span></span></button>';
+function boardRowSz(m,sz){ var my=me();
+  return '<button type="button" class="board'+(involves(m,my)?' is-me':'')+'" data-view="'+m.id+'"><span class="b-team'+(m.homeId===my?' me':'')+'"><span class="nm">'+esc(tname(m.homeId))
+      +'</span>'+crest(m.homeId,sz)+'</span><span class="b-score">'+(played(m)?esc(m.hg)+'<i>–</i>'+esc(m.ag):'<small>'+esc(boardWhen(m))+'</small>')+'</span><span class="b-team away'
+      +(m.awayId===my?' me':'')+'">'+crest(m.awayId,sz)+'<span class="nm">'+esc(tname(m.awayId))+'</span></span></button>';
 }
 

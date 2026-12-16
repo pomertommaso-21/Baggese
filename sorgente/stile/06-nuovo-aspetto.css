@@ -163,3 +163,29 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 .ric-gol b{font-family:var(--num);font-size:20px;font-weight:800}
 .ric-gol small{font-size:11px;color:var(--muted)}
 .ric-nota{margin:14px 4px;font-size:14px;line-height:1.45;color:var(--muted)}
+
+/* ===== Classifica più pulita (presa dalla versione nuova, solo telefono) =====
+   Nella vista Punti restano differenza reti e punti; gol fatti e subiti si vedono toccando la squadra
+   o ordinando per Attacco e Difesa. Stemmi senza cerchio, righe più ariose, la zona è un trattino accanto alla posizione. */
+:root:not(.dk) .crow{border-top:0;position:relative;box-shadow:none}
+:root:not(.dk) .crow+.crow::after{content:"";position:absolute;left:66px;right:6px;top:0;height:1px;background:var(--line)}
+:root:not(.dk) .crow[data-z]::before{content:"";position:absolute;left:0;top:14px;width:4px;height:22px;border-radius:2px;background:var(--zc)}
+:root:not(.dk) .crow-main{padding:12px 6px 12px 10px}
+:root:not(.dk) .crow .nm{font-size:15px;gap:9px}
+:root:not(.dk) .crow .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
+:root:not(.dk) .crow .crest img{width:100%;height:100%}
+:root:not(.dk) .crow .crest svg{width:86%;height:94%}
+:root:not(.dk) .crow .c{color:var(--muted)}
+:root:not(.dk) .crow .c.dr{color:var(--fg);font-weight:600}
+:root:not(.dk) .crow.me{background:color-mix(in srgb,var(--brand) 8%,transparent)}
+:root:not(.dk) .crow.me::after,:root:not(.dk) .crow.me+.crow::after{display:none}
+:root:not(.dk) .crow-det{padding-left:42px}
+:root:not(.dk) .only-narrow .ct-head{padding-left:10px;padding-right:6px}
+:root:not(.dk) .only-narrow:not(.full):not(.srt-gf):not(.srt-gs):not(.vns):not(.gonly) :is(.ct-head,.crow-main){grid-template-columns:30px minmax(0,1fr) 40px 36px;gap:8px}
+:root:not(.dk) .only-narrow:not(.full):not(.srt-gf):not(.srt-gs):not(.vns):not(.gonly) .ct-head>:is(:nth-child(3),:nth-child(4),:nth-child(5)),
+:root:not(.dk) .only-narrow:not(.full):not(.srt-gf):not(.srt-gs):not(.vns):not(.gonly) .crow-main>.c:not(.dr){display:none}
+/* tasto Dettagli nell'intestazione della tabella */
+.ct-sq{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.ct-full{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-family:inherit;font-size:12px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer}
+.ct-full svg.i{width:14px;height:14px}
+.ct-full[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
