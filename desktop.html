@@ -1655,6 +1655,79 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 .ct-full svg.i{width:14px;height:14px}
 .ct-full[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 
+/* ===== Marcatori (telefono): podio dei primi tre e gli altri raggruppati per gol, senza barre ===== */
+.mk-pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;padding:18px 12px 0;overflow:hidden}
+.mk-pc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;border:0;background:none;color:var(--fg);padding:0;font:inherit;text-align:center;cursor:pointer}
+.mk-pc .crest{margin-bottom:6px}
+.mk-pc .mk-g{font-family:var(--num);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.01em}
+.mk-pc.r1 .mk-g{font-size:46px;color:var(--brand)}
+.mk-pc .mk-nm{font-size:13.5px;font-weight:700;line-height:1.2;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.4em}
+.mk-pc .mk-tm{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk-pc .mk-step{align-self:stretch;margin-top:10px;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted);font-family:var(--num);font-weight:800;font-size:20px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.mk-pc.r1 .mk-step{height:64px;background:var(--brand);color:#FFFFFF;font-size:24px}
+.mk-pc.r2 .mk-step{height:46px;background:color-mix(in srgb,#9AA3B2 30%,var(--surface));color:color-mix(in srgb,#5F6878 80%,var(--fg))}
+.mk-pc.r3 .mk-step{height:32px;background:color-mix(in srgb,#C98B55 30%,var(--surface));color:color-mix(in srgb,#9A5F30 85%,var(--fg))}
+.mk-pc.me .mk-nm{color:var(--brand)}
+/* gli altri marcatori: tabella ordinata come la classifica */
+.mk-tab{padding:0 0 4px}
+.mk-h,.mk-r{display:grid;grid-template-columns:24px 24px minmax(0,1fr) 30px 34px;align-items:center;gap:10px;padding:0 14px 0 12px}
+.mk-h{font-size:12px;font-weight:600;color:var(--muted);padding-top:12px;padding-bottom:6px}
+.mk-h span:first-child,.mk-h span:last-child{text-align:center}
+.mk-r{position:relative;width:100%;min-height:54px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.mk-r+.mk-r::before{content:"";position:absolute;left:80px;right:14px;top:0;height:1px;background:var(--line)}
+.mk-r:active{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.mk-r .mk-p{font-family:var(--num);font-weight:800;font-size:16px;color:var(--muted);text-align:center}
+.mk-r .mk-w{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mk-r .mk-w b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r .mk-w span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r .mk-u{font-size:12px;font-weight:700;color:var(--win);text-align:right}
+.mk-r .mk-v{font-family:var(--num);font-weight:800;font-size:20px;text-align:center}
+.mk-r.me{background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.mk-r.me .mk-w b,.mk-r.me .mk-p,.mk-r.me .mk-v{color:var(--brand)}
+.mk-r.me::before,.mk-r.me+.mk-r::before{display:none}
+.mk-t .mk-r .mk-w span{display:none}
+.mk-key .mk-up{background:none;padding:0;height:auto;font-size:12px}
+.mk-h .ct-sq{gap:10px}
+/* «Raggruppa»: posizione e gol una volta sola per gruppo, una linea sottile tiene insieme chi è a pari gol */
+.mk-gp{display:grid;grid-template-columns:24px minmax(0,1fr) 34px;gap:10px;padding:0 14px 0 12px}
+.mk-gp+.mk-gp{border-top:1px solid var(--line)}
+.mk-gp>.mk-p,.mk-gp>.mk-v{display:flex;flex-direction:column;align-items:center;padding-top:17px;padding-bottom:14px}
+.mk-gp>.mk-p{font-family:var(--num);font-weight:800;font-size:16px;color:var(--muted)}
+.mk-gp>.mk-v b{font-family:var(--num);font-weight:800;font-size:20px;line-height:1}
+.mk-gp>.mk-v small{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.mk-gp.multi>.mk-v::after{content:"";flex:1;width:2px;min-height:12px;margin-top:8px;border-radius:1px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.mk-rows{display:flex;flex-direction:column;min-width:0}
+.mk-r2{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) 30px;gap:10px;align-items:center;width:100%;min-height:54px;padding:0 8px;margin:0 -8px;border:0;border-radius:12px;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;box-sizing:content-box}
+.mk-r2+.mk-r2::before{content:"";position:absolute;left:42px;right:8px;top:0;height:1px;background:var(--line)}
+.mk-r2:active{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.mk-r2 .mk-w{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mk-r2 .mk-w b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r2 .mk-w span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r2 .mk-u{font-size:12px;font-weight:700;color:var(--win);text-align:right}
+.mk-r2.me{background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.mk-r2.me .mk-w b{color:var(--brand)}
+.mk-r2.me::before,.mk-r2.me+.mk-r2::before{display:none}
+.mk-t .mk-r2 .mk-w span{display:none}
+.mk-more{align-self:center;margin:0 auto}
+/* +N: gol nell'ultima giornata */
+.mk-gr{position:relative;display:inline-flex}
+.mk-gr .mk-up{position:absolute;left:100%;top:1px;margin-left:4px}
+.mk-up{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--win,#1E8E3E) 14%,transparent);color:var(--win,#1E8E3E);font-style:normal;font-size:11.5px;font-weight:700;line-height:1;vertical-align:2px;white-space:nowrap}
+.mk-key{display:flex;align-items:center;gap:6px;justify-content:center}
+/* filtro sopra il podio e numeri sotto */
+.mk-flt{margin-bottom:-2px}
+.mk-flt .mk-tb{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0}
+.mk-flt .mk-tb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-flt .mk-tb svg.i{width:13px;height:13px;flex:none;opacity:.7}
+.mk-flt .mk-ts{position:absolute;z-index:3;top:4px;bottom:4px;left:calc(8px + (100% - 16px) / 3);width:calc((100% - 16px) / 3);opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.mk-key .mk-dot{font-style:normal;margin:0 2px}
+.mk-flt button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-sum{margin:-4px 0 -2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 7px;font-size:12.5px;color:var(--muted);text-wrap:balance}
+.mk-sum b{font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.mk-sum i{font-style:normal;opacity:.5}
+:root:not(.dk) :is(.mk-pc,.mk-r,.mk-r2) .crest{flex:none;background:none;box-shadow:none;border-radius:0;overflow:visible}
+:root:not(.dk) :is(.mk-pc,.mk-r,.mk-r2) .crest img{width:100%;height:100%}
+
 /* ===== Versione desktop: layout dedicato ===== */
 html.dk body{min-width:1024px}
 html.dk #app{max-width:1440px;margin:0 auto;padding-left:clamp(28px,3vw,48px);padding-right:clamp(28px,3vw,48px)}
@@ -2325,7 +2398,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-16.51";
+var APP_VERSION="2026-12-16.52";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -4400,17 +4473,65 @@ function compactTable(tb,forms,sortable){
         +'<button type="button" class="linkbtn" data-team="'+r.id+'">Scheda squadra</button></div></div>';
   }).join("")+'</div></section>';
 }
+function mkGroup(){ try { return localStorage.getItem("baggese-mkgroup")==="1"; } catch(e){ return false; } }
+var MK_ALL=false, MK_F="all", MK_T=null;   /* Marcatori: tutti o solo i primi 40; filtro: tutti, una squadra (MK_T), solo gol su azione */
 function vMarcatori(){
-  var st=playerStats(), my=me();
-  var list=S.players.filter(function(p){return st[p.id].gol>0;}).sort(function(a,b){return st[b.id].gol-st[a.id].gol || a.name.localeCompare(b.name);});
-  if(!list.length) return '<div class="empty"><span class="muted">Nessun marcatore ancora.</span></div>';
-  var rank=0, prev=null, mx=st[list[0].id].gol;
-  return '<section class="card flush"><div class="list">'+list.slice(0,40).map(function(p,i){ var g=st[p.id].gol, t=pTeam(p);
-    if(g!==prev){rank=i+1;
-    prev=g;}
-    return '<div class="mk'+(t===my?' me':'')+'"><span class="posn" style="text-align:center">'+rank+'</span><span class="who"><button type="button" class="plink ellipsis" data-player="'
+  var st=playerStats(), my=me(), dk=document.documentElement.classList.contains("dk");
+  if(dk) MK_F="all";
+  if(MK_F==="team"&&!team(MK_T)) MK_F="all";
+  var T=MK_F==="team"?MK_T:null;
+  /* rigori segnati e gol dell'ultima giornata giocata (dai marcatori delle partite) */
+  var lastR=0, pen={}, nowG={}, nOg=0, nPen=0, nG=0;
+  S.matches.forEach(function(m){ if(played(m)&&+m.round>lastR) lastR=+m.round; });
+  S.matches.forEach(function(m){ if(!played(m)) return; nG+=T?(m.homeId===T?+m.hg:m.awayId===T?+m.ag:0):(+m.hg)+(+m.ag);
+    (m.scorers||[]).forEach(function(x){ if(x.og){ if(!T||x.teamId===T) nOg++; return; } if(!x.playerId) return;
+      if(x.pen){ pen[x.playerId]=(pen[x.playerId]||0)+1; if(!T||x.teamId===T) nPen++; } if(+m.round===lastR) nowG[x.playerId]=(nowG[x.playerId]||0)+1; }); });
+  var val=function(p){ var g=st[p.id].gol; return MK_F==="az"?Math.max(0,g-(pen[p.id]||0)):g; };
+  var list=S.players.filter(function(p){ return val(p)>0 && (!T||pTeam(p)===T); }).sort(function(a,b){return val(b)-val(a) || a.name.localeCompare(b.name);});
+  /* filtro: Tutti · una squadra (si sceglie dall'elenco) · Su azione */
+  var tl=S.teams.slice().sort(function(a,b){ return (b.id===my)-(a.id===my) || tname(a.id).localeCompare(tname(b.id)); });
+  var flt=dk?'':'<div class="seg sm mk-flt" role="group" aria-label="Quali marcatori"><button type="button" data-act="mkF" data-f="all" aria-pressed="'+(MK_F==="all")+'">Tutti</button>'
+    +'<button type="button" class="mk-tb" tabindex="-1" aria-hidden="true" aria-pressed="'+(MK_F==="team")+'"><span>'+esc(tname(T||my))+'</span>'+icon("chev")+'</button>'
+    +'<button type="button" data-act="mkF" data-f="az" aria-pressed="'+(MK_F==="az")+'">Su azione</button>'
+    +'<select class="mk-ts" data-mkteam="1" aria-label="Marcatori di una squadra">'+(T?'':'<option value="" selected disabled>Scegli la squadra</option>')
+    +tl.map(function(t){ return '<option value="'+t.id+'"'+(t.id===T?' selected':'')+'>'+esc(tname(t.id))+'</option>'; }).join("")+'</select></div>';
+  if(!list.length) return flt+'<div class="empty"><span class="muted">Nessun marcatore ancora.</span></div>';
+  var note='<span class="tiny muted">Gol dalle schede dei giocatori. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
+  var rank=0, prev=null, mx=st[list[0].id].gol, rk=list.map(function(p,i){ var g=val(p); if(g!==prev){ rank=i+1; prev=g; } return rank; });
+  if(dk) /* computer: elenco su due colonne, com'era */
+    return '<section class="card flush"><div class="list">'+list.slice(0,40).map(function(p,i){ var g=st[p.id].gol, t=pTeam(p);
+      return '<div class="mk'+(t===my?' me':'')+'"><span class="posn" style="text-align:center">'+rk[i]+'</span><span class="who"><button type="button" class="plink ellipsis" data-player="'
         +p.id+'">'+esc(p.name)+'</button><span class="tm">'+crest(t,20)+'<span>'+esc(tname(t))+'</span></span><span class="bar"><i style="width:'+Math.round(g/mx*100)+'%"></i></span></span><span class="pts">'
-        +g+'</span></div>'; }).join("")+'</div></section><span class="tiny muted">Gol dalle schede dei giocatori. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
+        +g+'</span></div>'; }).join("")+'</div></section>'+note;
+  /* telefono: podio con i primi tre, una riga coi numeri, poi gli altri raggruppati per gol in un elenco semplice */
+  var pod=list.slice(0,3), cut=MK_ALL?list.length:Math.min(40,list.length), hi=function(t){ return t===my&&!T?' me':''; };
+  while(cut<list.length && val(list[cut])===val(list[cut-1])) cut++;
+  var up=function(id){ return nowG[id]?'<i class="mk-up" title="Gol nella '+lastR+'ª giornata">+'+nowG[id]+'</i>':''; };
+  var h=flt+'<section class="card mk-pod">'+[1,0,2].filter(function(i){ return pod[i]; }).map(function(i){ var p=pod[i], t=pTeam(p), n=MK_F==="az"?0:pen[p.id];
+      return '<button type="button" class="mk-pc r'+Math.min(rk[i],3)+hi(t)+'" data-player="'+p.id+'" aria-label="'+esc(rk[i]+'° '+p.name+', '+tname(t)+', '+val(p)+' gol')+'">'
+        +crest(t,i?38:48)+'<span class="mk-gr"><b class="mk-g">'+val(p)+'</b>'+up(p.id)+'</span><span class="mk-nm">'+esc(p.name)+'</span><span class="mk-tm">'+esc(tname(t))+(n?' · '+n+' rig.':'')+'</span><span class="mk-step">'+rk[i]+'°</span></button>'; }).join("")+'</section>';
+  h+='<p class="mk-sum">'+[[nG,"gol"],[list.length,MK_F==="az"?"in gol su azione":"marcatori"],[nPen,"su rigore"]].concat(T&&!nOg?[]:[[nOg,T?"autogol a favore":"autogol"]]).map(function(o){
+      return '<span><b>'+o[0]+'</b> '+o[1]+'</span>'; }).join('<i>·</i>')+'</p>';
+  var rest=list.slice(pod.length,cut);
+  /* gli altri: una tabella ordinata come la classifica (posizione, stemma, giocatore e squadra, gol);
+     con «Raggruppa» posizione e gol si scrivono una volta sola per tutti quelli a pari gol */
+  var grp=mkGroup(), row=function(p,k,cls){ var t=pTeam(p), g=val(p), r=rk[k+pod.length];
+      return '<button type="button" class="'+cls+hi(t)+'" data-player="'+p.id+'" aria-label="'+esc(r+'° '+p.name+', '+tname(t)+', '+g+' gol')+'">'+(cls==="mk-r"?'<span class="mk-p">'+r+'</span>':'')+crest(t,24)
+        +'<span class="mk-w"><b>'+esc(p.name)+'</b><span>'+esc(tname(t))+'</span></span><span class="mk-u">'+(nowG[p.id]?'+'+nowG[p.id]:'')+'</span>'+(cls==="mk-r"?'<span class="mk-v">'+g+'</span>':'')+'</button>'; };
+  if(rest.length){
+    h+='<section class="card flush mk-tab'+(T?' mk-t':'')+(grp?' mk-grp':'')+'"><div class="mk-h"><span>#</span><span></span><span class="ct-sq">Giocatore<button type="button" class="ct-full" data-act="mkGrp" aria-pressed="'+grp+'" aria-label="'+(grp?'Una riga per giocatore':'Raggruppa per numero di gol')+'">Raggruppa</button></span><span></span><span>Gol</span></div>';
+    if(!grp) h+=rest.map(function(p,k){ return row(p,k,"mk-r"); }).join("");
+    else { var gs=[]; rest.forEach(function(p,k){ var g=val(p); if(!gs.length||gs[gs.length-1].g!==g) gs.push({g:g,r:rk[k+pod.length],ps:[]}); gs[gs.length-1].ps.push([p,k]); });
+      h+=gs.map(function(G){ return '<div class="mk-gp'+(G.ps.length>1?' multi':'')+'"><span class="mk-p">'+G.r+'</span><div class="mk-rows">'+G.ps.map(function(x){ return row(x[0],x[1],"mk-r2"); }).join("")
+        +'</div><span class="mk-v"><b>'+G.g+'</b></span></div>'; }).join(""); }
+    h+='</section>'; }
+  if(cut<list.length) h+='<button type="button" class="btn mk-more" data-act="mkAll">Mostra tutti ('+(list.length-cut)+' giocatori in più)</button>';
+  else if(MK_ALL&&list.length>40) h+='<button type="button" class="btn mk-more" data-act="mkAll">Mostra solo i primi</button>';
+  var keys=[];
+  if(lastR&&Object.keys(nowG).length) keys.push('<i class="mk-up">+1</i> gol nella '+lastR+'ª giornata');
+  if(MK_F==="az") keys.push('Su azione: senza i gol su rigore');
+  if(keys.length) h+='<span class="tiny muted mk-key">'+keys.join('<i class="mk-dot">·</i>')+'</span>';
+  return h+note;
 }
 
 /* ---------- squadre ---------- */
@@ -5188,6 +5309,9 @@ document.addEventListener("click", function(e){
     case "addFollow": openTeamPicker(false); break;
     case "pickGirone": openGironi(); break;
     case "prog": progRound=null; openProg(); break;
+    case "mkAll": MK_ALL=!MK_ALL; render(); break;
+    case "mkGrp": try { localStorage.setItem("baggese-mkgroup",mkGroup()?"0":"1"); } catch(e){} render(); break;
+    case "mkF": if(MK_F!==ds.f){ MK_F=ds.f; MK_ALL=false; render(); } break;
     case "clsFull": try { localStorage.setItem("baggese-clsfull",clsFull()?"0":"1"); } catch(e){} render(); toast(clsFull()?"Classifica dettagliata":"Classifica semplice"); break;
     case "arrows": try { localStorage.setItem("baggese-arrows",showArrows()?"0":"1"); } catch(e){} render(); toast(showArrows()?"Frecce visibili":"Frecce nascoste"); break;
     case "clsApply": var ff=+$("fFrom").value, ft=+$("fTo").value; if(ff>ft){ var tmp=ff; ff=ft; ft=tmp; } clsF={from:ff,to:ft,side:openClsFilter.side||"all"}; closeDlg(); render(); break;
@@ -5257,6 +5381,7 @@ document.addEventListener("toggle", function(e){ var d=e.target; if(d.classList&
 document.addEventListener("input", function(e){ if(e.target.id==="tpSearch"){ openTeamPicker.q=e.target.value; drawPicker(); } });
 document.addEventListener("change", function(e){
   var t=e.target;
+  if(t.dataset && t.dataset.mkteam && t.value){ MK_F="team"; MK_T=t.value; MK_ALL=false; render(); return; }
   if(t.dataset && (t.dataset.pn!=null || t.dataset.pnk!=null) && openMatch.draft && $("dlg").open){ var dl=$("dlg"), y=dl.scrollTop; readDraft(); drawMatch(); dl.scrollTop=y; return; }
   if(t.dataset && t.dataset.pi!=null && parsed){ parsed.items[+t.dataset.pi].on=t.checked; return; }
   if(t.dataset && (t.dataset.kc1||t.dataset.kc2||t.dataset.kpat)){ var kid=t.dataset.kc1||t.dataset.kc2||t.dataset.kpat, ktm=team(kid);

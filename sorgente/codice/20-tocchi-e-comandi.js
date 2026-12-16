@@ -151,6 +151,9 @@ document.addEventListener("click", function(e){
     case "addFollow": openTeamPicker(false); break;
     case "pickGirone": openGironi(); break;
     case "prog": progRound=null; openProg(); break;
+    case "mkAll": MK_ALL=!MK_ALL; render(); break;
+    case "mkGrp": try { localStorage.setItem("baggese-mkgroup",mkGroup()?"0":"1"); } catch(e){} render(); break;
+    case "mkF": if(MK_F!==ds.f){ MK_F=ds.f; MK_ALL=false; render(); } break;
     case "clsFull": try { localStorage.setItem("baggese-clsfull",clsFull()?"0":"1"); } catch(e){} render(); toast(clsFull()?"Classifica dettagliata":"Classifica semplice"); break;
     case "arrows": try { localStorage.setItem("baggese-arrows",showArrows()?"0":"1"); } catch(e){} render(); toast(showArrows()?"Frecce visibili":"Frecce nascoste"); break;
     case "clsApply": var ff=+$("fFrom").value, ft=+$("fTo").value; if(ff>ft){ var tmp=ff; ff=ft; ft=tmp; } clsF={from:ff,to:ft,side:openClsFilter.side||"all"}; closeDlg(); render(); break;
@@ -220,6 +223,7 @@ document.addEventListener("toggle", function(e){ var d=e.target; if(d.classList&
 document.addEventListener("input", function(e){ if(e.target.id==="tpSearch"){ openTeamPicker.q=e.target.value; drawPicker(); } });
 document.addEventListener("change", function(e){
   var t=e.target;
+  if(t.dataset && t.dataset.mkteam && t.value){ MK_F="team"; MK_T=t.value; MK_ALL=false; render(); return; }
   if(t.dataset && (t.dataset.pn!=null || t.dataset.pnk!=null) && openMatch.draft && $("dlg").open){ var dl=$("dlg"), y=dl.scrollTop; readDraft(); drawMatch(); dl.scrollTop=y; return; }
   if(t.dataset && t.dataset.pi!=null && parsed){ parsed.items[+t.dataset.pi].on=t.checked; return; }
   if(t.dataset && (t.dataset.kc1||t.dataset.kc2||t.dataset.kpat)){ var kid=t.dataset.kc1||t.dataset.kc2||t.dataset.kpat, ktm=team(kid);

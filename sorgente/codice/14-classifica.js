@@ -172,16 +172,64 @@ function compactTable(tb,forms,sortable){
         +'<button type="button" class="linkbtn" data-team="'+r.id+'">Scheda squadra</button></div></div>';
   }).join("")+'</div></section>';
 }
+function mkGroup(){ try { return localStorage.getItem("baggese-mkgroup")==="1"; } catch(e){ return false; } }
+var MK_ALL=false, MK_F="all", MK_T=null;   /* Marcatori: tutti o solo i primi 40; filtro: tutti, una squadra (MK_T), solo gol su azione */
 function vMarcatori(){
-  var st=playerStats(), my=me();
-  var list=S.players.filter(function(p){return st[p.id].gol>0;}).sort(function(a,b){return st[b.id].gol-st[a.id].gol || a.name.localeCompare(b.name);});
-  if(!list.length) return '<div class="empty"><span class="muted">Nessun marcatore ancora.</span></div>';
-  var rank=0, prev=null, mx=st[list[0].id].gol;
-  return '<section class="card flush"><div class="list">'+list.slice(0,40).map(function(p,i){ var g=st[p.id].gol, t=pTeam(p);
-    if(g!==prev){rank=i+1;
-    prev=g;}
-    return '<div class="mk'+(t===my?' me':'')+'"><span class="posn" style="text-align:center">'+rank+'</span><span class="who"><button type="button" class="plink ellipsis" data-player="'
+  var st=playerStats(), my=me(), dk=document.documentElement.classList.contains("dk");
+  if(dk) MK_F="all";
+  if(MK_F==="team"&&!team(MK_T)) MK_F="all";
+  var T=MK_F==="team"?MK_T:null;
+  /* rigori segnati e gol dell'ultima giornata giocata (dai marcatori delle partite) */
+  var lastR=0, pen={}, nowG={}, nOg=0, nPen=0, nG=0;
+  S.matches.forEach(function(m){ if(played(m)&&+m.round>lastR) lastR=+m.round; });
+  S.matches.forEach(function(m){ if(!played(m)) return; nG+=T?(m.homeId===T?+m.hg:m.awayId===T?+m.ag:0):(+m.hg)+(+m.ag);
+    (m.scorers||[]).forEach(function(x){ if(x.og){ if(!T||x.teamId===T) nOg++; return; } if(!x.playerId) return;
+      if(x.pen){ pen[x.playerId]=(pen[x.playerId]||0)+1; if(!T||x.teamId===T) nPen++; } if(+m.round===lastR) nowG[x.playerId]=(nowG[x.playerId]||0)+1; }); });
+  var val=function(p){ var g=st[p.id].gol; return MK_F==="az"?Math.max(0,g-(pen[p.id]||0)):g; };
+  var list=S.players.filter(function(p){ return val(p)>0 && (!T||pTeam(p)===T); }).sort(function(a,b){return val(b)-val(a) || a.name.localeCompare(b.name);});
+  /* filtro: Tutti · una squadra (si sceglie dall'elenco) · Su azione */
+  var tl=S.teams.slice().sort(function(a,b){ return (b.id===my)-(a.id===my) || tname(a.id).localeCompare(tname(b.id)); });
+  var flt=dk?'':'<div class="seg sm mk-flt" role="group" aria-label="Quali marcatori"><button type="button" data-act="mkF" data-f="all" aria-pressed="'+(MK_F==="all")+'">Tutti</button>'
+    +'<button type="button" class="mk-tb" tabindex="-1" aria-hidden="true" aria-pressed="'+(MK_F==="team")+'"><span>'+esc(tname(T||my))+'</span>'+icon("chev")+'</button>'
+    +'<button type="button" data-act="mkF" data-f="az" aria-pressed="'+(MK_F==="az")+'">Su azione</button>'
+    +'<select class="mk-ts" data-mkteam="1" aria-label="Marcatori di una squadra">'+(T?'':'<option value="" selected disabled>Scegli la squadra</option>')
+    +tl.map(function(t){ return '<option value="'+t.id+'"'+(t.id===T?' selected':'')+'>'+esc(tname(t.id))+'</option>'; }).join("")+'</select></div>';
+  if(!list.length) return flt+'<div class="empty"><span class="muted">Nessun marcatore ancora.</span></div>';
+  var note='<span class="tiny muted">Gol dalle schede dei giocatori. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
+  var rank=0, prev=null, mx=st[list[0].id].gol, rk=list.map(function(p,i){ var g=val(p); if(g!==prev){ rank=i+1; prev=g; } return rank; });
+  if(dk) /* computer: elenco su due colonne, com'era */
+    return '<section class="card flush"><div class="list">'+list.slice(0,40).map(function(p,i){ var g=st[p.id].gol, t=pTeam(p);
+      return '<div class="mk'+(t===my?' me':'')+'"><span class="posn" style="text-align:center">'+rk[i]+'</span><span class="who"><button type="button" class="plink ellipsis" data-player="'
         +p.id+'">'+esc(p.name)+'</button><span class="tm">'+crest(t,20)+'<span>'+esc(tname(t))+'</span></span><span class="bar"><i style="width:'+Math.round(g/mx*100)+'%"></i></span></span><span class="pts">'
-        +g+'</span></div>'; }).join("")+'</div></section><span class="tiny muted">Gol dalle schede dei giocatori. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
+        +g+'</span></div>'; }).join("")+'</div></section>'+note;
+  /* telefono: podio con i primi tre, una riga coi numeri, poi gli altri raggruppati per gol in un elenco semplice */
+  var pod=list.slice(0,3), cut=MK_ALL?list.length:Math.min(40,list.length), hi=function(t){ return t===my&&!T?' me':''; };
+  while(cut<list.length && val(list[cut])===val(list[cut-1])) cut++;
+  var up=function(id){ return nowG[id]?'<i class="mk-up" title="Gol nella '+lastR+'ª giornata">+'+nowG[id]+'</i>':''; };
+  var h=flt+'<section class="card mk-pod">'+[1,0,2].filter(function(i){ return pod[i]; }).map(function(i){ var p=pod[i], t=pTeam(p), n=MK_F==="az"?0:pen[p.id];
+      return '<button type="button" class="mk-pc r'+Math.min(rk[i],3)+hi(t)+'" data-player="'+p.id+'" aria-label="'+esc(rk[i]+'° '+p.name+', '+tname(t)+', '+val(p)+' gol')+'">'
+        +crest(t,i?38:48)+'<span class="mk-gr"><b class="mk-g">'+val(p)+'</b>'+up(p.id)+'</span><span class="mk-nm">'+esc(p.name)+'</span><span class="mk-tm">'+esc(tname(t))+(n?' · '+n+' rig.':'')+'</span><span class="mk-step">'+rk[i]+'°</span></button>'; }).join("")+'</section>';
+  h+='<p class="mk-sum">'+[[nG,"gol"],[list.length,MK_F==="az"?"in gol su azione":"marcatori"],[nPen,"su rigore"]].concat(T&&!nOg?[]:[[nOg,T?"autogol a favore":"autogol"]]).map(function(o){
+      return '<span><b>'+o[0]+'</b> '+o[1]+'</span>'; }).join('<i>·</i>')+'</p>';
+  var rest=list.slice(pod.length,cut);
+  /* gli altri: una tabella ordinata come la classifica (posizione, stemma, giocatore e squadra, gol);
+     con «Raggruppa» posizione e gol si scrivono una volta sola per tutti quelli a pari gol */
+  var grp=mkGroup(), row=function(p,k,cls){ var t=pTeam(p), g=val(p), r=rk[k+pod.length];
+      return '<button type="button" class="'+cls+hi(t)+'" data-player="'+p.id+'" aria-label="'+esc(r+'° '+p.name+', '+tname(t)+', '+g+' gol')+'">'+(cls==="mk-r"?'<span class="mk-p">'+r+'</span>':'')+crest(t,24)
+        +'<span class="mk-w"><b>'+esc(p.name)+'</b><span>'+esc(tname(t))+'</span></span><span class="mk-u">'+(nowG[p.id]?'+'+nowG[p.id]:'')+'</span>'+(cls==="mk-r"?'<span class="mk-v">'+g+'</span>':'')+'</button>'; };
+  if(rest.length){
+    h+='<section class="card flush mk-tab'+(T?' mk-t':'')+(grp?' mk-grp':'')+'"><div class="mk-h"><span>#</span><span></span><span class="ct-sq">Giocatore<button type="button" class="ct-full" data-act="mkGrp" aria-pressed="'+grp+'" aria-label="'+(grp?'Una riga per giocatore':'Raggruppa per numero di gol')+'">Raggruppa</button></span><span></span><span>Gol</span></div>';
+    if(!grp) h+=rest.map(function(p,k){ return row(p,k,"mk-r"); }).join("");
+    else { var gs=[]; rest.forEach(function(p,k){ var g=val(p); if(!gs.length||gs[gs.length-1].g!==g) gs.push({g:g,r:rk[k+pod.length],ps:[]}); gs[gs.length-1].ps.push([p,k]); });
+      h+=gs.map(function(G){ return '<div class="mk-gp'+(G.ps.length>1?' multi':'')+'"><span class="mk-p">'+G.r+'</span><div class="mk-rows">'+G.ps.map(function(x){ return row(x[0],x[1],"mk-r2"); }).join("")
+        +'</div><span class="mk-v"><b>'+G.g+'</b></span></div>'; }).join(""); }
+    h+='</section>'; }
+  if(cut<list.length) h+='<button type="button" class="btn mk-more" data-act="mkAll">Mostra tutti ('+(list.length-cut)+' giocatori in più)</button>';
+  else if(MK_ALL&&list.length>40) h+='<button type="button" class="btn mk-more" data-act="mkAll">Mostra solo i primi</button>';
+  var keys=[];
+  if(lastR&&Object.keys(nowG).length) keys.push('<i class="mk-up">+1</i> gol nella '+lastR+'ª giornata');
+  if(MK_F==="az") keys.push('Su azione: senza i gol su rigore');
+  if(keys.length) h+='<span class="tiny muted mk-key">'+keys.join('<i class="mk-dot">·</i>')+'</span>';
+  return h+note;
 }
 

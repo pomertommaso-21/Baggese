@@ -85,7 +85,7 @@ function server() {
     const p = await apri(); await p.tab('classifica');
     await p.evaluate(() => { window.__v = document.querySelector('#app .view'); });
     const st = () => p.evaluate(() => { const sg = document.querySelector('.seg[aria-label="Classifica"]'), on = sg.querySelector('[aria-pressed="true"]'), i = sg.querySelector('.seg-ind');
-      return { vista: on.dataset.cls, stessa: document.querySelector('#app .view') === __v, righe: document.querySelectorAll('#app .crow').length, marcatori: document.querySelectorAll('#app .mk').length, pillola: !!i && Math.abs(i.getBoundingClientRect().left - on.getBoundingClientRect().left) < 3 }; });
+      return { vista: on.dataset.cls, stessa: document.querySelector('#app .view') === __v, righe: document.querySelectorAll('#app .crow').length, marcatori: document.querySelectorAll('#app .mk, #app .mk-r, #app .mk-pc').length, pillola: !!i && Math.abs(i.getBoundingClientRect().left - on.getBoundingClientRect().left) < 3 }; });
     await p.tap('[data-cls="marcatori"]'); await p.waitForTimeout(1200); let s = await st(); ok(s.vista === 'marcatori' && s.marcatori > 0 && s.stessa && s.pillola, 'tocco su Marcatori', s);
     await p.trascina(330, 90, 600); await p.waitForTimeout(1300); s = await st(); ok(s.vista === 'stats' && s.pillola, 'scorrimento verso Statistiche', s);
     await p.trascina(70, 300, 600); await p.waitForTimeout(1300); await p.trascina(70, 300, 600); await p.waitForTimeout(1300); s = await st(); ok(s.vista === 'squadre' && s.righe > 1 && s.pillola, 'scorrimento fino a Squadre', s);
