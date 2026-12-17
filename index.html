@@ -1756,6 +1756,10 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 /* condividi i marcatori: in alto a destra nel podio */
 .mk-pod{position:relative}
 .mk-shr{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;color:var(--muted)}
+/* barra rossa in alto quando scorri: lo stemma torna nel cerchio bianco (senza, restava un quadrato bianco attorno) */
+:root:not(.dk) .topbar .crest{background:#FFFFFF;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+:root:not(.dk) .topbar .crest img{width:78%!important;height:78%!important}
+:root:not(.dk) .topbar .crest svg{width:70%;height:80%}
 </style>
 <script>document.documentElement.classList.add("segjs");</script>
 </head>
@@ -1795,7 +1799,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-16.53";
+var APP_VERSION="2026-12-17.54";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
