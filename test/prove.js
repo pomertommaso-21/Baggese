@@ -108,7 +108,7 @@ function server() {
 
   await sezione('Home: ogni tocco apre la sua scheda', async () => {
     const p = await apri();
-    for (const [k, sel] of [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hm-lr'], ['obiettivo', '.hm-goal'], ['capocannoniere', '.hm-sc .ldr-1'], ['bomber', '.hm-ln .plink'], ['forma', '.hm-fm .form-item']]) {
+    for (const [k, sel] of [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hl'], ['obiettivo', '.hm-goal'], ['capocannoniere', '.hm-sc .ldr-1'], ['bomber', '.hx-l .plink'], ['stagione', '.hs-c[data-view]']]) {
       await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); }); await p.waitForTimeout(300);
       const el = await p.$(sel); if (!el) { ok(false, k, 'elemento non trovato'); continue; }
       await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), k); }
