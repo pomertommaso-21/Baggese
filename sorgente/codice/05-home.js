@@ -98,6 +98,9 @@ function hmSeason(tid){ var mine=S.matches.filter(function(m){return involves(m,
   var pl=mine.filter(played), pc=0, pf=0; pl.forEach(function(m){ var x=resultFor(m,tid), v=x==="V"?3:x==="N"?1:0; if(m.homeId===tid) pc+=v; else pf+=v; });
   return '<section class="card hs"><div class="card-head"><h2>La stagione</h2><span class="meta">'+pc+' pt in casa · '+pf+' fuori</span></div>'
     +'<div class="hs-g" style="--n:'+half+'">'+head+line(1,half,'And.',!same)+line(half+1,maxR,'Rit.',!same)+'</div>'+streakLine(tid)+'</section>'; }
+/* colore di una squadra che si legge su fondo chiaro e scuro (il primo della divisa, o il secondo se il primo è quasi bianco) */
+function tcol(id){ var k=kit(id), lum=function(h){ h=String(h||'').replace('#',''); if(h.length<6) return 1; var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16); return (0.2126*r+0.7152*g+0.0722*b)/255; };
+  var c=lum(k.c1)<.82?k.c1:lum(k.c2)<.82?k.c2:'#8A8F9A'; return c; }
 /* Home: prossima partita in una fascia compatta + il confronto in riquadri */
 function hmNext(next){
   var my=me(), H=next.homeId, A=next.awayId, opp=H===my?A:H, rh=tableRow(H), ra=tableRow(A), wl=whenLabel(next.date);
@@ -116,7 +119,7 @@ function hmNext(next){
   var row=function(k,lv,rv,better,sub,mid){ var a=num(lv), b=num(rv), lw=false, rw=false;
     if(better&&a!=null&&b!=null&&a!==b){ lw=better==="high"?a>b:a<b; rw=!lw; }
     var w=function(x,y){ if(x==null||y==null) return 0; if(better==="low") return x===y?100:Math.round(Math.min(x,y)/Math.max(x,0.01)*100); var mx=Math.max(x,y); return mx?Math.round(x/mx*100):0; };
-    var bar=mid||'<span class="hx-bar"><span class="l'+(H===my?' me':'')+(rw?' lo':'')+'"><i style="width:'+Math.max(4,w(a,b))+'%"></i></span><span class="r'+(A===my?' me':'')+(lw?' lo':'')+'"><i style="width:'+Math.max(4,w(b,a))+'%"></i></span></span>';
+    var bar=mid||'<span class="hx-bar"><span class="l'+(H===my?' me':'')+(rw?' lo':'')+'" style="--tc:'+tcol(H)+'"><i style="width:'+Math.max(4,w(a,b))+'%"></i></span><span class="r'+(A===my?' me':'')+(lw?' lo':'')+'" style="--tc:'+tcol(A)+'"><i style="width:'+Math.max(4,w(b,a))+'%"></i></span></span>';
     return '<div class="hx-r"><span class="hx-v'+(lw?' on':'')+'">'+(lv==null?'–':lv)+'</span><span class="hx-k">'+k+(sub?'<small>'+sub+'</small>':'')+'</span><span class="hx-v r'+(rw?' on':'')+'">'+(rv==null?'–':rv)+'</span>'+bar+'</div>'; };
   /* rendimento in casa di chi ospita e in trasferta di chi viaggia: punti a partita */
   var ppg=function(t,home){ var g=0,p=0; S.matches.forEach(function(m){ if(!played(m)||(home?m.homeId:m.awayId)!==t) return; var r=resultFor(m,t); g++; p+=r==="V"?3:r==="N"?1:0; }); return g?(p/g).toFixed(1).replace('.',','):null; };
@@ -124,11 +127,11 @@ function hmNext(next){
   var chips=function(t,cls){ return '<span class="hx-ch '+cls+'">'+f5(t).map(function(m){ var r=resultFor(m,t); return '<i class="r-'+r+'"></i>'; }).join("")+'</span>'; };
   var bom=function(t){ return topScorers(t,1)[0]; }, bH=bom(H), bA=bom(A);
   var bname=function(o,r){ return o?'<button type="button" class="plink" data-player="'+o.p.id+'">'+(r?'<b class="num">'+o.g+'</b> ':'')+esc(sName({playerId:o.p.id},true))+(r?'':' <b class="num">'+o.g+'</b>')+'</button>':'<span class="muted">–</span>'; };
-  var ln=function(k,l,r){ return '<div class="hx-l"><span class="l">'+l+'</span><span class="hx-k">'+k+'</span><span class="r">'+r+'</span></div>'; };
+  var ln=function(k,l,r,c){ return '<div class="hx-l'+(c?' '+c:'')+'"><span class="l">'+l+'</span><span class="hx-k">'+k+'</span><span class="r">'+r+'</span></div>'; };
   var first=function(t){ return esc(tname(t).split(' ')[0]); };
   var mod=prModel(), od=mod&&simOdds(mod,H,A), pron='';
   if(od){ var P=function(x){ return Math.round(x*100); }, a1=P(od.p1), a2=P(od.p2), ax=Math.max(0,100-a1-a2);
-    pron=ln('Pronostico<small>pari '+ax+'%</small>','<b class="num'+(a1>a2?' on':'')+'">'+a1+'%</b>','<b class="num'+(a2>a1?' on':'')+'">'+a2+'%</b>'); }
+    pron=ln('Pronostico<small>pari '+ax+'%</small>','<b class="num'+(a1>a2?' on':'')+'">'+a1+'%</b>','<b class="num'+(a2>a1?' on':'')+'">'+a2+'%</b>','hx-pn'); }
   var and=null;
   if(+next.round>15) and=S.matches.filter(function(m){ return +m.round===+next.round-15 && involves(m,my) && involves(m,opp) && played(m); })[0];
   var note=and?'<button type="button" class="and-chip" data-view="'+and.id+'"><span class="meta">Andata</span>'+crest(and.homeId,16)+'<span class="num">'+esc(and.hg)+'–'+esc(and.ag)+'</span>'+crest(and.awayId,16)+'</button>'

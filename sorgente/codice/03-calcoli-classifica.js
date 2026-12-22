@@ -102,9 +102,9 @@ function mvHtml(id,pos){ if(ZOFF||!showArrows()) return '';
   if(d<0) return '<span class="mv dn" title="Scende di '+(-d)+' rispetto alla giornata prima">▼'+(-d)+'</span>';
   return ''; }
 function prevLabel(id,pos){ if(ZOFF) return ''; var p=prevPos(id), h=history(); if(p==null||!pos) return ''; return '<span class="box">Dopo la '+((MVR||h.L)-1)+'ª: '+p+'°</span>'; }
-function posChart(id,half){
+function posChart(id,half,fw){  /* fw: larghezza fissa del disegno (scheda stretta del computer) */
   var h=history(), a=h.by[id]; if(!a||a.length<2) return '<p class="meta" style="margin:0">Il grafico compare dopo la seconda giornata.</p>';
-  var n=Math.max(2,S.teams.length), vw=window.innerWidth||390, cw=vw>=960?Math.min(vw-232,1120)-70:vw-70; if(half&&vw>=720) cw=(cw-16)/2; var W=Math.round(Math.max(280,Math.min(cw,900))), H=W<480?190:220, L=36, R=40, T=16, B=28, iw=W-L-R, ih=H-T-B, step=ih/(n-1);
+  var n=Math.max(2,S.teams.length), vw=window.innerWidth||390, cw=vw>=960?Math.min(vw-232,1120)-70:vw-70; if(half&&vw>=720) cw=(cw-16)/2; var W=fw||Math.round(Math.max(280,Math.min(cw,900))), H=W<480?190:220, L=36, R=40, T=16, B=28, iw=W-L-R, ih=H-T-B, step=ih/(n-1);
   function x(r){ return L+(h.L===1?iw/2:(r-1)/(h.L-1)*iw); }
   function y(p){ return T+(p-1)*step; }
   var col=id===me()?'var(--brand)':'var(--fg)', g='';
@@ -112,6 +112,8 @@ function posChart(id,half){
   [1,5,10,n].forEach(function(p){ g+='<line class="grid" x1="'+L+'" x2="'+(L+iw)+'" y1="'+y(p).toFixed(1)+'" y2="'+y(p).toFixed(1)+'"/><text class="ax" x="'+(L-8)+'" y="'+(y(p)+4).toFixed(1)+'" text-anchor="end">'+p+'°</text>'; });
   a.forEach(function(o){ g+='<text class="ax" x="'+x(o.r).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+o.r+'</text>'; });
   g+='<line class="xh" x1="0" x2="0" y1="'+T+'" y2="'+(T+ih)+'"/>';
+  if(fw){ var gid='pcg'+(++crestN); g+='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:'+col+';stop-opacity:.28"/><stop offset="1" style="stop-color:'+col+';stop-opacity:0"/></linearGradient></defs>'
+    +'<path d="'+a.map(function(o,i){ return (i?'L':'M')+x(o.r).toFixed(1)+' '+y(o.pos).toFixed(1); }).join(' ')+' L'+x(a[a.length-1].r).toFixed(1)+' '+(T+ih)+' L'+x(a[0].r).toFixed(1)+' '+(T+ih)+'Z" fill="url(#'+gid+')"/>'; }
   g+='<path d="'+a.map(function(o,i){ return (i?'L':'M')+x(o.r).toFixed(1)+' '+y(o.pos).toFixed(1); }).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
   a.forEach(function(o,i){ g+='<circle cx="'+x(o.r).toFixed(1)+'" cy="'+y(o.pos).toFixed(1)+'" r="'+(i===a.length-1?5.5:4)+'" fill="'+col+'" stroke="var(--surface)" stroke-width="2"/>'; });
   var last=a[a.length-1];

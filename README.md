@@ -11,7 +11,7 @@ I file dell'app pubblicata stanno nella cartella principale del repository. L'ap
 | File | Cosa contiene |
 |---|---|
 | `index.html` | L'app (si compone da sola dai pezzi in `sorgente/` con `node strumento_componi.js`: non va modificata a mano) |
-| `desktop.html` | La versione per computer, composta insieme a `index.html` aggiungendo `desktop/desk.css` e `desktop/desk.js` |
+| `desktop.html` | La versione per computer, composta insieme a `index.html` aggiungendo i file della cartella `desktop/` (`desk` base, `stadio` menu, `stoffa` e `scorri` Home, `pagine` le altre pagine) |
 | `sorgente/` | L'app divisa in pezzi, uno per argomento: si modifica qui |
 | `data.json` | I dati della stagione: squadre, 30 giornate, rose, classifica, marcatori |
 | `prima-b.json` | Prima Categoria Lombardia, Girone B (FC Zeta Milano): stessi dati, caricati solo quando apri quel girone |

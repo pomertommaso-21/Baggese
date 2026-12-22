@@ -316,3 +316,15 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root:not(.dk) .home-grid .ds .srow .meta{display:none}
 :root:not(.dk) .home-grid .ds .srow b{font-size:14.5px;font-weight:600}
 :root:not(.dk) .home-grid .ds .ds-ic{transform:scale(.85)}
+
+/* leggibilità: la tua squadra in un rosso più chiaro sul tema scuro, frecce e conferme in un verde più scuro sul chiaro */
+:root{--me-txt:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--me-txt:color-mix(in srgb,var(--brand) 70%,#fff)}}
+:root[data-theme="dark"]{--me-txt:color-mix(in srgb,var(--brand) 70%,#fff)}
+:root .mini-row.me :is(.ellipsis,.num),:root .hl-t.me,:root .b-team.me .nm,:root .dk-bt.me .nm,:root .is-me .nm.me,:root .crow.me :is(.posn,.tn,.pts),:root .me>.crow-main :is(.posn,.tn,.pts),:root .dk-mk-r.me :is(.ellipsis,.num),:root .dk-lg-t.mi .ellipsis,:root .dk-rail-b.on.me .num{color:var(--me-txt)}
+.mv.up{color:var(--win-ink)}.mv.dn{color:var(--loss-ink)}.zok{color:var(--win-ink)}
+/* La stagione sul telefono: caselle più alte, più facili da toccare */
+@media (max-width:959px){
+  .hs-g{gap:5px 2px}
+  .hs-p{height:26px}
+}

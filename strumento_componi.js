@@ -1,6 +1,6 @@
 /* Compone l'app partendo dai pezzi nella cartella sorgente/.
    - index.html  = sorgente/pagina.html, dove ogni riga  @@percorso@@  diventa il contenuto di sorgente/percorso
-   - desktop.html = index.html + il livello per computer (desktop/desk.css e desktop/desk.js)
+   - desktop.html = index.html + il livello per computer (desktop/desk.css e desk.js, più il disegno Stadio in desktop/stadio.css e stadio.js)
    L'app pubblicata resta un file unico (si aggiorna sul telefono tutta insieme), ma si modifica a pezzi.
    Uso:  node strumento_componi.js            scrive index.html e desktop.html
          node strumento_componi.js --controlla  dice solo se i due file sono aggiornati (esce con 1 se no) */
@@ -15,8 +15,8 @@ function componi() {
   const index = out.join('\n');
   // versione per computer: niente rimando al telefono, niente aspetto del telefono, più il livello desktop
   let d = index.replace(/<script>\/\*desk-redirect[\s\S]*?\/\*\/desk-redirect\*\/<\/script>\n?/, '').replace(/<script>\/\*nuovo-aspetto[\s\S]*?\/\*\/nuovo-aspetto\*\/<\/script>\n?/, '');
-  const i = d.lastIndexOf('</style>'); d = d.slice(0, i) + '\n' + rd('desktop/desk.css') + d.slice(i);
-  const end = '\n})();\n</script>', k = d.lastIndexOf(end); d = d.slice(0, k) + '\n' + rd('desktop/desk.js') + d.slice(k);
+  const i = d.lastIndexOf('</style>'); d = d.slice(0, i) + '\n' + rd('desktop/desk.css') + rd('desktop/stadio.css') + rd('desktop/scorri.css') + rd('desktop/pagine.css') + d.slice(i);
+  const end = '\n})();\n</script>', k = d.lastIndexOf(end); d = d.slice(0, k) + '\n' + rd('desktop/desk.js') + rd('desktop/stadio.js') + rd('desktop/stoffa.js') + rd('desktop/scorri.js') + rd('desktop/pagine.js') + d.slice(k);
   d = d.replace(/<title>([^<]*)<\/title>/, (a, t) => '<title>' + t + ' · Desktop</title>');
   return { index, desktop: d };
 }

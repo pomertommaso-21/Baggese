@@ -209,15 +209,23 @@ function server() {
     await misura('Classifica › Squadre', () => document.querySelector('[data-cls="squadre"]').click());
     await p.ctx.close(); });
 
-  await sezione('Versione desktop', async () => {
-    const c = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', timezoneId: 'Europe/Rome' });
+  await sezione('Versione desktop con meno movimento', async () => {
+    const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block', timezoneId: 'Europe/Rome' });
     await c.addInitScript(() => { try { localStorage.setItem('baggese-myteam', 't_baggese'); localStorage.setItem('baggese-mygirone', 'O'); } catch (e) {} });
     await c.route(/open-meteo/, r => r.abort());
     const p = await c.newPage(); p.on('pageerror', e => errori.push('desktop: ' + e.message)); await p.goto(BASE + 'desktop.html'); await p.waitForTimeout(3000);
     await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); });
     const v = await p.evaluate(() => { const q = s => document.querySelector(s), r = s => q(s) && q(s).getBoundingClientRect();
-      return { home: !!q('.dk-home'), righe: document.querySelectorAll('.dk-tb-r').length, allineati: r('.dk-c.dk-fm') && r('.dk-c.dk-tb') && Math.abs(r('.dk-c.dk-fm').bottom - r('.dk-c.dk-tb').bottom) < 2 && Math.abs(r('.dk-c.dk-lr').bottom - r('.dk-c.dk-fm').bottom) < 2 && Math.abs(r('.dk-c.dk-sc').bottom - r('.dk-c.dk-rd').bottom) < 2 }; });
-    ok(v.home && v.righe > 1 && v.allineati, 'panoramica con classifica e schede allineate', v);
+      const b = s => r(s) && r(s).bottom, uguali = (x, y) => b(x) != null && b(y) != null && Math.abs(b(x) - b(y)) < 2;
+      return { partita: !!q('.sx-stage .sx-cd, .sx-stage .sx-sc'), numeri: document.querySelectorAll('.sx-kp > div').length, stagione: document.querySelectorAll('.sx-st .sx-c').length, linea: !!q('.sx-st .ln'), righe: document.querySelectorAll('.dk-tb-r').length,
+        menu: r('nav.tabs').top === 14 && r('nav.tabs').height === 52 && Math.abs(r('nav.tabs').left + r('nav.tabs').right - document.documentElement.clientWidth) < 4, allineati: uguali('.dk-c.dk-cmp', '.dk-c.dk-lr') && uguali('.dk-c.dk-sc', '.dk-c.dk-rd') && uguali('.dk-c.dk-tb', '.dk-c.dk-rd') }; });
+    ok(v.partita && v.numeri > 5 && v.stagione > 5 && v.linea && v.righe > 1 && v.menu && v.allineati, 'Home: partita a tutto schermo, stagione e schede allineate', v);
+    const cd1 = await p.evaluate(() => (document.querySelector('.sx-cd') || {}).innerText); await p.waitForTimeout(1600);
+    ok(await p.evaluate(x => !document.querySelector('.sx-cd') || document.querySelector('.sx-cd').innerText !== x, cd1), 'il conto alla rovescia scorre');
+    await p.hover('.sx-c[data-view]'); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => document.querySelector('.sx-st').classList.contains('hov') && /giornata/.test(document.querySelector('.sx-tip').innerText)), 'La stagione: il mouse racconta la partita');
+    await p.evaluate(() => scrollTo(0, 9999)); await p.waitForTimeout(1200);
+    ok(await p.evaluate(() => [...document.querySelectorAll('#app .card')].every(x => getComputedStyle(x).opacity === '1')), 'scorrendo compaiono tutte le schede');
     await p.evaluate(() => document.querySelector('.dk-lr-b, .dk-rd .board').click()); await p.waitForTimeout(900);
     const dr = await p.evaluate(() => { const d = document.getElementById('dlg'), r = d.getBoundingClientRect(); return d.open && Math.round(r.right) === innerWidth; });
     ok(dr, 'le schede si aprono come pannello a destra');
@@ -243,6 +251,30 @@ function server() {
     await p.evaluate(() => document.querySelector('.dk-sub [data-cls="marcatori"]').click()); await p.waitForTimeout(1400);
     ok(await p.evaluate(() => !!document.querySelector('#app .mk, #app .mk-r, #app .mk-pc') && document.querySelector('.dk-sub [data-cls="marcatori"]').getAttribute('aria-pressed') === 'true'), 'barra laterale: Classifica › Marcatori');
     for (const t of ['partite', 'classifica', 'rosa', 'gestione']) { await p.evaluate(t => document.querySelector('nav.tabs [data-tab="' + t + '"]').click(), t); await p.waitForTimeout(900); ok(await p.evaluate(t => document.querySelector('nav.tabs [aria-current="page"]').dataset.tab === t, t), 'desktop: ' + t); }
+    await c.close(); });
+
+  await sezione('Home del computer che si racconta scorrendo', async () => {
+    const c = await b.newContext({ viewport: { width: 1440, height: 810 }, serviceWorkers: 'block', timezoneId: 'Europe/Rome' });
+    await c.addInitScript(() => { try { localStorage.setItem('baggese-myteam', 't_baggese'); localStorage.setItem('baggese-mygirone', 'O'); } catch (e) {} });
+    await c.route(/open-meteo/, r => r.abort());
+    const p = await c.newPage(); p.on('pageerror', e => errori.push('scorri: ' + e.message)); await p.goto(BASE + 'desktop.html'); await p.waitForTimeout(4500);
+    await p.waitForFunction(() => { const b = document.querySelectorAll('.sc-nw button'); return b.length === 3 && getComputedStyle(b[2]).opacity === '1'; }, null, { timeout: 9000, polling: 150 }).catch(() => {});
+    const a = await p.evaluate(() => { const c = document.querySelector('.st-cv'), n = document.querySelector('.sc-nw').getBoundingClientRect(); return { w: document.querySelector('.sc-j').dataset.w, tela: !!c && c.width > 400, n: [...document.querySelectorAll('.sc-nw button')].map(x => x.innerText.replace(/\s+/g, ' ').trim()), dentro: n.bottom <= innerHeight + 1 && document.querySelector('.sc-nw').scrollWidth <= innerWidth, s: document.querySelectorAll('.sc-s').length }; }); ok(a.w === 'BAGGESE' && a.tela && a.n.length === 3 && /°.*punti/.test(a.n[0]) && a.dentro && a.s >= 3, 'la maglia di stoffa e le tre notizie', a);
+    await p.evaluate(() => { const s = document.querySelector('[data-sc="maglia"]'); scrollTo(0, (s.offsetHeight - innerHeight) * .4); }); await p.waitForTimeout(1500); ok(await p.evaluate(() => document.querySelector('.st-cv').style.visibility === 'hidden'), 'scorrendo il sipario si apre del tutto');
+    const vai = async (n, q) => { await p.evaluate(([n, q]) => { const s = document.querySelector('[data-sc="' + n + '"]'), r = s.getBoundingClientRect(); scrollTo(0, r.top + scrollY + (r.height - innerHeight) * q); }, [n, q]); await p.waitForTimeout(1300); };
+    await vai('classifica', 1); const cl = await p.evaluate(() => { const rows = [...document.querySelectorAll('.sc-r')].map(x => [x.getBoundingClientRect().top, +x.querySelector('b').textContent]).sort((x, y) => x[0] - y[0]).map(x => x[1]); return { rows, ok: rows.every((v, i) => !i || rows[i - 1] >= v), r: document.querySelector('[data-r]').textContent }; });
+    ok(cl.ok && cl.rows.length > 10, 'la corsa finisce con la classifica giusta', cl);
+    await vai('stagione', 1); ok(await p.evaluate(() => /\d+°/.test(document.querySelector('[data-p]').textContent) && +document.querySelector('[data-q]').textContent > 0), 'stagione: posizione e punti seguono il pallone');
+    await vai('marcatori', .8); const mk = await p.evaluate(() => { const e = document.querySelector('.sc-p'), a = e.children[0].getBoundingClientRect(), n = e.children[1].getBoundingClientRect(); return { a: a.right, n: n.left, r: n.right, W: innerWidth }; }); ok(mk.a <= mk.n + 6 && mk.a > mk.W * .6 && mk.r <= mk.W, 'marcatori: il nome riempie la fascia senza toccare il numero', mk);
+    await p.evaluate(() => document.querySelector('.sc-p').click()); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), 'clic su un marcatore: si apre la sua scheda'); await p.evaluate(() => document.getElementById('dlg').close());
+    await p.evaluate(() => document.querySelector('.sc-go [data-tab="partite"]').click()); await p.waitForTimeout(1200); ok(await p.evaluate(() => !!document.getElementById('dkCal') && !document.documentElement.classList.contains('sc-on')), 'dal fondo si va a Partite');
+    await p.evaluate(() => document.querySelector('nav.tabs [data-tab="home"]').click()); await p.waitForTimeout(1500);
+    const pi = await p.evaluate(() => [document.querySelector('.sx-ind').getBoundingClientRect().left, document.querySelector('#tabs [aria-current="page"]').getBoundingClientRect().left]); ok(Math.abs(pi[0] - pi[1]) < 3, 'tornando in Home la pillola del menu sta sulla voce giusta', pi);
+    for (const [tb, nome] of [['partite', 'PARTITE'], ['classifica', 'CLASSIFICA'], ['rosa', 'BAGGESE'], ['gestione', 'IMPOSTAZIONI']]) { await p.evaluate(x => document.querySelector('#tabs [data-tab="' + x + '"]').click(), tb); await p.waitForTimeout(1700);
+      const ti = await p.evaluate(() => { const t = document.querySelector('.pz-t'), r = t.getBoundingClientRect(), q = t.firstElementChild.getBoundingClientRect(); return { x: t.textContent, w: r.width, q: q.width, h: document.querySelector('nav.tabs').offsetHeight, sub: !!document.querySelector('.dk-sub'), sb: document.documentElement.scrollWidth - innerWidth, h1: !!document.querySelector('#app .dk-ph h1') }; });
+      ok(ti.x === nome && Math.abs(ti.w - ti.q) < 3 && ti.sb <= 0 && ti.h1 && ti.h === (ti.sub ? 96 : 52), 'titolo da bordo a bordo e menu giusto: ' + nome, ti); }
+    await p.evaluate(() => document.querySelector('#tabs [data-tab="classifica"]').click()); await p.waitForTimeout(1500); await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => document.querySelector('nav.tabs').offsetHeight) === 52, 'scendendo il menu si richiude');
     await c.close(); });
 
   ok(!errori.length, 'nessun errore JavaScript durante le prove', errori.slice(0, 5));

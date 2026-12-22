@@ -21,7 +21,7 @@ CONF.push({ g: GIRONI[0].id, team: GIRONI[0].teams[2][0], vw: 1280, vh: 820, sch
   // nomi usati nel codice ma mai definiti (per esempio una funzione tolta per sbaglio mentre altrove serve ancora):
   // si controlla tutto il codice, anche le parti che il giro di prova non tocca
   try { let ts; try { ts = require('typescript'); } catch (e) { ts = require('/opt/npm-tools/node_modules/typescript'); }
-    [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((mm, i) => { const code = mm[1], name = 'app' + i + '.js';
+    [...(html + '\n' + fs.readFileSync('desktop.html', 'utf8')).matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((mm, i) => { const code = mm[1], name = 'app' + i + '.js';
       const opts = { allowJs: true, checkJs: true, noEmit: true, target: ts.ScriptTarget.ES2022, lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'], types: [], noImplicitAny: false, strict: false };
       const host = ts.createCompilerHost(opts), orig = host.getSourceFile.bind(host);
       host.getSourceFile = (f, l) => f === name ? ts.createSourceFile(f, code, l, true, ts.ScriptKind.JS) : orig(f, l);

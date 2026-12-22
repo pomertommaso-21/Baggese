@@ -2,24 +2,30 @@
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.
    Sul computer: niente da scorrere fino in cima per cambiare vista, tutto quello che serve insieme sullo schermo. */
-document.documentElement.classList.add("dk"); partView="mine";   /* sul computer Partite si apre sulla tua squadra, com'era */
+document.documentElement.classList.add("dk"); partView="mine";
+/* sul computer Partite si apre sulla tua squadra, com'era */
 var IC_BALL='<svg class="dk-ball" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6 10.9 6.7 9.8 10.1H6.2L5.1 6.7Z" fill="currentColor"/></svg>';
 IC.find='<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
 
 /* la stagione intera di una squadra: andata e ritorno, una casella per giornata (si tocca per aprire la partita nel pannello) */
 function dkSeason(tid){ var mine=S.matches.filter(function(m){return involves(m,tid);}).sort(sortMatches), next=mine.filter(function(m){return !played(m);})[0];
   var maxR=0; S.matches.forEach(function(m){ if(+m.round>maxR) maxR=+m.round; }); if(maxR<6) return ''; var half=Math.ceil(maxR/2), byR={}; mine.forEach(function(m){ byR[+m.round]=m; });
-  var stC=function(r){ var m=byR[r]; if(!m) return '<span class="dk-st-c off" title="'+r+'ª giornata: riposo"><span class="dk-st-cr"></span><b class="num">'+r+'ª</b><small>riposo</small></span>';
-    var opp=m.homeId===tid?m.awayId:m.homeId, hm=m.homeId===tid, isN=next&&m.id===next.id, tt=r+'ª giornata · '+tname(m.homeId)+(played(m)?' '+m.hg+'–'+m.ag+' ':' – ')+tname(m.awayId);
+  var opp=function(r){ var m=byR[r]; return m?(m.homeId===tid?m.awayId:m.homeId):null; };
+  var same=true; for(var q=1;q<=half;q++) if(opp(q)!==opp(q+half)) same=false;   /* il ritorno segue l'ordine dell'andata: stemmi una volta sola in alto */
+  var cell=function(r,wc){ var m=byR[r], cr=wc&&m?crest(opp(r),22):wc?'<span class="hs-cr"></span>':'';
+    if(!m) return '<span class="hs-c off" title="'+r+'ª giornata: riposo">'+cr+'<span class="hs-p">riposo</span></span>';
+    var hm=m.homeId===tid, isN=next&&m.id===next.id, tt=r+'ª giornata · '+(hm?'in casa':'fuori')+' · '+tname(m.homeId)+(played(m)?' '+m.hg+'–'+m.ag+' ':' – ')+tname(m.awayId);
     if(played(m)){ var rr=resultFor(m,tid), f=hm?m.hg:m.ag, a=hm?m.ag:m.hg;
-      return '<button type="button" class="dk-st-c r-'+rr+'" data-view="'+m.id+'" title="'+esc(tt)+'">'+crest(opp,22)+'<b class="num">'+esc(f)+'–'+esc(a)+'</b><small>'+(hm?'casa':'fuori')+'</small></button>'; }
-    var d=m.date?fmtDate(m.date).split(' '):null;
-    return '<button type="button" class="dk-st-c fu'+(isN?' nx':'')+'" data-view="'+m.id+'" title="'+esc(tt+(m.date?' · '+fmtDate(m.date,m.time):''))+'">'+crest(opp,22)+'<b class="num">'+(isN&&m.time?esc(m.time):d?esc(d[1]):r+'ª')+'</b><small>'+(isN?'prossima':d?esc(d[2]):'da fissare')+'</small></button>'; };
-  var stRow=function(a,b,l){ var c=''; for(var r=a;r<=b;r++) c+=stC(r); return '<div class="dk-st-row"><span class="dk-st-l">'+l+'</span><div class="dk-st-g" style="--n:'+(b-a+1)+'">'+c+'</div></div>'; };
+      return '<button type="button" class="hs-c r-'+rr+'" data-view="'+m.id+'" title="'+esc(tt)+'">'+cr+'<span class="hs-p num">'+esc(f)+'–'+esc(a)+'</span></button>'; }
+    return '<button type="button" class="hs-c fu'+(isN?' nx':'')+'" data-view="'+m.id+'" title="'+esc(tt+(m.date?' · '+fmtDate(m.date,m.time):''))+'">'+cr+'<span class="hs-p num">'+(m.date?esc(+m.date.slice(8,10)+'/'+(+m.date.slice(5,7))):r+'ª')+'</span></button>'; };
+  var line=function(a,b,l,wc){ var c=''; for(var r=a;r<=b;r++) c+=cell(r,wc); return '<span class="hs-l">'+l+'</span>'+c; };
+  var head=''; if(same){ head='<span></span>'; for(var r=1;r<=half;r++) head+='<span class="hs-h" title="'+esc(opp(r)?tname(opp(r)):'riposo')+'">'+(opp(r)?crest(opp(r),24):'<span class="hs-cr"></span>')+'</span>'; }
   var pl=mine.filter(played), pc=0, pf=0; pl.forEach(function(m){ var x=resultFor(m,tid), v=x==="V"?3:x==="N"?1:0; if(m.homeId===tid) pc+=v; else pf+=v; });
-  return '<section class="card dk-st"><div class="card-head"><h2>La stagione</h2><span class="dk-st-sum"><span>'+pc+' punti in casa</span><span>'+pf+' in trasferta</span><span class="meta">'+(mine.length-pl.length)+' da giocare</span></span></div>'
-    +stRow(1,half,'Andata')+stRow(half+1,maxR,'Ritorno')+'</section>'; }
-var DK_NEXT=null;
+  return '<section class="card dk-st hs"><div class="card-head"><h2>La stagione</h2><span class="meta">'+pc+' punti in casa · '+pf+' in trasferta · '+(mine.length-pl.length)+' da giocare</span></div>'
+    +'<div class="hs-g" style="--n:'+half+'">'+head+line(1,half,'Andata',!same)+line(half+1,maxR,'Ritorno',!same)+'</div></section>'; }
+var DK_NEXT=null, DK_A=null;
+/* zona della classifica di una posizione: promozione, playoff, playout, retrocessione */
+function dkZone(p,n){ var z=zRanges(); if(p===1) return 'promo'; if(p>=z.po[0]&&p<=z.po[1]) return 'po'; if(z.rel&&p>=z.rel[0]) return 'rel'; if(z.pl&&p>=z.pl[0]&&p<=z.pl[1]) return 'pl'; return 'no'; }
 /* ---------- Home: griglia ordinata, ogni riga con schede della stessa altezza ---------- */
 function vHome(){
   var my=me(), myName=tname(my), myRow=tableRow(my);
@@ -27,21 +33,21 @@ function vHome(){
   var h='<header class="top dk-top"><button type="button" class="crestbtn" data-act="pickTeam" aria-label="Cambia squadra preferita">'+crest(my,56)+'</button>'
     +'<div class="col grow"><span class="dk-eb">'+esc(gir)+'</span><h1>'+esc(myName)+'</h1></div>';
   if(myRow&&myRow.g) h+='<div class="dk-kpis">'+[[myRow.pos+'°','Posizione'],[myRow.pts,'Punti'],[myRow.v+'–'+myRow.n+'–'+myRow.p,'V · N · P'],[myRow.gf+':'+myRow.gs,'Gol']]
-    .map(function(k){ return '<div><b class="num">'+k[0]+'</b><span>'+k[1]+'</span></div>'; }).join('')+'</div>';
+    .map(function(k){ return '<div><b class="num">'+k[0]+'</b><span>'+k[1]+'</span></div>'; }).join('')
+    +'<div class="dk-kf"><b>'+formOf(my,5).map(function(m){ var r=resultFor(m,my); return '<i class="r-'+r+'">'+r+'</i>'; }).join('')+'</b><span>Ultime 5</span></div></div>';
   h+='</header>';
   if (S.teams.length<2 && !S.matches.length) return h+'<div class="empty"><h2>Prepara il girone</h2><p>Apri Impostazioni per incollare squadre e risultati.</p></div>';
   var mine=S.matches.filter(function(m){return involves(m,my);}).sort(sortMatches);
   var next=mine.filter(function(m){return !played(m);})[0], last=mine.filter(played).slice(-1)[0], L=lastPlayedRound();
   var A={};
-  A.hero=next?hmNext(next):'';
+  A.hero=next?hmNext(next).replace('<div class="night hero hm-nx">','<div class="night hero hm-nx" style="--hc:'+tcol(next.homeId)+';--ac:'+tcol(next.awayId)+'"><span class="dk-wm" aria-hidden="true">'+crest(my,260)+'</span>'):'';
   var cf=next&&campoOf(next.homeId);
   if(cf) A.hero=A.hero.replace(/(<button type="button" class="hm-mu"[\s\S]*?<\/button>)/,'$1<a class="dk-venue" href="'+mapsUrl(cf)+'" target="_blank" rel="noopener">'+PIN+'<span>'+esc(cf.main)+(cf.city?' · '+esc(cf.city.replace(/\s*\(.*\)$/,'')):'')+'</span></a>');
   DK_NEXT=next||null;
   A.st=dkSeason(my);
   var mod=next&&prModel(), od=mod&&simOdds(mod,next.homeId,next.awayId);
-  if(od){ var pc=function(l,x,on){ return '<span class="'+(on?'on':'')+'"><small>'+l+'</small><b class="num">'+pct(x)+'</b></span>'; };
-    A.hero=A.hero.replace(/<\/div><\/section>$/,'<div class="dk-prn"><span class="dk-prn-l">Pronostico</span>'+pc(esc(tname(next.homeId)),od.p1,od.fav==="1")+pc('Pareggio',od.px,od.fav==="X")+pc(esc(tname(next.awayId)),od.p2,od.fav==="2")
-      +'<span class="dk-prn-s"><b class="num">'+od.s[0]+'–'+od.s[1]+'</b><small>più probabile</small></span>'+(+next.round===simRound()?'<button type="button" class="btn sm" data-sim="1">'+icon("sim")+'Simula</button>':'')+'</div></div></section>'); }
+  if(next&&+next.round===simRound()&&prModel()){ var sim='<button type="button" class="btn sm" data-sim="1">'+icon("sim")+'Simula</button>', nt=A.hero.match(/<div class="hx-nt">[\s\S]*?<\/button><\/div>/);
+    A.hero=A.hero.replace(nt?nt[0]:'','').replace(/<\/div><\/section>$/,'<div class="dk-hxf">'+(nt?nt[0].replace(/^<div class="hx-nt">|<\/div>$/g,''):'<span></span>')+sim+'</div></div></section>'); }
   if(last){ var r=resultFor(last,my), Lr=+last.round, hs0=history().by[my]||[], aft=hs0.filter(function(x){ return x.r===Lr; })[0], bef=hs0.filter(function(x){ return x.r===Lr-1; })[0];
     var scl=function(id){ var g=groupScorers((last.scorers||[]).filter(function(x){ return sTeam(x)===id; }));
       return g.length?g.map(function(o){ return '<li><span class="ellipsis">'+esc(sName(o.s))+'</span>'+(o.n>1?'<i>×'+o.n+'</i>':'')+'</li>'; }).join(''):'<li class="none">–</li>'; };
@@ -50,25 +56,28 @@ function vHome(){
     var mv=aft&&bef?bef.pos-aft.pos:0, fr=mine.filter(played).map(function(m){ return resultFor(m,my); }), k=0; for(var q=fr.length-1;q>=0&&fr[q]===fr[fr.length-1];q--) k++;
     var srs=fr.length?(k>1?k+' '+({V:'vittorie',N:'pareggi',P:'sconfitte'})[fr[fr.length-1]]+' di fila':'1 '+({V:'vittoria',N:'pareggio',P:'sconfitta'})[fr[fr.length-1]]):'';
     var kp=function(v,l,cl){ return '<span class="'+(cl||'')+'"><b class="num">'+v+'</b><small>'+l+'</small></span>'; };
-    A.lr='<section class="card dk-lr"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta">'+(Lr?Lr+'ª giornata · ':'')+esc(fmtDate(last.date))+'</span></div>'
-      +'<button type="button" class="dk-lr-b" data-view="'+last.id+'">'+team(last.homeId)+'<span class="dk-lr-c"><b class="num">'+esc(last.hg)+'–'+esc(last.ag)+'</b><span class="res-pill r-'+r+'">'+resLabel(r)+'</span></span>'+team(last.awayId)
-      +'</button><div class="dk-lr-sc"><ul class="dk-lr-s l">'+scl(last.homeId)+'</ul><span class="dk-lr-sk">'+IC_BALL+'</span><ul class="dk-lr-s r">'+scl(last.awayId)+'</ul></div>'
+    var lt=function(id,cls){ return '<span class="hl-t '+cls+(id===my?' me':'')+'">'+(cls==='l'?'<span>'+esc(tname(id))+'</span>'+crest(id,30):crest(id,30)+'<span>'+esc(tname(id))+'</span>')+'</span>'; };
+    var sl=function(id){ var g=groupScorers((last.scorers||[]).filter(function(x){ return sTeam(x)===id; })); return g.map(function(o){ return '<span class="dk-gl">'+IC_BALL+esc(sName(o.s))+(o.n>1?' <i>×'+o.n+'</i>':'')+'</span>'; }).join(''); };
+    A.lr='<section class="card dk-lr dk-lr2"><div class="card-head"><h2>Ultimo risultato</h2><span class="meta"><b class="hl-r hl-'+r+'">'+resLabel(r)+'</b> · '+(Lr?Lr+'ª · ':'')+esc(fmtDate(last.date).replace(/^\S+\s/,''))+'</span></div>'
+      +'<button type="button" class="hl" data-view="'+last.id+'">'+lt(last.homeId,'l')+'<b class="hl-s num">'+esc(last.hg)+'–'+esc(last.ag)+'</b>'+lt(last.awayId,'r')+'</button>'
+      +'<div class="hl-sc"><span class="l">'+sl(last.homeId)+'</span><span class="r">'+sl(last.awayId)+'</span></div>'
       +(L?(t11Teaser(L)?'<div class="dk-t11w">'+t11Teaser(L)+'</div>':'<button type="button" class="dk-lnk" data-top11="'+L+'">'+icon("trophy")+'<span>Top 11 della '+L+'ª giornata</span>'+icon("right")+'</button>'):'')+'</section>';
   }
   var sl=streakLine(my), hs=history().by[my];
-  if(hs&&hs.length>1) A.fm='<section class="card dk-fm2"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div><div class="dk-fm2-c">'+posChart(my,true)+'</div>'+(sl?'<div class="dk-stk">'+sl+'</div>':'')+'</section>';
+  if(hs&&hs.length>1) A.fm='<section class="card dk-fm2"><div class="card-head"><h2>Andamento</h2><span class="meta">posizione dopo ogni giornata</span></div><div class="dk-fm2-c">'+posChart(my,true,340)+'</div>'+(sl?'<div class="dk-stk">'+sl+'</div>':'')+'</section>';
   var top=topScorers(my,6);
   if(top.length) A.sc='<section class="card"><div class="card-head"><h2>Marcatori</h2><button class="linkbtn" type="button" data-tab="classifica" data-cv="marcatori">Girone</button></div><div class="dk-sc">'
-    +top.map(function(o,i){ return '<button type="button" class="dk-sc-r'+(i?'':' first')+'" data-player="'+o.p.id+'"><span class="num dk-sc-n">'+o.g+'</span><span class="ellipsis">'+esc(o.p.name)+'</span><span class="meta dk-role">'+esc(o.p.role||'')+'</span></button>'; }).join('')+'</div></section>';
+    +top.map(function(o,i){ return '<button type="button" class="dk-sc-r'+(i?'':' first')+'" data-player="'+o.p.id+'" style="--w:'+Math.round(o.g/top[0].g*100)+'%"><span class="num dk-sc-n">'+o.g+'</span><span class="ellipsis">'+esc(o.p.name)+'</span><span class="meta dk-role">'+esc(o.p.role||'')+'</span></button>'; }).join('')+'</div></section>';
   var tb=currentTable();
   if(tb.rows.length>1){ var GP=getGoal().pos;
     A.tb='<section class="card dk-tb"><div class="card-head"><h2>Classifica</h2><button class="linkbtn" type="button" data-tab="classifica">Completa</button></div>'+goalChips(tb)
       +'<div class="dk-tb-h"><span>#</span><span>Squadra</span><span>G</span><span>DR</span><span>Pt</span></div><div class="list" style="--gc:'+getGoal().col+'">'
       +tb.rows.map(function(x){ var dr=(+x.gf||0)-(+x.gs||0); return (x.pos===GP+1?'<div class="pline">'+esc(getGoal().line)+'</div>':'')
-        +'<button type="button" class="dk-tb-r'+(x.id===my?' me':'')+'" data-team="'+x.id+'"><span class="posn num">'+x.pos+'</span><span class="dk-tb-n">'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span></span><span class="num">'+x.g+'</span><span class="num">'+(dr>0?'+':dr<0?'−':'')+Math.abs(dr)+'</span><b class="num">'+x.pts+'</b></button>'; }).join('')+'</div></section>';
+        +'<button type="button" class="dk-tb-r'+(x.id===my?' me':'')+' z-'+dkZone(x.pos,tb.rows.length)+'" style="--p:'+Math.round((+x.pts||0)/Math.max(1,+tb.rows[0].pts)*100)+'%" data-team="'+x.id+'"><span class="posn num">'+x.pos+'</span><span class="dk-tb-n">'+crest(x.id,22)+'<span class="ellipsis">'+esc(tname(x.id))+'</span></span><span class="num">'+x.g+'</span><span class="num">'+(dr>0?'+':dr<0?'−':'')+Math.abs(dr)+'</span><b class="num">'+x.pts+'</b></button>'; }).join('')+'</div></section>';
   }
   var nr=nextRound(), ms=S.matches.filter(function(m){return +m.round===nr;});
   if(ms.length) A.rd='<section class="card dk-rd"><div class="card-head"><h2>'+nr+'ª giornata</h2><span class="row" style="gap:14px">'+(nr===simRound()&&prModel()?'<button class="linkbtn" type="button" data-sim="1">Simula</button>':'')+'<button class="linkbtn" type="button" data-act="dkRound" data-r="'+nr+'">Apri</button></span></div><div class="list">'+ms.map(function(m){ return boardRowSz(m,24); }).join('')+'</div></section>';
+  DK_A={A:A,next:next,last:last,row:myRow,gir:gir};
   var cell=function(k){ return A[k]?'<div class="dk-c dk-'+k+'">'+A[k]+'</div>':''; };
   return h+'<div class="dk-home">'+cell('hero')+cell('tb')+cell('st')+cell('lr')+cell('fm')+cell('sc')+cell('rd')+'</div>'+syncChip();
 }

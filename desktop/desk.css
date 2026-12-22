@@ -648,3 +648,41 @@ html.dk .card table tbody tr.me>td{background:color-mix(in srgb,var(--brand) 8%,
 html.dk .card table tbody tr.me>td:first-child{border-radius:10px 0 0 10px}
 html.dk .card table tbody tr.me>td:last-child{border-radius:0 10px 10px 0}
 html.dk .card table tbody tr.me :is(.posn,.tbtn,.pts){color:var(--brand)}
+
+/* ===== rinnovo dicembre 2026: più sobrio, come la Home del telefono ===== */
+/* prossima partita su due colonne: a sinistra la partita, a destra il confronto */
+html.dk .dk-home .hm-blk{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%}
+html.dk .dk-home .hm-nx{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+html.dk .dk-home .hm-mu{gap:18px;margin-top:18px}
+html.dk .dk-home .hm-ct b{font-size:44px}
+html.dk .dk-home .hm-ns .crest{--s:60px!important}
+html.dk .dk-home .hm-ns b{font-size:19px}
+html.dk .dk-home .hm-vsb.hx{justify-content:center;padding:18px 24px;gap:9px}
+html.dk .dk-home .hm-blk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+html.dk .dk-home .hm-ns b{font-size:17px}
+html.dk .dk-home .hm-ct b{font-size:40px}
+.dk-hxf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.dk-hxf .and-chip{padding:3px 8px;font-size:12px;gap:5px;background:none;color:var(--muted);font-weight:600}
+.dk-hxf .and-chip .num{font-size:14px;color:var(--fg)}
+/* ultimo risultato su una riga */
+.dk-lr2 .hl{padding:10px 0 4px;border-radius:12px}
+.dk-lr2 .hl:hover{background:var(--surface-2)}
+.dk-lr2 .hl-t{font-size:16px;gap:10px}
+.dk-lr2 .hl-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-lr2 .hl-s{font-size:34px;font-weight:700;min-width:70px}
+.dk-lr2 .hl-sc{margin-top:0;gap:40px;font-size:13px;line-height:1.5}
+.dk-lr2 .hl-sc .l,.dk-lr2 .hl-sc .r{display:block}
+.dk-lr2 .hl-sc i{font-style:normal;font-weight:700;color:var(--fg)}
+/* la stagione: stemmi una volta sola, andata e ritorno sotto */
+.dk-st.hs .hs-g{grid-template-columns:64px repeat(var(--n),minmax(0,1fr));gap:6px 5px}
+.dk-st.hs .hs-l{font-size:12px}
+.dk-st.hs .hs-p{height:26px;border-radius:7px;font-size:13.5px}
+.dk-st.hs .hs-c.fu .hs-p{font-size:11.5px}
+.dk-st.hs .hs-c.nx .hs-p{font-size:12px}
+.dk-st.hs .hs-c:not(.off):hover .hs-p{filter:brightness(.96);box-shadow:inset 0 0 0 1px var(--fg)}
+.dk-st.hs .hs-cr{width:22px;height:22px}
+/* classifica in Home: obiettivo in una riga */
+html.dk .dk-tb .hm-goal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+html.dk .dk-tb .hm-goal .c{flex-direction:row;align-items:baseline;gap:5px;padding:0;background:none;box-shadow:none;border-radius:0}
+html.dk .dk-tb .hm-goal .hm-lab{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
+html.dk .dk-tb .hm-goal .pair{font-size:15px}

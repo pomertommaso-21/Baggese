@@ -1,0 +1,125 @@
+/* ===== PAGINE: lo stile della Home anche in Partite, Classifica, Squadre e Gestione ===== */
+/* menu: la capsula è la stessa ovunque e si allunga quando ci sono sottosezioni */
+html.dk.sx nav.tabs{inset:14px 0 auto 0;height:52px;width:max-content;max-width:calc(100vw - 40px);margin:0 auto;padding:0 8px;gap:4px;align-items:flex-start;border-radius:26px;background:#101114;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.22);overflow:hidden;transition:height .5s var(--sof)}
+html.dk.sx nav.tabs>*{flex:none}
+html.dk.sx nav.tabs #brand{margin:8px 4px 0 0}
+html.dk.sx nav.tabs #brand b,html.dk.sx nav.tabs .dk-nx,html.dk.sx nav.tabs .dk-fol-h{display:none}
+html.dk.sx nav.tabs #tabs{position:static;transform:none;height:52px}
+html.dk.sx nav.tabs #tabs>button[aria-current="page"]{color:#101114}
+html.dk.sx nav.tabs .sx-ind{top:6px;background:#fff}
+html.dk.sx nav.tabs .dk-find{height:40px;margin:6px 0 0 4px;background:#2A2C33;color:#fff}
+html.dk.sx nav.tabs .dk-find:hover{background:#3B3E47;color:#fff}
+html.dk.sx nav.tabs kbd{background:#3B3E47;border-color:transparent;color:#fff}
+html.dk.sx nav.tabs .dk-fol{align-self:flex-start;margin:8px 0 0 4px;gap:2px}
+html.dk.sx nav.tabs .dk-fol:not(:has(.dk-fol-r)){display:none}
+html.dk.sx nav.tabs .dk-fol-r .crest{background:#fff;border-radius:50%}
+html.dk.sx nav.tabs .dk-fol-r.on{box-shadow:inset 0 0 0 2px #fff}
+html.dk.sx nav.tabs .dk-fol button:hover{background:#3B3E47}
+html.dk.sx.sx-sub nav.tabs{height:96px}
+html.dk.sx.sx-sub.pz-dn nav.tabs:not(:focus-within):not(:hover){height:52px}
+html.dk.sx .dk-sub{top:52px;height:38px;padding:0;gap:4px}
+html.dk.sx .dk-sub::before{display:none}
+html.dk.sx .dk-sub button{min-height:34px;padding:0 15px;border-radius:17px;color:#C5C8D0;font-size:14.5px;transition:background-color .2s ease,color .2s ease}
+html.dk.sx .dk-sub button::before{display:none}
+html.dk.sx .dk-sub button:hover{color:#fff;background:#2A2C33!important}
+html.dk.sx .dk-sub button[aria-pressed="true"]{color:#fff;background:#3B3E47!important}
+
+/* la pagina nuova arriva a strisce, una dall'alto e una dal basso, come la maglia della Home */
+html.dk.sx.pz-cut::view-transition-old(root){display:block;animation:none;opacity:1;mix-blend-mode:normal}
+html.dk.sx.pz-cut::view-transition-new(root){mix-blend-mode:normal;animation:pgStr .72s cubic-bezier(.7,0,.16,1) both;--w:calc(100%/7);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 14.29%,transparent 14.29% 28.57%),repeating-linear-gradient(90deg,transparent 0 14.27%,#000 14.27% 28.57%);mask-image:repeating-linear-gradient(90deg,#000 0 14.29%,transparent 14.29% 28.57%),repeating-linear-gradient(90deg,transparent 0 14.27%,#000 14.27% 28.57%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%}
+@keyframes pgStr{from{-webkit-mask-size:100% 0,100% 0;mask-size:100% 0,100% 0}to{-webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%}}
+
+/* fondo pieno, niente riquadri: le sezioni sono separate da una riga spessa */
+html.dk.sx.pz{--bg:#fff;--surface:#fff;--surface-2:#F0F1F4;--tool:#fff;--line:#E0E2E8;--fg:#101114;--pad:calc(14px + 52px)}
+html.dk.sx.sx-d.pz{--bg:#101114;--surface:#101114;--surface-2:#23262E;--tool:#101114;--line:#2D313B;--fg:#F4F4F6}
+html.dk.sx.pz.sx-sub{--pad:calc(14px + 96px)}
+html.dk.sx.pz #app{padding-top:0}
+html.dk.sx.pz .view{gap:28px}
+html.dk.sx.pz #app .card{background:none;border-radius:0;padding:16px 0 0;border-top:3px solid var(--fg)}
+html.dk.sx.pz #app .card .card{border-top:0;padding-top:0}
+html.dk.sx.pz #app .card-head h2{font-size:clamp(28px,2.4vw,38px);line-height:1}
+
+/* la fascia del titolo */
+html.dk.sx.pz .pz-b{--bb:var(--pc);--bi:#fff;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:space-between;gap:0 16px!important;margin:0 calc(50% - 50vw);padding:calc(var(--pad) + 22px) max(calc(50vw - 50%),var(--px)) 14px;background:var(--bb);color:var(--bi)}
+html.dk.sx.pz.dk-io .pz-b,html.dk.sx.pz.dk-io .team-hero{margin-left:calc(-1*var(--px))!important;margin-right:calc(-1*var(--px))!important;padding-left:var(--px)!important;padding-right:var(--px)!important}
+html.dk.sx.pz .pz-classifica{--bb:#fff;--bi:var(--pc)}
+html.dk.sx.sx-d.pz .pz-classifica{--bi:color-mix(in srgb,var(--pc) 88%,#fff);--bb:#fff}
+html.dk.sx.pz .pz-gestione{--bb:#101114}
+html.dk.sx.sx-d.pz .pz-gestione{--bb:#23262E}
+.pz-t{flex:0 0 100%;height:clamp(80px,14.5vh,170px);position:relative;transform-origin:50% 0;z-index:1}
+.pz-i{position:absolute;left:0;top:0;font-family:"Titoli";font-weight:800;font-size:200px;line-height:0;width:max-content;white-space:nowrap;transform-origin:0 0}
+.pz-i i{display:inline-block;font-style:normal;transform-origin:0 var(--oy,0)}
+@supports (animation-timeline:scroll()){ @media (prefers-reduced-motion:no-preference){ .pz-t{animation:pgSq linear both;animation-timeline:scroll(root);animation-range:0 clamp(80px,14.5vh,170px)} @keyframes pgSq{to{transform:translateY(100%) scaleY(0)}} } }
+html.dk.sx.pz .pz-b h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+html.dk.sx.pz .pz-b>.col,html.dk.sx.pz .pz-b>.row{flex:none!important;padding-top:12px}
+html.dk.sx.pz .pz-b>.gline{padding-top:12px;flex:0 1 auto;width:auto}
+html.dk.sx.pz .pz-b :is(.gsel,.eyebrow,.iconbtn){color:inherit!important;background:none}
+html.dk.sx.pz .pz-b .gsel{font-size:16px;font-weight:600}
+html.dk.sx.pz .pz-b .gsel svg{color:inherit}
+html.dk.sx.pz .pz-b .iconbtn{border:0;box-shadow:none}
+html.dk.sx.pz .pz-b .iconbtn:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+html.dk.sx.pz .pz-b .iconbtn svg{color:inherit}
+
+/* Partite */
+html.dk.sx.pz .dk-pt{gap:clamp(24px,3vw,56px)}
+html.dk.sx.pz .dk-pt-l,html.dk.sx.pz .dk-pt-r{top:84px}
+html.dk.sx.pz .rchip{box-shadow:none;border-radius:10px;background:none}
+html.dk.sx.pz .rchip:hover{background:var(--surface-2)}
+html.dk.sx.pz .rchip.on,html.dk.sx.pz .rchip[aria-pressed="true"],html.dk.sx.pz .rchip[aria-current]{background:var(--brand);color:#fff}
+html.dk.sx.pz .rc-card .board.dk-bd{isolation:isolate;overflow:hidden;border-radius:0!important;transition:color .18s ease}
+html.dk.sx.pz .rc-card .board.dk-bd:hover{background:none!important}
+html.dk.sx.pz .rc-card .board.dk-bd .nm{font-family:var(--tit);font-weight:800;font-size:21px}
+html.dk.sx.pz .rc-card .board.dk-bd .dk-bw>b{font-family:var(--tab);font-size:20px}
+html.dk.sx.pz .rc-card .board.dk-bd .dk-bs{font-family:var(--tab);font-size:25px;background:none;height:30px}
+html.dk.sx.pz .rc-card .board.is-me.dk-bd{background:none!important}
+.pz-f{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pz-f i{position:absolute;top:0;bottom:0;width:50.1%;transform:scaleX(0);transition:transform .5s var(--out)}
+.pz-f i:first-child{left:0;transform-origin:0 50%}.pz-f i:last-child{right:0;transform-origin:100% 50%}
+.board:hover>.pz-f i,.board:focus-visible>.pz-f i{transform:none}
+html.dk.sx.pz .rc-card .board.dk-bd:is(:hover,:focus-visible):has(>.pz-f) :is(.nm,.dk-bx,.dk-bx i,.dk-bw>b,.dk-bs,.dk-bs span,.dk-bs i,.dk-12>span){color:#fff;opacity:1}
+html.dk.sx.pz .rc-card .board.dk-bd:is(:hover,:focus-visible):has(>.pz-f) .dk-12>span{background:rgba(0,0,0,.34)!important}
+html.dk.sx.pz .rc-card .board.dk-bd:is(:hover,:focus-visible):has(>.pz-f) .dk-12>span.on{background:#fff!important;color:#101114}
+html.dk.sx.pz .rc-card .board.dk-bd:is(:hover,:focus-visible) .crest{background:#fff;border-radius:50%;box-shadow:0 0 0 4px #fff}
+
+/* Classifica: righe grandi, il colore della squadra le attraversa */
+html.dk.sx.pz .only-wide td.name span:not(.crest):not(.mv){font-family:var(--tit);font-weight:800;font-size:22px}
+html.dk.sx.pz .only-wide .pts{font-size:27px!important}
+html.dk.sx.pz .only-wide tbody tr{background:linear-gradient(var(--hc,var(--brand)),var(--hc,var(--brand))) 0 0/0% 100% no-repeat;transition:background-size .5s var(--out),color .18s ease}
+html.dk.sx.pz .only-wide tbody tr:is(:hover,.me){background-size:100% 100%}
+html.dk.sx.pz .only-wide tbody tr:is(:hover,.me) td{background:none!important;border-color:transparent}
+html.dk.sx.pz .only-wide tbody tr:is(:hover,.me) :is(td,.posn,.tbtn,.pts,.mv,span:not(.crest):not(.fdots>*)){color:#fff!important}
+html.dk.sx.pz .only-wide tbody tr:is(:hover,.me) .crest{background:#fff;border-radius:50%;box-shadow:0 0 0 3px #fff}
+html.dk.sx.pz .only-wide tbody tr:is(:hover,.me) .fdots>span{background:rgba(255,255,255,.94)}
+
+/* Squadre: la testata continua la fascia del titolo */
+html.dk.sx.pz .view>.team-hero{margin:-28px calc(50% - 50vw) 0!important;padding:4px max(calc(50vw - 50%),var(--px)) 26px!important;border-radius:0!important;background:var(--pc)!important}
+html.dk.sx.pz .team-hero .crest{--s:84px!important}
+html.dk.sx.pz .team-hero .stats{width:min(680px,52%)}
+html.dk.sx.pz .team-hero .stat b{font-size:clamp(44px,4vw,62px)!important}
+html.dk.sx.pz .team-hero .stat span{font-size:15px;font-weight:600}
+html.dk.sx.pz .team-hero h1{font-size:0!important;line-height:1}
+html.dk.sx.pz .team-hero .tsel{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 18px;margin-top:4px;border-radius:21px;background:#fff;color:#101114;font:600 15px/1 var(--body);text-transform:none}
+html.dk.sx.pz .team-hero .tsel>span:first-child{font-size:0}
+html.dk.sx.pz .team-hero .tsel>span:first-child::after{content:"Cambia squadra";font-size:15px}
+html.dk.sx.pz .team-hero .tsel .tsel-ch{background:none!important;color:#101114!important;margin:0}
+html.dk.sx.pz .dk-rail{margin:0;justify-content:space-between}
+html.dk.sx.pz .dk-rail-b .crest{--s:36px!important}
+html.dk.sx.pz .dk-rail-b{width:58px;font-size:13px}
+
+/* Gestione: colonna di lettura sotto una fascia piena */
+html.dk[data-curtab="gestione"].sx.pz .view{max-width:none}
+html.dk[data-curtab="gestione"].sx.pz .view>:not(.pz-b){width:100%;max-width:880px;margin-left:auto;margin-right:auto}
+html.dk.sx.pz .team-hero>.row{gap:20px!important}
+html.dk.sx.pz .team-hero>.row>.col{flex:0 0 auto}
+html.dk.sx.pz .team-hero .hero-star{align-self:flex-end;width:42px;height:42px;margin:0 0 9px -10px;border-radius:50%}
+/* Panoramica: le schede si dispongono in colonne pari, senza vuoti */
+html.dk.sx.pz .dk-pan{display:block;columns:2;column-gap:clamp(24px,3vw,48px)}
+html.dk.sx.pz .dk-pan-l,html.dk.sx.pz .dk-pan-r{display:contents}
+html.dk.sx.pz .dk-pan>div>*{break-inside:avoid;width:100%;margin:0 0 28px!important}
+@media (min-width:1280px){ html.dk.sx.pz .dk-pan{columns:3} }
+@media (max-width:1199px){ html.dk.sx nav.tabs .dk-find{width:40px;padding:0;justify-content:center} }
+html.dk.sx.pz .rt-panel table th:first-child{text-align:left}
+html.dk.sx.sx-over nav.tabs{background:#101114;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)}
+html.dk.sx.sx-over nav.tabs .dk-find{background:#2A2C33}
+html.dk.sx.sx-over nav.tabs kbd{background:#3B3E47}
+html.dk.sx.pz .team-hero .stats{gap:clamp(12px,1.6vw,28px);width:auto;grid-template-columns:repeat(4,auto)}
