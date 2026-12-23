@@ -20,7 +20,8 @@ I file dell'app pubblicata stanno nella cartella principale del repository. L'ap
 | `sw.js` | Tiene una copia dell'app sul telefono: si apre subito, anche senza rete |
 | `startup-*.jpg` | Schermata d'avvio dell'iPhone (pallone su fondo rosso), una per ogni misura di schermo |
 | `t_baggese.png`, `t_corsico.png`… (16 file `t_*.png`) | Gli stemmi delle squadre, ritagliati e centrati tutti allo stesso modo |
-| `Inter-*.woff`, `InterDisplay-*.woff` | I caratteri dell'app (licenza libera SIL OFL, in `LICENSE-fonts.txt`) |
+| `Archivo.woff2` | Il carattere del telefono, uno solo per tutta l'app (licenza libera SIL OFL, in `LICENSE-fonts.txt`) |
+| `Inter-*.woff`, `InterDisplay-*.woff`, `Titoli-*.woff`, `Tabellone-*.woff` | I caratteri della versione per computer (stessa licenza) |
 | `baggese.ics` | Il calendario di tutte le partite della Baggese: da **Partite → Aggiungi tutte al calendario** l'iPhone si iscrive e lo tiene aggiornato da solo |
 | `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png`, `manifest.webmanifest` | L'icona dell'app per browser, iPhone e Android |
 

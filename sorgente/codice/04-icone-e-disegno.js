@@ -190,6 +190,7 @@ function render(){
     var wait=Math.max(0,1400-(performance.now?performance.now():0));
     Promise.all([Promise.race([fr,new Promise(function(r){ setTimeout(r,1500); })]),new Promise(function(r){ setTimeout(r,wait); })]).then(function(){ requestAnimationFrame(function(){ document.documentElement.classList.remove("boot");
     applyTheme(getTheme());
+    if(typeof mvOpen==="function"&&MV.op){ MV.op=0; if(mvOpen(spl)) return; }   /* telefono: il rosso si apre dal pallone */
     spl.classList.add("out");
     setTimeout(function(){ if(spl.parentNode) spl.parentNode.removeChild(spl); },850); }); }); }
   document.body.classList.toggle("other",G!==MYG);

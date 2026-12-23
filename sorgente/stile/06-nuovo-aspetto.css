@@ -10,17 +10,17 @@
 :root.g2 .team-hero.pitch::before{display:block;z-index:-1;left:-8px;top:-10px;width:96px;height:96px;transform:none;border:1.5px solid rgba(255,255,255,.15)}
 /* 3. il girone in alto diventa un pulsante (si vede che si tocca per cambiarlo) */
 :root.g3 .gline{margin-bottom:6px}
-:root.g3 .gsel{gap:4px;min-height:30px;padding:0 9px 0 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+:root.g3 .gsel{gap:4px;min-height:30px;padding:0 9px 0 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font-size:var(--t13,13px);font-weight:600;letter-spacing:0;text-transform:none}
 :root.g3 .gsel svg.i{color:var(--muted)}
 /* 4. etichette più calme: niente maiuscolo spaziato, testo normale un filo più grande */
 :root.g4 :is(.eyebrow,.mon,.hm-lab,.hm-nh,.stat span,th,.ct-head,.and-s span,.pl-head,.sg-h,.mh-st,.ldr-lab,.rec-lab,.mx-k,.pd-s span,.cmp>.k,.t11-th,.sim-th,.sim-sep,.car-h,.rcal-cap){text-transform:none;letter-spacing:0}
-:root.g4 :is(.hm-lab,.and-s span,.mx-k,.pd-s span,.t11-th,.sim-th,.ct-head){font-size:12px;font-weight:600}
-:root.g4 :is(.mon,.sg-h){font-size:14px;font-weight:700;color:var(--fg)}
-:root.g4 .eyebrow{font-size:13px;font-weight:600}
-:root.g4 .hm-nh{font-size:12.5px;font-weight:600}
-:root.g4 .stat span{font-size:12px;font-weight:600}
-:root.g4 th{font-size:12px;font-weight:600}
-:root.g4 .dtile span{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0}
+:root.g4 :is(.hm-lab,.and-s span,.mx-k,.pd-s span,.t11-th,.sim-th,.ct-head){font-size:var(--t12,12px);font-weight:600}
+:root.g4 :is(.mon,.sg-h){font-size:var(--t14,14px);font-weight:700;color:var(--fg)}
+:root.g4 .eyebrow{font-size:var(--t13,13px);font-weight:600}
+:root.g4 .hm-nh{font-size:var(--t12_5,12.5px);font-weight:600}
+:root.g4 .stat span{font-size:var(--t12,12px);font-weight:600}
+:root.g4 th{font-size:var(--t12,12px);font-weight:600}
+:root.g4 .dtile span{font-size:var(--t11,11px);font-weight:600;text-transform:none;letter-spacing:0}
 /* 5. barra in basso con il tema scuro: la scheda aperta si legge (prima rosso su rosso) */
 @media (prefers-color-scheme: dark){:root.g5:not([data-theme="light"]) nav.tabs button[aria-current="page"]{color:color-mix(in srgb,var(--brand) 32%,#FFFFFF)}}
 :root.g5[data-theme="dark"] nav.tabs button[aria-current="page"]{color:color-mix(in srgb,var(--brand) 32%,#FFFFFF)}
@@ -30,8 +30,8 @@
 :root.g6 .hm-sd.l .crest{order:-1}
 :root.g6 .hm-sd .crest{--s:46px!important}
 :root.g6 .hm-cen{gap:7px;padding-top:4px}
-:root.g6 .hm-cen b{font-size:36px}
-:root.g6 .hm-cen .res-pill{font-size:10.5px;padding:3px 8px}
+:root.g6 .hm-cen b{font-size:var(--t36,36px)}
+:root.g6 .hm-cen .res-pill{font-size:var(--t10_5,10.5px);padding:3px 8px}
 :root.g6 .hm-scs{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:8px;margin-top:-6px;text-align:center}
 :root.g6 .hm-scs .l{text-align:center}
 :root.g6 .hm-scs .r{grid-column:3}
@@ -50,7 +50,7 @@
 :root.nv .fx-score .res-dot.r-V{background:var(--win);color:#FFFFFF}
 :root.nv .fx-score .res-dot.r-N{background:var(--draw);color:#FFFFFF}
 :root.nv .fx-score .res-dot.r-P{background:var(--loss);color:#FFFFFF}
-:root.nv .fx-score .res-dot{width:24px;height:24px;border-radius:7px;font-size:12px}
+:root.nv .fx-score .res-dot{width:24px;height:24px;border-radius:7px;font-size:var(--t12,12px)}
 /* liste: giorno in evidenza, righe più ariose */
 /* classifica: la tua squadra si vede subito */
 :root.nv .crow.me{background:color-mix(in srgb,var(--brand) 7%,transparent)}
@@ -115,26 +115,26 @@
 :root.nv .sh-band .mh-score i{color:rgba(255,255,255,.6)}
 :root.nv .sh-band .mh-when{background:rgba(255,255,255,.16);color:#FFFFFF}
 :root.nv .sh-band .plink{color:#FFFFFF}
-:root.nv .sh-band .ps-head h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:30px;line-height:1}
+:root.nv .sh-band .ps-head h2{font-family:var(--tit,"Titoli","Inter Display",sans-serif);font-weight:800;letter-spacing:0;font-size:var(--t30,30px);line-height:1}
 :root.nv .sh-band .stats{gap:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
 :root.nv .sh-band .stat{background:none;border-radius:0;padding:0 4px;box-shadow:none}
 :root.nv .sh-band .stat+.stat{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
 :root.nv .sh-band .stat b{color:#FFFFFF}
 :root.nv .sh-band .stat span{color:rgba(255,255,255,.8)}
 /* titoli delle altre schede dal basso (simulazione, scelta squadra e girone) */
-:root.nv dialog .dlg>.row:first-of-type h2,:root.nv dialog .dlg>.row:first-of-type h3,:root.nv dialog .dlg>h2,:root.nv dialog .sim-hd h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:26px;line-height:1}
+:root.nv dialog .dlg>.row:first-of-type h2,:root.nv dialog .dlg>.row:first-of-type h3,:root.nv dialog .dlg>h2,:root.nv dialog .sim-hd h2{font-family:var(--tit,"Titoli","Inter Display",sans-serif);font-weight:800;letter-spacing:0;font-size:var(--t26,26px);line-height:1}
 /* titoli di sezione dentro le pagine (Già giocate, Prossime partite…) con lo stesso carattere */
-:root.nv .view h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:22px;line-height:1.05}
-:root.nv .view .card-head h2{font-size:23px}
+:root.nv .view h2{font-family:var(--tit,"Titoli","Inter Display",sans-serif);font-weight:800;letter-spacing:0;font-size:var(--t22,22px);line-height:1.05}
+:root.nv .view .card-head h2{font-size:var(--t23,23px)}
 :root.nv .sbar{background:var(--nvbar,var(--brand-deep))}
 :root.nv .topbar{background:var(--nvbar,var(--brand-deep));color:#FFFFFF;border-bottom-color:transparent}
 :root.nv .topbar .crest{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 }
 /* titoli sportivi: stretti e decisi */
-:root.nv h1{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:clamp(38px,10vw,46px);line-height:.95}
-:root.nv .hm-top h1{font-size:32px}
-:root.nv .card-head h2,:root.nv .home-grid .card .card-head h2{font-family:"Titoli","Inter Display",sans-serif;font-weight:800;letter-spacing:0;font-size:23px;line-height:1}
-:root.nv .team-hero h1{font-size:30px!important}
+:root.nv h1{font-family:var(--tit,"Titoli","Inter Display",sans-serif);font-weight:800;letter-spacing:0;font-size:clamp(38px,10vw,46px);line-height:.95}
+:root.nv .hm-top h1{font-size:var(--t32,32px)}
+:root.nv .card-head h2,:root.nv .home-grid .card .card-head h2{font-family:var(--tit,"Titoli","Inter Display",sans-serif);font-weight:800;letter-spacing:0;font-size:var(--t23,23px);line-height:1}
+:root.nv .team-hero h1{font-size:var(--t30,30px)!important}
 /* ricerca: la lente in alto a destra e il foglio che si apre */
 .ric-b{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--fg);-webkit-tap-highlight-color:transparent;cursor:pointer}
 .ric-b svg.i{width:19px;height:19px;stroke-width:2.2}
@@ -147,22 +147,22 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 .ric-top{position:sticky;top:-12px;z-index:2;display:flex;align-items:center;gap:8px;margin:-4px -20px 4px;padding:6px 20px 10px;background:var(--surface)}
 .ric-in{flex:1;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border-radius:12px;background:var(--surface-2);color:var(--muted)}
 .ric-in svg.i{width:18px;height:18px;flex:none}
-.ric-in input{flex:1;min-width:0;height:42px;border:0;padding:0;background:none;color:var(--fg);font:inherit;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.ric-in input{flex:1;min-width:0;height:42px;border:0;padding:0;background:none;color:var(--fg);font:inherit;font-size:var(--t17,17px);outline:none;-webkit-appearance:none;appearance:none}
 .ric-in input::-webkit-search-cancel-button{display:none}
 .ric-in:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 55%,transparent)}
 .ric-res{display:flex;flex-direction:column}
-.ric-h{margin:12px 2px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.ric-h{margin:12px 2px 4px;font-size:var(--t13,13px);font-weight:700;color:var(--muted)}
 .ric-r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
 .ric-h+.ric-r{border-top:0}
 .ric-r:active{background:var(--surface-2)}
 .ric-r .crest{flex:none}
 .ric-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.ric-t b{font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ric-t small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ric-t b{font-size:var(--t16,16px);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ric-t small{font-size:var(--t13,13px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ric-gol{display:flex;flex-direction:column;align-items:center;line-height:1;padding-right:4px}
-.ric-gol b{font-family:var(--num);font-size:20px;font-weight:800}
-.ric-gol small{font-size:11px;color:var(--muted)}
-.ric-nota{margin:14px 4px;font-size:14px;line-height:1.45;color:var(--muted)}
+.ric-gol b{font-family:var(--num);font-size:var(--t20,20px);font-weight:800}
+.ric-gol small{font-size:var(--t11,11px);color:var(--muted)}
+.ric-nota{margin:14px 4px;font-size:var(--t14,14px);line-height:1.45;color:var(--muted)}
 
 /* ===== Classifica più pulita (presa dalla versione nuova, solo telefono) =====
    Nella vista Punti restano differenza reti e punti; gol fatti e subiti si vedono toccando la squadra
@@ -171,7 +171,7 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root:not(.dk) .crow+.crow::after{content:"";position:absolute;left:66px;right:6px;top:0;height:1px;background:var(--line)}
 :root:not(.dk) .crow[data-z]::before{content:"";position:absolute;left:0;top:14px;width:4px;height:22px;border-radius:2px;background:var(--zc)}
 :root:not(.dk) .crow-main{padding:12px 6px 12px 10px}
-:root:not(.dk) .crow .nm{font-size:15px;gap:9px}
+:root:not(.dk) .crow .nm{font-size:var(--t15,15px);gap:9px}
 :root:not(.dk) .crow .crest{background:none;box-shadow:none;border-radius:0;overflow:visible}
 :root:not(.dk) .crow .crest img{width:100%;height:100%}
 :root:not(.dk) .crow .crest svg{width:86%;height:94%}
@@ -186,7 +186,7 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root:not(.dk) .only-narrow:not(.full):not(.srt-gf):not(.srt-gs):not(.vns):not(.gonly) .crow-main>.c:not(.dr){display:none}
 /* tasto Dettagli nell'intestazione della tabella */
 .ct-sq{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
-.ct-full{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-family:inherit;font-size:12px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer}
+.ct-full{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-family:inherit;font-size:var(--t12,12px);font-weight:600;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer}
 .ct-full svg.i{width:14px;height:14px}
 .ct-full[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 
@@ -194,51 +194,51 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 .mk-pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;padding:18px 12px 0;overflow:hidden}
 .mk-pc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;border:0;background:none;color:var(--fg);padding:0;font:inherit;text-align:center;cursor:pointer}
 .mk-pc .crest{margin-bottom:6px}
-.mk-pc .mk-g{font-family:var(--num);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.01em}
-.mk-pc.r1 .mk-g{font-size:46px;color:var(--brand)}
-.mk-pc .mk-nm{font-size:13.5px;font-weight:700;line-height:1.2;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.4em}
-.mk-pc .mk-tm{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.mk-pc .mk-step{align-self:stretch;margin-top:10px;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted);font-family:var(--num);font-weight:800;font-size:20px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
-.mk-pc.r1 .mk-step{height:64px;background:var(--brand);color:#FFFFFF;font-size:24px}
+.mk-pc .mk-g{font-family:var(--num);font-weight:800;font-size:var(--t34,34px);line-height:1;letter-spacing:-.01em}
+.mk-pc.r1 .mk-g{font-size:var(--t46,46px);color:var(--brand)}
+.mk-pc .mk-nm{font-size:var(--t13_5,13.5px);font-weight:700;line-height:1.2;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.4em}
+.mk-pc .mk-tm{font-size:var(--t12,12px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk-pc .mk-step{align-self:stretch;margin-top:10px;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted);font-family:var(--num);font-weight:800;font-size:var(--t20,20px);display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.mk-pc.r1 .mk-step{height:64px;background:var(--brand);color:#FFFFFF;font-size:var(--t24,24px)}
 .mk-pc.r2 .mk-step{height:46px;background:color-mix(in srgb,#9AA3B2 30%,var(--surface));color:color-mix(in srgb,#5F6878 80%,var(--fg))}
 .mk-pc.r3 .mk-step{height:32px;background:color-mix(in srgb,#C98B55 30%,var(--surface));color:color-mix(in srgb,#9A5F30 85%,var(--fg))}
 .mk-pc.me .mk-nm{color:var(--brand)}
 /* gli altri marcatori: tabella ordinata come la classifica */
 .mk-tab{padding:0 0 4px}
 .mk-h,.mk-r{display:grid;grid-template-columns:24px 24px minmax(0,1fr) 30px 34px;align-items:center;gap:10px;padding:0 14px 0 12px}
-.mk-h{font-size:12px;font-weight:600;color:var(--muted);padding-top:12px;padding-bottom:6px}
+.mk-h{font-size:var(--t12,12px);font-weight:600;color:var(--muted);padding-top:12px;padding-bottom:6px}
 .mk-h span:first-child,.mk-h span:last-child{text-align:center}
 .mk-r{position:relative;width:100%;min-height:54px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .mk-r+.mk-r::before{content:"";position:absolute;left:80px;right:14px;top:0;height:1px;background:var(--line)}
 .mk-r:active{background:color-mix(in srgb,var(--fg) 5%,transparent)}
-.mk-r .mk-p{font-family:var(--num);font-weight:800;font-size:16px;color:var(--muted);text-align:center}
+.mk-r .mk-p{font-family:var(--num);font-weight:800;font-size:var(--t16,16px);color:var(--muted);text-align:center}
 .mk-r .mk-w{display:flex;flex-direction:column;gap:1px;min-width:0}
-.mk-r .mk-w b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-r .mk-w span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-r .mk-u{font-size:12px;font-weight:700;color:var(--win);text-align:right}
-.mk-r .mk-v{font-family:var(--num);font-weight:800;font-size:20px;text-align:center}
+.mk-r .mk-w b{font-size:var(--t15,15px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r .mk-w span{font-size:var(--t12_5,12.5px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r .mk-u{font-size:var(--t12,12px);font-weight:700;color:var(--win);text-align:right}
+.mk-r .mk-v{font-family:var(--num);font-weight:800;font-size:var(--t20,20px);text-align:center}
 .mk-r.me{background:color-mix(in srgb,var(--brand) 8%,transparent)}
 .mk-r.me .mk-w b,.mk-r.me .mk-p,.mk-r.me .mk-v{color:var(--brand)}
 .mk-r.me::before,.mk-r.me+.mk-r::before{display:none}
 .mk-t .mk-r .mk-w span{display:none}
-.mk-key .mk-up{background:none;padding:0;height:auto;font-size:12px}
+.mk-key .mk-up{background:none;padding:0;height:auto;font-size:var(--t12,12px)}
 .mk-h .ct-sq{gap:10px}
 /* «Raggruppa»: posizione e gol una volta sola per gruppo, una linea sottile tiene insieme chi è a pari gol */
 .mk-gp{display:grid;grid-template-columns:24px minmax(0,1fr) 34px;gap:10px;padding:0 14px 0 12px}
 .mk-gp+.mk-gp{border-top:1px solid var(--line)}
 .mk-gp>.mk-p,.mk-gp>.mk-v{display:flex;flex-direction:column;align-items:center;padding-top:17px;padding-bottom:14px}
-.mk-gp>.mk-p{font-family:var(--num);font-weight:800;font-size:16px;color:var(--muted)}
-.mk-gp>.mk-v b{font-family:var(--num);font-weight:800;font-size:20px;line-height:1}
-.mk-gp>.mk-v small{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.mk-gp>.mk-p{font-family:var(--num);font-weight:800;font-size:var(--t16,16px);color:var(--muted)}
+.mk-gp>.mk-v b{font-family:var(--num);font-weight:800;font-size:var(--t20,20px);line-height:1}
+.mk-gp>.mk-v small{font-size:var(--t10_5,10.5px);font-weight:600;color:var(--muted);margin-top:3px}
 .mk-gp.multi>.mk-v::after{content:"";flex:1;width:2px;min-height:12px;margin-top:8px;border-radius:1px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
 .mk-rows{display:flex;flex-direction:column;min-width:0}
 .mk-r2{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) 30px;gap:10px;align-items:center;width:100%;min-height:54px;padding:0 8px;margin:0 -8px;border:0;border-radius:12px;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;box-sizing:content-box}
 .mk-r2+.mk-r2::before{content:"";position:absolute;left:42px;right:8px;top:0;height:1px;background:var(--line)}
 .mk-r2:active{background:color-mix(in srgb,var(--fg) 5%,transparent)}
 .mk-r2 .mk-w{display:flex;flex-direction:column;gap:1px;min-width:0}
-.mk-r2 .mk-w b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-r2 .mk-w span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-r2 .mk-u{font-size:12px;font-weight:700;color:var(--win);text-align:right}
+.mk-r2 .mk-w b{font-size:var(--t15,15px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r2 .mk-w span{font-size:var(--t12_5,12.5px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-r2 .mk-u{font-size:var(--t12,12px);font-weight:700;color:var(--win);text-align:right}
 .mk-r2.me{background:color-mix(in srgb,var(--brand) 8%,transparent)}
 .mk-r2.me .mk-w b{color:var(--brand)}
 .mk-r2.me::before,.mk-r2.me+.mk-r2::before{display:none}
@@ -247,17 +247,17 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 /* +N: gol nell'ultima giornata */
 .mk-gr{position:relative;display:inline-flex}
 .mk-gr .mk-up{position:absolute;left:100%;top:1px;margin-left:4px}
-.mk-up{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--win,#1E8E3E) 14%,transparent);color:var(--win,#1E8E3E);font-style:normal;font-size:11.5px;font-weight:700;line-height:1;vertical-align:2px;white-space:nowrap}
+.mk-up{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--win,#1E8E3E) 14%,transparent);color:var(--win,#1E8E3E);font-style:normal;font-size:var(--t11_5,11.5px);font-weight:700;line-height:1;vertical-align:2px;white-space:nowrap}
 .mk-key{display:flex;align-items:center;gap:6px;justify-content:center}
 /* filtro sopra il podio e numeri sotto */
 .mk-flt{margin-bottom:-2px}
 .mk-flt .mk-tb{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0}
 .mk-flt .mk-tb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mk-flt .mk-tb svg.i{width:13px;height:13px;flex:none;opacity:.7}
-.mk-flt .mk-ts{position:absolute;z-index:3;top:4px;bottom:4px;left:calc(8px + (100% - 16px) / 3);width:calc((100% - 16px) / 3);opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.mk-flt .mk-ts{position:absolute;z-index:3;top:4px;bottom:4px;left:calc(8px + (100% - 16px) / 3);width:calc((100% - 16px) / 3);opacity:0;font-size:var(--t16,16px);cursor:pointer;-webkit-appearance:none;appearance:none}
 .mk-key .mk-dot{font-style:normal;margin:0 2px}
 .mk-flt button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-sum{margin:-4px 0 -2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 7px;font-size:12.5px;color:var(--muted);text-wrap:balance}
+.mk-sum{margin:-4px 0 -2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 7px;font-size:var(--t12_5,12.5px);color:var(--muted);text-wrap:balance}
 .mk-sum b{font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
 .mk-sum i{font-style:normal;opacity:.5}
 :root:not(.dk) :is(.mk-pc,.mk-r,.mk-r2) .crest{flex:none;background:none;box-shadow:none;border-radius:0;overflow:visible}
@@ -280,9 +280,9 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 
 /* ===== Testata rossa più bassa fuori dalla Home (telefono): titolo e girone più compatti ===== */
 @media (max-width:959px){
-  :root.nv .view>div:first-of-type h1{font-size:32px;line-height:1}
+  :root.nv .view>div:first-of-type h1{font-size:var(--t32,32px);line-height:1}
   :root.nv .view>div:first-of-type .col,:root.nv .view>div.col:first-of-type{gap:4px!important}
-  :root.nv .view>div:first-of-type .gsel{min-height:26px;font-size:12px;padding:0 8px 0 10px}
+  :root.nv .view>div:first-of-type .gsel{min-height:26px;font-size:var(--t12,12px);padding:0 8px 0 10px}
   :root.nv .view>div:first-of-type .cls-tools .iconbtn{width:36px;height:36px}
 }
 
@@ -297,24 +297,24 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
    obiettivo in una riga, "Da scoprire" senza sottotitoli */
 :root:not(.dk) .home-grid{gap:10px}
 :root:not(.dk) .home-grid .card{padding:14px 16px;gap:9px}
-:root:not(.dk) .home-grid .card .card-head h2{font-size:20px}
+:root:not(.dk) .home-grid .card .card-head h2{font-size:var(--t20,20px)}
 :root:not(.dk) .home-grid .block>.hm-nx{padding:11px 16px 12px}
 :root:not(.dk) .home-grid .hm-mu{margin-top:8px}
 :root:not(.dk) .home-grid .hm-ns{gap:5px}
 :root:not(.dk) .home-grid .hm-ns .crest{--s:34px!important}
-:root:not(.dk) .home-grid .hm-ns b{font-size:14px}
+:root:not(.dk) .home-grid .hm-ns b{font-size:var(--t14,14px)}
 :root:not(.dk) .home-grid .hx{gap:8px;padding:12px 16px 12px}
 :root:not(.dk) .home-grid .hx-ls{gap:6px;padding-top:8px}
 :root:not(.dk) .home-grid .hm-goal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:2px 0}
 :root:not(.dk) .home-grid .hm-goal .c{flex-direction:row;align-items:baseline;gap:5px;padding:0;background:none;box-shadow:none;border-radius:0}
 :root:not(.dk) .home-grid .hm-goal .c+.c{box-shadow:none}
-:root:not(.dk) .home-grid .hm-goal .hm-lab{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
-:root:not(.dk) .home-grid .hm-goal .pair{font-size:15px}
-:root:not(.dk) .home-grid .hm-goal .pair small{font-size:11.5px}
+:root:not(.dk) .home-grid .hm-goal .hm-lab{font-size:var(--t12,12px);letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
+:root:not(.dk) .home-grid .hm-goal .pair{font-size:var(--t15,15px)}
+:root:not(.dk) .home-grid .hm-goal .pair small{font-size:var(--t11_5,11.5px)}
 :root:not(.dk) .home-grid .mini-row{padding:3px 8px}
 :root:not(.dk) .home-grid .ds .srow{min-height:42px;padding:8px 16px;gap:10px}
 :root:not(.dk) .home-grid .ds .srow .meta{display:none}
-:root:not(.dk) .home-grid .ds .srow b{font-size:14.5px;font-weight:600}
+:root:not(.dk) .home-grid .ds .srow b{font-size:var(--t14_5,14.5px);font-weight:600}
 :root:not(.dk) .home-grid .ds .ds-ic{transform:scale(.85)}
 
 /* leggibilità: la tua squadra in un rosso più chiaro sul tema scuro, frecce e conferme in un verde più scuro sul chiaro */

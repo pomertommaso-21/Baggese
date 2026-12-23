@@ -15,6 +15,8 @@ function componi() {
   const index = out.join('\n');
   // versione per computer: niente rimando al telefono, niente aspetto del telefono, più il livello desktop
   let d = index.replace(/<script>\/\*desk-redirect[\s\S]*?\/\*\/desk-redirect\*\/<\/script>\n?/, '').replace(/<script>\/\*nuovo-aspetto[\s\S]*?\/\*\/nuovo-aspetto\*\/<\/script>\n?/, '');
+  // il computer usa i suoi caratteri, il telefono solo Archivo
+  d = d.replace(/<!--caratteri-->[\s\S]*?<!--\/caratteri-->/, () => '<link rel="preload" href="Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Tabellone-Bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Inter-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="InterDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>').replace(/@font-face\{font-family:"Archivo"[^}]*\}/, '');
   const i = d.lastIndexOf('</style>'); d = d.slice(0, i) + '\n' + rd('desktop/desk.css') + rd('desktop/stadio.css') + rd('desktop/scorri.css') + rd('desktop/pagine.css') + d.slice(i);
   const end = '\n})();\n</script>', k = d.lastIndexOf(end); d = d.slice(0, k) + '\n' + rd('desktop/desk.js') + rd('desktop/stadio.js') + rd('desktop/stoffa.js') + rd('desktop/scorri.js') + rd('desktop/pagine.js') + d.slice(k);
   d = d.replace(/<title>([^<]*)<\/title>/, (a, t) => '<title>' + t + ' · Desktop</title>');

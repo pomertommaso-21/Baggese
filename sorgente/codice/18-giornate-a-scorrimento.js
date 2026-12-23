@@ -42,7 +42,7 @@ function rcPromote(dir,r){ var vp=$("rcVp"); if(!vp) return; var inc=rcSlot(dir>
 function rcLater(fn){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:400}); else setTimeout(fn,120); }
 function rcEase(v,dist,ms){ var x1=.28, s=dist>1?Math.abs(v)*ms/dist:0, y1=Math.max(x1*1.15,Math.min(1,x1*s)); return "cubic-bezier("+x1+","+y1.toFixed(3)+",.22,1)"; }
 /* un secondo scorrimento mentre il primo è in corso: il primo si chiude lì dov'è e si riparte da quel punto */
-function rcFinishNow(){ var t=RC.anim; RC.anim=null; RC.busy=false; if(!t) return 0; t.done=true; if(!t.started) return 0;
+function rcFinishNow(){ var t=RC.anim; RC.anim=null; RC.busy=false; if(!t) return 0; t.done=true;
   var inc=rcSlot(t.dir>0?"n":"p"), x=0;
   if(inc){ var m=getComputedStyle(inc).transform, mm=m&&m.match(/matrix(3d)?\(([^)]+)\)/); if(mm){ var v=mm[2].split(","); x=parseFloat(mm[1]?v[12]:v[4])||0; } }
   rcPromote(t.dir,t.r); rcSides(); rcSet(x,0); return x; }
@@ -77,9 +77,9 @@ function rcJump(r){ if(r===selRound) return; var rs=rounds(), d=rs.indexOf(r)-rs
     var rs=rounds(), i=rs.indexOf(selRound), W=rcW(), raw=base+ddx; dx=((raw>0&&i<=0)||(raw<0&&i>=rs.length-1))?rubber(raw,W):raw;
     if(!raf) raf=requestAnimationFrame(apply); },{passive:false});
   var end=function(){ if(x0===null) return; x0=null; if(raf){ cancelAnimationFrame(raf); raf=0; rcSet(dx,0); }
-    if(lock!=="x"){ if(base) rcSet(0,320); base=0; return; } base=0; var W=rcW(), v=velocity();
+    if(lock!=="x"){ if(base) rcSet(0,320); base=0; return; } var W=rcW(), v=velocity(), sp=base?dx-base:dx; base=0;   /* ripartendo a metà di uno scorrimento conta quanto si è mosso il dito, non dov'è la scheda */
     /* conta prima la direzione del gesto (anche quando si riparte a metà di uno scorrimento), poi quanto si è trascinato */
-    var dir=v<-.3?1:v>.3?-1:dx<-W*.2?1:dx>W*.2?-1:0; if(dir===1&&v>.2) dir=0; if(dir===-1&&v<-.2) dir=0;
+    var dir=v<-.3?1:v>.3?-1:sp<-W*.2?1:sp>W*.2?-1:0; if(dir===1&&v>.2) dir=0; if(dir===-1&&v<-.2) dir=0;
     var rs=rounds(), i=rs.indexOf(selRound); if(dir&&(i+dir<0||i+dir>=rs.length)) dir=0;
     if(!dir){ var back=Math.abs(dx), msb=Math.round(Math.max(320,Math.min(480,back*1.4))); rcSet(0,msb,rcEase(v,back,msb)); return; }
     var left=Math.abs(-dir*W-dx), ms=Math.round(Math.max(380,Math.min(560, left/Math.max(.7,Math.abs(v))*1.9)));

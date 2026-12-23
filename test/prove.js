@@ -114,6 +114,20 @@ function server() {
       await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), k); }
     await p.ctx.close(); });
 
+  await sezione('Due scorrimenti di fila tra le giornate contano entrambi', async () => {
+    const p = await apri(); await p.tab('partite'); await p.waitForTimeout(600); await p.evaluate(() => { const a = [...document.querySelectorAll('.rchip:not(.future)')]; a[a.length - 1].click(); }); await p.waitForTimeout(1300);
+    for (const [ms, att] of [[16, 0], [80, 120]]) {
+      const n = await p.evaluate(async ([ms, att]) => { const w = t => new Promise(r => setTimeout(r, t)), cur = () => +document.getElementById('roundCard').dataset.r, r0 = cur();
+        const sw = async () => { const el = document.getElementById('roundCard'), mk = (t, x) => { const e = new Event(t, { bubbles: true, cancelable: true }); Object.defineProperty(e, 'touches', { value: x == null ? [] : [{ clientX: x, clientY: 300 }] }); return e; }; el.dispatchEvent(mk('touchstart', 120)); for (let i = 1; i <= 8; i++) { await w(ms); el.dispatchEvent(mk('touchmove', 120 + 150 * i / 8)); } document.dispatchEvent(mk('touchend', null)); };
+        await sw(); if (att) await w(att); await sw(); await w(1500); return r0 - cur(); }, [ms, att]);
+      ok(n === 2, ms < 40 ? 'gesti veloci' : 'gesti lenti', n); }
+    await p.ctx.close(); });
+
+  await sezione('Un solo carattere in tutta l’app (telefono)', async () => {
+    const p = await apri(); const altri = () => p.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.offsetWidth && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).filter(e => !/^"?Archivo/.test(getComputedStyle(e).fontFamily)).map(e => e.className || e.tagName).slice(0, 5));
+    for (const t of ['home', 'partite', 'classifica', 'rosa']) { await p.tab(t); await p.waitForTimeout(900); const a = await altri(); ok(!a.length, 'solo Archivo: ' + t, a); }
+    ok(await p.evaluate(() => document.fonts.check('700 16px Archivo')), 'il carattere si carica'); ok(await p.evaluate(() => document.querySelectorAll('.mv-gh,.mv-fly,.mv-ve').length) === 0, 'finiti i movimenti non resta niente in giro'); await p.ctx.close(); });
+
   await sezione('Proiezione punti uguale in Home e in Squadre', async () => {
     const p = await apri({ attesa: 5000 }); const h = await p.evaluate(() => (document.querySelector('[data-hmprj]') || {}).textContent);
     await p.tab('rosa'); await p.waitForTimeout(1500); const s = await p.evaluate(() => ((document.querySelector('[data-prjline]') || {}).textContent || '').match(/(\d+) punti/));

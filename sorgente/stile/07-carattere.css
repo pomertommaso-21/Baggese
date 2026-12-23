@@ -1,0 +1,100 @@
+/* === Telefono: un solo carattere e una sola scala di grandezze (classe "uno") ===
+   Prima convivevano tre caratteri e 31 grandezze di testo. Nei file di stile ogni grandezza è scritta
+   var(--tNN,NNpx): il computer usa il valore scritto lì, il telefono quello di questa scala
+   (11 12 13 14 15 16 19 22 26 32 44). */
+:root.uno{--uno:"Archivo",-apple-system,"SF Pro Text",system-ui,sans-serif;--display:var(--uno);--body:var(--uno);--num:var(--uno);--tit:var(--uno);
+  --t9:11px;--t9_5:11px;--t10:11px;--t10_5:11px;--t11:12px;--t11_5:12px;--t12:13px;--t12_5:13px;--t13:13px;--t13_5:14px;--t14:14px;--t14_5:15px;--t15:15px;--t15_5:15px;--t16:16px;--t17:16px;--t18:19px;--t19:19px;--t20:19px;--t21:19px;--t22:22px;--t23:19px;--t24:22px;--t26:26px;--t28:26px;--t30:26px;--t32:32px;--t34:32px;--t36:32px;--t38:32px;--t46:44px}
+:root.uno body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;word-spacing:.07em}
+/* titoli: stesso carattere, solo più grandi e pieni */
+:root.uno h1{font-size:34px;line-height:1.05;letter-spacing:-.025em;font-weight:800}
+:root.uno .hm-top h1{font-size:30px;line-height:1.05}
+:root.uno :is(.card-head h2,.view h2){letter-spacing:-.015em;font-weight:750;line-height:1.15}
+:root.uno .view h2{font-size:19px}
+:root.uno .home-grid .card .card-head h2{font-size:19px;letter-spacing:-.015em;font-weight:750;line-height:1.15}
+/* niente scritte tutte maiuscole */
+:root.uno :is(#app,#dlg,.topbar,.segfloat) *{text-transform:none!important}
+:root.uno :is(.t11-tz-tx,.t11-tz-tx *,.cal-tag,.ctm-h *,.eyebrow){letter-spacing:0!important}
+:root.uno :is(.pos-chip b,.hm-ct b,.ldr-1 b,.fval b){letter-spacing:-.02em!important}
+/* schermi stretti: lo stesso carattere nella sua versione un po' più stretta, così niente va a capo */
+@media (max-width:374px){:root.uno body{font-stretch:84%}:root.uno .card-head :is(h2,.meta){white-space:nowrap}}
+@media (max-width:339px){:root.uno body{font-stretch:76%}}
+:root.uno :is(button,input,select){font-stretch:inherit;word-spacing:inherit}
+/* numeri: sempre dello stesso peso e larghi uguali, così le colonne stanno allineate */
+:root.uno :is(.pts,.posn,.mini-row b,.stat b,.mk-g,.b-score,.mh-time,.mh-score){letter-spacing:-.02em!important}
+/* chiarezza: grigi più leggibili, il confronto con barre che si vedono, una riga per voce */
+:root.uno{--muted:#55555F}
+@media (prefers-color-scheme:dark){:root.uno:not([data-theme="light"]){--muted:#B6B6C1}}
+:root.uno[data-theme="dark"]{--muted:#B6B6C1}
+:root.uno .hx-r{row-gap:4px}
+:root.uno .hx-bar{gap:4px}
+:root.uno .hx-bar>span{height:4px;border-radius:2px}
+:root.uno .hx-bar i{border-radius:2px;opacity:.5}
+:root.uno .hx-bar .me i{opacity:1}:root.uno .hx-bar .lo i{opacity:.32}
+:root.uno .hx-v{font-size:16px}:root.uno .hx-v.on{font-weight:800}
+:root.uno .hx-k{font-size:13px;color:var(--fg)}
+:root.uno .hx-r .hx-k small{display:inline;margin:0 0 0 5px;font-size:12px;color:var(--muted);opacity:1}
+:root.uno .hx-ch{gap:5px}:root.uno .hx-ch i{width:9px;height:9px}
+:root.uno .hs-p{font-stretch:72%;letter-spacing:0!important;font-size:12px;word-spacing:0}
+:root.uno .hs-c.fu .hs-p{font-stretch:62%;font-size:11px;letter-spacing:0!important}
+/* obiettivo: nome sopra, valore sotto, tre colonne pari */
+:root.uno .home-grid .hm-goal{display:grid!important;grid-template-columns:repeat(var(--n,3),1fr);gap:0 10px;padding:0!important;text-align:left}
+:root.uno .home-grid .hm-goal .c{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;white-space:nowrap}
+:root.uno .home-grid .hm-goal .c:nth-child(2){align-items:center}:root.uno .home-grid .hm-goal .c:nth-child(3){align-items:flex-end}
+:root.uno .home-grid .hm-goal .pair{font-size:16px;line-height:1.1}
+:root.uno .home-grid .hm-goal .hm-lab{font-size:13px;font-weight:500;color:var(--muted)}
+:root.uno .hl-sc{gap:20px;font-size:13px}
+:root.uno .hl-sc>*{text-wrap:balance}
+
+@media (max-width:959px){
+/* la fascia rossa in alto: un elemento solo, dietro alle pagine */
+:root.uno .view::before{display:none!important}
+#fascia{position:absolute;left:0;right:0;top:0;height:var(--fh,0px);z-index:-1;pointer-events:none;transition:height .62s cubic-bezier(.2,.9,.2,1)}
+#fascia i{position:absolute;inset:-160px 0 0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,var(--nvbar,var(--brand-deep)) 60%,color-mix(in srgb,var(--nvbar,var(--brand-deep)) 86%,#000));transition:background-color .5s;will-change:transform}
+:root.uno .mv-gh{position:fixed!important;z-index:-1!important;overflow:hidden;margin:0!important;pointer-events:none;will-change:transform,opacity}
+:root.uno .view{animation:none!important}
+.mv-w{display:inline-block;overflow:hidden;white-space:nowrap;padding:.12em .04em .2em;margin:-.12em -.04em -.2em}.mv-w>span{display:inline-block;will-change:transform}
+.mv-sip{position:absolute;inset:0;background:linear-gradient(180deg,var(--brand-deep) 60%,color-mix(in srgb,var(--brand-deep) 86%,#000));clip-path:circle(0)}
+#splash svg{position:relative}
+.mv-fly{position:fixed!important;z-index:60;margin:0!important;pointer-events:none;will-change:transform}
+/* barra in alto legata allo scorrimento */
+:root.uno .topbar{opacity:var(--tq,0)!important;transform:none!important;visibility:visible!important;transition:none!important;pointer-events:none}
+:root.uno .topbar>*{transform:translateY(var(--ty,14px))}
+/* numeri a contatore */
+:root.uno :is(.mv-c,.mv-d,.mv-d *){font:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0;padding:0;min-height:0}
+:root.uno :is(.mv-d,.mv-d i){line-height:1!important}
+.mv-c{display:inline!important}
+.mv-d{display:inline-block!important;position:relative;overflow:hidden;height:1em;vertical-align:-.13em}.mv-d em{font-style:normal!important;visibility:hidden}.mv-d>span{position:absolute;left:0;top:0;right:0;display:block!important}.mv-d i{display:block;font-style:normal!important;height:1em;text-align:center}
+/* tocco: la riga cede sotto il dito e torna */
+:root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r){transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+:root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r):active{transform:scale(.975);transition-duration:.09s}
+/* partita che si apre dalla riga */
+:root.uno dialog.mv-op,:root.uno dialog.mv-op .dlg{animation:none!important}
+:root.uno dialog.mv-op{overflow:hidden}
+.mv-ve{position:absolute!important;inset:0 0 -1px;pointer-events:none;overflow:hidden;border-radius:inherit}.mv-ve u{position:absolute;top:0;bottom:0;width:50.5%;background:#fff;transform:scaleX(0)}.mv-ve u:first-child{left:0;transform-origin:0 50%}.mv-ve u:last-child{right:0;transform-origin:100% 50%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mv-ve u{background:#17171B}}:root[data-theme="dark"] .mv-ve u{background:#17171B}
+:root.uno .sh-band{position:relative}
+:root.uno dialog.mv-op .sh-band .mh{position:relative;z-index:1}
+}
+@media (max-width:959px) and (prefers-reduced-motion:no-preference){
+/* La stagione: le caselle arrivano a onda; confronto: le barre crescono dal centro */
+:root.uno .hs-g.mv-wait :is(.hs-c,.hs-h){opacity:0}
+:root.uno .hs-g.mv-see :is(.hs-c,.hs-h){animation:mvPop .62s cubic-bezier(.2,.95,.25,1.2) calc(var(--w,0ms) + var(--c,0)*34ms) both}
+:root.uno .hx-bar .l i{transform-origin:100% 50%}:root.uno .hx-bar .r i{transform-origin:0 50%}
+:root.uno .hm-vsb.mv-wait .hx-bar i{transform:scaleX(0)}
+:root.uno .hm-vsb.mv-see .hx-bar i{animation:mvBar .95s cubic-bezier(.2,.85,.2,1) calc(var(--w,0ms) + 180ms + var(--q,0)*70ms) both}
+.hm-vsb>:nth-child(2){--q:1}.hm-vsb>:nth-child(3){--q:2}.hm-vsb>:nth-child(4){--q:3}.hm-vsb>:nth-child(5){--q:4}
+/* podio dei marcatori: i gradini salgono, il primo per ultimo */
+:root.uno .mk-pc{--p:0ms}:root.uno .mk-pc:first-of-type{--p:80ms}:root.uno .mk-pc.r1{--p:200ms}
+:root.uno .mk-pc .mk-step{transform-origin:50% 100%;animation:mvStep .75s cubic-bezier(.2,.9,.25,1.08) var(--p) both}
+:root.uno .mk-pc>:not(.mk-step){animation:mvRise .75s cubic-bezier(.2,.9,.25,1.1) calc(var(--p) + 90ms) both}
+:root.uno .pos-chip,:root.uno .and-chip{animation:none}
+}
+@keyframes mvPop{from{opacity:0;transform:translateY(10px) scale(.6)}}
+@keyframes mvBar{from{transform:scaleX(0)}}
+@keyframes mvStep{from{transform:scaleY(0)}}
+@keyframes mvRise{from{opacity:0;transform:translateY(44px)}}
+:root.uno .home-grid{gap:9px!important}
+/* dove lo spazio è poco si usa la versione stretta dello stesso carattere, invece di tagliare il testo */
+:root.uno .rc-slot .meta{font-stretch:84%}:root.uno .rc-slot h2{font-stretch:94%}
+:root.uno .t11-tz-tx{font-stretch:84%}
+@media (max-width:392px){:root.uno .rc-slot .meta{font-stretch:70%}:root.uno .rc-slot h2{font-stretch:84%}:root.uno .ldr-1 .ellipsis{font-stretch:84%}}

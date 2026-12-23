@@ -159,7 +159,7 @@ function goalChips(tb){
   var proj=pj?Math.round(pj.e):Math.round(r.pts/r.g*tot); if(!pj&&left&&prModel()) setTimeout(prjStart,120);
   var c=function(k,v,u){ return '<span class="c"><span class="hm-lab">'+k+'</span><span class="pair num">'+v+(u?'<small>'+u+'</small>':'')+'</span></span>'; };
   return '<button type="button" class="hm-chips hm-goal" data-act="goalEdit" style="--n:'+(need!=null?3:2)+';--gc:'+G.col+'" aria-label="'+esc('Obiettivo '+G.short+': '+num+' '+lab+', proiezione '+proj+' punti. Tocca per cambiarlo')+'">'
-    +c('<i class="zd"></i>'+esc(G.short),num,num==='='?'':'pt')+c('Proiezione','<span data-hmprj="'+my+'">'+proj+'</span>','pt')+(need!=null?c(r.pos<=P?'Per restarci':'Media utile',dec(need),'a gara'):'')+'</button>';
+    +c('<i class="zd"></i>'+esc(G.short),num==='='&&document.documentElement.classList.contains('uno')?'pari':num,num==='='?'':'pt')+c('Proiezione','<span data-hmprj="'+my+'">'+proj+'</span>','pt')+(need!=null?c(r.pos<=P?'Per restarci':'Media utile',dec(need),'a gara'):'')+'</button>';
 }
 function boardWhen(m){ if(!m.date) return "da fissare";
   var c={}, top=null;
