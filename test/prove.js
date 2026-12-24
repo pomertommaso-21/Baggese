@@ -119,8 +119,16 @@ function server() {
     const p = await apri();
     for (const k of ['cf', 'st', 'ob']) for (const v of ['si apre', 'si chiude']) {
       const r = await p.evaluate(k => new Promise(res => { const b = document.querySelector('[data-bl="' + k + '"]'), box = b.closest('.home-grid>*'), n = box.nextElementSibling, y = []; scrollTo(0, b.getBoundingClientRect().top + scrollY - 300);
-        setTimeout(() => { const t0 = performance.now(), Y = () => n.getBoundingClientRect().top + scrollY; y.push(Y()); b.click(); y.push(Y()); let h = box.offsetHeight, cambi = 0; (function g() { y.push(Y()); if (box.offsetHeight !== h) { h = box.offsetHeight; cambi++; } if (performance.now() - t0 < 1100) requestAnimationFrame(g); else res({ inizio: Math.abs(y[1] - y[0]), fine: Math.abs(y[y.length - 1] - y[y.length - 6]), corsa: Math.abs(y[y.length - 1] - y[0]), cambi, resti: document.querySelectorAll('.bl-die,.bl-mv,.bl-in').length }); })(); }, 500); }), k);
+        setTimeout(() => { const t0 = performance.now(), Y = () => n.getBoundingClientRect().top + scrollY; y.push(Y()); b.click(); y.push(Y()); let h = box.offsetHeight, cambi = 0; (function g() { y.push(Y()); if (box.offsetHeight !== h) { h = box.offsetHeight; cambi++; } if (performance.now() - t0 < 1100) requestAnimationFrame(g); else res({ inizio: Math.abs(y[1] - y[0]), fine: Math.abs(y[y.length - 1] - y[y.length - 6]), corsa: Math.abs(y[y.length - 1] - y[0]), cambi, resti: document.querySelectorAll('.td-fondo,.td-mv,.td-in').length }); })(); }, 500); }), k);
       ok(r.inizio < 3 && r.fine < 1 && r.corsa > 20 && r.cambi <= 1 && !r.resti, k + ' ' + v, JSON.stringify(r)); }
+    await p.ctx.close(); });
+
+  await sezione('Tendine delle altre pagine: stesso movimento, nessun salto', async () => {
+    const p = await apri(); await p.tab('classifica'); await p.waitForTimeout(700); await p.evaluate(() => document.querySelector('[data-cls="stats"]').click()); await p.waitForTimeout(1300);
+    const vai = sel => p.evaluate(sel => new Promise(res => { const b = [...document.querySelectorAll(sel)].find(x => x.offsetWidth); scrollTo(0, b.getBoundingClientRect().top + scrollY - 220);
+      setTimeout(() => { const Y = () => b.getBoundingClientRect().top, y0 = Y(); b.click(); const F = [Math.abs(Y() - y0)]; const t0 = performance.now(); (function g() { if (performance.now() - t0 < 470) F.push(Math.abs(Y() - y0)); if (performance.now() - t0 < 900) requestAnimationFrame(g); else res({ spostato: Math.max(...F), aperto: b.getAttribute('aria-expanded'), resti: document.querySelectorAll('.td-fondo,.td-mv,.td-in').length }); })(); }, 400); }), sel);
+    for (const [nome, sel, ap] of [['record si apre', '[data-fold="rec"]', 'true'], ['primo record', '.rec .rx:nth-child(1) .rec-row', 'true'], ['un altro record: il primo si chiude e la riga resta sotto il dito', '.rec .rx:nth-child(3) .rec-row', 'true']]) { const r = await vai(sel); ok(r.spostato < 2 && r.aperto === ap && !r.resti, nome, JSON.stringify(r)); }
+    ok(await p.evaluate(() => document.querySelectorAll('.rec .rx.open').length) === 1, 'resta aperto un record solo');
     await p.ctx.close(); });
 
   await sezione('Due scorrimenti di fila tra le giornate contano entrambi', async () => {

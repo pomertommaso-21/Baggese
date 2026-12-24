@@ -37,7 +37,7 @@ swIn=(function(o){ return function(nodes,dir){ if(!mvSu()) return o.apply(this,a
 /* sezioni della squadra (Panoramica, Partite, Rosa, Numeri): stessa cosa */
 function mvRosa(da,a){ if(!mvSu()||da===a) return 0; var o=Array.prototype.map.call(document.querySelectorAll("#app .seg [data-rtab]"),function(b){ return b.getAttribute("data-rtab"); }), d=o.indexOf(a)>o.indexOf(da)?1:-1; if(!MV.gia){ var pn=document.querySelector("#app [data-rpanel]:not([hidden])"); if(pn){ pn.classList.remove("rt-in"); mvOut(mvGhost(swBoxes(pn.children)),d,0); } } return d; }
 /* Classifica col dito: la vista accanto si vede già mentre trascini, attaccata a quella di adesso */
-function mvNear(s,ni,dx){ if(tab!=="classifica"||!mvSu()) return false; var cv=s.bs[ni].getAttribute("data-cls"); if(!cv) return false; var W=innerWidth;
+function mvNear(s,ni,dx){ if(tab!=="classifica"||!mvSu()) return false; var cv=s.bs[ni].getAttribute("data-cls"); if(!cv) return false; var W=MV_W;
   if(s.nr&&s.nri!==ni) mvNearVia(s);
   if(!s.nr){ var d=clsHtml(cv), v=document.querySelector("#app>.view"), row=s.sg.closest(".row")||s.sg, sg=d.querySelector('.seg[aria-label="Classifica"]'), nr=sg&&(sg.closest(".row")||sg), k=0; if(!nr) return false; s.nas=[]; Array.prototype.every.call(d.children,function(c){ s.nas.push([c,c.style.display]); c.style.display="none"; return !(c===nr||c.contains(nr)); });
     var y0=window.scrollY||0, rt=row.getBoundingClientRect().top+y0, tbh=$("topbar").offsetHeight; if(y0>rt-tbh) k=y0-(rt-tbh-8); d.className="view mv-near"; d.style.top=(row.offsetTop+row.offsetHeight+12+k)+"px"; v.appendChild(d); s.nr=d; s.nri=ni; d.querySelectorAll(".mk-pc").forEach(function(x){ x.classList.add("mv-fermo"); }); fitNames(); }
@@ -126,3 +126,33 @@ showDlg=(function(orig){ return function(){ var d=$("dlg"), was=d.open, r=orig.a
   if(o&&Date.now()-o.t<400&&o.el.isConnected){ var m=S.matches.filter(function(x){ return x.id===o.id; })[0]; if(m){ d.classList.add("mv-op"); TO.o=o; mvFlip(d,o,false); } } return r; }; })(showDlg);
 closeDlg=(function(orig){ return function(){ var d=$("dlg"), o=TO.o; if(!d.open||!o||!d.classList.contains("mv-op")) return orig.apply(this,arguments); TO.o=null; var r=o.el.isConnected&&o.el.getBoundingClientRect(); if(!r||d.style.transform||d.scrollTop>40||r.top<60||r.bottom>innerHeight-40){ d.classList.remove("mv-op"); return orig.apply(this,arguments); }
   d.classList.add("mv-cl"); mvFlip(d,o,true,function(){ d.close(); d.classList.remove("mv-op","mv-cl"); d.getAnimations({subtree:true}).forEach(function(a){ a.cancel(); }); }); }; })(closeDlg);
+/* ---------- telefono: tendine (Home, Statistiche, record, Top 11, carriera, righe della classifica) ----------
+   L'altezza della pagina cambia una volta sola, poi si muove tutto per trasformazione: nessun ricalcolo a ogni fotogramma.
+   Il contenuto sta fermo e si scopre dall'alto (una finestra che scende); quello che c'è sotto e il fondo dei riquadri scendono con lei.
+   L: elenco di {it: elemento con la classe open, b: corpo, on: si apre?, clip: corpo senza contenitore interno}. Rende false se non si può (computer, meno movimento). */
+var MV_TD=440, MV_TC="cubic-bezier(.32,.72,0,1)";
+function mvAp(it){ return it._su===undefined?it.classList.contains("open"):it._su; }
+function mvTendina(L){ if(!mvSu()) return false; var T=MV.td, it0=L[0].it, dl=it0.closest("dialog"), root=dl||document.querySelector("#app>.view"), dr=dl&&dl.getBoundingClientRect(); if(!root||(dl&&Math.abs(dr.bottom-innerHeight)>2)) return false;
+  if(T){ if(T.L.length===1&&L.length===1&&T.L[0].it===it0){ T.ok=!T.ok; it0._su=L[0].on; T.a.forEach(function(a){ a.reverse(); }); T.timer(); return true; } T.fine(); }   /* secondo tocco a metà strada: torna indietro da dov'è */
+  var a=[], M=new Map(), C=new Map(), via=[], chiude=0, top0=dr?dr.top:0, giu=0, sotto=0;
+  L.forEach(function(x){ x.it._su=x.on; if(x.on) x.it.classList.add("open"); }); L.forEach(function(x){ x.h=x.b.offsetHeight; if(!x.on) chiude+=x.h; });
+  var piu=function(m,n,x){ var v=m.get(n)||[0,0]; v[x.on?0:1]-=x.h; m.set(n,v); }, figli=function(e,f){ Array.prototype.forEach.call(e.children,f); },
+    /* gli elementi senza una scatola loro (display:contents) non si possono spostare: si spostano i figli */
+    ogni=function(n,f){ if(n.hidden) return; if(getComputedStyle(n).display==="contents") figli(n,function(c){ ogni(c,f); }); else f(n); }, segue=function(n,x){ ogni(n,function(e){ piu(M,e,x); }); };
+  L.forEach(function(x){ var n, p; for(n=x.b.nextElementSibling;n;n=n.nextElementSibling) segue(n,x); for(p=x.it;p&&p!==root;p=p.parentElement){ if(p.matches(".card,.car-fd")) piu(C,p,x); for(n=p.nextElementSibling;n;n=n.nextElementSibling) segue(n,x); } });
+  /* chiudendo vicino al fondo la pagina si accorcia: tutto scende della stessa misura, così alla fine non salta */
+  if(chiude){ if(dl){ var fin=Math.min(dl.offsetHeight,dl.scrollHeight-chiude); sotto=dl.offsetHeight-fin; giu=Math.max(0,dl.scrollTop-Math.max(0,dl.scrollHeight-chiude-fin)); } else { var y=window.scrollY||0; giu=Math.min(y,Math.max(0,Math.round(y-(document.documentElement.scrollHeight-chiude-innerHeight))));
+      /* se si chiude qualcosa sopra la riga toccata, la riga resta sotto il dito ed è la pagina a rientrare */
+      var sopra=0; L.forEach(function(x){ if(!x.on&&x.it!==it0&&(it0.compareDocumentPosition(x.it)&2)) sopra+=x.h; }); giu=Math.max(giu,Math.min(y,sopra)); } }
+  if(giu) figli(root,function(m){ ogni(m,function(n){ if(n.matches(".ric-b,.set-b,.rt-stick,.mv-gh")) return; var v=M.get(n)||[0,0]; v[1]+=giu; M.set(n,v); }); });
+  var H=innerHeight, vis=[]; M.forEach(function(v,n){ var r=n.getBoundingClientRect(); if((v[0]||v[1])&&r.height&&r.top+Math.min(v[0],v[1])<H+40&&r.bottom+Math.max(v[0],v[1])>-40) vis.push([n,v]); });
+  /* il fondo di un riquadro che cresce: una copia ferma fa la parte alta, un'altra scende con il bordo in basso */
+  C.forEach(function(v,box){ var c=getComputedStyle(box); if(/^rgba\(.*, 0\)$|transparent/.test(c.backgroundColor)) return; var h=box.offsetHeight, r=parseFloat(c.borderTopLeftRadius)||20, bw=parseFloat(c.borderTopWidth)||0, f='<i style="position:absolute;box-sizing:border-box;inset:0;background:'+c.backgroundColor+';border:'+c.borderTopWidth+' solid '+c.borderTopColor+';border-radius:'+r+'px;box-shadow:'+c.boxShadow+'"></i>', d=document.createElement("div");
+    d.className="td-fondo"; d.setAttribute("aria-hidden","true"); d.style.cssText="top:"+(-bw)+"px;left:"+(-bw)+"px;right:"+(-bw)+"px;height:"+h+"px"; d.innerHTML='<div style="position:absolute;inset:0 -40px;clip-path:inset(0 0 '+(h-r-2)+'px 0)"><div style="position:absolute;inset:0 40px">'+f+'</div></div><div style="position:absolute;top:'+r+'px;left:-40px;right:-40px;bottom:-50px;overflow:hidden"><div style="position:absolute;left:40px;right:40px;top:'+(-r)+'px;height:'+h+'px">'+f+'</div></div>'; via.push([box,d,v]); });
+  via.forEach(function(q){ q[0].appendChild(q[1]); q[0].classList.add("td-mv"); }); root.classList.add("td-in");
+  var K=function(y,o){ var k={transform:"translate3d(0,"+y+"px,0)"}; if(o!==undefined) k.opacity=o; return k; }, an=function(el,k0,k1){ a.push(el.animate([k0,k1],{duration:MV_TD,easing:MV_TC,fill:"both"})); };
+  L.forEach(function(x){ var i=x.b.firstElementChild, h=x.h, pieno=x.it.closest(".pp-c"), k=x.clip?[{clipPath:"inset(0 0 100% 0)",opacity:0},{clipPath:"inset(0 0 0% 0)",opacity:1}]:[K(-h),K(0)], z=[K(pieno?h:h-Math.min(12,h),pieno?1:0),K(0,1)]; if(!x.on){ k.reverse(); z.reverse(); } an(x.b,k[0],k[1]); if(!x.clip&&i) an(i,z[0],z[1]); });
+  vis.forEach(function(q){ an(q[0],K(q[1][0]),K(q[1][1])); }); via.forEach(function(q){ an(q[1].lastChild.firstChild,K(q[2][0]),K(q[2][1])); });
+  if(dl){ var t1=dl.getBoundingClientRect().top, d0=top0-t1; if(d0>.5||sotto>.5) an(dl,K(Math.max(0,d0)),K(sotto)); }
+  T=MV.td={L:L,a:a,ok:true,fine:function(){ if(T.via) return; T.via=1; clearTimeout(T.t); if(MV.td===T) MV.td=null; var y0=window.scrollY||0; L.forEach(function(x){ x.it._su=undefined; x.it.classList.toggle("open",T.ok?x.on:!x.on); }); via.forEach(function(q){ q[1].remove(); q[0].classList.remove("td-mv"); }); root.classList.remove("td-in"); a.forEach(function(q){ q.onfinish=null; q.cancel(); }); if(!dl&&giu&&T.ok) window.scrollTo(0,Math.max(0,y0-giu)); },timer:function(){ clearTimeout(T.t); T.t=setTimeout(T.fine,MV_TD+160); }};
+  a[0].onfinish=T.fine; T.timer(); return true; }

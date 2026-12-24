@@ -105,10 +105,10 @@ function flipFollow(el,fn){
   mv.forEach(function(x){ x[0].style.transition="transform .38s cubic-bezier(.22,.8,.24,1)"; x[0].style.transform=""; });
   clearTimeout(el._fl); el._fl=setTimeout(function(){ mv.forEach(function(x){ x[0]._flp=0; x[0].style.transition=""; }); },420);
 }
-function foldAnim(f,op){ if(!f.querySelector(".fold-body")) return;
+function foldAnim(f,op){ var bd=f.querySelector(".fold-body"); if(!bd||mvTendina([{it:f,b:bd,on:op}])) return;
   flipFollow(f,function(){ f.classList.remove("closing"); f.classList.toggle("open",op); });
   if(op){ f.classList.add("fin"); clearTimeout(f._fi); f._fi=setTimeout(function(){ f.classList.remove("fin"); },420); } }
-function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest(".fold"), op=!f.classList.contains("open");
+function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest(".fold"), op=!mvAp(f);
   var all=k==="gb"?document.querySelectorAll(".gb.fold"):[f];
   /* chiudendo: la pagina risale dolcemente fino in cima con il riepilogo ancora visibile;
      si chiude solo quando è uscito dallo schermo (o si è arrivati in cima), così non si vede mai uno spazio vuoto */
@@ -127,8 +127,8 @@ function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest
   if(k==="gb"&&op){ f.classList.add("gb-in"); clearTimeout(f._g); f._g=setTimeout(function(){ f.classList.remove("gb-in"); },700); }
   Array.prototype.forEach.call(all,function(x){ if(x===f&&k!=="gb") foldAnim(x,op); else x.classList.toggle("open",op); var h=x.querySelector(".fold-head"); if(h) h.setAttribute("aria-expanded",String(op)); });
   try { localStorage.setItem("baggese-fold-"+k,op?"1":"0"); } catch(e){}
-  var dl=f.closest("dialog"); if(op&&dl){ setTimeout(function(){ var r=f.getBoundingClientRect(), vh=innerHeight-24; if(r.bottom>vh) dl.scrollBy({top:r.bottom-vh,behavior:"smooth"}); },320); }
-  else if(op) setTimeout(function(){ var r=f.getBoundingClientRect(), vh=innerHeight-90; if(r.bottom>vh) window.scrollBy({top:Math.min(r.bottom-vh,r.top-80),behavior:"smooth"}); },k==="gb"?90:320);
+  var dl=f.closest("dialog"); if(op&&dl){ setTimeout(function(){ var r=f.getBoundingClientRect(), vh=innerHeight-24; if(r.bottom>vh) dl.scrollBy({top:r.bottom-vh,behavior:"smooth"}); },MV_TD+40); }
+  else if(op) setTimeout(function(){ var r=f.getBoundingClientRect(), vh=innerHeight-90; if(r.bottom>vh) window.scrollBy({top:Math.min(r.bottom-vh,r.top-80),behavior:"smooth"}); },k==="gb"?90:MV_TD+40);
 }
 function crestPair(m,sz){ return '<span class="cpair">'+crest(m.homeId,sz||24)+crest(m.awayId,sz||24)+'</span>'; }
 function recRow(cr,lab,main,sub,val,unit,mine,rk){
@@ -214,14 +214,15 @@ function upsets(){
   return foldCard("sor","star","Sorprese",esc(tname(f.w))+' ('+f.pw+'°) batte '+esc(tname(f.l))+' ('+f.pl+'°)',h+'<span class="tiny muted">Vittorie di una squadra che prima della partita era almeno 4 posti sotto l’avversaria. Il numero è la differenza di posizioni.</span>',[L.length,L.length===1?'sorpresa':'sorprese']);
 }
 /* apre la classifica di un record; ne resta aperta una sola */
-function hAnim(it,b,op){ flipFollow(it,function(){ it.classList.remove("closing"); it.classList.toggle("open",op); });
+function hAnim(it,b,op){ if(mvTendina([{it:it,b:b,on:op}])) return; flipFollow(it,function(){ it.classList.remove("closing"); it.classList.toggle("open",op); });
   if(op){ it.classList.add("fin"); clearTimeout(it._fi); it._fi=setTimeout(function(){ it.classList.remove("fin"); },420); } }
-function toggleRx(btn){ var it=btn.closest(".rx"), op=!it.classList.contains("open");
+function toggleRx(btn){ var it=btn.closest(".rx"), op=!mvAp(it);
   var others=Array.prototype.filter.call(it.parentNode.querySelectorAll(".rx.open"),function(o){ return o!==it; }), first=others.concat([it]).sort(function(a,b){ return a.compareDocumentPosition(b)&2?1:-1; })[0];
-  flipFollow(first,function(){ others.forEach(function(o){ o.classList.remove("open","closing"); o.querySelector(".rec-row").setAttribute("aria-expanded","false"); }); it.classList.toggle("open",op); });
-  if(op){ it.classList.add("fin"); clearTimeout(it._fi); it._fi=setTimeout(function(){ it.classList.remove("fin"); },420); }
+  others.forEach(function(o){ o.querySelector(".rec-row").setAttribute("aria-expanded","false"); });
+  if(!mvTendina([it].concat(others).map(function(o){ return {it:o,b:o.querySelector(".rx-body"),on:o===it&&op}; }))){ flipFollow(first,function(){ others.forEach(function(o){ o.classList.remove("open","closing"); }); it.classList.toggle("open",op); });
+  if(op){ it.classList.add("fin"); clearTimeout(it._fi); it._fi=setTimeout(function(){ it.classList.remove("fin"); },420); } }
   btn.setAttribute("aria-expanded",String(op));
-  if(op) setTimeout(function(){ var r=it.getBoundingClientRect(), vh=innerHeight-96; if(r.bottom>vh) window.scrollBy({top:Math.min(r.bottom-vh,r.top-80),behavior:"smooth"}); },340); }
+  if(op) setTimeout(function(){ var r=it.getBoundingClientRect(), vh=innerHeight-96; if(r.bottom>vh) window.scrollBy({top:Math.min(r.bottom-vh,r.top-80),behavior:"smooth"}); },MV_TD+40); }
 
 /* ---------- calendario che resta ---------- */
 function calData(){

@@ -32,26 +32,7 @@ function blMarcatori(b){ var my=me(), t=topScorers(my,4); if(!t.length) return; 
    Le informazioni restano tutte: quelle di dettaglio stanno dentro una piega. Il telefono ricorda quali pieghe hai lasciato aperte. */
 var BLP={}; try{ BLP=JSON.parse(localStorage.getItem("baggese-aperti")||"{}")||{}; }catch(e){}
 function blPiega(k,nome,nodi){ var on=!!BLP[k], f=blEl('<div class="bl-fo'+(on?' open':'')+'"><div class="bl-fg"><div class="bl-fi"></div></div><button type="button" class="bl-fb" data-bl="'+k+'" aria-expanded="'+on+'"><span>'+nome+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></div>').firstChild, d=f.querySelector(".bl-fi"); nodi.forEach(function(n){ if(n) d.appendChild(n); }); return f; }
-/* Apertura e chiusura: l'altezza si calcola una volta sola, poi si muove tutto per trasformazione (niente ricalcoli a ogni fotogramma).
-   Il contenuto scende da sotto la riga che lo precede; pulsante, fondo del riquadro e blocchi seguenti scendono insieme a lui. */
-var BL_T=440, BL_C="cubic-bezier(.32,.72,0,1)";
-document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-bl]"); if(!b) return; var k=b.getAttribute("data-bl"), on=!BLP[k], f=b.parentNode; BLP[k]=on; try{ localStorage.setItem("baggese-aperti",JSON.stringify(BLP)); }catch(x){} haptic(); b.setAttribute("aria-expanded",String(on));
-  if(f._mv){ f._mv.su=on; f._mv.a.forEach(function(a){ a.reverse(); }); return; }   /* secondo tocco a metà strada: torna indietro da dov'è */
-  if(!mvSu()) { f.classList.toggle("open",on); return; } blMuovi(f,b,on); });
-function blMuovi(f,b,on){ var fg=f.querySelector(".bl-fg"), fi=f.querySelector(".bl-fi"), box=f.closest(".home-grid>*"), g=box.parentNode, h0=box.offsetHeight, dopo=[], n, a=[], dietro=null, st={su:on,a:a};
-  if(on) f.classList.add("open"); else f.classList.remove("open"); var h1=box.offsetHeight; if(!on) f.classList.add("open"); var lo=Math.min(h0,h1), hi=Math.max(h0,h1), d=hi-lo; if(!d){ f.classList.toggle("open",on); return; }
-  for(n=box.nextElementSibling;n;n=n.nextElementSibling) dopo.push(n); for(n=g.nextElementSibling;n;n=n.nextElementSibling) dopo.push(n); if(f.lastElementChild===b) dopo.push(b);
-  /* vicino al fondo della pagina, chiudendo la pagina si accorcia: la parte sopra scende della stessa misura, così alla fine non salta */
-  var giu=0; if(!on){ var de=document.documentElement; giu=Math.max(0,Math.round((window.scrollY||0)-(de.scrollHeight-d-innerHeight))); giu=Math.min(giu,window.scrollY||0); }
-  /* il riquadro cresce: una copia del suo fondo scende, quella ferma copre la parte alta */
-  if(box.classList.contains("card")){ var c=getComputedStyle(box), r=parseFloat(c.borderTopLeftRadius)||20, q=function(css){ return '<i style="position:absolute;box-sizing:border-box;left:0;right:0;background:'+c.backgroundColor+';border:'+c.borderTopWidth+' solid '+c.borderTopColor+';border-radius:'+r+'px;box-shadow:'+c.boxShadow+';'+css+'"></i>'; };
-    dietro=document.createElement("div"); dietro.className="bl-die"; dietro.setAttribute("aria-hidden","true"); var bw=parseFloat(c.borderTopWidth)||0; dietro.style.cssText="top:"+(-bw)+"px;left:"+(-bw)+"px;right:"+(-bw)+"px;height:"+hi+"px";
-    dietro.innerHTML='<div style="position:absolute;inset:0 -40px;clip-path:inset(0 0 '+(hi-r-2)+'px 0)"><div style="position:absolute;inset:0 40px">'+q("top:0;height:"+hi+"px")+'</div></div><div style="position:absolute;top:'+r+'px;left:-40px;right:-40px;bottom:-50px;overflow:hidden"><div class="bl-dg" style="position:absolute;left:40px;right:40px;top:'+(-r)+'px;height:'+hi+'px;will-change:transform">'+q("top:0;height:"+hi+"px")+'</div></div>'; box.appendChild(dietro); box.classList.add("bl-mv"); }
-  g.classList.add("bl-in");
-  var an=function(el,da,a_,op){ var K=[{transform:"translate3d(0,"+da+"px,0)"},{transform:"translate3d(0,"+a_+"px,0)"}]; if(op){ K[0].opacity=on?0:1; K[1].opacity=on?1:0; } a.push(el.animate(K,{duration:BL_T,easing:BL_C,fill:"both"})); }, A=on?-d:0, B=on?0:-d;
-  dopo.forEach(function(el){ an(el,A,B+(el===b?0:giu)); }); an(fi,A,B,!!dietro); if(dietro) an(dietro.querySelector(".bl-dg"),A,B);
-  if(giu){ an(box,0,giu); for(n=box.previousElementSibling;n;n=n.previousElementSibling) an(n,0,giu); }
-  f._mv=st; a[0].onfinish=function(){ f._mv=null; f.classList.toggle("open",st.su); if(dietro) dietro.remove(); box.classList.remove("bl-mv"); g.classList.remove("bl-in"); a.forEach(function(x){ x.cancel(); }); }; }
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-bl]"); if(!b) return; var k=b.getAttribute("data-bl"), on=!BLP[k], f=b.parentNode; BLP[k]=on; try{ localStorage.setItem("baggese-aperti",JSON.stringify(BLP)); }catch(x){} haptic(); b.setAttribute("aria-expanded",String(on)); if(!mvTendina([{it:f,b:f.querySelector(".bl-fg"),on:on}])) f.classList.toggle("open",on); });
 function blPulita(g){ var q=function(c){ return g.querySelector(c); }, e, n;
   /* prossima partita: chi, quando e il pronostico; il confronto nella piega */
   if((e=q(".hm-blk .hx"))){ var pr=e.querySelector(".bl-pr"), altri=Array.prototype.filter.call(e.children,function(c){ return !c.contains(pr); }), ls=pr&&pr.closest(".hx-ls"); if(pr&&ls){ altri.push(ls); ls.removeChild(pr); e.appendChild(pr); e.appendChild(blPiega("cf","Confronto",altri)); } }

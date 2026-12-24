@@ -39,6 +39,8 @@ function rcPromote(dir,r){ var vp=$("rcVp"); if(!vp) return; var inc=rcSlot(dir>
   if(far){ far.className="rc-slot rc-side "+(dir>0?"n":"p"); far.setAttribute("data-r",""); }
   rcChips(r,true); rcSet(0,0);
   rcLater(function(){ if(!RC.busy) rcSides(); }); }
+/* le giornate vicine si preparano a movimento finito: farlo prima, sul telefono, inceppava il cambio di pagina a metà. Chi scorre subito le trova comunque (rcGo) */
+function rcVicine(){ var f=function(){ rcLater(function(){ if(!RC.busy&&$("rcVp")){ rcSides(); rcSet(0,0); } }); }; clearTimeout(rcVicine.t); if(typeof mvSu==="function"&&mvSu()) rcVicine.t=setTimeout(f,MV_T+140); else f(); }
 function rcLater(fn){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:400}); else setTimeout(fn,120); }
 function rcEase(v,dist,ms){ var x1=.28, s=dist>1?Math.abs(v)*ms/dist:0, y1=Math.max(x1*1.15,Math.min(1,x1*s)); return "cubic-bezier("+x1+","+y1.toFixed(3)+",.22,1)"; }
 /* un secondo scorrimento mentre il primo è in corso: il primo si chiude lì dov'è e si riparte da quel punto */
