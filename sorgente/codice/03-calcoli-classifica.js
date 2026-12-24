@@ -260,20 +260,32 @@ function formCard(tid,title){
   return '<section class="card"><div class="card-head"><h2>'+esc(title||'Forma')+'</h2><span class="meta">ultime '+fm.length+' partite</span></div><div class="form-row">'+fm.map(function(m){ var rr=resultFor(m,tid), opp=m.homeId===tid?m.awayId:m.homeId;
     return '<button type="button" class="form-item" data-view="'+m.id+'" aria-label="'+esc(resLabel(rr)+' contro '+tname(opp)+' '+(m.tav?'a tavolino':m.hg+' a '+m.ag))+'">'+crest(opp,34)+'<span class="res-dot r-'+rr+'">'+rr+'</span><span class="meta num fm-sc" data-r="'+rr+'" style="font-weight:700">'+esc(ptsDi(m,tid))+'</span></button>'; }).join("")+'</div></section>';
 }
+/* dati incompleti di una squadra. Presenze: in ogni partita giocano almeno in 11, se il totale è più basso ne mancano di sicuro.
+   Cartellini: meno di un giallo a partita di media, quasi certamente non sono stati inseriti tutti. */
+function parziali(tid,st){ var g=S.matches.filter(function(m){ return played(m)&&involves(m,tid); }).length, pr=0, y=0; if(g<4) return {};
+  S.players.forEach(function(p){ if(pTeam(p)===tid){ pr+=st[p.id].pres; y+=st[p.id].y; } }); return {pres:pr<g*11,cart:y<g}; }
 function topScorers(tid,n){ var st=playerStats(); return S.players.filter(function(p){return pTeam(p)===tid && st[p.id].gol>0;}).sort(function(a,b){return st[b.id].gol-st[a.id].gol || a.name.localeCompare(b.name);}).slice(0,n||4).map(function(p){ return {p:p,g:st[p.id].gol}; }); }
 function fdots(tid){ return '<span class="fdots">'+formOf(tid,5).map(function(m){ var f=resultFor(m,tid); return '<span class="r-'+f+'">'+f+'</span>'; }).join("")+'</span>'; }
 
 
 
 /* ---------- player stats ---------- */
+/* gol, cartellini e presenze di ogni giocatore. Fino alla giornata delle schede (tcRound) valgono i totali delle schede di Tuttocampo.
+   Se una scheda è rimasta indietro e dai marcatori delle partite risultano più gol, vale quel numero: ma solo se alla squadra
+   mancano davvero quei gol per arrivare a quelli segnati (se no lo stesso gol finirebbe a due giocatori). Mai la somma dei due. */
 function playerStats(){
-  var st={}, cut=(S.tcRound!=null?+S.tcRound:((S.imported&&S.imported.round)||0));
-  S.players.forEach(function(p){ var t=p.tc||{}; st[p.id]={gol:+t.gol||0,y:+t.y||0,r:+t.r||0,pres:+t.pres||0}; });
+  var st={}, vis={}, Q={}, cut=(S.tcRound!=null?+S.tcRound:((S.imported&&S.imported.round)||0));
+  var sq=function(t){ return Q[t]||(Q[t]={manca:0,piu:0}); };
+  S.players.forEach(function(p){ var t=p.tc||{}; st[p.id]={gol:+t.gol||0,y:+t.y||0,r:+t.r||0,pres:+t.pres||0}; sq(pTeam(p)).manca-=st[p.id].gol; });
   S.matches.forEach(function(m){
-    if(cut && m.round && +m.round<=cut) return;
-    (m.scorers||[]).forEach(function(s){ if(st[s.playerId]) st[s.playerId].gol++; });
+    if(cut && m.round && +m.round<=cut){
+      if(played(m)) [m.homeId,m.awayId].forEach(function(t){ sq(t).manca+=gSub(m,t)[0]; });
+      (m.scorers||[]).forEach(function(s){ if(s.og) sq(s.teamId).manca--; else if(st[s.playerId]) vis[s.playerId]=(vis[s.playerId]||0)+1; }); return; }
+    (m.scorers||[]).forEach(function(s){ if(!s.og&&st[s.playerId]) st[s.playerId].dopo=(st[s.playerId].dopo||0)+1; });
     (m.cards||[]).forEach(function(c){ if(st[c.playerId]) st[c.playerId][c.type==="r"?"r":"y"]++; });
   });
+  S.players.forEach(function(p){ sq(pTeam(p)).piu+=Math.max(0,(vis[p.id]||0)-st[p.id].gol); });
+  S.players.forEach(function(p){ var x=st[p.id], q=sq(pTeam(p)); if(q.piu<=q.manca) x.gol=Math.max(x.gol,vis[p.id]||0); x.gol+=x.dopo||0; });
   return st;
 }
 

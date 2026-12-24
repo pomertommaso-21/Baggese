@@ -94,11 +94,11 @@ function careerBlock(p,s){
 }
 function openPlayerView(id){
   var p=S.players.filter(function(x){return x.id===id;})[0]; if(!p) return;
-  var st=playerStats(), s=st[id], tid=pTeam(p);
+  var st=playerStats(), s=st[id], tid=pTeam(p), pz=parziali(tid,st), pzC=function(k){ return pz[k]?' pz':''; };
   var pa=accOf(tid);
   var h='<div class="sh-band team" style="--tbL:'+pa.l+';--tbdL:'+pa.ld+';--tbD:'+pa.d+';--tbdD:'+pa.dd+'"><div class="row between"><span class="eyebrow muted">Giocatore</span><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></div>';
   h+='<div class="ps-head">'+crest(tid,60,tid===me()?'lit':'')+'<div class="col grow"><h2>'+esc(p.name)+'</h2><span class="meta">'+[p.num?'Numero '+esc(p.num):'',esc(p.role||''),'<button type="button" class="plink" data-team="'+tid+'">'+esc(tname(tid))+'</button>'].filter(Boolean).join(' · ')+'</span></div></div>';
-  h+='<div class="stats light"><div class="stat"><b>'+s.gol+'</b><span>Gol</span></div><div class="stat"><b>'+(s.pres||'–')+'</b><span>Presenze</span></div><div class="stat"><b>'+s.y+'</b><span>Gialli</span></div><div class="stat"><b>'+s.r+'</b><span>Rossi</span></div></div></div>';
+  h+='<div class="stats light"><div class="stat"><b>'+s.gol+'</b><span>Gol</span></div><div class="stat'+pzC("pres")+'"><b>'+(s.pres||'–')+'</b><span>Presenze</span></div><div class="stat'+pzC("cart")+'"><b>'+(pz.cart&&!s.y?'–':s.y)+'</b><span>Gialli</span></div><div class="stat'+pzC("cart")+'"><b>'+(pz.cart&&!s.r?'–':s.r)+'</b><span>Rossi</span></div></div>'+(pz.pres||pz.cart?'<p class="pz-p">'+(pz.pres&&pz.cart?'Presenze e cartellini':pz.pres?'Presenze':'Cartellini')+' parziali su Tuttocampo</p>':'')+'</div>';
   var pMiss=0, pSave=0; S.matches.forEach(function(m){ (m.pens||[]).forEach(function(r){ if(r.playerId===id) pMiss++; if(r.keeperId===id) pSave++; }); });
   if(pMiss||pSave) h+='<div class="pen-line">'+(pSave?'<span><b class="num">'+pSave+'</b> '+(pSave===1?'rigore parato':'rigori parati')+'</span>':'')+(pMiss?'<span><b class="num">'+pMiss+'</b> '+(pMiss===1?'rigore sbagliato':'rigori sbagliati')+'</span>':'')+'</div>';
   if(s.gol>0){

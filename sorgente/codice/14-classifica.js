@@ -194,7 +194,7 @@ function vMarcatori(){
     +'<select class="mk-ts" data-mkteam="1" aria-label="Marcatori di una squadra">'+(T?'':'<option value="" selected disabled>Scegli la squadra</option>')
     +tl.map(function(t){ return '<option value="'+t.id+'"'+(t.id===T?' selected':'')+'>'+esc(tname(t.id))+'</option>'; }).join("")+'</select></div>';
   if(!list.length) return flt+'<div class="empty"><span class="muted">Nessun marcatore ancora.</span></div>';
-  var note='<span class="tiny muted">Gol dalle schede dei giocatori. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
+  var note='<span class="tiny muted">Gol dalle schede dei giocatori, completati con i marcatori delle partite. Possono mancare autoreti o reti non attribuite. Tocca un nome per la scheda del giocatore.</span>';
   var rank=0, prev=null, mx=st[list[0].id].gol, rk=list.map(function(p,i){ var g=val(p); if(g!==prev){ rank=i+1; prev=g; } return rank; });
   /* podio con i primi tre, una riga coi numeri, poi gli altri raggruppati per gol in un elenco semplice */
   var pod=list.slice(0,3), cut=MK_ALL?list.length:Math.min(40,list.length), hi=function(t){ return t===my&&!T?' me':''; };

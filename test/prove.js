@@ -133,6 +133,16 @@ function server() {
     const s = await p.evaluate(() => document.getElementById('dlg').innerText); ok(/A tavolino/.test(s) && /In campo era 2–2/.test(s) && !/Finale/.test(s), 'la scheda lo spiega', s.slice(0, 200));
     await p.ctx.close(); });
 
+  await sezione('Gol dei marcatori completi', async () => {
+    const F = { O: 'data.json', TC: 'terza-c.json', PB: 'prima-b.json' };
+    for (const g of Object.keys(F)) { const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', F[g]), 'utf8')), p = await apri({ girone: g, team: d.teams[0].id });
+      await p.tab('classifica'); await p.waitForTimeout(700); await p.evaluate(() => [...document.querySelectorAll('[data-cls="marcatori"]')].find(x => x.offsetWidth).click()); await p.waitForTimeout(900);
+      await p.evaluate(() => { const b = document.querySelector('[data-act="mkAll"]'); if (b) b.click(); }); await p.waitForTimeout(700);
+      const r = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.mk-pc,.mk-r,.mk-r2')].map(b => [b.dataset.player, +(/(\d+) gol$/.exec(b.getAttribute('aria-label')) || [])[1]])));
+      const gf = {}, tot = {}; d.matches.forEach(m => { if (m.hg === '' || m.hg == null) return; gf[m.homeId] = (gf[m.homeId] || 0) + +m.hg; gf[m.awayId] = (gf[m.awayId] || 0) + +m.ag; });
+      d.players.forEach(x => tot[x.teamId] = (tot[x.teamId] || 0) + (r[x.id] || 0)); const S = Object.values(tot).reduce((a, b) => a + b, 0), G = Object.values(gf).reduce((a, b) => a + b, 0);
+      ok(Object.keys(tot).every(t => tot[t] <= (gf[t] || 0)), g + ': nessuna squadra ha più gol dei giocatori che gol segnati', JSON.stringify(tot)); ok(S >= G * .95, g + ': attribuito almeno il 95% dei gol', S + ' su ' + G); await p.ctx.close(); } });
+
   await sezione('Stemmi già pronti quando cambia la pagina', async () => {
     const p = await apri(); await p.waitForTimeout(600);
     for (const t of ['partite', 'classifica', 'rosa', 'home']) { const r = await p.evaluate(t => new Promise(res => { document.querySelector('#app>.view').dataset.vecchia = 1; document.querySelector('nav.tabs [data-tab="' + t + '"]').click(); const t0 = performance.now(); (function g() { const v = document.querySelector('#app>.view:not([data-vecchia])'); if (!v) return performance.now() - t0 < 3000 ? requestAnimationFrame(g) : res({ tutti: 0 }); const V = [...v.querySelectorAll('.crest img')]; res({ tutti: V.length, no: V.filter(i => !i.classList.contains('ci') || !/^url/.test(getComputedStyle(i).backgroundImage)).length }); })(); }), t); await p.waitForTimeout(700); ok(r.tutti > 0 && r.no === 0, t, JSON.stringify(r)); }

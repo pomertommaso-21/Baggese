@@ -293,3 +293,7 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .rnav{display:flex;gap:6px}
 .rnav .btn{width:40px;padding:0}
 
+/* dati parziali: una riga sola, senza riquadri */
+.pz-n{margin:0;padding:0 4px;font-size:var(--t13,13px);line-height:1.35;color:var(--muted)}.pz-n b{color:var(--fg);font-weight:600}
+.pz-p{margin:10px 0 0;font-size:var(--t12_5,12.5px);line-height:1.35;opacity:.8}
+.pz-i{font-style:normal;font-weight:500;color:var(--muted);opacity:.85;margin-left:5px}

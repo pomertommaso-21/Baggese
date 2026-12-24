@@ -27,8 +27,9 @@ function rtFill(pn){ if(!pn||!pn.hasAttribute("data-lazy")) return; var k=pn.get
 function rtLater(fn,ms){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:600}); else fn(); },ms); }
 function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,mvSu()?1500:700); /* sul telefono a movimenti finiti */ }
 function rosaHtml(tid,list,st,gol){
-  var rh='';
+  var rh='', pz=parziali(tid,st), pzT=pz.pres&&pz.cart?'Presenze e cartellini parziali':pz.pres?'Presenze parziali':pz.cart?'Cartellini parziali':'';
   if(!list.length) rh='<div class="empty"><span class="muted">Nessun giocatore per questa squadra.</span></div>';
+  else if(pzT) rh='<p class="pz-n"><b>'+pzT+'</b> su Tuttocampo</p>';
   var groups=[["Portiere","Portieri"],["Difensore","Difensori"],["Centrocampista","Centrocampisti"],["Attaccante","Attaccanti"],["","Altri"]];
   groups.forEach(function(g){
     var ps=list.filter(function(p){ return g[0] ? p.role===g[0] : ["Portiere","Difensore","Centrocampista","Attaccante"].indexOf(p.role)<0; }).sort(function(a,b){ return st[b.id].pres-st[a.id].pres || st[b.id].gol-st[a.id].gol || a.name.localeCompare(b.name); });
@@ -79,18 +80,18 @@ function teamNumbers(tid){
 function leadersCard(tid){
   var st=playerStats(), ps=S.players.filter(function(p){ return pTeam(p)===tid; }); if(ps.length<3) return '';
   var games=S.matches.filter(function(m){ return played(m)&&involves(m,tid); }).length, t11=top11Season(), minP=Math.max(3,Math.ceil(games*.4));
-  var nm=function(p){ return sName({playerId:p.id},true); };
+  var pz=parziali(tid,st), nm=function(p){ return sName({playerId:p.id},true); };
   var top3=function(val,tie){ return ps.filter(function(p){ var v=val(p); return v!=null&&v>0; }).sort(function(a,b){ return val(b)-val(a) || tie(a,b) || a.name.localeCompare(b.name); }).slice(0,3).map(function(p){ return {p:p,v:val(p)}; }); };
   var L=[
     ["Gol",top3(function(p){ return st[p.id].gol; },function(a,b){ return st[a.id].pres-st[b.id].pres; }),String],
     ["Presenze",top3(function(p){ return st[p.id].pres; },function(a,b){ return st[b.id].gol-st[a.id].gol; }),String],
     ["Top 11",top3(function(p){ return t11[p.id]?t11[p.id].n:0; },function(a,b){ return (t11[b.id]?t11[b.id].mvp:0)-(t11[a.id]?t11[a.id].mvp:0); }),String],
-    ["Gol a partita",top3(function(p){ var x=st[p.id]; return x.pres>=minP&&x.gol>0?x.gol/x.pres:null; },function(a,b){ return st[b.id].gol-st[a.id].gol; }),function(v){ return v.toFixed(2).replace(".",","); }]
+    ["Gol a partita",top3(function(p){ var x=st[p.id]; return !pz.pres&&x.pres>=minP&&x.gol>0?x.gol/x.pres:null; },function(a,b){ return st[b.id].gol-st[a.id].gol; }),function(v){ return v.toFixed(2).replace(".",","); }]
   ].filter(function(x){ return x[1].length; });
   if(!L.length) return '';
   return '<section class="card ldr ldr-b"><div class="card-head"><h2>Leader</h2></div><div class="ldr-grid">'
     +L.map(function(x){ var f=x[1][0], rest=x[1].slice(1);
-      return '<div class="ldr-c"><span class="ldr-lab">'+x[0]+'</span><button type="button" class="ldr-1" data-player="'+f.p.id+'"><b class="num">'+x[2](f.v)+'</b><span class="ellipsis">'+esc(nm(f.p))+'</span></button><div class="ldr-rs">'
+      return '<div class="ldr-c"><span class="ldr-lab">'+x[0]+(pz.pres&&x[0]==="Presenze"?'<i class="pz-i">parziali</i>':'')+'</span><button type="button" class="ldr-1" data-player="'+f.p.id+'"><b class="num">'+x[2](f.v)+'</b><span class="ellipsis">'+esc(nm(f.p))+'</span></button><div class="ldr-rs">'
         +rest.map(function(o){ return '<button type="button" class="ldr-r" data-player="'+o.p.id+'"><span class="ellipsis">'+esc(nm(o.p))+'</span><span class="num">'+x[2](o.v)+'</span></button>'; }).join("")+'</div></div>'; }).join("")
 +'</div></section>'; }
 function teamCards(tid){
