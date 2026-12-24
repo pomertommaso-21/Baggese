@@ -107,7 +107,11 @@ function flipFollow(el,fn){
   mv.forEach(function(x){ x[0].style.transition="transform .38s cubic-bezier(.22,.8,.24,1)"; x[0].style.transform=""; });
   clearTimeout(el._fl); el._fl=setTimeout(function(){ mv.forEach(function(x){ x[0]._flp=0; x[0].style.transition=""; }); },420);
 }
-function foldAnim(f,op){ var bd=f.querySelector(".fold-body"); if(!bd||mvTendina([{it:f,b:bd,on:op}])) return;
+function foldAnim(f,op){ var bd=f.querySelector(".fold-body"), altre=[];
+  /* telefono, Statistiche: resta aperta una tendina sola */
+  if(op&&mvOn()&&!f.closest("dialog")) altre=Array.prototype.filter.call(f.parentNode.children,function(o){ return o!==f&&o.matches(".fold.open:not(.gb)")&&o.querySelector(".fold-body"); });
+  altre.forEach(function(o){ var h=o.querySelector(".fold-head"); h.setAttribute("aria-expanded","false"); try { localStorage.setItem("baggese-fold-"+h.getAttribute("data-fold"),"0"); } catch(e){} });
+  if(!bd||mvTendina([{it:f,b:bd,on:op}].concat(altre.map(function(o){ return {it:o,b:o.querySelector(".fold-body"),on:false}; })))) return; altre.forEach(function(o){ o.classList.remove("open"); });
   flipFollow(f,function(){ f.classList.toggle("open",op); });
   if(op){ f.classList.add("fin"); clearTimeout(f._fi); f._fi=setTimeout(function(){ f.classList.remove("fin"); },420); } }
 function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest(".fold"), op=!mvAp(f);
@@ -134,6 +138,7 @@ function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest
 }
 function crestPair(m,sz){ return '<span class="cpair">'+crest(m.homeId,sz||24)+crest(m.awayId,sz||24)+'</span>'; }
 function recRow(cr,lab,main,sub,val,unit,mine,rk){
+  if(mvOn()&&sub){ rk='<p class="rx-det">'+sub+'</p>'+rk; }   /* telefono: il dettaglio sta nella tendina, la riga resta alta uguale */
   return '<div class="rx'+(mine?' me':'')+'"><button type="button" class="rec-row" data-rx="1" aria-expanded="false">'+cr+'<span class="rec-mid"><span class="rec-lab">'+lab
       +'</span><span class="rec-main">'+main+'</span><span class="rec-sub">'+sub+'</span></span><span class="rec-val"><b class="num">'+val+'</b><span>'+unit+'</span></span><span class="rx-chev">'
       +icon("chev")+'</span></button><div class="rx-body"><div class="rx-list">'+rk+'</div></div></div>';

@@ -54,4 +54,8 @@ vHome=(function(orig){ return function(){ var h=orig.apply(this,arguments); if(!
   return d.innerHTML; }; })(vHome);
 /* 6. Squadre: forma con il risultato colorato, calendario con la difficoltà di ogni avversaria */
 teamCalCard=(function(orig){ return function(){ var h=orig.apply(this,arguments); if(!mvOn()||!h) return h; var c=blEl(h), n=S.teams.length; c.querySelectorAll(".rcal-o>b").forEach(function(b){ var p=parseInt(b.textContent,10); b.className+=" bl-d "+(p<=n/3?"h":p>n*2/3?"e":"m"); }); var d=document.createElement("div"); d.appendChild(c); return d.innerHTML; }; })(teamCalCard);
+/* Squadre › Leader: i primi quattro in vista, secondi e terzi in una tendina */
+leadersCard=(function(orig){ return function(){ var h=orig.apply(this,arguments); if(!mvOn()||!h) return h; var d=blEl(h), c=d.querySelector(".card"), alt=document.createElement("div"); alt.className="bl-lr";
+  c.querySelectorAll(".ldr-c").forEach(function(x){ var rs=x.querySelector(".ldr-rs"); if(rs.children.length){ var q=document.createElement("div"); q.innerHTML='<span class="ldr-lab">'+x.querySelector(".ldr-lab").textContent+'</span>'; q.appendChild(rs); alt.appendChild(q); } else rs.remove(); });
+  c.classList.add("bl-ld"); if(alt.children.length) c.appendChild(blPiega("ld","Secondi e terzi",[alt])); var w=document.createElement("div"); w.appendChild(d); return w.innerHTML; }; })(leadersCard);
 document.documentElement.classList.add("bl");

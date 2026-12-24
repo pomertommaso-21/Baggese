@@ -175,6 +175,7 @@ function server() {
 
   await sezione('Impostazioni', async () => {
     const p = await apri(); await p.tab('gestione');
+    ok(await p.evaluate(() => { const d = document.querySelector('.sg-av'); const era = d.open; d.querySelector('summary').click(); return !era && d.open; }), 'le voci di rado stanno in Avanzate'); await p.waitForTimeout(300);
     for (const k of ['import', 'teams', 'set', 'code', 'backup']) { const v = await p.evaluate(k => { const d = document.querySelector('.gdet[data-gk="' + k + '"]'); d.querySelector('summary').click(); return new Promise(r => setTimeout(() => r(d.open && d.querySelector('.gdet-body').innerText.trim().length > 10), 300)); }, k); ok(v, 'si apre: ' + k); }
     for (const [a, v] of [['data-new', '1'], ['data-player', 'new'], ['data-act', 'follow']]) { await p.evaluate(([a, v]) => { const d = document.getElementById('dlg'); if (d.open) d.close(); document.querySelector('#app [' + a + '="' + v + '"]').click(); }, [a, v]); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), 'apre la scheda: ' + a + '=' + v); }
     await p.evaluate(() => document.getElementById('dlg').close()); await p.waitForTimeout(300);

@@ -58,7 +58,7 @@ function teamNumbers(tid){
   var c=split(true), t=split(false);
   if(c.g||t.g) out+='<section class="card"><div class="card-head"><h2>Casa e trasferta</h2></div><div class="ct-mini"><div class="ctm-h"><span></span><span>G</span><span>V</span><span>N</span><span>S</span><span>GF</span><span>GS</span><span>PT</span></div>'+[["Casa",c],["Trasferta",t]].map(function(x){ var r=x[1];
     return '<div class="ctm-r"><span>'+x[0]+'</span><span>'+r.g+'</span><span>'+r.v+'</span><span>'+r.n+'</span><span>'+r.p+'</span><span>'+r.gf+'</span><span>'+r.gs+'</span><b>'+r.pts+'</b></div>'; }).join("")+'</div></section>';
-  var top=topScorers(tid,6);
+  var top=mvOn()?[]:topScorers(tid,6);   /* telefono: i marcatori si leggono già in Gol per giornata */
   if(top.length) out+='<section class="card"><div class="card-head"><h2>Marcatori</h2><span class="meta">gol in campionato</span></div><div class="tn-sc">'+top.map(function(o,i){ return '<button type="button" class="tn-r" data-player="'+o.p.id+'"><span class="rx-p'+(i===0?' first':'')+'">'+(i+1)+'</span><span class="ellipsis">'+esc(o.p.name)+'</span><b class="num">'
       +o.g+'</b></button>'; }).join("")
       +'</div></section>';

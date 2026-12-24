@@ -14,9 +14,10 @@ function vGestione(){
   /* aspetto */
   var th=getTheme();
   h+='<span class="sg-h">Aspetto</span><section class="card sg"><div class="srow col"><b>Tema</b><div class="seg sm" role="group" aria-label="Tema">'+[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']].map(function(o){ return '<button type="button" data-themeset="'+o[0]+'" aria-pressed="'+(th===o[0])+'">'+o[1]+'</button>'; }).join('')
-      +'</div></div><div class="srow col">'+rkPicker()+'</div></section><span class="sg-f">Riquadro della giornata: la misura delle partite in Partite › Per giornata. Automatico si adatta al tuo schermo.</span>';
+      +'</div></div><div class="srow col">'+rkPicker()+'</div></section>'+(mvOn()?'':'<span class="sg-f">Riquadro della giornata: la misura delle partite in Partite › Per giornata. Automatico si adatta al tuo schermo.</span>');
   var tp=typeof TAPDBG!=="undefined"&&TAPDBG&&TAPDBG.on;
-  h+='<section class="card sg"><div class="srow"><span class="col grow" style="gap:2px"><b>Prova dei tocchi</b><span class="meta">Mostra in basso cosa arriva quando tocchi mentre la pagina scorre</span></span><button type="button" class="tgl" data-act="tapdbg" role="switch" aria-checked="'+tp+'" aria-label="Prova dei tocchi"><i></i></button></div></section>';
+  var tocchi='<section class="card sg"><div class="srow"><span class="col grow" style="gap:2px"><b>Prova dei tocchi</b><span class="meta">Mostra in basso cosa arriva quando tocchi mentre la pagina scorre</span></span><button type="button" class="tgl" data-act="tapdbg" role="switch" aria-checked="'+tp+'" aria-label="Prova dei tocchi"><i></i></button></div></section>';
+  if(!mvOn()) h+=tocchi;
   /* dati */
   var up=S.updatedAt?new Date(S.updatedAt).toLocaleDateString("it-IT",{day:"numeric",month:"long"}):"";
   h+='<span class="sg-h">Dati del girone</span><section class="card sg"><div class="srow"><span class="col grow" style="gap:2px"><b>'+(up?'Aggiornati il '+up:'Non ancora aggiornati')+'</b><span class="meta">'+esc(girLabel(G))+'</span></span>'+(mode==="local"?'<button class="btn sm" type="button" data-act="refresh">Controlla</button>':'')+'</div>';
@@ -26,7 +27,10 @@ function vGestione(){
         +'</span></span><button type="button" class="tgl" data-act="keepEdits" role="switch" aria-checked="'+ke+'" aria-label="Le mie modifiche vincono su Tuttocampo"><i></i></button></div>';
     if(ne) h+=sgRow('data-act="tcSync"','Sincronizza con Tuttocampo','Rimette i dati di Tuttocampo al posto delle tue modifiche');
     foot=(ke?'Quando arrivano dati nuovi, quello che hai cambiato tu resta com’è; il dato di Tuttocampo viene comunque salvato da parte. ':'Le tue modifiche vengono sostituite dai dati di Tuttocampo a ogni aggiornamento. ')+foot; }
-  h+='</section><span class="sg-f">'+foot+'</span>';
+  if(mvOn()) foot=mode!=="local"?'':ke?'Le tue correzioni non vengono mai sovrascritte.':'I dati nuovi sostituiscono le tue correzioni.';
+  h+='</section>'+(foot?'<span class="sg-f">'+foot+'</span>':'');
+  /* telefono: quello che si usa di rado sta tutto dietro "Avanzate" */
+  if(mvOn()) h+='<details class="gdet sg-av" data-gk="adv"'+(GOPEN.adv?' open':'')+'><summary class="card"><span><b>Avanzate</b><span class="meta">Modifiche a mano, copie, squadre e girone</span></span>'+icon("right")+'</summary><div class="sg-avb">';
   /* modifica a mano */
   h+='<span class="sg-h">Modifica a mano</span><section class="card flush sg gdets">';
   h+='<button type="button" class="srow" data-new="1"><b class="grow">Aggiungi una partita</b>'+icon("right")+'</button>';
@@ -52,7 +56,7 @@ function vGestione(){
   h+=gDet("set","Stagione e girone","Nome del campionato e link a Tuttocampo")+'<label class="f">Stagione<input id="setSeason" value="'+esc(S.settings.season)+'"></label><label class="f">Campionato e girone<input id="setGirone" value="'
       +esc(S.settings.girone)+'"></label><label class="f">Link della squadra su Tuttocampo<input id="setLink" type="url" placeholder="https://www.tuttocampo.it/…" value="'
       +esc(S.settings.tcLink)+'"></label><button class="btn" type="button" data-act="saveSettings">Salva impostazioni</button></div></details>';
-  h+='</section><span class="tiny muted" style="text-align:center;margin-top:4px">Versione app '+APP_VERSION+'</span>';
+  h+='</section>'+(mvOn()?'<span class="sg-h">Controlli</span>'+tocchi+'</div></details>':'')+'<span class="tiny muted" style="text-align:center;margin-top:4px">Versione app '+APP_VERSION+'</span>';
   return h;
 }
 
