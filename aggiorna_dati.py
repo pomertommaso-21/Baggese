@@ -211,7 +211,7 @@ def write_ics(d):
     ms = sorted([m for m in d["matches"] if my in (m["homeId"], m["awayId"]) and m.get("date")], key=lambda m: (m.get("round") or 999, m["date"]))
     for m in ms:
         day = dt.date.fromisoformat(m["date"])
-        summ = T[m["homeId"]] + " – " + T[m["awayId"]] + ((" " + str(m["hg"]) + "–" + str(m["ag"])) if played(m) else "")
+        summ = T[m["homeId"]] + " – " + T[m["awayId"]] + (" (a tavolino)" if m.get("tav") else (" " + str(m["hg"]) + "–" + str(m["ag"])) if played(m) else "")
         L += ["BEGIN:VEVENT", "UID:%s-%s@baggese-app" % (m["id"], re.sub(r"\W", "", d["settings"]["season"])), "DTSTAMP:" + now,
               "SUMMARY:" + esc(summ), "DESCRIPTION:" + esc(("%sª giornata · " % m["round"] if m.get("round") else "") + d["settings"]["girone"])]
         tm = re.match(r"^(\d{1,2})[:.](\d{2})$", m.get("time") or "")
@@ -240,6 +240,9 @@ def applica(d, up, book=None):
             raise SystemExit(f"Partita non trovata in calendario: {T[h]} – {T[a]} (giornata {rnd})")
         m = ms[0]
         line = f"{m['round']}ª {T[h]} – {T[a]}:"
+        if m.get("tav"):  # persa a tavolino da tutte e due (giudice sportivo): risultato e marcatori di Tuttocampo non contano
+            report.append(line + " nessuna modifica")
+            continue
         if p.get("gol_casa") is not None and p.get("gol_ospite") is not None:
             new = (int(p["gol_casa"]), int(p["gol_ospite"]))
             old = (m.get("hg"), m.get("ag"))
@@ -280,6 +283,10 @@ def applica(d, up, book=None):
         calc = {t["id"]: {"pts": 0, "g": 0, "gf": 0, "gs": 0} for t in d["teams"]}
         for m in d["matches"]:
             if m.get("hg") in ("", None) or m.get("ag") in ("", None) or m["round"] > cr:
+                continue
+            if m.get("tav"):
+                for tid in (m["homeId"], m["awayId"]):
+                    if tid in calc: calc[tid]["g"] += 1; calc[tid]["gs"] += 3
                 continue
             hg, ag = int(m["hg"]), int(m["ag"])
             for tid, f, s_ in ((m["homeId"], hg, ag), (m["awayId"], ag, hg)):

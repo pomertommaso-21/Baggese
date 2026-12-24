@@ -69,6 +69,7 @@ function saveMatch(){
   if(!d.homeId||!d.awayId){ err.textContent="Scegli entrambe le squadre."; err.hidden=false; return; }
   if(d.homeId===d.awayId){ err.textContent="Le due squadre devono essere diverse."; err.hidden=false; return; }
   if((d.hg==="")!==(d.ag==="")){ err.textContent="Inserisci i gol di entrambe le squadre, oppure lasciali vuoti tutti e due."; err.hidden=false; return; }
+  if(d.tav&&(+d.hg||+d.ag||d.hg==="")) delete d.tav;   /* risultato riscritto a mano: non è più a tavolino */
   d.scorers=d.scorers.filter(function(s){return s.playerId||s.name||s.og;}); d.cards=d.cards.filter(function(c){return c.playerId;}); d.pens=(d.pens||[]).filter(function(r){return r.playerId||r.team;}); if(!d.pens.length) delete d.pens;
   if(!d.id){ d.id=uid("m"); S.matches.push(d); }
   else S.matches=S.matches.map(function(m){return m.id===d.id?d:m;});
@@ -115,7 +116,7 @@ function openPlayerView(id){
     h+='<h3 class="eyebrow muted" style="margin-top:4px">Gol partita per partita</h3><div class="list">'+gm.map(function(m){
       var mine=m.scorers.filter(function(x){return x.playerId===id;}); att+=mine.length;
       var opp=m.homeId===tid?m.awayId:m.homeId, mins=mine.map(function(x){ return (minLabel(x)||'')+(x.pen?' rig.':''); }).filter(function(t){return t.trim();}).join(', ');
-      return '<button type="button" class="gl" data-view="'+m.id+'"><span class="fx-round num">'+esc(m.round)+'</span>'+crest(opp,30)+'<span class="col"><b class="ellipsis">'+esc(tname(opp))+'</b><span class="gmin">'+(m.homeId===tid?'Casa':'Trasferta')+' · '+esc(m.hg)+'–'+esc(m.ag)+(mins?' · '+mins:'')+'</span></span><span class="gcnt num">'+(mine.length>1?'×'+mine.length:'')+'</span></button>';
+      return '<button type="button" class="gl" data-view="'+m.id+'"><span class="fx-round num">'+esc(m.round)+'</span>'+crest(opp,30)+'<span class="col"><b class="ellipsis">'+esc(tname(opp))+'</b><span class="gmin">'+(m.homeId===tid?'Casa':'Trasferta')+' · '+esc(ptsDi(m,tid))+(mins?' · '+mins:'')+'</span></span><span class="gcnt num">'+(mine.length>1?'×'+mine.length:'')+'</span></button>';
     }).join("")+'</div>';
   }
   if(s.gol>att) h+='<p class="tiny muted" style="margin:0">'+(att?'Altri ':'')+(s.gol-att)+' gol '+(s.gol-att===1?'risulta':'risultano')+' dalla scheda del giocatore senza il dettaglio della partita.</p>';

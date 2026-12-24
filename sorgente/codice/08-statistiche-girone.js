@@ -9,7 +9,7 @@ function roundBriefOff(r){ var ms=S.matches.filter(function(m){return +m.round==
 function roundBrief(r){
   var ms=S.matches.filter(function(m){return +m.round===r;}), pl=ms.filter(played);
   if(!pl.length || pl.length<ms.length-2 || r>lastPlayedRound()) return '';
-  var out=[], goals=0, all=S.matches.filter(played), tg=0, tz=[];
+  var out=[], goals=0, all=S.matches.filter(giocata), tg=0, tz=[]; pl=pl.filter(giocata); if(!pl.length) return '';
   pl.forEach(function(m){ goals+= +m.hg + +m.ag; }); all.forEach(function(m){ tg+= +m.hg + +m.ag; });
   out.push(['Gol','<b>'+goals+'</b> in '+pl.length+' partite, '+dec(goals/pl.length)+' a partita <span class="muted">· media del girone '+dec(tg/all.length)+'</span>']);
   if(r>1){
@@ -39,7 +39,7 @@ function roundBrief(r){
 function seasonRecords(){
   var ms=S.matches.filter(played).sort(sortMatches); if(ms.length<6) return '';
   var per={}, my=''; /* statistiche del girone: nessuna squadra evidenziata */
-  ms.forEach(function(m){ [[m.homeId,+m.hg,+m.ag],[m.awayId,+m.ag,+m.hg]].forEach(function(x){ (per[x[0]]=per[x[0]]||[]).push({m:m,gf:x[1],gs:x[2]}); }); });
+  ms.forEach(function(m){ [[m.homeId].concat(gSub(m,m.homeId)),[m.awayId].concat(gSub(m,m.awayId))].forEach(function(x){ (per[x[0]]=per[x[0]]||[]).push({m:m,gf:x[1],gs:x[2]}); }); });
   function streak(test){
     var c=[];
     Object.keys(per).forEach(function(id){ var cur=0, st=null, bestT={n:0}; per[id].forEach(function(g,i){ if(test(g)){ if(!cur) st=g.m.round; cur++; if(cur>=bestT.n) bestT={n:cur,id:id,from:st,to:g.m.round,live:i===per[id].length-1}; } else cur=0; }); if(bestT.n) c.push(bestT); });
@@ -147,7 +147,7 @@ function recRow(cr,lab,main,sub,val,unit,mine,rk){
 function liveStreaks(){
   var ms=S.matches.filter(played).sort(sortMatches); if(ms.length<6) return '';
   var per={}, my=''; /* statistiche del girone: nessuna squadra evidenziata */
-  ms.forEach(function(m){ [[m.homeId,+m.hg,+m.ag],[m.awayId,+m.ag,+m.hg]].forEach(function(x){ (per[x[0]]=per[x[0]]||[]).push({m:m,gf:x[1],gs:x[2]}); }); });
+  ms.forEach(function(m){ [[m.homeId].concat(gSub(m,m.homeId)),[m.awayId].concat(gSub(m,m.awayId))].forEach(function(x){ (per[x[0]]=per[x[0]]||[]).push({m:m,gf:x[1],gs:x[2]}); }); });
   function cur(test){ var c=[];
     Object.keys(per).forEach(function(id){ var li=per[id], n=0, from=null; for(var i=li.length-1;i>=0;i--){ if(test(li[i])){ n++; from=li[i].m.round; } else break; } if(n) c.push({id:id,n:n,from:from,all:n===li.length}); });
     c.sort(function(a,b){ return b.n-a.n || (b.id===my?1:0)-(a.id===my?1:0) || tname(a.id).localeCompare(tname(b.id)); });
@@ -179,10 +179,10 @@ function hmChips(cs){ return '<div class="hm-chips st-chips" style="--n:'+cs.len
 /* Fattore campo: quanto conta giocare in casa nel girone */
 function homeFactor(){
   var ms=S.matches.filter(played); if(ms.length<6) return '';
-  var my='', hw=0, dr=0, aw=0, T={};
+  var my='', hw=0, dr=0, aw=0, nT=0, T={};
   var add=function(id,side,f,a){ var t=T[id]=T[id]||{h:{g:0,v:0,n:0,p:0,pts:0,gd:0},a:{g:0,v:0,n:0,p:0,pts:0,gd:0}}, o=t[side]; o.g++; o.gd+=f-a; if(f>a){o.v++;o.pts+=3;} else if(f<a) o.p++; else {o.n++;o.pts++;} };
-  ms.forEach(function(m){ var h=+m.hg, a=+m.ag; if(h>a) hw++; else if(h<a) aw++; else dr++; add(m.homeId,'h',h,a); add(m.awayId,'a',a,h); });
-  var N=ms.length, pc=function(x){ return Math.round(x*100/N)+'%'; };
+  ms.forEach(function(m){ if(m.tav){ nT++; add(m.homeId,'h',0,3); add(m.awayId,'a',0,3); return; } var h=+m.hg, a=+m.ag; if(h>a) hw++; else if(h<a) aw++; else dr++; add(m.homeId,'h',h,a); add(m.awayId,'a',a,h); });
+  var N=ms.length-nT, pc=function(x){ return Math.round(x*100/N)+'%'; };
   var side=function(k,lab,where){ var L=Object.keys(T).map(function(id){ return {id:id,o:T[id][k]}; }).filter(function(x){return x.o.g;}).sort(function(a,b){ return b.o.pts-a.o.pts || b.o.gd-a.o.gd || a.o.g-b.o.g; }); if(!L.length) return ''; var w=L[0];
     var vnp=function(o){ return o.g+' '+(o.g===1?'partita':'partite')+' · '+o.v+'V '+o.n+'N '+o.p+'P'; };
     return recRow(crest(w.id,30),lab,esc(tname(w.id)),vnp(w.o),w.o.pts,'punti',w.id===my,rxRank(L,function(x){return x.o.pts;},function(x,pos,i){ return rxRow(i,pos,crest(x.id,24),esc(tname(x.id)),vnp(x.o),x.o.pts,'data-team="'+x.id+'"',x.id===my); })); };
@@ -192,7 +192,7 @@ function homeFactor(){
 }
 /* Gol nel girone */
 function goalsLeague(){
-  var ms=S.matches.filter(played).sort(sortMatches); if(ms.length<6) return '';
+  var ms=S.matches.filter(giocata).sort(sortMatches); if(ms.length<6) return '';
   var my='', tot=0, big=0, zz=[], R={};
   ms.forEach(function(m){ var g=+m.hg + +m.ag; tot+=g; if(g>=3) big++; if(!g) zz.push(m); var r=R[m.round]=R[m.round]||{r:+m.round,g:0,n:0}; r.g+=g; r.n++; });
   var N=ms.length, full=Math.floor(S.teams.length/2), rs=Object.keys(R).map(function(k){return R[k];}).filter(function(r){ return r.n>=Math.max(1,full); });

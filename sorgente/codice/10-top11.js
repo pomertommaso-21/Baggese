@@ -6,7 +6,7 @@
    Porta inviolata: vale di più se l'avversario è forte e se la squadra è debole. Il portiere è quello della squadra
    più in basso in classifica che non ha preso gol. Il modulo è quello, tra quelli veri, che fa entrare più punti. */
 function top11(r){
-  var ms=S.matches.filter(function(m){ return +m.round===r&&played(m); }); if(ms.length<2) return null;
+  var ms=S.matches.filter(function(m){ return +m.round===r&&giocata(m); }); if(ms.length<2) return null;
   var n=S.teams.length, pos={}; S.teams.forEach(function(t){ var q=r>1?posAfter(t.id,r-1):null; if(q==null){ var tr=tableRow(t.id); q=tr?tr.pos:Math.round(n/2); } pos[t.id]=q; });
   var oppF=function(id){ return .7+.6*(n-pos[id])/Math.max(1,n-1); }, weakF=function(id){ return .8+.4*(pos[id]-1)/Math.max(1,n-1); };
   var byId={}; S.players.forEach(function(p){ byId[p.id]=p; });

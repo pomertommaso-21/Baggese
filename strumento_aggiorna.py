@@ -66,6 +66,7 @@ def piano(fn, ora):
             except SystemExit: note.append(f"squadra non riconosciuta: {p['casa']} – {p['ospite']}"); continue
             m = next((m for m in d["matches"] if m["round"] == r and {m["homeId"], m["awayId"]} == {h, a}), None)
             if not m: note.append(f"partita non trovata: {r}ª {p['casa']} – {p['ospite']}"); continue
+            if m.get("tav"): continue   # persa a tavolino da tutte e due: non si rilegge
             nuovo = (gh, gv) if m["homeId"] == h else (gv, gh)
             vecchio = None if m.get("hg") in ("", None) else (int(m["hg"]), int(m["ag"]))
             tit = f"{r}ª {p['casa']} {gh}–{gv} {p['ospite']}"

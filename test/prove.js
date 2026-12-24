@@ -123,6 +123,16 @@ function server() {
       ok(r.inizio < 3 && r.fine < 1 && r.corsa > 20 && r.cambi <= 1 && !r.resti, k + ' ' + v, JSON.stringify(r)); }
     await p.ctx.close(); });
 
+  await sezione('Partita persa a tavolino da tutte e due', async () => {
+    const p = await apri({ team: 't_corsico' }), d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data.json'), 'utf8')), uff = d.imported.rows;
+    if (d.imported.uff) { await p.tab('classifica'); await p.waitForTimeout(900);
+      const r = await p.evaluate(() => [...document.querySelectorAll('.cls-main .crow')].map(x => x.dataset.tid + ' ' + x.querySelector('.crow-main').innerText.trim().split(/\s+/).pop()));
+      ok(r.length === 16 && uff.every(x => r.includes(x.teamId + ' ' + x.pts)), 'classifica come il comunicato ufficiale', r.join(', ')); await p.tab('home'); await p.waitForTimeout(700); }
+    await p.tab('partite'); await p.waitForTimeout(700); await p.evaluate(() => [...document.querySelectorAll('[data-round="15"]')].find(x => x.offsetWidth).click()); await p.waitForTimeout(1300);
+    await p.evaluate(() => [...document.querySelectorAll('[data-view="m15_5"]')].find(x => x.offsetWidth).click()); await p.waitForTimeout(700);
+    const s = await p.evaluate(() => document.getElementById('dlg').innerText); ok(/A tavolino/.test(s) && /In campo era 2–2/.test(s) && !/Finale/.test(s), 'la scheda lo spiega', s.slice(0, 200));
+    await p.ctx.close(); });
+
   await sezione('Stemmi già pronti quando cambia la pagina', async () => {
     const p = await apri(); await p.waitForTimeout(600);
     for (const t of ['partite', 'classifica', 'rosa', 'home']) { const r = await p.evaluate(t => new Promise(res => { document.querySelector('#app>.view').dataset.vecchia = 1; document.querySelector('nav.tabs [data-tab="' + t + '"]').click(); const t0 = performance.now(); (function g() { const v = document.querySelector('#app>.view:not([data-vecchia])'); if (!v) return performance.now() - t0 < 3000 ? requestAnimationFrame(g) : res({ tutti: 0 }); const V = [...v.querySelectorAll('.crest img')]; res({ tutti: V.length, no: V.filter(i => !i.classList.contains('ci') || !/^url/.test(getComputedStyle(i).backgroundImage)).length }); })(); }), t); await p.waitForTimeout(700); ok(r.tutti > 0 && r.no === 0, t, JSON.stringify(r)); }

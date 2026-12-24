@@ -32,7 +32,8 @@ function matchImage(m){
     x.font='700 42px '+SF; x.fillStyle='#FFFFFF';
     [[m.homeId,270],[m.awayId,810]].forEach(function(s){ shrWrap(x,tname(s[0]),420,2).forEach(function(l,i){ x.fillText(l,s[1],578+i*50); }); });
     var pl=played(m);
-    if(pl){ x.font='800 230px '+SD;
+    if(m.tav){ x.font='800 110px '+SD; x.fillStyle='#FFFFFF'; x.fillText('A tavolino',W/2,840); x.font='700 34px '+SF; x.fillStyle='rgba(255,255,255,.7)'; x.fillText('0–3 per tutte e due',W/2,912); }
+    else if(pl){ x.font='800 230px '+SD;
       var hs=String(m.hg), as=String(m.ag), dw=x.measureText('–').width*.62;
       x.fillStyle='#FFFFFF';
       x.textAlign='right';

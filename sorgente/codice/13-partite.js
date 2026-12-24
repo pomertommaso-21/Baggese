@@ -57,7 +57,7 @@ function calRow(m,isNext){
   var wl=whenLabel(m.date), meta=[(m.round?m.round+'ª giornata':''),(home?'in casa':'in trasferta'),(m.time?esc(m.time):''),(isNext&&wl?wl.toLowerCase():'')].filter(Boolean).join(' · ');
   return '<div class="cal-row'+(isNext?' next':'')+'" data-h="'+(home?1:0)+'"><button type="button" class="cal-main" data-view="'+m.id+'"><span class="dtile">'+(dt?'<b>'+dt.getDate()+'</b><span>'+["dom","lun","mar","mer","gio","ven","sab"][dt.getDay()]+'</span>':'<b>–</b>')
       +'</span><span class="col" style="min-width:0;gap:2px"><span class="t">'+crest(opp,28)+'<b class="ellipsis">'+esc(tname(opp))+'</b></span><span class="meta">'+meta
-      +'</span></span>'+(played(m)?'<span class="fx-score"><span class="num">'+esc(m.hg)+'–'+esc(m.ag)+'</span><span class="res-dot r-'+r+'">'+r+'</span></span>':'')+'</button>'
+      +'</span></span>'+(played(m)?'<span class="fx-score"><span class="num">'+esc(ptsDi(m,my))+'</span><span class="res-dot r-'+r+'">'+r+'</span></span>':'')+'</button>'
       +(!played(m)&&m.date?'<button type="button" class="ical" data-ics="'+m.id+'" aria-label="Aggiungi al calendario">'+icon("calplus")+'</button>':'')+'</div>';
 }
 function icsEsc(t){ return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
@@ -93,7 +93,7 @@ function addToCalendar(which){
 function boardRow(m){ return boardRowSz(m,30); }
 function boardRowSz(m,sz){ var my=me();
   return '<button type="button" class="board'+(involves(m,my)?' is-me':'')+'" data-view="'+m.id+'"><span class="b-team'+(m.homeId===my?' me':'')+'"><span class="nm">'+esc(tname(m.homeId))
-      +'</span>'+crest(m.homeId,sz)+'</span><span class="b-score">'+(played(m)?esc(m.hg)+'<i>–</i>'+esc(m.ag):'<small>'+esc(boardWhen(m))+'</small>')+'</span><span class="b-team away'
+      +'</span>'+crest(m.homeId,sz)+'</span><span class="b-score">'+(m.tav?'<small>a tavolino</small>':played(m)?esc(m.hg)+'<i>–</i>'+esc(m.ag):'<small>'+esc(boardWhen(m))+'</small>')+'</span><span class="b-team away'
       +(m.awayId===my?' me':'')+'">'+crest(m.awayId,sz)+'<span class="nm">'+esc(tname(m.awayId))+'</span></span></button>';
 }
 

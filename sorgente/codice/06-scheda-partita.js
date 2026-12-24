@@ -11,7 +11,7 @@ function vsBlock(m){ var H=m.homeId, A=m.awayId, my=me(), rh=tableRow(H), ra=tab
   var who=function(t){ var top=topScorers(t,2); return top.length?top.map(function(o){ return '<button type="button" class="plink" data-player="'+o.p.id+'">'+esc(sName({playerId:o.p.id},true))+' <span class="muted">'+o.g+'</span></button>'; }).join(''):'<span class="muted">–</span>'; };
   var opp=H===my?A:H, and=null;
   if(+m.round>15) and=S.matches.filter(function(x){ return +x.round===+m.round-15 && involves(x,H) && involves(x,A) && played(x); })[0];
-  var note=and?'<button type="button" class="mx-and" data-view="'+and.id+'"><span>Andata</span>'+crest(and.homeId,18)+'<b class="num">'+esc(and.hg)+'–'+esc(and.ag)+'</b>'+crest(and.awayId,18)+icon("right")+'</button>'
+  var note=and?'<button type="button" class="mx-and" data-view="'+and.id+'"><span>Andata</span>'+crest(and.homeId,18)+'<b class="num">'+esc(ptsDi(and))+'</b>'+crest(and.awayId,18)+icon("right")+'</button>'
     :(+m.round<=15?'<span class="mx-note">Primo confronto · ritorno alla '+(+m.round+15)+'ª</span>':'');
   return '<div class="mx-sec"><div class="mx-sec-h"><h3>Verso la partita</h3>'+note+'</div>'
     +'<div class="mx-tab">'+row('Punti',g(rh,'pts'),g(ra,'pts'),'high')+row('Gol fatti',g(rh,'gf'),g(ra,'gf'),'high')+row('Gol subiti',g(rh,'gs'),g(ra,'gs'),'low')
@@ -32,11 +32,12 @@ function openMatchView(id){
       +m.id+'" aria-label="Condividi">'+icon("share")+'</button><button class="mx-ib" type="button" data-edit="'+m.id+'" aria-label="'+(pl?'Modifica risultato':'Inserisci risultato')
       +'">'+icon(pl?"edit":"plus")+'</button><button class="btn sm" type="button" data-act="close" aria-label="Chiudi">'+icon("x")+'</button></span></div>';
   h+='<div class="mh">'+side(m.homeId)+'<div class="mh-mid">'
-    +(pl?'<span class="mh-score num">'+esc(m.hg)+'<i>–</i>'+esc(m.ag)+'</span><span class="mh-st">Finale</span>'+(m.date?'<span class="mh-dt">'+esc(fmtDate(m.date))+'</span>':'')
+    +(m.tav?'<span class="mh-time sm">A tavolino</span><span class="mh-st">Persa da entrambe</span>'+(m.date?'<span class="mh-dt">'+esc(fmtDate(m.date))+'</span>':''):pl?'<span class="mh-score num">'+esc(m.hg)+'<i>–</i>'+esc(m.ag)+'</span><span class="mh-st">Finale</span>'+(m.date?'<span class="mh-dt">'+esc(fmtDate(m.date))+'</span>':'')
        :(m.time?'<span class="mh-time num">'+esc(m.time)+'</span><span class="mh-dt">'+esc(m.date?fmtDate(m.date):'Data da definire')+'</span>':'<span class="mh-time sm">'+esc(m.date?fmtDate(m.date):'Da definire')+'</span><span class="mh-dt">orario da definire</span>')+(when?'<span class="mh-when">'+esc(when)+'</span>':''))
     +'</div>'+side(m.awayId)+'</div></div>';
   if(pl){
-    if(!sc.length){ h+='<div class="mv-empty">'+(+m.hg+ +m.ag===0?'Nessun gol, finita 0–0.':'Marcatori non disponibili per questa partita.')+'</div>'; }
+    if(m.tav) h+='<div class="mv-empty mv-tav"><b>0–3 per tutte e due, zero punti</b><span>'+esc('Decisione del giudice sportivo'+(m.tav.cu?' ('+m.tav.cu+')':'')+'. '+(m.tav.nota||'')+(m.tav.hg!=null?' In campo era '+m.tav.hg+'–'+m.tav.ag+': i gol non contano, i cartellini sì.':''))+'</span></div>';
+    else if(!sc.length){ h+='<div class="mv-empty">'+(+m.hg+ +m.ag===0?'Nessun gol, finita 0–0.':'Marcatori non disponibili per questa partita.')+'</div>'; }
     else if(hasMin){
       sc.sort(function(a,b){return minKey(a)-minKey(b);});
       var hh=0, aa=0;

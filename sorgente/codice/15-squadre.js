@@ -54,7 +54,7 @@ function teamMatches(tid){
 /* Numeri: casa e trasferta, marcatori, record della squadra */
 function teamNumbers(tid){
   var out='', ms=S.matches.filter(function(m){ return played(m)&&involves(m,tid); }).sort(sortMatches);
-  var split=function(home){ var r={g:0,v:0,n:0,p:0,gf:0,gs:0,pts:0}; ms.forEach(function(m){ var h=m.homeId===tid; if(h!==home) return; var f=+(h?m.hg:m.ag), a=+(h?m.ag:m.hg); r.g++; r.gf+=f; r.gs+=a; if(f>a){r.v++;r.pts+=3;} else if(f<a) r.p++; else {r.n++;r.pts++;} }); return r; };
+  var split=function(home){ var r={g:0,v:0,n:0,p:0,gf:0,gs:0,pts:0}; ms.forEach(function(m){ var h=m.homeId===tid; if(h!==home) return; var x=gSub(m,tid), f=x[0], a=x[1]; r.g++; r.gf+=f; r.gs+=a; if(f>a){r.v++;r.pts+=3;} else if(f<a) r.p++; else {r.n++;r.pts++;} }); return r; };
   var c=split(true), t=split(false);
   if(c.g||t.g) out+='<section class="card"><div class="card-head"><h2>Casa e trasferta</h2></div><div class="ct-mini"><div class="ctm-h"><span></span><span>G</span><span>V</span><span>N</span><span>S</span><span>GF</span><span>GS</span><span>PT</span></div>'+[["Casa",c],["Trasferta",t]].map(function(x){ var r=x[1];
     return '<div class="ctm-r"><span>'+x[0]+'</span><span>'+r.g+'</span><span>'+r.v+'</span><span>'+r.n+'</span><span>'+r.p+'</span><span>'+r.gf+'</span><span>'+r.gs+'</span><b>'+r.pts+'</b></div>'; }).join("")+'</div></section>';
@@ -63,13 +63,13 @@ function teamNumbers(tid){
       +o.g+'</b></button>'; }).join("")
       +'</div></section>';
   if(ms.length){
-    var mk=function(m){ var h=m.homeId===tid; return {m:m,f:+(h?m.hg:m.ag),a:+(h?m.ag:m.hg)}; }, L=ms.map(mk);
+    var mk=function(m){ var x=gSub(m,tid); return {m:m,f:x[0],a:x[1]}; }, L=ms.map(mk);
     var bw=L.filter(function(x){return x.f>x.a;}).sort(function(a,b){ return (b.f-b.a)-(a.f-a.a)||b.f-a.f; })[0];
     var bl=L.filter(function(x){return x.f<x.a;}).sort(function(a,b){ return (b.a-b.f)-(a.a-a.f)||b.a-a.a; })[0];
     var mg=L.slice().sort(function(a,b){ return (b.f+b.a)-(a.f+a.a); })[0];
     var rr=function(lab,x,val){ if(!x) return '';
       var m=x.m;
-      return '<button type="button" class="tn-rec" data-view="'+m.id+'"><span class="rec-lab">'+lab+'</span><span class="tn-recm">'+crest(m.homeId,20)+'<span class="ellipsis">'+esc(tname(m.homeId))+' <span class="num">'+m.hg+'–'+m.ag+'</span> '+esc(tname(m.awayId))+'</span>'+crest(m.awayId,20)+'</span><span class="rec-sub">'+m.round+'ª giornata · '+val+'</span></button>'; };
+      return '<button type="button" class="tn-rec" data-view="'+m.id+'"><span class="rec-lab">'+lab+'</span><span class="tn-recm">'+crest(m.homeId,20)+'<span class="ellipsis">'+esc(tname(m.homeId))+' <span class="num">'+ptsDi(m,tid)+'</span> '+esc(tname(m.awayId))+'</span>'+crest(m.awayId,20)+'</span><span class="rec-sub">'+m.round+'ª giornata · '+val+'</span></button>'; };
     out+='<section class="card"><div class="card-head"><h2>Record della squadra</h2></div><div class="list">'+rr('Vittoria più larga',bw,bw?'+'+(bw.f-bw.a)+' di scarto':'')+rr('Sconfitta più pesante',bl,bl?'−'+(bl.a-bl.f)+' di scarto':'')+rr('Partita con più gol',mg,mg?(mg.f+mg.a)+' gol':'')+'</div></section>';
   }
   out+=goalMap(tid);

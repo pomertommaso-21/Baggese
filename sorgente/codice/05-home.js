@@ -26,7 +26,7 @@ function vHome(){
     var r=resultFor(last,my);
     var lside=function(id,cls){ return '<span class="hl-t '+cls+(id===my?' me':'')+'">'+(cls==='l'?'<span class="ellipsis">'+esc(tname(id))+'</span>'+crest(id,22):crest(id,22)+'<span class="ellipsis">'+esc(tname(id))+'</span>')+'</span>'; };
     b2+='<div class="card-head"><h2>Ultimo risultato</h2><span class="meta"><b class="hl-r r-'+r+'">'+resLabel(r)+'</b> · '+(last.round?last.round+'ª · ':'')+esc(fmtDate(last.date))+'</span></div>'
-      +'<button type="button" class="hl" data-view="'+last.id+'">'+lside(last.homeId,'l')+'<b class="hl-s num">'+esc(last.hg)+'–'+esc(last.ag)+'</b>'+lside(last.awayId,'r')+'</button>';
+      +'<button type="button" class="hl" data-view="'+last.id+'">'+lside(last.homeId,'l')+'<b class="hl-s num">'+esc(ptsDi(last,my))+'</b>'+lside(last.awayId,'r')+'</button>';
     var cg=function(x){ return x.split('<br>').join(', ').replace(/ [A-ZÀ-Ý]\.(?=,| ×|<|$)/g,''); };
     var sh=cg(tsc(last,last.homeId)), sa=cg(tsc(last,last.awayId));
     if(sh||sa) b2+='<div class="hl-sc"><span class="l">'+sh+'</span><span class="r">'+sa+'</span></div>';
@@ -89,8 +89,8 @@ function hmSeason(tid){ var mine=S.matches.filter(function(m){return involves(m,
   var same=true; for(var q=1;q<=half;q++) if(opp(q)!==opp(q+half)) same=false;
   var cell=function(r,withCrest){ var m=byR[r], cr=withCrest&&m?crest(opp(r),16):withCrest?'<span class="hs-cr"></span>':'';
     if(!m) return '<span class="hs-c off" aria-label="'+r+'ª giornata: riposo">'+cr+'<span class="hs-p"></span></span>';
-    var hm=m.homeId===tid, isN=next&&m.id===next.id, al=r+'ª giornata, '+(hm?'in casa':'fuori')+', '+tname(m.homeId)+(played(m)?' '+m.hg+' a '+m.ag+' ':' contro ')+tname(m.awayId);
-    if(played(m)){ var rr=resultFor(m,tid), f=hm?m.hg:m.ag, a=hm?m.ag:m.hg;
+    var hm=m.homeId===tid, isN=next&&m.id===next.id, al=r+'ª giornata, '+(hm?'in casa':'fuori')+', '+tname(m.homeId)+(m.tav?' (a tavolino) ':played(m)?' '+m.hg+' a '+m.ag+' ':' contro ')+tname(m.awayId);
+    if(played(m)){ var rr=resultFor(m,tid), x=gSub(m,tid), f=x[0], a=x[1];
       return '<button type="button" class="hs-c r-'+rr+'" data-view="'+m.id+'" aria-label="'+esc(al)+'">'+cr+'<span class="hs-p num">'+esc(f)+'-'+esc(a)+'</span></button>'; }
     return '<button type="button" class="hs-c fu'+(isN?' nx':'')+'" data-view="'+m.id+'" aria-label="'+esc(al)+'">'+cr+'<span class="hs-p num">'+(m.date?esc(+m.date.slice(8,10)+'/'+(+m.date.slice(5,7))):'')+'</span></button>'; };
   var line=function(a,b,l,wc){ var c=''; for(var r=a;r<=b;r++) c+=cell(r,wc); return '<span class="hs-l">'+l+'</span>'+c; };
@@ -134,7 +134,7 @@ function hmNext(next){
     pron=ln('Pronostico<small>pari '+ax+'%</small>','<b class="num'+(a1>a2?' on':'')+'">'+a1+'%</b>','<b class="num'+(a2>a1?' on':'')+'">'+a2+'%</b>','hx-pn'); }
   var and=null;
   if(+next.round>15) and=S.matches.filter(function(m){ return +m.round===+next.round-15 && involves(m,my) && involves(m,opp) && played(m); })[0];
-  var note=and?'<button type="button" class="and-chip" data-view="'+and.id+'"><span class="meta">Andata</span>'+crest(and.homeId,16)+'<span class="num">'+esc(and.hg)+'–'+esc(and.ag)+'</span>'+crest(and.awayId,16)+'</button>'
+  var note=and?'<button type="button" class="and-chip" data-view="'+and.id+'"><span class="meta">Andata</span>'+crest(and.homeId,16)+'<span class="num">'+esc(ptsDi(and,my))+'</span>'+crest(and.awayId,16)+'</button>'
     :'';
   return '<section class="block span2 hm-blk"><div class="night hero hm-nx"><div class="hm-nh"><span>'+(md?(md.day===0?'Giorno partita':'Vigilia'):'Prossima partita')+(next.round?' · '+next.round+'ª giornata':'')+'</span>'+(wl?'<span class="hm-when">'+wl+'</span>':'')+'</div>'
     +'<button type="button" class="hm-mu" data-view="'+next.id+'">'+sd(H,'l')+'<span class="hm-ct">'+mid+'</span>'+sd(A,'r')+'</button>'+mdb+'</div>'

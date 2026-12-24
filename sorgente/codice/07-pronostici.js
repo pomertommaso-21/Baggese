@@ -8,7 +8,7 @@
    indovina le successive): si tiene solo quello che sbaglia di meno. Dare più peso alle ultime partite peggiorava: scartato. */
 var PR_K=3, PR_EX=.9, PR_DRAW=.15, PR_UNC=.5;
 function prModel(upTo){
-  var ms=S.matches.filter(function(m){ return played(m)&&(!upTo||(m.round&&+m.round<upTo)); }); if(ms.length<Math.max(6,S.teams.length/2)) return null;
+  var ms=S.matches.filter(function(m){ return giocata(m)&&(!upTo||(m.round&&+m.round<upTo)); }); if(ms.length<Math.max(6,S.teams.length/2)) return null;
   var hg=0, ag=0; ms.forEach(function(m){ hg+= +m.hg; ag+= +m.ag; });
   var n=ms.length, muH=Math.max(.3,hg/n), muA=Math.max(.3,ag/n), avg=(muH+muA)/2, K=PR_K, T={}, ids=[];
   S.teams.forEach(function(t){ T[t.id]={gf:0,ga:0,g:0,a:1,d:1}; ids.push(t.id); });
@@ -78,7 +78,7 @@ function prjInput(){ var mod=prModel(); if(!mod) return null; var ids=S.teams.ma
   if(imp.length&&ir){ var at=standings(ir); imp.forEach(function(x){ var c=at.filter(function(y){return y.id===x.id;})[0]; if(c&&+x.g===c.g&&+x.pts!==c.pts) pen[x.id]=+x.pts-c.pts; }); }
   var pts=[], gd=[], gf=[], a0=[], d0=[], sa=[], sdv=[]; ids.forEach(function(id){ var r=st.filter(function(x){return x.id===id;})[0]||{pts:0,gf:0,gs:0}, t=mod.T[id]; pts.push(r.pts+(pen[id]||0)); gd.push(r.gf-r.gs); gf.push(r.gf); a0.push(t.a); d0.push(t.d); sa.push(t.sa); sdv.push(t.sd); });
   var hp=new Array(n*n).fill(0), hgd=new Array(n*n).fill(0);
-  S.matches.forEach(function(m){ if(!played(m)) return; var h=ix[m.homeId], w=ix[m.awayId]; if(h==null||w==null) return; var a=+m.hg, b=+m.ag;
+  S.matches.forEach(function(m){ if(!giocata(m)) return; var h=ix[m.homeId], w=ix[m.awayId]; if(h==null||w==null) return; var a=+m.hg, b=+m.ag;
     hgd[h*n+w]+=a-b; hgd[w*n+h]+=b-a; if(a>b) hp[h*n+w]+=3; else if(a<b) hp[w*n+h]+=3; else { hp[h*n+w]++; hp[w*n+h]++; } });
   var rem=[]; S.matches.forEach(function(m){ if(played(m)||ix[m.homeId]==null||ix[m.awayId]==null) return; rem.push([ix[m.homeId],ix[m.awayId]]); });
   if(!rem.length) return null; var k=prKey(), seed=7; for(var q=0;q<k.length;q++) seed=(seed*31+k.charCodeAt(q))>>>0;

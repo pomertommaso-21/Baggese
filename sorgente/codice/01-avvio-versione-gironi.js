@@ -22,7 +22,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-24.64";
+var APP_VERSION="2026-12-24.65";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -141,6 +141,11 @@ function openGironi(){
 }
 
 function played(m){ return m.hg!=null && m.ag!=null && m.hg!=="" && m.ag!==""; }
+/* partita persa a tavolino da tutte e due (m.tav): per ciascuna conta come uno 0–3, i gol segnati in campo non valgono.
+   gSub = gol fatti e subiti da una squadra; giocata = partita vera, per medie, pronostici e Top 11; ptsDi = risultato da scrivere */
+function giocata(m){ return played(m)&&!m.tav; }
+function gSub(m,id){ var h=m.homeId===id; return m.tav?[0,3]:h?[+m.hg,+m.ag]:[+m.ag,+m.hg]; }
+function ptsDi(m,id){ return m.tav?(id==null?'a tavolino':m.homeId===id?'0–3':'3–0'):m.hg+'–'+m.ag; }
 function involves(m,id){ return m.homeId===id || m.awayId===id; }
 function fmtDate(d,t){ if(!d) return t||"";
   var p=d.split("-");
@@ -150,7 +155,7 @@ function fmtDate(d,t){ if(!d) return t||"";
   var mm=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][+p[1]-1];
   return gg+" "+(+p[2])+" "+mm+(t? " · "+t : ""); }
 function sortMatches(a,b){ var ra=a.round||999, rb=b.round||999; if(ra!==rb) return ra-rb; return String(a.date||"9").localeCompare(String(b.date||"9")); }
-function resultFor(m,id){ if(!played(m)) return null; var g1=+(m.homeId===id? m.hg:m.ag), g2=+(m.homeId===id? m.ag:m.hg); return g1>g2?"V":g1<g2?"P":"N"; }
+function resultFor(m,id){ if(!played(m)) return null; var g=gSub(m,id), g1=g[0], g2=g[1]; return g1>g2?"V":g1<g2?"P":"N"; }
 var BK_KEYS=["baggese-follow","baggese-myteam","baggese-mygirone","baggese-theme","baggese-arrows","baggese-goal","baggese-acc","baggese-rk"];
 function bkCode(){ var o={}; BK_KEYS.forEach(function(k){ try { var v=localStorage.getItem(k); if(v!=null) o[k.slice(8)]=v; } catch(e){} });
   if(!o.follow&&FOL.length) o.follow=JSON.stringify(FOL); if(!o.myteam&&MYT) o.myteam=MYT; if(!o.mygirone&&MYG) o.mygirone=MYG;

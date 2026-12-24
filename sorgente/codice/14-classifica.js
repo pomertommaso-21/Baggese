@@ -48,7 +48,7 @@ function last5Table(){
   var list=S.teams.map(function(t){
     var r={id:t.id,g:0,v:0,n:0,p:0,gf:0,gs:0,pts:0,form:[]};
     S.matches.filter(function(m){ return played(m)&&involves(m,t.id); }).sort(sortMatches).slice(-5).forEach(function(m){
-      var f=+(m.homeId===t.id?m.hg:m.ag), a=+(m.homeId===t.id?m.ag:m.hg);
+      var x=gSub(m,t.id), f=x[0], a=x[1];
       r.g++; r.gf+=f; r.gs+=a;
       if(f>a){ r.v++; r.pts+=3; r.form.push("V"); } else if(f<a){ r.p++; r.form.push("P"); } else { r.n++; r.pts++; r.form.push("N"); }
     });
@@ -84,7 +84,7 @@ function vClassifica(){
   /* con il quarto pulsante (Proiezione) i pulsanti occupano tutta la riga: la divisione scelta (Casa, Trasferta, Forma) si legge sul pulsante Punti */
   h+='<div class="srt-row"><div class="seg sm srt'+(four?' four':'')+'" role="group" aria-label="Ordina">'+[["pts","Punti"],["gf","Attacco"],["gs","Difesa"]].concat(four?[["prj","Proiezione"]]:[]).map(function(o){ var on=clsSort===o[0];
     return '<button type="button" data-srt="'+o[0]+'" aria-pressed="'+on+'"'+(o[0]==="pts"?' aria-haspopup="menu"':'')+'>'+(four&&o[0]==="pts"&&clsScope!=="all"?SCOPE_LAB[clsScope]:o[1])
-        +(on&&o[0]==="pts"&&!cf.active?'<span class="srt-car">'+icon("chev")+'</span>':'')+'</button>'; }).join("")+'</div>'+(four?'':clsScope!=="all"&&!cf.active?'<span class="srt-scope">'+({home:"Casa",away:"Trasferta",last5:"Forma"})[clsScope]+'</span>':tcOk&&clsSort==="pts"?'<span class="zok" title="Uguale alla classifica di Tuttocampo dopo la '+chk0.round+'ª giornata">'+icon("check")+'Come Tuttocampo</span>':'')+'</div>';
+        +(on&&o[0]==="pts"&&!cf.active?'<span class="srt-car">'+icon("chev")+'</span>':'')+'</button>'; }).join("")+'</div>'+(four?'':clsScope!=="all"&&!cf.active?'<span class="srt-scope">'+({home:"Casa",away:"Trasferta",last5:"Forma"})[clsScope]+'</span>':tcOk&&clsSort==="pts"?'<span class="zok" title="Uguale alla classifica '+(S.imported.uff?'del comunicato ufficiale':'di Tuttocampo')+' dopo la '+chk0.round+'ª giornata">'+icon("check")+''+(S.imported.uff?'Classifica ufficiale':'Come Tuttocampo')+'</span>':'')+'</div>';
   var CR=null;
   if (cf.active){ tb={src:"calc", rows:filteredTable(cf.from,cf.to,cf.side)}; calc=tb.rows; ZOFF=true; }
   var scoped=!cf.active&&clsScope!=="all", gen=tb;
@@ -117,7 +117,7 @@ function vClassifica(){
   else if(sorted) h+='<span class="tiny muted">'+(clsSort==="gf"?'Ordinata per gol fatti: il miglior attacco in cima':'Ordinata per gol subiti: la miglior difesa in cima')+'. Tocca Punti per tornare alla classifica.</span>';
   else if(scoped){ var mr=tb.rows.filter(function(r){return r.id===my;})[0], gr=gen.rows.filter(function(r){return r.id===my;})[0];
     h+='<span class="tiny muted">'+(clsScope==="last5"?'Forma: solo le ultime 5 partite di ogni squadra':clsScope==="home"?'Solo le partite giocate in casa':'Solo le partite giocate in trasferta')+(mr&&gr?': '+esc(tname(my))+' <b>'+mr.pos+'ª</b> (nella classifica vera '+gr.pos+'ª)':'')+'. Niente zone e frecce, non è la classifica ufficiale.</span>'; }
-  else h+=zLegend(four&&tcOk?'<span class="zok" title="Uguale alla classifica di Tuttocampo dopo la '+chk0.round+'ª giornata">'+icon("check")+'Come Tuttocampo</span>':''), FN=forbNotes(tb.rows);
+  else h+=zLegend(four&&tcOk?'<span class="zok" title="Uguale alla classifica '+(S.imported.uff?'del comunicato ufficiale':'di Tuttocampo')+' dopo la '+chk0.round+'ª giornata">'+icon("check")+''+(S.imported.uff?'Classifica ufficiale':'Come Tuttocampo')+'</span>':''), FN=forbNotes(tb.rows);
   h+='</div>';
   }
   if(tab==="classifica"&&!cf.active&&!CLS_NOPRJ) setTimeout(prjStart,80);
