@@ -2038,11 +2038,14 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 /* === Home pulita: più aria, una cosa per blocco, il resto nelle pieghe === */
 @media (max-width:959px){
 :root.uno.bl .home-grid{gap:12px!important}
-.bl-fg{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .42s cubic-bezier(.3,.72,.12,1),visibility 0s .4s}.bl-fo.open>.bl-fg{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .42s cubic-bezier(.3,.72,.12,1),visibility 0s}
-:root.uno.bl .home-grid .card>.bl-fo{margin-top:-5px}.bl-fi{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:11px;opacity:0;transition:opacity .22s ease}.bl-fo.open .bl-fi{opacity:1;transition:opacity .3s ease .1s}
+.bl-fg{height:0;overflow:hidden;visibility:hidden}.bl-fo.open>.bl-fg{height:auto;visibility:visible}
+:root.uno .bl-fi .hs-g :is(.hs-c,.hs-h){animation:none!important;opacity:1!important}
+.home-grid.bl-in{overflow-anchor:none}.bl-in .bl-fi{will-change:transform,opacity}
+.bl-die{position:absolute;z-index:-1;pointer-events:none}:root.uno.bl .home-grid .card.bl-mv{position:relative;isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important;overflow:visible!important}
+:root.uno.bl .home-grid .card>.bl-fo{margin-top:-5px}.bl-fi{display:flex;flex-direction:column;gap:11px}
 .bl-fi>:first-child{margin-top:6px!important}
 .bl-fb{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin-bottom:-12px;padding:0;background:none;border:0;color:var(--muted);font:600 14px/1 var(--uno);cursor:pointer}
-.bl-fb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.3,.72,.12,1)}.bl-fo.open .bl-fb svg{transform:rotate(180deg)}
+.bl-fb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .44s cubic-bezier(.32,.72,0,1)}.bl-fb[aria-expanded="true"] svg{transform:rotate(180deg)}
 /* prossima partita */
 :root.uno.bl .home-grid .hm-nx{padding-top:15px;padding-bottom:16px}:root.uno.bl .home-grid .hm-ns .crest{--s:50px!important}
 :root.uno.bl .hm-blk .hm-vsb{padding:14px 16px 12px;gap:4px}
@@ -2095,7 +2098,7 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root.uno.bl .pp-c .bl-pb i{background:rgba(255,255,255,.34)}:root.uno.bl .pp-c .bl-pb i.x{background:rgba(255,255,255,.17)}:root.uno.bl .pp-c .bl-pb i.me{background:#fff}
 :root.uno.bl .pp-c .bl-pl{color:rgba(255,255,255,.84)}:root.uno.bl .pp-c .bl-pl b{color:#fff}
 :root.uno.bl .pp-c .bl-fb{color:#fff;margin:2px 0 0;min-height:44px}
-:root.uno.bl .pp-c .bl-fg{margin:0 -4px}:root.uno.bl .pp-c .bl-fi{background:var(--surface);border-radius:26px;padding:0 16px}:root.uno.bl .pp-c .bl-fo.open .bl-fi{padding:14px 16px 16px}
+:root.uno.bl .pp-c .bl-fg{margin:0 -4px;border-radius:26px 26px 0 0}:root.uno.bl .pp-c .bl-fi{background:var(--surface);border-radius:26px;padding:14px 16px 16px}
 }
 @media (max-width:374px){:root.uno.bl .home-grid .pp-c .hm-ns .crest{--s:68px!important}:root.uno.bl .home-grid .pp-c .hm-ct{min-height:68px}:root.uno.bl .home-grid .pp-c .hm-ct b{font-size:29px}:root.uno.bl .home-grid .pp-c .hm-ns b{font-size:16px}}
 /* d: come c, con la luce del colore dell'avversaria dietro il suo stemma */
@@ -2141,7 +2144,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-24.59";
+var APP_VERSION="2026-12-24.60";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -5788,7 +5791,26 @@ function blMarcatori(b){ var my=me(), t=topScorers(my,4); if(!t.length) return; 
    Le informazioni restano tutte: quelle di dettaglio stanno dentro una piega. Il telefono ricorda quali pieghe hai lasciato aperte. */
 var BLP={}; try{ BLP=JSON.parse(localStorage.getItem("baggese-aperti")||"{}")||{}; }catch(e){}
 function blPiega(k,nome,nodi){ var on=!!BLP[k], f=blEl('<div class="bl-fo'+(on?' open':'')+'"><div class="bl-fg"><div class="bl-fi"></div></div><button type="button" class="bl-fb" data-bl="'+k+'" aria-expanded="'+on+'"><span>'+nome+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></div>').firstChild, d=f.querySelector(".bl-fi"); nodi.forEach(function(n){ if(n) d.appendChild(n); }); return f; }
-document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-bl]"); if(!b) return; var k=b.getAttribute("data-bl"), on=!BLP[k]; BLP[k]=on; try{ localStorage.setItem("baggese-aperti",JSON.stringify(BLP)); }catch(x){} haptic(); b.setAttribute("aria-expanded",String(on)); b.parentNode.classList.toggle("open",on); });
+/* Apertura e chiusura: l'altezza si calcola una volta sola, poi si muove tutto per trasformazione (niente ricalcoli a ogni fotogramma).
+   Il contenuto scende da sotto la riga che lo precede; pulsante, fondo del riquadro e blocchi seguenti scendono insieme a lui. */
+var BL_T=440, BL_C="cubic-bezier(.32,.72,0,1)";
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-bl]"); if(!b) return; var k=b.getAttribute("data-bl"), on=!BLP[k], f=b.parentNode; BLP[k]=on; try{ localStorage.setItem("baggese-aperti",JSON.stringify(BLP)); }catch(x){} haptic(); b.setAttribute("aria-expanded",String(on));
+  if(f._mv){ f._mv.su=on; f._mv.a.forEach(function(a){ a.reverse(); }); return; }   /* secondo tocco a metà strada: torna indietro da dov'è */
+  if(!mvSu()) { f.classList.toggle("open",on); return; } blMuovi(f,b,on); });
+function blMuovi(f,b,on){ var fg=f.querySelector(".bl-fg"), fi=f.querySelector(".bl-fi"), box=f.closest(".home-grid>*"), g=box.parentNode, h0=box.offsetHeight, dopo=[], n, a=[], dietro=null, st={su:on,a:a};
+  if(on) f.classList.add("open"); else f.classList.remove("open"); var h1=box.offsetHeight; if(!on) f.classList.add("open"); var lo=Math.min(h0,h1), hi=Math.max(h0,h1), d=hi-lo; if(!d){ f.classList.toggle("open",on); return; }
+  for(n=box.nextElementSibling;n;n=n.nextElementSibling) dopo.push(n); for(n=g.nextElementSibling;n;n=n.nextElementSibling) dopo.push(n); if(f.lastElementChild===b) dopo.push(b);
+  /* vicino al fondo della pagina, chiudendo la pagina si accorcia: la parte sopra scende della stessa misura, così alla fine non salta */
+  var giu=0; if(!on){ var de=document.documentElement; giu=Math.max(0,Math.round((window.scrollY||0)-(de.scrollHeight-d-innerHeight))); giu=Math.min(giu,window.scrollY||0); }
+  /* il riquadro cresce: una copia del suo fondo scende, quella ferma copre la parte alta */
+  if(box.classList.contains("card")){ var c=getComputedStyle(box), r=parseFloat(c.borderTopLeftRadius)||20, q=function(css){ return '<i style="position:absolute;box-sizing:border-box;left:0;right:0;background:'+c.backgroundColor+';border:'+c.borderTopWidth+' solid '+c.borderTopColor+';border-radius:'+r+'px;box-shadow:'+c.boxShadow+';'+css+'"></i>'; };
+    dietro=document.createElement("div"); dietro.className="bl-die"; dietro.setAttribute("aria-hidden","true"); var bw=parseFloat(c.borderTopWidth)||0; dietro.style.cssText="top:"+(-bw)+"px;left:"+(-bw)+"px;right:"+(-bw)+"px;height:"+hi+"px";
+    dietro.innerHTML='<div style="position:absolute;inset:0 -40px;clip-path:inset(0 0 '+(hi-r-2)+'px 0)"><div style="position:absolute;inset:0 40px">'+q("top:0;height:"+hi+"px")+'</div></div><div style="position:absolute;top:'+r+'px;left:-40px;right:-40px;bottom:-50px;overflow:hidden"><div class="bl-dg" style="position:absolute;left:40px;right:40px;top:'+(-r)+'px;height:'+hi+'px;will-change:transform">'+q("top:0;height:"+hi+"px")+'</div></div>'; box.appendChild(dietro); box.classList.add("bl-mv"); }
+  g.classList.add("bl-in");
+  var an=function(el,da,a_,op){ var K=[{transform:"translate3d(0,"+da+"px,0)"},{transform:"translate3d(0,"+a_+"px,0)"}]; if(op){ K[0].opacity=on?0:1; K[1].opacity=on?1:0; } a.push(el.animate(K,{duration:BL_T,easing:BL_C,fill:"both"})); }, A=on?-d:0, B=on?0:-d;
+  dopo.forEach(function(el){ an(el,A,B+(el===b?0:giu)); }); an(fi,A,B,!!dietro); if(dietro) an(dietro.querySelector(".bl-dg"),A,B);
+  if(giu){ an(box,0,giu); for(n=box.previousElementSibling;n;n=n.previousElementSibling) an(n,0,giu); }
+  f._mv=st; a[0].onfinish=function(){ f._mv=null; f.classList.toggle("open",st.su); if(dietro) dietro.remove(); box.classList.remove("bl-mv"); g.classList.remove("bl-in"); a.forEach(function(x){ x.cancel(); }); }; }
 function blPulita(g){ var q=function(c){ return g.querySelector(c); }, e, n;
   /* prossima partita: chi, quando e il pronostico; il confronto nella piega */
   if((e=q(".hm-blk .hx"))){ var pr=e.querySelector(".bl-pr"), altri=Array.prototype.filter.call(e.children,function(c){ return !c.contains(pr); }), ls=pr&&pr.closest(".hx-ls"); if(pr&&ls){ altri.push(ls); ls.removeChild(pr); e.appendChild(pr); e.appendChild(blPiega("cf","Confronto",altri)); } }

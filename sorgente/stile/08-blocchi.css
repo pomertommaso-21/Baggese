@@ -61,11 +61,14 @@
 /* === Home pulita: più aria, una cosa per blocco, il resto nelle pieghe === */
 @media (max-width:959px){
 :root.uno.bl .home-grid{gap:12px!important}
-.bl-fg{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .42s cubic-bezier(.3,.72,.12,1),visibility 0s .4s}.bl-fo.open>.bl-fg{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .42s cubic-bezier(.3,.72,.12,1),visibility 0s}
-:root.uno.bl .home-grid .card>.bl-fo{margin-top:-5px}.bl-fi{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:11px;opacity:0;transition:opacity .22s ease}.bl-fo.open .bl-fi{opacity:1;transition:opacity .3s ease .1s}
+.bl-fg{height:0;overflow:hidden;visibility:hidden}.bl-fo.open>.bl-fg{height:auto;visibility:visible}
+:root.uno .bl-fi .hs-g :is(.hs-c,.hs-h){animation:none!important;opacity:1!important}
+.home-grid.bl-in{overflow-anchor:none}.bl-in .bl-fi{will-change:transform,opacity}
+.bl-die{position:absolute;z-index:-1;pointer-events:none}:root.uno.bl .home-grid .card.bl-mv{position:relative;isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important;overflow:visible!important}
+:root.uno.bl .home-grid .card>.bl-fo{margin-top:-5px}.bl-fi{display:flex;flex-direction:column;gap:11px}
 .bl-fi>:first-child{margin-top:6px!important}
 .bl-fb{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin-bottom:-12px;padding:0;background:none;border:0;color:var(--muted);font:600 14px/1 var(--uno);cursor:pointer}
-.bl-fb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.3,.72,.12,1)}.bl-fo.open .bl-fb svg{transform:rotate(180deg)}
+.bl-fb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .44s cubic-bezier(.32,.72,0,1)}.bl-fb[aria-expanded="true"] svg{transform:rotate(180deg)}
 /* prossima partita */
 :root.uno.bl .home-grid .hm-nx{padding-top:15px;padding-bottom:16px}:root.uno.bl .home-grid .hm-ns .crest{--s:50px!important}
 :root.uno.bl .hm-blk .hm-vsb{padding:14px 16px 12px;gap:4px}
@@ -118,7 +121,7 @@
 :root.uno.bl .pp-c .bl-pb i{background:rgba(255,255,255,.34)}:root.uno.bl .pp-c .bl-pb i.x{background:rgba(255,255,255,.17)}:root.uno.bl .pp-c .bl-pb i.me{background:#fff}
 :root.uno.bl .pp-c .bl-pl{color:rgba(255,255,255,.84)}:root.uno.bl .pp-c .bl-pl b{color:#fff}
 :root.uno.bl .pp-c .bl-fb{color:#fff;margin:2px 0 0;min-height:44px}
-:root.uno.bl .pp-c .bl-fg{margin:0 -4px}:root.uno.bl .pp-c .bl-fi{background:var(--surface);border-radius:26px;padding:0 16px}:root.uno.bl .pp-c .bl-fo.open .bl-fi{padding:14px 16px 16px}
+:root.uno.bl .pp-c .bl-fg{margin:0 -4px;border-radius:26px 26px 0 0}:root.uno.bl .pp-c .bl-fi{background:var(--surface);border-radius:26px;padding:14px 16px 16px}
 }
 @media (max-width:374px){:root.uno.bl .home-grid .pp-c .hm-ns .crest{--s:68px!important}:root.uno.bl .home-grid .pp-c .hm-ct{min-height:68px}:root.uno.bl .home-grid .pp-c .hm-ct b{font-size:29px}:root.uno.bl .home-grid .pp-c .hm-ns b{font-size:16px}}
 /* d: come c, con la luce del colore dell'avversaria dietro il suo stemma */

@@ -115,6 +115,14 @@ function server() {
       await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), k); }
     await p.ctx.close(); });
 
+  await sezione('Menu a comparsa in Home: si muovono senza salti', async () => {
+    const p = await apri();
+    for (const k of ['cf', 'st', 'ob']) for (const v of ['si apre', 'si chiude']) {
+      const r = await p.evaluate(k => new Promise(res => { const b = document.querySelector('[data-bl="' + k + '"]'), box = b.closest('.home-grid>*'), n = box.nextElementSibling, y = []; scrollTo(0, b.getBoundingClientRect().top + scrollY - 300);
+        setTimeout(() => { const t0 = performance.now(), Y = () => n.getBoundingClientRect().top + scrollY; y.push(Y()); b.click(); y.push(Y()); let h = box.offsetHeight, cambi = 0; (function g() { y.push(Y()); if (box.offsetHeight !== h) { h = box.offsetHeight; cambi++; } if (performance.now() - t0 < 1100) requestAnimationFrame(g); else res({ inizio: Math.abs(y[1] - y[0]), fine: Math.abs(y[y.length - 1] - y[y.length - 6]), corsa: Math.abs(y[y.length - 1] - y[0]), cambi, resti: document.querySelectorAll('.bl-die,.bl-mv,.bl-in').length }); })(); }, 500); }), k);
+      ok(r.inizio < 3 && r.fine < 1 && r.corsa > 20 && r.cambi <= 1 && !r.resti, k + ' ' + v, JSON.stringify(r)); }
+    await p.ctx.close(); });
+
   await sezione('Due scorrimenti di fila tra le giornate contano entrambi', async () => {
     const p = await apri(); await p.tab('partite'); await p.waitForTimeout(600); await p.evaluate(() => { const a = [...document.querySelectorAll('.rchip:not(.future)')]; a[a.length - 1].click(); }); await p.waitForTimeout(1300);
     for (const [ms, att] of [[16, 0], [80, 120]]) {
