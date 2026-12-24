@@ -79,11 +79,10 @@ function parsePaste(text, modeSel, roundFallback){
   var ctx={round:null,date:null,time:null,gir:null,cat:null};
   var tg=(String(S.settings.girone||"").match(/girone\s+([A-Z]{1,2})\b/i)||[])[1];
   var tc=/terza/i.test(S.settings.girone)?"TERZA":/prima/i.test(S.settings.girone)?"PRIMA":/seconda/i.test(S.settings.girone)?"SECONDA":null;
-  var sawGir=false;
   function ok(){ if(ctx.cat && tc && ctx.cat.indexOf(tc)<0) return false; if(ctx.cat && /COPPA/.test(ctx.cat)) return false; if(tg && ctx.gir && ctx.gir!==tg.toUpperCase()) return false; return true; }
   for(var i=0;i<toks.length;i++){
     var t=toks[i];
-    if(t.t==="GIRONE"){ ctx.gir=t.v; sawGir=true; ctx.round=null; continue; }
+    if(t.t==="GIRONE"){ ctx.gir=t.v; ctx.round=null; continue; }
     if(t.t==="CAT"){ ctx.cat=t.v; ctx.gir=null; continue; }
     if(t.t==="ROUND"){ ctx.round=t.v; continue; }
     if(!ok()) continue;

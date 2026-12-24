@@ -8,7 +8,7 @@ html.dk .view>.seg,html.dk .rt-stick>.seg,html.dk .srt-row>.seg{align-self:flex-
 html.dk .view>.seg button,html.dk .rt-stick>.seg button,html.dk .srt-row>.seg button{padding:0 22px}
 html.dk .srt-row{justify-content:flex-start;gap:16px}
 /* righe che si toccano: sul computer reagiscono al passaggio del mouse */
-html.dk .board:hover,html.dk .cal-main:hover,html.dk .dk-fx-r:hover,html.dk .dk-sc-r:hover,html.dk .dk-mk-r:hover,html.dk .pl:hover,html.dk .srow:hover,html.dk .tn-r:hover{background:var(--surface-2);border-radius:10px}
+html.dk .board:hover,html.dk .cal-main:hover,html.dk .dk-sc-r:hover,html.dk .dk-mk-r:hover,html.dk .pl:hover,html.dk .srow:hover,html.dk .tn-r:hover{background:var(--surface-2);border-radius:10px}
 html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 
 /* ===== Home ===== */
@@ -25,8 +25,8 @@ html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 .dk-st{grid-area:st}.dk-c.dk-st{display:flex}
 .dk-c{display:flex;flex-direction:column;min-width:0}
 .dk-c>.card,.dk-c>section{flex:1}
-.dk-hero{grid-area:hero}.dk-tb{grid-area:tb}.dk-lr{grid-area:lr}.dk-fm{grid-area:fm}.dk-fx{grid-area:fx}.dk-sc{grid-area:sc}.dk-rd{grid-area:rd}
-.dk-c.dk-tb,.dk-c.dk-lr,.dk-c.dk-fm,.dk-c.dk-fx,.dk-c.dk-sc,.dk-c.dk-rd{display:flex}
+.dk-hero{grid-area:hero}.dk-tb{grid-area:tb}.dk-lr{grid-area:lr}.dk-fm{grid-area:fm}.dk-sc{grid-area:sc}.dk-rd{grid-area:rd}
+.dk-c.dk-tb,.dk-c.dk-lr,.dk-c.dk-fm,.dk-c.dk-sc,.dk-c.dk-rd{display:flex}
 /* prossima partita */
 .dk-home .hm-blk{display:flex;flex-direction:column;height:100%}
 .dk-home .hm-nx{padding:20px 26px!important}
@@ -38,14 +38,12 @@ html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 .dk-home .hm-vsb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 26px 16px}
 /* ultimo risultato */
 .dk-c .dk-lr{display:flex;flex-direction:column}
-.dk-lr-b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;color:inherit;font:inherit;cursor:pointer;border-radius:12px}
-.dk-lr-b:hover{background:var(--surface-2)}
+
 .dk-lr-t{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
 .dk-lr-t b{font-size:16px;font-weight:700}
 .dk-lr-t.me b{color:var(--brand)}
 .dk-lr-t>span{font-size:12.5px;color:var(--muted);line-height:1.35}
-.dk-lr-c{display:flex;flex-direction:column;align-items:center;gap:6px}
-.dk-lr-c b{font-family:var(--display);font-size:clamp(30px,2.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+
 .dk-lnk{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:10px 4px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
 .dk-lnk span{flex:1}.dk-lnk svg.i{width:17px;height:17px;color:var(--muted)}.dk-lnk svg.i:first-child{color:var(--brand)}
 .dk-lnk:hover span{text-decoration:underline}
@@ -61,13 +59,7 @@ html.dk .board,html.dk .cal-main,html.dk .pl,html.dk .srow{cursor:pointer}
 @media (max-width:1399px){ .dk-role{display:none} }
 .dk-sc-n{font-family:var(--display);font-size:18px;font-weight:800;color:var(--brand)}
 /* prossime partite */
-.dk-fx{display:flex;flex-direction:column}
-.dk-fx-r{display:flex;align-items:center;gap:12px;padding:8px 4px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
-.dk-fx-r:first-child{border-top:0}
-.dk-fx-r .col{min-width:0;gap:1px}
-.dk-fx-d{display:flex;flex-direction:column;align-items:center;width:38px;line-height:1.05}
-.dk-fx-d b{font-family:var(--display);font-size:19px;font-weight:800}
-.dk-fx-d span{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+
 /* classifica nella colonna */
 .dk-tb-h,.dk-tb-r{display:grid;grid-template-columns:26px minmax(0,1fr) 26px 34px 30px;align-items:center;gap:6px}
 .dk-tb-h{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 8px 2px}
@@ -178,16 +170,7 @@ html.dk kbd{font:600 11px/1 var(--body);color:var(--muted);background:var(--surf
 html.dk .view>.seg[aria-label="Classifica"],html.dk .rt-anchor,html.dk .rt-stick{display:none!important}
 html.dk #app .view>.chip{display:none}
 
-
 /* ===== prossima partita: il pronostico ===== */
-.dk-prn{display:flex;align-items:center;gap:22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.dk-prn-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-right:-6px}
-.dk-prn>span:not(.dk-prn-l):not(.dk-prn-s){display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.dk-prn small{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
-.dk-prn b{font-size:15px;font-weight:600;color:var(--muted)}
-.dk-prn .on b{color:var(--fg);font-weight:800}
-.dk-prn-s{display:flex;flex-direction:column;align-items:center;line-height:1.1;margin-left:auto}
-.dk-prn-s b{font-family:var(--display);font-size:20px;font-weight:800;color:var(--fg)}
 
 /* ===== Partite: barra sopra ciascun pannello, stessa altezza ===== */
 .dk-tbar{display:flex;align-items:center;gap:8px;height:42px;margin-bottom:12px}
@@ -241,9 +224,7 @@ html.dk .view{animation:dkView .34s cubic-bezier(.25,.9,.3,1)}
 .dk-t11w{margin-top:auto;padding-top:12px}
 .dk-t11w .t11-tz{width:100%}
 /* forma: andamento in classifica */
-.dk-and{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.dk-and-l{font-size:13.5px;font-weight:700}.dk-and-l .meta{font-weight:500;font-size:12px;margin-left:6px}
-.dk-and .pchart svg{width:100%;height:auto;max-height:170px}
+
 .dk-c.dk-fm .card{gap:10px}
 .dk-home .form-row{margin:0}
 /* Partite: la giornata occupa l'altezza dello schermo e le partite si distribuiscono */
@@ -267,7 +248,6 @@ html.dk .dk-pt .rc-card>.gb.open>.fold-body{flex:1 1 auto;min-height:0;overflow-
 .dk-c.dk-tb .card,.dk-c.dk-sc .card{display:flex;flex-direction:column}
 .dk-c.dk-tb .list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .dk-c.dk-sc .dk-sc{flex:1;justify-content:space-evenly}
-.dk-c.dk-lr .dk-lr-b{flex:1}
 
 /* ===== Squadre › Panoramica: due colonne che finiscono alla stessa riga ===== */
 .dk-pan{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:stretch}
@@ -305,27 +285,12 @@ html.dk .dk-pt .rc-card>.gb.open>.fold-body{flex:1 1 auto;min-height:0;overflow-
 /* ===== giro 5 ===== */
 /* Home › Ultimo risultato: tabellone, marcatori sotto ogni squadra, come sta la squadra dopo la partita */
 .dk-c .dk-lr{display:flex;flex-direction:column;gap:12px}
-.dk-c .dk-lr .dk-lr-b{flex:none;padding:4px 4px 2px;align-items:start}
-.dk-lr-sc{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;border-radius:12px;background:var(--surface-2);padding:8px 4px}
-.dk-lr-sk{display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.dk-lr-sk .dk-ball{width:13px;height:13px}
+
 .dk-lr-t{gap:6px}
 .dk-lr-t b{font-size:15.5px;line-height:1.2}
-.dk-lr-c{padding-top:8px}
-.dk-lr-s{list-style:none;margin:0;padding:0 8px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:13px;font-weight:600;min-width:0}
-.dk-lr-s li{display:flex;align-items:center;gap:6px;min-width:0}
-.dk-lr-s.l li{justify-content:flex-end}
-.dk-lr-s.l li .ellipsis{text-align:right}
-.dk-lr-s li i{font-style:normal;color:var(--muted);font-weight:700}
-.dk-lr-s li.none{color:var(--muted);font-weight:500}
+
 .dk-ball{width:12px;height:12px;flex:none;color:var(--muted)}
-.dk-lr-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dk-lr-k>span{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-left:1px solid var(--line)}
-.dk-lr-k>span:first-child{border-left:0;padding-left:4px}
-.dk-lr-k b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.05;display:flex;align-items:baseline;gap:6px}
-.dk-lr-k b em{font-style:normal;font-family:var(--body);font-size:12px;font-weight:700}
-.dk-lr-k em.up,.dk-lr-k .up b{color:var(--win-ink)}.dk-lr-k em.dn,.dk-lr-k .dn b{color:var(--loss-ink)}.dk-lr-k em.eq{color:var(--muted)}
-.dk-lr-k small{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .dk-c .dk-lr .dk-t11w{margin-top:auto;padding-top:0}
 
 /* Classifica › la giornata a lato */
@@ -448,7 +413,7 @@ html.dk .night,html.dk .hero{background:var(--surface);color:var(--fg);border:1p
   --on-night:var(--fg);--on-night-muted:var(--muted);--night-line:var(--line);--night-2:var(--surface-2)}
 html.dk .hero{box-shadow:inset 0 3px 0 var(--brand)}
 html.dk .night .crest,html.dk .hero .crest{box-shadow:none}
-html.dk .hm-ct b,html.dk .mh-score,html.dk .mh-time,html.dk .dk-lr-c b{font-weight:700}
+html.dk .hm-ct b,html.dk .mh-score,html.dk .mh-time{font-weight:700}
 
 /* comandi a pillole come nei programmi del Mac: grigio chiaro, la scelta in bianco in rilievo */
 html.dk .seg{background:var(--surface-2);border:0;box-shadow:none;border-radius:9px;padding:2px;gap:2px}
@@ -463,7 +428,7 @@ html.dk dialog.dk-insp .dlg{min-height:100%;padding:22px 24px}
 html.dk .dk-sel{background:color-mix(in srgb,var(--brand) 9%,transparent)!important;border-radius:10px}
 
 /* etichette calme: niente maiuscolo spaziato in tutto il programma */
-html.dk :is(.and-s span,.cal-tag,.car-h,.cmp>.k,.ct-head,.dk-ands span,.dk-eb,.dk-fx-d span,.dk-kpis span,.dk-pal-h,.dk-prn-l,.dk-tb-h,.dtile span,.eyebrow,.gsel,.hm-lab,.hm-nh,.ldr-lab,.mh-st,.mh-when,.mx-k,.mx-pp small,.pd-s span,.pl-head,.rcal-cap,.rec-lab,.res-pill,.sg-h,.sim-sep,.sim-th,.stat span,.t11-calc>span,.t11-fd-h,.t11-th,.t11-tz-ey,.tag,.mon,th){text-transform:none;letter-spacing:0}
+html.dk :is(.and-s span,.cal-tag,.car-h,.cmp>.k,.ct-head,.dk-ands span,.dk-eb,.dk-kpis span,.dk-pal-h,.dk-tb-h,.dtile span,.eyebrow,.gsel,.hm-lab,.hm-nh,.ldr-lab,.mh-st,.mh-when,.mx-k,.mx-pp small,.pd-s span,.pl-head,.rcal-cap,.rec-lab,.sg-h,.sim-sep,.sim-th,.stat span,.t11-calc>span,.t11-fd-h,.t11-th,.t11-tz-ey,.tag,.mon,th){text-transform:none;letter-spacing:0}
 /* scritte che erano bianche sul rosso della prossima partita */
 html.dk .hero .hm-nh,html.dk .hero .hm-nh span,html.dk .hero .hm-ct small,html.dk .hero .dk-venue,html.dk .hero .dk-venue span{color:var(--muted)}
 html.dk .hero .hm-when{background:color-mix(in srgb,var(--brand) 11%,transparent);color:var(--brand)}
@@ -495,7 +460,7 @@ html.dk .dk-foot{color:var(--sb-mut)}
 html.dk .dk-foot .chip{background:rgba(255,255,255,.1);color:var(--sb-mut)}
 html.dk .dk-keys:hover{background:rgba(255,255,255,.09)}
 /* numeri da tabellone: il tracciamento stretto pensato per le cifre larghe va tolto */
-html.dk :is(.dk-kpis b,.hm-ct b,.mh-score,.mh-time,.dk-lr-c b,.dk-bs,.dk-bw>b,.dtile b,.stat b,.hm-chips b,.num){letter-spacing:.01em}
+html.dk :is(.dk-kpis b,.hm-ct b,.mh-score,.mh-time,.dk-bs,.dk-bw>b,.dtile b,.stat b,.hm-chips b,.num){letter-spacing:.01em}
 html.dk .dk-kpis b{font-size:25px}
 /* prossima partita: l'orario e le squadre più grandi, il colore della squadra in un filo spesso a sinistra */
 html.dk .hero{box-shadow:inset 4px 0 0 var(--brand)}
@@ -558,32 +523,9 @@ html.dk .card table tbody tr.me:has(.tbtn):hover>td{background:color-mix(in srgb
 
 /* ===== La stagione: andata e ritorno in caselle ===== */
 .dk-st .card-head{margin-bottom:2px}
-.dk-st-sum{display:flex;align-items:baseline;gap:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.dk-st-sum .r-V{color:var(--win-ink)}.dk-st-sum .r-N{color:var(--draw-ink)}.dk-st-sum .r-P{color:var(--loss-ink)}
-.dk-st-row{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:8px}
-.dk-st-l{font-size:12px;font-weight:600;color:var(--muted)}
-.dk-st-g{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
-.dk-st-c{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:6px 0 5px;border:0;border-radius:8px;background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;position:relative}
-.dk-st-c .crest{flex:none}
-.dk-st-c b{font-family:var(--num);font-size:15px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
-.dk-st-c small{font-size:10.5px;line-height:1;color:var(--muted);white-space:nowrap}
-.dk-st-c.r-V{background:var(--win-bg)}.dk-st-c.r-V b{color:var(--win-ink)}
-.dk-st-c.r-N{background:var(--draw-bg)}.dk-st-c.r-N b{color:var(--draw-ink)}
-.dk-st-c.r-P{background:var(--loss-bg)}.dk-st-c.r-P b{color:var(--loss-ink)}
-.dk-st-c.fu{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.dk-st-c.fu .crest{opacity:.55}
-.dk-st-c.fu b{color:var(--muted);font-size:14px}
-.dk-st-c.nx{box-shadow:inset 0 0 0 2px var(--brand);background:color-mix(in srgb,var(--brand) 7%,transparent)}
-.dk-st-c.nx .crest{opacity:1}
-.dk-st-c.nx b{color:var(--brand)}
-.dk-st-c.nx small{color:var(--brand);font-weight:600}
-.dk-st-c.off{cursor:default;background:transparent;opacity:.6}
-.dk-st-c.off .dk-st-cr{width:22px;height:22px;border-radius:50%;border:1px dashed var(--line)}
-.dk-st-c:not(.off):hover{transform:translateY(-1px);box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
-.dk-st-c.fu:not(.off):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 30%,transparent),0 4px 12px -6px rgba(0,0,0,.25)}
-.dk-st-c.dk-sel{box-shadow:inset 0 0 0 2px var(--fg)!important}
-@media (prefers-reduced-motion:no-preference){ .dk-st-c{transition:transform .15s ease,box-shadow .15s ease} }
-@media (max-width:1279px){ .dk-st-c small{display:none} .dk-st-c b{font-size:13.5px} .dk-st-row{grid-template-columns:50px minmax(0,1fr)} }
+
+@media (prefers-reduced-motion:no-preference){ }
+@media (max-width:1279px){ }
 /* conto alla rovescia nel riquadro */
 html.dk .hero .hm-when.dk-cd{font-variant-numeric:tabular-nums}
 /* ===== barra laterale: prossima partita ===== */
@@ -597,10 +539,7 @@ html.dk .hero .hm-when.dk-cd{font-variant-numeric:tabular-nums}
 .dk-nx-m small{font-size:11.5px;color:var(--sb-mut,var(--muted))}
 .dk-nx-cd{padding:0 8px;font-size:12px;font-weight:600;color:#FFFFFF;text-align:center}
 .dk-nx-cd:empty{display:none}
-.dk-st-c{padding:8px 0 7px;gap:4px}
-.dk-st-c .crest{--s:26px!important}
-.dk-st-c b{font-size:17px}
-.dk-st-g{gap:6px}
+
 .dk-st{gap:10px}
 html.dk [data-rpanel="pan"]>.dk-st{margin-bottom:20px}
 

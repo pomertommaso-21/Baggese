@@ -1,7 +1,7 @@
 /* === Ritocchi grafici in prova: ognuno si accende con una classe su <html> (g1…g6) === */
 /* 1. numeri da tabellone: cifre strette e sportive (Barlow Condensed) per risultati, orari, posizioni e punti */
 :root.g1{--num:"Tabellone","Inter Display","Inter",-apple-system,"SF Pro Display",system-ui,sans-serif}
-:root.g1 :is(.rx-r>b,.stk>b,.ps-t11-r,.pd-s b,.mh-time,.mh-score,.mx-v,.pos-chip b,.vs,.mini-row b,.scorer b,.rchip,.b-score,.fx-round,.fx-score,.tl-row .tl-min,.pts,.posn,.stat b,.pgol,.score,.ptip b,.cmp .v,.and-chip .num,.dtile b,.goal-n,.srt-gf .crow .gfc,.srt-gs .crow .gsc,.ldr-1 b,.hm-ct b,.hm-chips .pair,.hm-cen b,.fval b,.sim-c b,.sim-rh b,.and-s b){letter-spacing:.01em}
+:root.g1 :is(.rx-r>b,.stk>b,.ps-t11-r,.pd-s b,.mh-time,.mh-score,.mx-v,.pos-chip b,.vs,.mini-row b,.rchip,.b-score,.fx-round,.fx-score,.tl-row .tl-min,.pts,.posn,.stat b,.pgol,.score,.ptip b,.cmp .v,.and-chip .num,.dtile b,.srt-gf .crow .gfc,.srt-gs .crow .gsc,.ldr-1 b,.hm-ct b,.hm-chips .pair,.fval b,.sim-c b,.sim-rh b,.and-s b){letter-spacing:.01em}
 /* 2. righe del campo nelle testate colorate: cerchio di centrocampo attorno all'orario e linea di metà campo */
 :root.g2 .hm-nx,:root.g2 .team-hero{isolation:isolate}
 :root.g2 .hm-ct{position:relative}
@@ -25,16 +25,7 @@
 @media (prefers-color-scheme: dark){:root.g5:not([data-theme="light"]) nav.tabs button[aria-current="page"]{color:color-mix(in srgb,var(--brand) 32%,#FFFFFF)}}
 :root.g5[data-theme="dark"] nav.tabs button[aria-current="page"]{color:color-mix(in srgb,var(--brand) 32%,#FFFFFF)}
 /* 6. ultimo risultato come la prossima partita: stemmi sopra i nomi, risultato grande al centro, marcatori sotto ogni squadra */
-:root.g6 .hm-lr{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:start;gap:8px;padding:6px 0 0}
-:root.g6 .hm-sd,:root.g6 .hm-sd.l{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:7px}
-:root.g6 .hm-sd.l .crest{order:-1}
-:root.g6 .hm-sd .crest{--s:46px!important}
-:root.g6 .hm-cen{gap:7px;padding-top:4px}
-:root.g6 .hm-cen b{font-size:var(--t36,36px)}
-:root.g6 .hm-cen .res-pill{font-size:var(--t10_5,10.5px);padding:3px 8px}
-:root.g6 .hm-scs{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:8px;margin-top:-6px;text-align:center}
-:root.g6 .hm-scs .l{text-align:center}
-:root.g6 .hm-scs .r{grid-column:3}
+
 /* === Nuovo aspetto (nv): stessa app, rifinita. Si somma ai ritocchi g1…g6 === */
 :root.nv{--r:22px;--card-border:rgba(20,20,24,.06);--shadow:0 1px 1px rgba(20,20,24,.03),0 16px 34px -24px rgba(20,20,24,.38);--bg:#F2F2F5}
 @media (prefers-color-scheme: dark){:root.nv:not([data-theme="light"]){--bg:#0B0B0E;--surface:#17171B;--surface-2:#212126;--card-border:rgba(255,255,255,.06)}}

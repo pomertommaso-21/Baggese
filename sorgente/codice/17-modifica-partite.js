@@ -149,4 +149,4 @@ function smooth(fn){
   if(document.startViewTransition && !reduce){ try { document.startViewTransition(fn); return; } catch(e){} }
   fn();
 }
-function stepRound(dir){ if($("rcVp")){ rcGo(dir); return; } var rs=rounds(), i=rs.indexOf(selRound)+dir; if(i<0||i>=rs.length) return; selRound=rs[i]; slideDir=dir; render(); }
+function stepRound(dir){ if($("rcVp")){ rcGo(dir); return; } var rs=rounds(), i=rs.indexOf(selRound)+dir; if(i<0||i>=rs.length) return; selRound=rs[i]; render(); }

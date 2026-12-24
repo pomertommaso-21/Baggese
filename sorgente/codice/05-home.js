@@ -123,7 +123,7 @@ function hmNext(next){
     return '<div class="hx-r"><span class="hx-v'+(lw?' on':'')+'">'+(lv==null?'–':lv)+'</span><span class="hx-k">'+k+(sub?'<small>'+sub+'</small>':'')+'</span><span class="hx-v r'+(rw?' on':'')+'">'+(rv==null?'–':rv)+'</span>'+bar+'</div>'; };
   /* rendimento in casa di chi ospita e in trasferta di chi viaggia: punti a partita */
   var ppg=function(t,home){ var g=0,p=0; S.matches.forEach(function(m){ if(!played(m)||(home?m.homeId:m.awayId)!==t) return; var r=resultFor(m,t); g++; p+=r==="V"?3:r==="N"?1:0; }); return g?(p/g).toFixed(1).replace('.',','):null; };
-  var f5=function(t){ return formOf(t,5); }, p5=function(t){ return f5(t).reduce(function(s,m){ var r=resultFor(m,t); return s+(r==="V"?3:r==="N"?1:0); },0); };
+  var f5=function(t){ return formOf(t,5); };
   var chips=function(t,cls){ return '<span class="hx-ch '+cls+'">'+f5(t).map(function(m){ var r=resultFor(m,t); return '<i class="r-'+r+'"></i>'; }).join("")+'</span>'; };
   var bom=function(t){ return topScorers(t,1)[0]; }, bH=bom(H), bA=bom(A);
   var bname=function(o,r){ return o?'<button type="button" class="plink" data-player="'+o.p.id+'">'+(r?'<b class="num">'+o.g+'</b> ':'')+esc(sName({playerId:o.p.id},true))+(r?'':' <b class="num">'+o.g+'</b>')+'</button>':'<span class="muted">–</span>'; };
@@ -173,6 +173,5 @@ function sName(s,short){ if(s.og) return "Autogol"; var p=s.playerId&&S.players.
 function minKey(s){ var m=String(s.min||"").match(/(\d+)'\s*(1T|2T)?/); if(!m) return 999; return (m[2]==="2T"?100:0)+(+m[1]); }
 function minLabel(s){ var m=String(s.min||"").match(/(\d+)'\s*(1T|2T)?/); if(!m) return s.min?esc(s.min)+"'":""; return (m[2]==="2T"? (45+(+m[1])) : (+m[1]))+"'"; }
 function groupScorers(list){ var o=[], idx={}; list.forEach(function(s){ var k=s.og?"og":(s.playerId||s.name); if(idx[k]==null){ idx[k]=o.length; o.push({s:s,n:0,pen:0}); } o[idx[k]].n++; if(s.pen) o[idx[k]].pen++; }); return o; }
-function initials(n){ var a=String(n||'').trim().split(/\s+/).filter(function(w){ return !/^(de|di|da|la|lo|del|della|dell'?)$/i.test(w); }); return ((a[0]||'')[0]||'').toUpperCase()+((a[1]||'')[0]||'').toUpperCase(); }
 function pname(x){ return x.playerId&&!x.og ? '<button type="button" class="plink" data-player="'+esc(x.playerId)+'">'+esc(sName(x))+'</button>' : '<b>'+esc(sName(x))+'</b>'; }
 function tsc(m,t){ var g=groupScorers((m.scorers||[]).filter(function(x){return sTeam(x)===t;})); return g.length?'<span class="t-sc">'+g.map(function(o){ return esc(sName(o.s,true))+(o.n>1?' ×'+o.n:''); }).join('<br>')+'</span>':''; }

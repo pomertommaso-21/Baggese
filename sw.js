@@ -8,7 +8,8 @@
    - richieste con ?t= e ?v=: sempre dalla rete */
 var C = "baggese-v6";   /* v6: copia ripulita (alcuni stemmi salvati male non si vedevano) */
 var CORE = ["./", "index.html", "data.json", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png",
-  "Archivo.woff2", "Inter-Regular.woff2", "Inter-Medium.woff2", "Inter-SemiBold.woff2", "Inter-Bold.woff2", "Inter-ExtraBold.woff2", "InterDisplay-Bold.woff2", "InterDisplay-ExtraBold.woff2", "Tabellone-SemiBold.woff", "Tabellone-Bold.woff", "Titoli-Bold.woff", "Titoli-ExtraBold.woff"];
+  /* Archivo e' il carattere del telefono, gli altri quattro servono alle immagini da condividere; quelli del computer si salvano quando servono */
+  "Archivo.woff2", "Inter-Medium.woff2", "Inter-SemiBold.woff2", "Inter-Bold.woff2", "InterDisplay-ExtraBold.woff2"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });
@@ -22,6 +23,7 @@ self.addEventListener("fetch", function (e) {
   var key = r.mode === "navigate" ? new Request(u.origin + u.pathname) : r;
   e.respondWith(caches.open(C).then(function (c) {
     return c.match(key, { ignoreSearch: true }).then(function (hit) {
+      if (hit && /\.woff2?$/.test(u.pathname)) return hit;   /* i caratteri non cambiano mai: se ci sono gia' non si richiedono */
       /* si salva solo un file arrivato per intero: se lo scaricamento si interrompe, la copia vecchia resta com'era */
       var salva = null;
       var net = fetch(r).then(function (res) {

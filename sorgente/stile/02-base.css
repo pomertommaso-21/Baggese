@@ -100,7 +100,7 @@ html:not([data-curtab="home"]) .card,html:not([data-curtab="home"]) .rchip,html:
 .form-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .form-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface-2);border:0;border-radius:14px;padding:10px 4px;color:inherit}
 .res-dot{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font-weight:800;font-size:var(--t12_5,12.5px);flex:none}
-.res-pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:var(--t12,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
 .r-V{background:var(--win-bg);color:var(--win-ink)} .r-N{background:var(--draw-bg);color:var(--draw-ink)} .r-P{background:var(--loss-bg);color:var(--loss-ink)}
 .mini-row{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 8px;border-radius:12px;font-size:var(--t14,14px)}
 .mini-row.me{font-weight:700;color:var(--brand)}
@@ -109,8 +109,6 @@ button.mini-row{background:none;border:0;width:100%;color:inherit;text-align:lef
 .mini-row b{font-family:var(--num);letter-spacing:-.02em;font-size:var(--t17,17px);font-weight:800}
 .bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
-.scorer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.scorer b{font-family:var(--num);letter-spacing:-.02em;font-size:var(--t19,19px);font-weight:800;grid-row:span 2}
 
 /* partite */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin:0 -2px}
@@ -160,7 +158,6 @@ td{padding:9px 6px;text-align:center;border-top:1px solid var(--line);white-spac
 td.name,th.name{text-align:left}
 td.name{min-width:150px}
 tr.me td{color:var(--brand);font-weight:700}
-
 
 .pts{font-family:var(--num);letter-spacing:-.02em;font-weight:800;font-size:var(--t18,18px)}
 .posn{font-family:var(--num);letter-spacing:-.02em;font-weight:800;font-size:var(--t15,15px);color:var(--muted)}
@@ -253,8 +250,7 @@ tr[data-z] td:first-child{box-shadow:inset 2px 0 0 var(--zc)}
 .cmp>.k{font-size:var(--t12,12px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;min-width:76px}
 .cmp .v{font-family:var(--num);letter-spacing:-.02em;font-size:var(--t21,21px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .cmp .v.lo{color:var(--muted)}
-.cmp-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
-.cmp-head>:first-child{justify-self:end} .cmp-head>:last-child{justify-self:start}
+
 .cmp .who{display:flex;flex-direction:column;gap:2px;font-size:var(--t13_5,13.5px);line-height:1.25}
 .and-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);border:0;border-radius:12px;padding:6px 10px;font-weight:700;font-size:var(--t13,13px);color:inherit}
 .and-chip .num{font-family:var(--num);letter-spacing:-.02em;font-size:var(--t16,16px);font-weight:800}
@@ -285,7 +281,6 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .rc-card{contain:layout style}
 #ctx{position:fixed;inset:0;z-index:900;pointer-events:none}
 #ctx.on{pointer-events:auto}
-
 
 .vdiff svg{width:20px;height:20px;flex:none;color:#d98a00;margin-top:2px}
 .bk-code{width:100%;box-sizing:border-box;font:var(--t13,13px)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);resize:none;word-break:break-all}

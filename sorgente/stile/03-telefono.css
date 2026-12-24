@@ -15,7 +15,6 @@
 .crow .pts{text-align:center}
 .crow.me .nm,.crow.me .pts,.crow.me .posn{color:var(--brand)} .crow.me .nm{font-weight:800}
 
-
 .crow-det{display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:0 6px 11px 32px;font-size:var(--t13,13px);color:var(--muted)}
 .crow.open .crow-det{display:flex}
 .crow-det .box{background:var(--surface);border-radius:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px}
@@ -110,15 +109,7 @@ html[data-vt="back"]::view-transition-new(root){animation-name:vtInL}
 
 /* obiettivo, linea playoff, mappa gol */
 .goal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:2px;width:100%;text-align:left;background:var(--surface-2);border:0;border-radius:14px;padding:10px 12px 11px;color:inherit;font:inherit;margin:0 0 6px}
-.goal-n{grid-row:span 2;font-family:var(--num);font-weight:800;font-size:var(--t28,28px);letter-spacing:-.04em;line-height:1;color:var(--gc);min-width:38px}
-.goal-l{font-size:var(--t14,14px);font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.goal-sub{grid-column:2/-1;font-size:var(--t12_5,12.5px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.goal-sub b{color:var(--fg);font-weight:700}
-.goal-tag{display:inline-flex;align-items:center;gap:5px;font-size:var(--t12_5,12.5px);font-weight:600;color:var(--muted)}
-.goal-tag i{width:7px;height:7px;border-radius:50%;background:var(--gc)}
-.goal-tag svg.i{width:14px;height:14px}
-.goal-bar{grid-column:1/-1;margin-top:8px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.goal-bar i{display:block;height:100%;border-radius:2px;background:var(--gc)}
+
 .goal-opts{display:flex;flex-direction:column;gap:8px}
 .gopt{display:grid;grid-template-columns:12px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;text-align:left}
 .gopt i{width:12px;height:12px;border-radius:50%;background:var(--gc)}

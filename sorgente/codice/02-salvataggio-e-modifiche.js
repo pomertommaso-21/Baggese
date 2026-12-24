@@ -78,7 +78,6 @@ function penTeam(r){ if(r.playerId){ var p=S.players.filter(function(x){return x
 /* Le tue modifiche vincono sui dati di Tuttocampo. Accanto ai dati del telefono resta la copia arrivata da Tuttocampo
    (chiave …|tc): quando ne arriva una nuova si ricavano le tue modifiche confrontando i tuoi dati con la copia vecchia,
    si parte dalla copia nuova e si riapplicano. "Sincronizza con Tuttocampo" (Gestione) le butta e rimette la copia. */
-var ED_SKIP={updatedAt:1,imported:1,tcRound:1};
 function tcKey(){ return lsKey()+"|tc"; }
 function tcGet(){ try { var r=localStorage.getItem(tcKey()); return r?JSON.parse(r):null; } catch(e){ return null; } }
 function tcPut(d){ try { localStorage.setItem(tcKey(),JSON.stringify(d)); } catch(e){} }

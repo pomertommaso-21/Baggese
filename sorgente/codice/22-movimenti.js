@@ -5,14 +5,12 @@ var MV_RM=matchMedia("(prefers-reduced-motion: reduce)"), MV={};
 /* la larghezza si legge solo quando cambia: chiederla al telefono nel mezzo di un aggiornamento lo costringe a rifare tutti i conti */
 var MV_W=innerWidth, MV_UNO=document.documentElement.classList.contains("uno"); addEventListener("resize",function(){ MV_W=innerWidth; });
 function mvOn(){ return MV_UNO&&MV_W<960; }
-/* molla: arriva veloce, supera di poco e si ferma */
-var MV_SP=(function(){ try{ if(!CSS.supports("transition-timing-function","linear(0,1)")) throw 0; var z=.78,w=11,d=w*Math.sqrt(1-z*z),o=[]; for(var i=0;i<=40;i++){ var t=i/40; o.push(i===40?1:(1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))).toFixed(4)); } return "linear("+o.join(",")+")"; }catch(e){ return "cubic-bezier(.2,.9,.25,1.02)"; } })(), MV_E="cubic-bezier(.2,.85,.2,1)";
+var MV_E="cubic-bezier(.2,.85,.2,1)";
 /* la fascia prende altezza e colore dalla pagina: è un pezzo alto fisso che sale e scende (solo spostamento: lo fa la scheda grafica).
    La barra di stato del telefono resta grigia finché in apertura il rosso non arriva lassù */
 function mvBar(){ if($("splash")&&!MV.bar&&mvOn()){ var t=getTheme(); document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ var g=t==="dark"?"#0B0B0D":t==="light"?"#F1F1F3":m.dataset.orig; if(g) m.setAttribute("content",g); }); } }
 nvBand=(function(orig){ return function(){ orig.apply(this,arguments); if(!mvOn()) return; mvBar(); var v=document.querySelector("#app>.view"), f=$("fascia"); if(!v) return; var nuova=!f; if(!f){ f=document.createElement("div"); f.id="fascia"; f.setAttribute("aria-hidden","true"); f.innerHTML="<b><i></i></b>"; document.body.insertBefore(f,document.body.firstChild); }
-  var h=parseFloat(v.style.getPropertyValue("--band"))||0, top=v.getBoundingClientRect().top+(window.scrollY||0); var pa=tab==="home"&&v.querySelector(".pp-a>.hm-vsb"); if(pa) h=pa.getBoundingClientRect().top-v.getBoundingClientRect().top+36;   /* Home: la fascia contiene tutta la prossima partita */
-  var pc=tab==="home"&&v.querySelector(".pp-c .bl-fb"); if(pc){ h=pc.getBoundingClientRect().bottom-v.getBoundingClientRect().top+52; var kb=pc.closest(".hm-blk"); kb.style.setProperty("--ph",Math.round(h-(kb.getBoundingClientRect().top-v.getBoundingClientRect().top)+140)+"px"); }
+  var h=parseFloat(v.style.getPropertyValue("--band"))||0, top=v.getBoundingClientRect().top+(window.scrollY||0); var pc=tab==="home"&&v.querySelector(".pp-c .bl-fb"); if(pc) h=pc.getBoundingClientRect().bottom-v.getBoundingClientRect().top+52;   /* Home: la fascia contiene tutta la prossima partita */
   if(!h) return; MV.fh=Math.round(h+top); if(nuova) f.firstChild.style.transition="none"; f.firstChild.style.transform="translate3d(0,"+MV.fh+"px,0)"; if(nuova){ void f.offsetHeight; f.firstChild.style.transition=""; } }; })(nvBand);
 
 /* ---------- scorrimento continuo: quello che esce e quello che entra si muovono insieme, come un foglio solo ---------- */
@@ -131,7 +129,6 @@ closeDlg=(function(orig){ return function(){ var d=$("dlg"), o=TO.o; if(!d.open|
    Il contenuto sta fermo e si scopre dall'alto (una finestra che scende); quello che c'è sotto e il fondo dei riquadri scendono con lei.
    L: elenco di {it: elemento con la classe open, b: corpo, on: si apre?, clip: corpo senza contenitore interno}. Rende false se non si può (computer, meno movimento). */
 var MV_TD=440, MV_TC="cubic-bezier(.32,.72,0,1)";
-function mvAp(it){ return it._su===undefined?it.classList.contains("open"):it._su; }
 function mvTendina(L){ if(!mvSu()) return false; var T=MV.td, it0=L[0].it, dl=it0.closest("dialog"), root=dl||document.querySelector("#app>.view"), dr=dl&&dl.getBoundingClientRect(); if(!root||(dl&&Math.abs(dr.bottom-innerHeight)>2)) return false;
   if(T){ if(T.L.length===1&&L.length===1&&T.L[0].it===it0){ T.ok=!T.ok; it0._su=L[0].on; T.a.forEach(function(a){ a.reverse(); }); T.timer(); return true; } T.fine(); }   /* secondo tocco a metà strada: torna indietro da dov'è */
   var a=[], M=new Map(), C=new Map(), via=[], chiude=0, top0=dr?dr.top:0, giu=0, sotto=0;

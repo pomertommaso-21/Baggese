@@ -12,7 +12,9 @@ Le prove (`node test/prove.js`, anche nel collaudo online) controllano che `inde
 
 ## I pezzi
 
-`pagina.html` è lo scheletro: intestazione, schermata d'avvio, parti fisse della pagina. Ogni riga `@@percorso@@` viene sostituita dal pezzo indicato.
+`pagina.html` è lo scheletro: intestazione, schermata d'avvio, parti fisse della pagina. Ogni riga `@@percorso@@` viene sostituita dal pezzo indicato; le righe `@@telefono percorso@@` entrano solo in `index.html`, le righe `@@computer percorso@@` solo in `desktop.html`.
+
+I pezzi restano commentati e leggibili: i due file composti escono già alleggeriti (senza commenti né spazi inutili, e senza gli stili dell'altra versione).
 
 **Aspetto** (`stile/`)
 | Pezzo | Cosa c'è |
@@ -23,6 +25,8 @@ Le prove (`node test/prove.js`, anche nel collaudo online) controllano che `inde
 | `04-interfaccia-leggera.css` | ritocchi "meno rosso", forma, leader |
 | `05-home-statistiche-schede.css` | Home ridisegnata, Statistiche, Record, rigori, interruttori |
 | `06-nuovo-aspetto.css` | il nuovo aspetto del telefono (testata colorata, titoli e numeri sportivi) |
+| `07-carattere.css` | solo telefono: il carattere unico (Archivo), la fascia rossa, i movimenti |
+| `08-blocchi.css` | solo telefono: i blocchi della Home e le tendine |
 
 **Funzionamento** (`codice/`, nell'ordine in cui si compongono)
 | Pezzo | Cosa c'è |
@@ -36,6 +40,9 @@ Le prove (`node test/prove.js`, anche nel collaudo online) controllano che `inde
 | `18-giornate-a-scorrimento.js` | lo scorrimento delle giornate in Partite › Per giornata (**da non rompere**) |
 | `20-tocchi-e-comandi.js` | tutti i tocchi e i comandi, gesti, tocchi mentre la pagina scorre |
 | `21-ricerca.js` | la ricerca di squadre e giocatori |
+| `22-movimenti.js` | solo telefono: apertura, cambio di pagina, tendine (`mvTendina`), partita che si apre dalla riga |
+| `22-senza-movimenti.js` | solo computer: le stesse funzioni che rispondono "niente movimento" |
+| `23-blocchi.js` | solo telefono: la Home pulita, blocco per blocco |
 
 Tutti i pezzi di `codice/` stanno dentro la stessa funzione (si apre all'inizio di `01-…` e si chiude in `pagina.html`, dopo l'ultimo pezzo): una funzione definita in un pezzo si usa da tutti gli altri.
 

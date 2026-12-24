@@ -89,6 +89,8 @@ function foldCard(k,ic,title,sub,body,val){ var op=foldOpen(k);
   return '<section class="card fold'+(val?' fvx':'')+(op?' open':'')+'"><button type="button" class="fold-head" data-fold="'+k+'" aria-expanded="'+op+'"><span class="fold-ic">'
       +icon(ic)+'</span><span class="fold-tx"><b>'+title+'</b><span class="fold-sub">'+sub+'</span></span>'+(val?'<span class="fval"><b class="num">'+val[0]+'</b><span>'+val[1]+'</span></span>':'')
       +'<span class="fold-chev">'+icon("chev")+'</span></button><div class="fold-body"><div class="fold-in">'+body+'</div></div></section>'; }
+/* tendina aperta? (contando anche quella che si sta muovendo) */
+function mvAp(it){ return it._su===undefined?it.classList.contains("open"):it._su; }
 /* Aprire e chiudere senza animare l'altezza (su iPhone va a scatti): il blocco cambia misura in un colpo,
    tutto quello che sta sotto scivola al suo posto con un transform (lo muove la scheda grafica) e il contenuto entra in dissolvenza */
 function flipFollow(el,fn){
@@ -106,7 +108,7 @@ function flipFollow(el,fn){
   clearTimeout(el._fl); el._fl=setTimeout(function(){ mv.forEach(function(x){ x[0]._flp=0; x[0].style.transition=""; }); },420);
 }
 function foldAnim(f,op){ var bd=f.querySelector(".fold-body"); if(!bd||mvTendina([{it:f,b:bd,on:op}])) return;
-  flipFollow(f,function(){ f.classList.remove("closing"); f.classList.toggle("open",op); });
+  flipFollow(f,function(){ f.classList.toggle("open",op); });
   if(op){ f.classList.add("fin"); clearTimeout(f._fi); f._fi=setTimeout(function(){ f.classList.remove("fin"); },420); } }
 function toggleFold(btn,now){ var k=btn.getAttribute("data-fold"), f=btn.closest(".fold"), op=!mvAp(f);
   var all=k==="gb"?document.querySelectorAll(".gb.fold"):[f];
@@ -214,12 +216,12 @@ function upsets(){
   return foldCard("sor","star","Sorprese",esc(tname(f.w))+' ('+f.pw+'°) batte '+esc(tname(f.l))+' ('+f.pl+'°)',h+'<span class="tiny muted">Vittorie di una squadra che prima della partita era almeno 4 posti sotto l’avversaria. Il numero è la differenza di posizioni.</span>',[L.length,L.length===1?'sorpresa':'sorprese']);
 }
 /* apre la classifica di un record; ne resta aperta una sola */
-function hAnim(it,b,op){ if(mvTendina([{it:it,b:b,on:op}])) return; flipFollow(it,function(){ it.classList.remove("closing"); it.classList.toggle("open",op); });
+function hAnim(it,b,op){ if(mvTendina([{it:it,b:b,on:op}])) return; flipFollow(it,function(){ it.classList.toggle("open",op); });
   if(op){ it.classList.add("fin"); clearTimeout(it._fi); it._fi=setTimeout(function(){ it.classList.remove("fin"); },420); } }
 function toggleRx(btn){ var it=btn.closest(".rx"), op=!mvAp(it);
   var others=Array.prototype.filter.call(it.parentNode.querySelectorAll(".rx.open"),function(o){ return o!==it; }), first=others.concat([it]).sort(function(a,b){ return a.compareDocumentPosition(b)&2?1:-1; })[0];
   others.forEach(function(o){ o.querySelector(".rec-row").setAttribute("aria-expanded","false"); });
-  if(!mvTendina([it].concat(others).map(function(o){ return {it:o,b:o.querySelector(".rx-body"),on:o===it&&op}; }))){ flipFollow(first,function(){ others.forEach(function(o){ o.classList.remove("open","closing"); }); it.classList.toggle("open",op); });
+  if(!mvTendina([it].concat(others).map(function(o){ return {it:o,b:o.querySelector(".rx-body"),on:o===it&&op}; }))){ flipFollow(first,function(){ others.forEach(function(o){ o.classList.remove("open"); }); it.classList.toggle("open",op); });
   if(op){ it.classList.add("fin"); clearTimeout(it._fi); it._fi=setTimeout(function(){ it.classList.remove("fin"); },420); } }
   btn.setAttribute("aria-expanded",String(op));
   if(op) setTimeout(function(){ var r=it.getBoundingClientRect(), vh=innerHeight-96; if(r.bottom>vh) window.scrollBy({top:Math.min(r.bottom-vh,r.top-80),behavior:"smooth"}); },MV_TD+40); }

@@ -99,7 +99,7 @@ document.addEventListener("click", function(e){
     return; }
   if(ds.t11why){ var wi=b.closest(".rx"), wo=!mvAp(wi); hAnim(wi,wi.querySelector(".rx-body"),wo); b.setAttribute("aria-expanded",String(wo));
     if(wo) setTimeout(function(){ var dl=$("dlg"), r=wi.getBoundingClientRect(), dr=dl.getBoundingClientRect(); if(r.bottom>dr.bottom-8) dl.scrollBy({top:Math.min(r.bottom-dr.bottom+16,r.top-dr.top-12),behavior:"smooth"}); },MV_TD+40); return; }
-  if(ds.rtab){ var mvD=typeof mvRosa==="function"&&mvRosa(rosaTab,ds.rtab); rosaTab=ds.rtab;
+  if(ds.rtab){ var mvD=mvRosa(rosaTab,ds.rtab); rosaTab=ds.rtab;
     var stk=document.querySelector(".rt-stick"), wasStuck=stk&&stk.classList.contains("stuck");
     var sg2=b.closest(".seg");
     if(sg2) sg2.querySelectorAll("[data-rtab]").forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); });
@@ -398,7 +398,7 @@ function clsHtml(cv){ if(CLS_CACHE[cv]) return CLS_CACHE[cv]; var keep=clsView; 
   var d=document.createElement("div"); d.innerHTML=h; CLS_CACHE[cv]=d; return d; }   /* già trasformata in elementi: al cambio si spostano e basta */
 function clsPrepSoon(){ clearTimeout(clsPrepSoon._t);
   clsPrepSoon._t=setTimeout(function(){ if(tab!=="classifica"||clsSwitch.busy) return;
-  ["squadre","marcatori","stats"].forEach(function(k){ if(k!==clsView&&!CLS_CACHE[k]&&document.querySelector('#app .seg[aria-label="Classifica"] [data-cls="'+k+'"]')) clsHtml(k); }); },typeof mvSu==="function"&&mvSu()?1500:700); }
+  ["squadre","marcatori","stats"].forEach(function(k){ if(k!==clsView&&!CLS_CACHE[k]&&document.querySelector('#app .seg[aria-label="Classifica"] [data-cls="'+k+'"]')) clsHtml(k); }); },mvSu()?1500:700); }
 function clsSwitch(cv,dir,pillDone){
   var v=document.querySelector("#app .view"), sg=v&&v.querySelector('.seg[aria-label="Classifica"]'); if(!sg){ clsView=cv; render(); return; }
   if(clsSwitch.busy||cv===clsView) return;
@@ -461,7 +461,7 @@ function rkAutoCalc(vp){ var sv=rkSaved(); if(sv){ rkSet(sv); refitNames(); retu
     var a=s.g[s.cur], b=has?s.g[ni]:a, x=a[0]+(b[0]-a[0])*p, w=a[2]+(b[2]-a[2])*p;
     if(s.ind){ s.ind.style.transform="translate("+x.toFixed(1)+"px,"+a[1]+"px)"; if(Math.abs(b[2]-a[2])>2) s.ind.style.width=w.toFixed(1)+"px"; }
     var hi=has&&p>.5?ni:s.cur; if(hi!==s.hi){ if(s.hi!=null) s.bs[s.hi].classList.remove("swhov"); s.bs[hi].classList.add("swhov"); s.hi=hi; }
-    var vic=has&&typeof mvNear==="function"&&mvNear(s,ni,dx), pg=tab==="classifica"||vic||(typeof mvSu==="function"&&mvSu()), cx=vic?dx:has?dx*(pg?.6:.35):dx*.12, op=pg?"":(1-Math.min(.5,Math.abs(cx)/260)).toFixed(3); s.mv.forEach(function(n){ n.style.transform="translate3d("+cx.toFixed(1)+"px,0,0)"; n.style.opacity=op; }); s.cx=cx;
+    var vic=has&&mvNear(s,ni,dx), pg=tab==="classifica"||vic||(mvSu()), cx=vic?dx:has?dx*(pg?.6:.35):dx*.12, op=pg?"":(1-Math.min(.5,Math.abs(cx)/260)).toFixed(3); s.mv.forEach(function(n){ n.style.transform="translate3d("+cx.toFixed(1)+"px,0,0)"; n.style.opacity=op; }); s.cx=cx;
     s.p=p; s.ni=has?ni:-1; }
   document.addEventListener("touchstart",function(e){ st=null;
     if(e.touches.length!==1||$("dlg").open) return;
@@ -495,7 +495,7 @@ function rkAutoCalc(vp){ var sv=rkSaved(); if(sv){ rkSet(sv); refitNames(); retu
       setTimeout(function(){ s.ind.style.willChange=""; },320); }
     var clean=function(){ s.mv.forEach(function(n){ n.style.transition=""; n.style.transform=""; n.style.opacity=""; n.style.animation=""; n.style.willChange=""; }); };
     if(!go){ if(s.nr) mvNearVia(s,s.dx<0?innerWidth:-innerWidth); s.mv.forEach(function(n){ n.style.transition="transform .34s cubic-bezier(.3,1.15,.4,1),opacity .25s ease"; n.style.transform=""; n.style.opacity=""; }); setTimeout(clean,360); return; }
-    if(typeof mvSu==="function"&&mvSu()){ haptic(); var md=s.dx<0?1:-1, nb2=s.bs[s.ni], cx=s.cx||0, vai=function(){ MV.vic=!!s.nr; if(s.nr) mvNearVia(s); MV.gia=1;
+    if(mvSu()){ haptic(); var md=s.dx<0?1:-1, nb2=s.bs[s.ni], cx=s.cx||0, vai=function(){ MV.vic=!!s.nr; if(s.nr) mvNearVia(s); MV.gia=1;
         if(tab==="classifica"&&nb2.getAttribute("data-cls")) clsSwitch(nb2.getAttribute("data-cls"),md,true); else if(tab==="partite"&&nb2.getAttribute("data-pv")) partSwitch(nb2.getAttribute("data-pv"),md,true); else nb2.click(); MV.gia=0; MV.vic=false; };
       if(tab==="rosa"){ var gh=mvGhost(s.mv); clean(); mvOut(gh,md,cx); vai(); } else mvCambia(s.mv,md,cx,function(){ clean(); vai(); }); return; }
     haptic(); var pg=tab==="classifica", out=pg?(s.dx<0?-innerWidth:innerWidth):(s.dx<0?-36:36), dur=pg?CS_OUT:150;

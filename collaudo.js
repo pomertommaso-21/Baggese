@@ -3,7 +3,7 @@
    Uso: servire la cartella su http://localhost:8765 e poi  node collaudo.js */
 const { chromium } = require('playwright'); const fs = require('fs');
 const html = fs.readFileSync('index.html', 'utf8');
-const GIRONI = JSON.parse(html.match(/var GIRONI = (\[.*?\]);\n/)[1]);
+const GIRONI = JSON.parse(fs.readFileSync('sorgente/codice/01-avvio-versione-gironi.js', 'utf8').match(/var GIRONI = (\[.*?\]);\n/)[1]);
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const problemi = [];
 const CONF = [];
