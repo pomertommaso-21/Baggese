@@ -48,22 +48,31 @@
 @media (max-width:959px){
 /* la fascia rossa in alto: un elemento solo, dietro alle pagine */
 :root.uno .view::before{display:none!important}
-#fascia{position:absolute;left:0;right:0;top:0;height:var(--fh,0px);z-index:-1;pointer-events:none;transition:height .62s cubic-bezier(.2,.9,.2,1)}
-#fascia i{position:absolute;inset:-160px 0 0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,var(--nvbar,var(--brand-deep)) 60%,color-mix(in srgb,var(--nvbar,var(--brand-deep)) 86%,#000));transition:background-color .5s;will-change:transform}
-:root.uno .mv-gh{position:fixed!important;z-index:-1!important;overflow:hidden;margin:0!important;pointer-events:none;will-change:transform,opacity}
+#fascia{position:absolute;left:0;right:0;top:0;height:0;z-index:-1;pointer-events:none}
+#fascia b{position:absolute;left:0;right:0;top:-640px;height:640px;transition:transform .5s cubic-bezier(.3,.72,.12,1);will-change:transform}
+#fascia i{position:absolute;inset:0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,transparent calc(100% - 96px),rgba(0,0,0,.14)) var(--nvbar,var(--brand-deep));transition:background-color .4s}
+:root.uno :is(.mv-old,.mv-gh){pointer-events:none}
+:root.uno .mv-old{position:fixed!important;z-index:-1!important;overflow:hidden;margin:0!important}
+:root.uno .view.mv-near{position:absolute!important;left:0;right:0;width:100%;z-index:0;pointer-events:none;will-change:transform}
 :root.uno .view{animation:none!important}
-.mv-w{display:inline-block;overflow:hidden;white-space:nowrap;padding:.12em .04em .2em;margin:-.12em -.04em -.2em}.mv-w>span{display:inline-block;will-change:transform}
-.mv-sip{position:absolute;inset:0;background:linear-gradient(180deg,var(--brand-deep) 60%,color-mix(in srgb,var(--brand-deep) 86%,#000));clip-path:circle(0)}
+.mv-disco,.mv-telo{position:absolute;display:block;background:var(--brand-deep);will-change:transform}.mv-disco{border-radius:50%}.mv-telo{left:0;right:0;top:0;bottom:-60px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,transparent calc(100% - 96px),rgba(0,0,0,.14)) var(--brand-deep);visibility:hidden}
+:root.uno #splash{overflow:hidden}:root.uno #splash svg{will-change:transform}
 #splash svg{position:relative}
 .mv-fly{position:fixed!important;z-index:60;margin:0!important;pointer-events:none;will-change:transform}
 /* barra in alto legata allo scorrimento */
-:root.uno .topbar{opacity:var(--tq,0)!important;transform:none!important;visibility:visible!important;transition:none!important;pointer-events:none}
-:root.uno .topbar>*{transform:translateY(var(--ty,14px))}
+:root.uno .topbar{opacity:0;transform:none!important;visibility:visible!important;transition:opacity .2s ease!important;pointer-events:none}
+:root.uno body.mv-su .topbar{opacity:1}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+:root.uno .topbar{transition:none!important;animation:mvBarra linear both;animation-timeline:scroll(root block);animation-range:40px 68px}
+:root.uno .topbar>*{animation:mvBarraT linear both;animation-timeline:scroll(root block);animation-range:40px 68px}
+:root.uno #app>.view:not(.mv-old)>:is(div:first-of-type:not(.team-hero),header) h1{animation:mvTitolo linear both;animation-timeline:scroll(root block);animation-range:0 60px;transform-origin:0 70%}
+#fascia i{animation:mvFondo linear both;animation-timeline:scroll(root block);animation-range:0 600px}}}
 /* numeri a contatore */
-:root.uno :is(.mv-c,.mv-d,.mv-d *){font:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0;padding:0;min-height:0}
-:root.uno :is(.mv-d,.mv-d i){line-height:1!important}
-.mv-c{display:inline!important}
-.mv-d{display:inline-block!important;position:relative;overflow:hidden;height:1em;vertical-align:-.13em}.mv-d em{font-style:normal!important;visibility:hidden}.mv-d>span{position:absolute;left:0;top:0;right:0;display:block!important}.mv-d i{display:block;font-style:normal!important;height:1em;text-align:center}
+.mv-ov{position:absolute!important;inset:0;pointer-events:none;display:block!important;margin:0!important;padding:0!important}
+:root.uno .mv-ov,:root.uno .mv-ov *{font:inherit;letter-spacing:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor;font-style:normal;text-decoration:none;opacity:1;min-width:0;max-width:none}
+:root.uno .mv-ov>span{position:absolute;display:block;white-space:pre;overflow:visible}.mv-ov>.d{overflow:hidden!important}
+:root.uno .mv-ov u,:root.uno .mv-ov i{display:block;line-height:inherit;height:auto;width:auto;margin:0;padding:0;background:none}
+:root.uno .mv-ov span{line-height:inherit}
 /* tocco: la riga cede sotto il dito e torna */
 :root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r){transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
 :root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r):active{transform:scale(.975);transition-duration:.09s}
@@ -88,6 +97,7 @@
 :root.uno .mk-pc .mk-step{transform-origin:50% 100%;animation:mvStep .75s cubic-bezier(.2,.9,.25,1.08) var(--p) both}
 :root.uno .mk-pc>:not(.mk-step){animation:mvRise .75s cubic-bezier(.2,.9,.25,1.1) calc(var(--p) + 90ms) both}
 :root.uno .pos-chip,:root.uno .and-chip{animation:none}
+:root.uno .mk-pc.mv-fermo>*{animation:none!important}
 }
 @keyframes mvPop{from{opacity:0;transform:translateY(10px) scale(.6)}}
 @keyframes mvBar{from{transform:scaleX(0)}}
@@ -98,3 +108,12 @@
 :root.uno .rc-slot .meta{font-stretch:84%}:root.uno .rc-slot h2{font-stretch:94%}
 :root.uno .t11-tz-tx{font-stretch:84%}
 @media (max-width:392px){:root.uno .rc-slot .meta{font-stretch:70%}:root.uno .rc-slot h2{font-stretch:84%}:root.uno .ldr-1 .ellipsis{font-stretch:84%}}
+@keyframes mvBarra{from{opacity:0}to{opacity:1}}
+@keyframes mvBarraT{from{transform:translate3d(0,14px,0)}to{transform:none}}
+@keyframes mvTitolo{to{transform:translate3d(20px,10px,0) scale(.7);opacity:0}}
+@keyframes mvFondo{to{transform:translate3d(0,150px,0)}}
+/* elenchi lunghi: il telefono prepara solo le righe che si vedono */
+:root.uno .mk-r{content-visibility:auto;contain-intrinsic-size:auto 54px}
+:root.uno .mk-gp{content-visibility:auto;contain-intrinsic-size:auto 58px}
+/* barra in basso quasi piena, senza sfocatura: sfocare quello che le passa sotto costa a ogni fotogramma, e così si legge anche meglio */
+@media (max-width:959px){:root.uno nav.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--surface) 95%,transparent)!important}}

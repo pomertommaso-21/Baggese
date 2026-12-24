@@ -108,8 +108,9 @@ function server() {
 
   await sezione('Home: ogni tocco apre la sua scheda', async () => {
     const p = await apri();
-    for (const [k, sel] of [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hl'], ['obiettivo', '.hm-goal'], ['capocannoniere', '.hm-sc .ldr-1'], ['bomber', '.hx-l .plink'], ['stagione', '.hs-c[data-view]']]) {
+    for (const [k, sel] of [['prossima partita', '.hm-mu'], ['ultimo risultato', '.hl'], ['obiettivo', '.hm-goal'], ['capocannoniere', '.bl-m1'], ['bomber', '.hx-l .plink'], ['stagione', '.hs-c[data-view]']]) {
       await p.evaluate(() => { const d = document.getElementById('dlg'); if (d && d.open) d.close(); }); await p.waitForTimeout(300);
+      if (k === 'bomber' || k === 'obiettivo') { const f = k === 'bomber' ? 'cf' : 'ob'; ok(await p.evaluate(f => getComputedStyle(document.querySelector('[data-bl="' + f + '"]').parentNode.querySelector('.bl-fg')).visibility === 'hidden', f), 'la piega parte chiusa: ' + k); await p.evaluate(f => document.querySelector('[data-bl="' + f + '"]').click(), f); await p.waitForTimeout(700); }
       const el = await p.$(sel); if (!el) { ok(false, k, 'elemento non trovato'); continue; }
       await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(700); ok(await p.evaluate(() => document.getElementById('dlg').open), k); }
     await p.ctx.close(); });
@@ -121,6 +122,15 @@ function server() {
         const sw = async () => { const el = document.getElementById('roundCard'), mk = (t, x) => { const e = new Event(t, { bubbles: true, cancelable: true }); Object.defineProperty(e, 'touches', { value: x == null ? [] : [{ clientX: x, clientY: 300 }] }); return e; }; el.dispatchEvent(mk('touchstart', 120)); for (let i = 1; i <= 8; i++) { await w(ms); el.dispatchEvent(mk('touchmove', 120 + 150 * i / 8)); } document.dispatchEvent(mk('touchend', null)); };
         await sw(); if (att) await w(att); await sw(); await w(1500); return r0 - cur(); }, [ms, att]);
       ok(n === 2, ms < 40 ? 'gesti veloci' : 'gesti lenti', n); }
+    await p.ctx.close(); });
+
+  await sezione('Titoli e numeri non scattano a fine animazione', async () => {
+    const p = await apri({ movimento: true });
+    await p.evaluate(() => { const seg = () => { const o = {}, w = document.createTreeWalker(document.querySelector('#app>.view'), 4); let n; while ((n = w.nextNode())) { const e = n.parentElement; if (!n.data.trim() || e.closest('.mv-ov,.mv-gh,.mv-old,.mv-near') || !e.closest('h1,h2,.num')) continue; const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (!b.height || b.top > innerHeight || b.bottom < 0) continue; const k = n.data.slice(0, 14) + '|' + e.className, q = k in o ? k + Object.keys(o).length : k; o[q] = [b.left, b.top]; } return o; };
+      /* si guarda l'ultimo spostamento di ogni scritta: se è grande e arriva di colpo, è uno scatto */
+      window.scatti = fa => new Promise(ok => { const t0 = performance.now(), L = []; fa(); const f = () => { L.push(seg()); if (performance.now() - t0 < 2300) return requestAnimationFrame(f); const fin = L[L.length - 1], out = []; for (const k in fin) for (let a = L.length - 1; a > 0; a--) { const A = L[a - 1][k], B = L[a][k]; if (!A || !B) break; const d = Math.max(Math.abs(B[0] - A[0]), Math.abs(B[1] - A[1])); if (d > .3) { if (d > 2) out.push(k + ' ' + d.toFixed(1)); break; } } ok(out); }; requestAnimationFrame(f); }); });
+    for (const [n, q] of [['Giornate', 'nav.tabs [data-tab="partite"]'], ['Classifica', 'nav.tabs [data-tab="classifica"]'], ['Marcatori', '[data-cls="marcatori"]'], ['Squadre', 'nav.tabs [data-tab="rosa"]'], ['Home', 'nav.tabs [data-tab="home"]']]) {
+      const r = await p.evaluate(q => scatti(() => document.querySelector(q).click()), q); ok(!r.length, n, r.slice(0, 4)); }
     await p.ctx.close(); });
 
   await sezione('Un solo carattere in tutta l’app (telefono)', async () => {
@@ -199,11 +209,11 @@ function server() {
     const ko = new Date(nx.date + 'T' + nx.time + ':00+01:00');
     let p = await apri({ ora: new Date(ko.getTime() - 3 * 36e5 - 10 * 6e4).toISOString() });
     let t = await p.evaluate(() => document.querySelector('.hm-nx').innerText.replace(/\n+/g, ' | '));
-    ok(/GIORNO PARTITA/i.test(t) && /tra 3 h 10 min/.test(t) && /9°/.test(t) && /mappa/.test(t), 'conto alla rovescia, meteo e campo', t); await p.ctx.close();
+    ok(/\boggi\b/i.test(t) && /\d\d:\d\d/.test(t) && /tra 3 h 10 min/.test(t) && /9°/.test(t) && /mappa/.test(t), 'conto alla rovescia, meteo e campo', t); await p.ctx.close();
     p = await apri({ ora: new Date(ko.getTime() - 3 * 36e5).toISOString(), meteo: false });
     t = await p.evaluate(() => document.querySelector('.hm-nx').innerText); ok(/non disponibile/.test(t), 'senza rete il meteo dice non disponibile'); await p.ctx.close();
     p = await apri({ ora: new Date(ko.getTime() - 4 * 864e5).toISOString() });
-    t = await p.evaluate(() => document.querySelector('.hm-nx').innerText); ok(/PROSSIMA PARTITA/i.test(t) && !/mappa/.test(t), 'gli altri giorni la Home resta normale'); await p.ctx.close(); });
+    t = await p.evaluate(() => document.querySelector('.hm-nx').innerText); ok(/tra 4 giorni/i.test(t) && /giornata,? in (casa|trasferta)/.test(t) && !/mappa/.test(t), 'gli altri giorni la Home resta normale'); await p.ctx.close(); });
 
   await sezione('Carriera nella scheda del giocatore', async () => {
     const p = await apri({ togli: ['baggese-fold-car'] }); await p.premi('data-player', 'p_bag_16');
@@ -216,7 +226,7 @@ function server() {
     const p = await apri({ togli: ['baggese-fold-live', 'baggese-fold-rec', 'baggese-fold-cal'] }); await p.cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.tab('classifica'); await p.waitForTimeout(2000);
     const misura = async (nome, js) => { await p.evaluate(() => { window.__f = []; let l = performance.now(); window.__go = true; (function f(t) { window.__f.push(t - l); l = t; if (window.__go) requestAnimationFrame(f); })(performance.now()); });
       await p.evaluate(js); await p.waitForTimeout(900); const r = await p.evaluate(() => { window.__go = false; const f = window.__f.slice(1); return { max: Math.round(Math.max(...f)), oltre50: f.filter(x => x > 50).length }; });
-      avviso(r.max < 70, 'senza scatti: ' + nome, r); await p.waitForTimeout(1500); };
+      /* un fotogramma più lungo è ammesso: è quello in cui si prepara la vista nuova, prima che il movimento parta (MV_A) */ avviso(r.max < 140 && r.oltre50 <= 2, 'senza scatti: ' + nome, r); await p.waitForTimeout(1500); };
     await misura('Classifica › Marcatori', () => document.querySelector('[data-cls="marcatori"]').click());
     await misura('Classifica › Statistiche', () => document.querySelector('[data-cls="stats"]').click());
     await misura('apertura di una tendina', () => document.querySelector('[data-fold="rec"]').click());

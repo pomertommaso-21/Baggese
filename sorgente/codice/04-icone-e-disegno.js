@@ -164,7 +164,7 @@ function partSwitch(pv,dir,pillDone){
       if(sg.animate) sg.animate([{transform:"translateY("+d.toFixed(1)+"px)"},{transform:"none"}],{duration:SW_IN,easing:SW_EASE});
       head.forEach(function(n){ if(n.animate) n.animate([{opacity:0,transform:"translateY("+(d*.5).toFixed(1)+"px)"},{opacity:1,transform:"none"}],{duration:SW_IN,easing:SW_EASE}); }); }
     /* sul calendario si scivola fino alla prossima partita e la barra si aggancia in alto quando ci arriva */
-    if(pv==="mine") setTimeout(calGlide,140);
+    if(pv==="mine") setTimeout(calGlide,typeof mvSu==="function"&&mvSu()?MV_T+40:140);
     partSwitch.busy=false; };
   if(pillDone) swap(); else swOut(old,dir,swap);
 }
@@ -191,7 +191,7 @@ function render(){
     Promise.all([Promise.race([fr,new Promise(function(r){ setTimeout(r,1500); })]),new Promise(function(r){ setTimeout(r,wait); })]).then(function(){ requestAnimationFrame(function(){ document.documentElement.classList.remove("boot");
     applyTheme(getTheme());
     if(typeof mvOpen==="function"&&MV.op){ MV.op=0; if(mvOpen(spl)) return; }   /* telefono: il rosso si apre dal pallone */
-    spl.classList.add("out");
+    if(typeof MV!=="undefined"){ MV.bar=1; nvBand(); } spl.classList.add("out");
     setTimeout(function(){ if(spl.parentNode) spl.parentNode.removeChild(spl); },850); }); }); }
   document.body.classList.toggle("other",G!==MYG);
   if(!askedTeam && S.teams.length>1 && mode!=="loading"){ askedTeam=true; var seen=null; try { seen=localStorage.getItem("baggese-myteam"); } catch(e){ seen="x"; } if(!seen) setTimeout(function(){ openTeamPicker(true); },400); }

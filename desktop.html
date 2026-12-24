@@ -1904,22 +1904,31 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 @media (max-width:959px){
 /* la fascia rossa in alto: un elemento solo, dietro alle pagine */
 :root.uno .view::before{display:none!important}
-#fascia{position:absolute;left:0;right:0;top:0;height:var(--fh,0px);z-index:-1;pointer-events:none;transition:height .62s cubic-bezier(.2,.9,.2,1)}
-#fascia i{position:absolute;inset:-160px 0 0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,var(--nvbar,var(--brand-deep)) 60%,color-mix(in srgb,var(--nvbar,var(--brand-deep)) 86%,#000));transition:background-color .5s;will-change:transform}
-:root.uno .mv-gh{position:fixed!important;z-index:-1!important;overflow:hidden;margin:0!important;pointer-events:none;will-change:transform,opacity}
+#fascia{position:absolute;left:0;right:0;top:0;height:0;z-index:-1;pointer-events:none}
+#fascia b{position:absolute;left:0;right:0;top:-640px;height:640px;transition:transform .5s cubic-bezier(.3,.72,.12,1);will-change:transform}
+#fascia i{position:absolute;inset:0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,transparent calc(100% - 96px),rgba(0,0,0,.14)) var(--nvbar,var(--brand-deep));transition:background-color .4s}
+:root.uno :is(.mv-old,.mv-gh){pointer-events:none}
+:root.uno .mv-old{position:fixed!important;z-index:-1!important;overflow:hidden;margin:0!important}
+:root.uno .view.mv-near{position:absolute!important;left:0;right:0;width:100%;z-index:0;pointer-events:none;will-change:transform}
 :root.uno .view{animation:none!important}
-.mv-w{display:inline-block;overflow:hidden;white-space:nowrap;padding:.12em .04em .2em;margin:-.12em -.04em -.2em}.mv-w>span{display:inline-block;will-change:transform}
-.mv-sip{position:absolute;inset:0;background:linear-gradient(180deg,var(--brand-deep) 60%,color-mix(in srgb,var(--brand-deep) 86%,#000));clip-path:circle(0)}
+.mv-disco,.mv-telo{position:absolute;display:block;background:var(--brand-deep);will-change:transform}.mv-disco{border-radius:50%}.mv-telo{left:0;right:0;top:0;bottom:-60px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,transparent calc(100% - 96px),rgba(0,0,0,.14)) var(--brand-deep);visibility:hidden}
+:root.uno #splash{overflow:hidden}:root.uno #splash svg{will-change:transform}
 #splash svg{position:relative}
 .mv-fly{position:fixed!important;z-index:60;margin:0!important;pointer-events:none;will-change:transform}
 /* barra in alto legata allo scorrimento */
-:root.uno .topbar{opacity:var(--tq,0)!important;transform:none!important;visibility:visible!important;transition:none!important;pointer-events:none}
-:root.uno .topbar>*{transform:translateY(var(--ty,14px))}
+:root.uno .topbar{opacity:0;transform:none!important;visibility:visible!important;transition:opacity .2s ease!important;pointer-events:none}
+:root.uno body.mv-su .topbar{opacity:1}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
+:root.uno .topbar{transition:none!important;animation:mvBarra linear both;animation-timeline:scroll(root block);animation-range:40px 68px}
+:root.uno .topbar>*{animation:mvBarraT linear both;animation-timeline:scroll(root block);animation-range:40px 68px}
+:root.uno #app>.view:not(.mv-old)>:is(div:first-of-type:not(.team-hero),header) h1{animation:mvTitolo linear both;animation-timeline:scroll(root block);animation-range:0 60px;transform-origin:0 70%}
+#fascia i{animation:mvFondo linear both;animation-timeline:scroll(root block);animation-range:0 600px}}}
 /* numeri a contatore */
-:root.uno :is(.mv-c,.mv-d,.mv-d *){font:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0;padding:0;min-height:0}
-:root.uno :is(.mv-d,.mv-d i){line-height:1!important}
-.mv-c{display:inline!important}
-.mv-d{display:inline-block!important;position:relative;overflow:hidden;height:1em;vertical-align:-.13em}.mv-d em{font-style:normal!important;visibility:hidden}.mv-d>span{position:absolute;left:0;top:0;right:0;display:block!important}.mv-d i{display:block;font-style:normal!important;height:1em;text-align:center}
+.mv-ov{position:absolute!important;inset:0;pointer-events:none;display:block!important;margin:0!important;padding:0!important}
+:root.uno .mv-ov,:root.uno .mv-ov *{font:inherit;letter-spacing:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor;font-style:normal;text-decoration:none;opacity:1;min-width:0;max-width:none}
+:root.uno .mv-ov>span{position:absolute;display:block;white-space:pre;overflow:visible}.mv-ov>.d{overflow:hidden!important}
+:root.uno .mv-ov u,:root.uno .mv-ov i{display:block;line-height:inherit;height:auto;width:auto;margin:0;padding:0;background:none}
+:root.uno .mv-ov span{line-height:inherit}
 /* tocco: la riga cede sotto il dito e torna */
 :root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r){transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
 :root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r):active{transform:scale(.975);transition-duration:.09s}
@@ -1944,6 +1953,7 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root.uno .mk-pc .mk-step{transform-origin:50% 100%;animation:mvStep .75s cubic-bezier(.2,.9,.25,1.08) var(--p) both}
 :root.uno .mk-pc>:not(.mk-step){animation:mvRise .75s cubic-bezier(.2,.9,.25,1.1) calc(var(--p) + 90ms) both}
 :root.uno .pos-chip,:root.uno .and-chip{animation:none}
+:root.uno .mk-pc.mv-fermo>*{animation:none!important}
 }
 @keyframes mvPop{from{opacity:0;transform:translateY(10px) scale(.6)}}
 @keyframes mvBar{from{transform:scaleX(0)}}
@@ -1954,6 +1964,142 @@ dialog.ric .dlg{gap:6px;padding-bottom:28px}
 :root.uno .rc-slot .meta{font-stretch:84%}:root.uno .rc-slot h2{font-stretch:94%}
 :root.uno .t11-tz-tx{font-stretch:84%}
 @media (max-width:392px){:root.uno .rc-slot .meta{font-stretch:70%}:root.uno .rc-slot h2{font-stretch:84%}:root.uno .ldr-1 .ellipsis{font-stretch:84%}}
+@keyframes mvBarra{from{opacity:0}to{opacity:1}}
+@keyframes mvBarraT{from{transform:translate3d(0,14px,0)}to{transform:none}}
+@keyframes mvTitolo{to{transform:translate3d(20px,10px,0) scale(.7);opacity:0}}
+@keyframes mvFondo{to{transform:translate3d(0,150px,0)}}
+/* elenchi lunghi: il telefono prepara solo le righe che si vedono */
+:root.uno .mk-r{content-visibility:auto;contain-intrinsic-size:auto 54px}
+:root.uno .mk-gp{content-visibility:auto;contain-intrinsic-size:auto 58px}
+/* barra in basso quasi piena, senza sfocatura: sfocare quello che le passa sotto costa a ogni fotogramma, e così si legge anche meglio */
+@media (max-width:959px){:root.uno nav.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--surface) 95%,transparent)!important}}
+/* === Telefono: blocchi rifiniti (vedi 23-blocchi.js) === */
+@media (max-width:959px){
+/* 1. prossima partita */
+:root.uno.bl .home-grid .hm-ns .crest{--s:42px!important}
+:root.uno.bl .home-grid .hm-mu{align-items:start;margin:6px -8px 0;width:calc(100% + 16px);gap:4px}
+:root.uno.bl .home-grid .hm-ct{padding-top:5px}
+:root.uno.bl .home-grid .hm-ns{gap:4px}:root.uno.bl .home-grid .hm-ns b{font-size:15px;letter-spacing:-.02em}
+.bl .hm-ns small{font-size:13px;color:rgba(255,255,255,.8);margin-top:-1px}
+:root.uno.bl .hm-ct b{font-size:28px;letter-spacing:-.03em!important}
+:root.uno.bl .hm-ct small{font-size:13px}
+.bl .hm-when{font-weight:600;font-size:12px;padding:3px 9px}
+:root.uno.bl .hx-ch{gap:3px}:root.uno.bl .hx-ch i{width:19px;height:19px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--uno);font-style:normal;background:var(--draw-bg);color:var(--draw-ink);opacity:1}
+:root.uno.bl .hx-ch i.r-V{background:var(--win-bg);color:var(--win-ink)}:root.uno.bl .hx-ch i.r-P{background:var(--loss-bg);color:var(--loss-ink)}
+.bl-pr{margin-top:5px}.bl-pb{display:flex;gap:3px}.bl-pb i{flex:1 1 0;height:8px;border-radius:4px;background:color-mix(in srgb,var(--muted) 55%,transparent)}.bl-pb .x{background:color-mix(in srgb,var(--muted) 24%,transparent)}.bl-pb .me{background:var(--brand)}
+.bl-pl{display:grid;grid-template-columns:1fr auto 1fr;margin-top:5px;font-size:13px;color:var(--muted)}.bl-pl>:last-child{text-align:right}.bl-pl b{color:var(--fg);font-size:15px;font-weight:700}
+/* 2. ultimo risultato */
+:root.uno.bl .ur .hl{display:block;width:100%;margin:0;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ur-s{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface-2)}
+/* a: tabellino, una squadra per riga, il gol in fondo */
+.ur-r{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:7px 0}.ur-r+.ur-r{border-top:1px solid var(--line)}.ur-r:last-child{padding-bottom:0}.ur-r:first-child{padding-top:5px}
+.ur-r .ur-s{width:38px;height:38px}.ur-f{width:16px;height:16px;margin:0 -4px 0 3px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ur .card-head[data-view]{cursor:pointer}.ur-n{display:flex;flex-direction:column;gap:3px;min-width:0}.ur-n>b{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.15}.ur-n small{font-size:13px;line-height:1.35;color:var(--muted)}
+:root.uno .ur-r .hl-s{font-size:28px;font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--muted);min-width:24px;text-align:right}:root.uno .ur-r.v .hl-s{color:var(--fg);font-weight:800}.ur-r.v .ur-n>b{font-weight:750}
+/* b: tabellone scuro */
+:root.uno.bl .home-grid .card.ur-bc{padding:0!important;background:linear-gradient(165deg,#24262E,#121318);border-color:transparent;overflow:hidden}
+:root.uno.bl .ur .ur-b{padding:15px 16px 16px;color:#fff}
+.ur-bt{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.66);font-weight:500}
+.ur-bg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:6px;margin-top:12px}.ur-t{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}.ur-t b{font-size:15px;font-weight:600;line-height:1.15}.ur-b .ur-s{width:50px;height:50px;background:#fff}
+.ur-p{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}:root.uno .ur-b .hl-s{font-size:42px;font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff}.ur-p i{background:none!important;padding:0;font-style:normal;font-size:13px;font-weight:600;color:#C9CBD3}.ur-p i.r-V{color:#6FE0A0}.ur-p i.r-P{color:#FF9C94}
+.ur-m{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.45;color:rgba(255,255,255,.72)}.ur-m>:last-child{text-align:right}.ur-m .t-sc{display:inline;margin:0;font-size:inherit;color:inherit}
+/* c: riga compatta */
+:root.uno.bl .ur .ur-c{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-left:14px;position:relative}.ur-c::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;border-radius:2px;background:var(--muted)}.ur-c.r-V::before{background:var(--win-ink)}.ur-c.r-P::before{background:var(--loss-ink)}
+.ur-ct{display:flex;flex-direction:column;gap:3px}.ur-ct b{font-size:19px;font-weight:750;letter-spacing:-.015em}.ur-ct small{font-size:13px;color:var(--muted)}.ur-cs{display:flex;align-items:center;gap:11px}:root.uno .ur-cs .hl-s{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ur-cm{margin:0;padding-left:14px;font-size:13px;line-height:1.4;color:var(--muted)}
+.ur .t-sc{display:inline;margin:0;font-size:inherit;color:inherit}
+/* 3. la stagione */
+.bl-ln{display:inline-flex;align-items:center;gap:6px;margin-left:auto}.bl-ln svg{display:block;overflow:visible}.bl-ln .l{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.bl-ln .a{fill:color-mix(in srgb,var(--brand) 9%,transparent)}.bl-ln circle{fill:var(--brand);stroke:var(--surface);stroke-width:2}.bl-ln b{font-size:19px;font-weight:800;letter-spacing:-.03em}
+:root.uno.bl .hs-p{border-radius:6px}
+.bl .hs .bl-pt{color:var(--muted)}.bl .hs .stk-line{gap:4px 11px;font-size:13px;letter-spacing:-.01em}
+@media (max-width:392px){.bl .hs .stk-line{font-stretch:82%}}@media (max-width:339px){.bl .hs .stk-line{font-stretch:66%;gap:4px 8px}}
+/* 4. classifica */
+.bl-sc{display:flex;gap:3px;align-items:flex-end;height:24px;margin:-2px 0 2px}.bl-sc i{flex:1 1 0;height:6px;border-radius:3px;background:var(--zc,color-mix(in srgb,var(--muted) 26%,transparent));opacity:.55;font-style:normal;position:relative}.bl-sc i.on{flex:0 0 38px;height:23px;border-radius:8px;opacity:1;background:var(--brand);display:flex;align-items:center;justify-content:center}.bl-sc b{color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em}
+/* 5. marcatori */
+.bl-mk{display:flex;flex-direction:column;gap:2px}.bl-m1,.bl-m{width:100%;background:none;border:0;padding:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.bl-m1{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding-bottom:4px}.bl-m1 .shirt{width:40px;height:40px}.bl-m1 span{display:flex;flex-direction:column;gap:2px}.bl-m1 span b{font-size:16px;font-weight:700}.bl-m1 small{font-size:13px;color:var(--muted)}.bl-m1>b{font-size:32px;font-weight:800;color:var(--brand);letter-spacing:-.04em;line-height:1}
+.bl-m{display:grid;grid-template-columns:minmax(0,1fr) 34% 22px;align-items:center;gap:12px;min-height:27px;font-size:15px}.bl-m b{text-align:right;font-weight:700}.bl-m i{height:5px;border-radius:3px;background:color-mix(in srgb,var(--muted) 16%,transparent);overflow:hidden}.bl-m u{display:block;height:100%;width:calc(var(--w)*100%);border-radius:3px;background:color-mix(in srgb,var(--muted) 60%,transparent)}
+/* 6. da scoprire: quattro tessere */
+:root.uno .home-grid .bl-ds{display:grid;grid-template-columns:1fr 1fr;gap:8px!important;padding:14px!important}.bl-ds .card-head{grid-column:1/-1;padding:0 2px!important;margin:0!important}
+:root.uno .home-grid .bl-ds .srow{gap:10px;min-height:54px;padding:8px 10px;border:0;border-radius:14px;background:var(--surface-2)}
+:root.uno .home-grid .bl-ds .srow::before,:root.uno .home-grid .bl-ds .srow::after,.bl-ds .srow>svg:last-child{display:none!important}
+:root.uno .home-grid .bl-ds .srow b{font-size:14.5px;line-height:1.2;white-space:normal}:root.uno .home-grid .bl-ds .ds-ic{transform:none}
+/* 7. giornate: la tua partita in evidenza */
+:root.uno.bl .rc-slot .board.is-me{background:var(--mine);border-radius:12px;box-shadow:0 0 0 1px color-mix(in srgb,var(--brand) 16%,transparent)}
+:root.uno.bl .rc-slot .board.is-me::before,:root.uno.bl .rc-slot .board.is-me+.board::before{opacity:0}
+@media (max-width:392px){:root.uno.bl .board.is-me .nm{letter-spacing:-.03em}}
+/* 8. squadre: forma e calendario */
+:root.uno.bl [data-rpanel] .form-row .res-dot{display:none}
+:root.uno.bl [data-rpanel] .fm-sc{padding:4px 0;width:46px;text-align:center;border-radius:8px;font-size:14px;color:var(--draw-ink);background:var(--draw-bg)}:root.uno.bl [data-rpanel] .fm-sc[data-r="V"]{background:var(--win-bg);color:var(--win-ink)}:root.uno.bl [data-rpanel] .fm-sc[data-r="P"]{background:var(--loss-bg);color:var(--loss-ink)}
+.bl-d{padding:3px 0;min-width:36px;text-align:center;border-radius:8px;background:var(--draw-bg);color:var(--draw-ink)}.bl-d.e{background:var(--win-bg);color:var(--win-ink)}.bl-d.h{background:var(--loss-bg);color:var(--loss-ink)}
+}
+
+/* === Home pulita: più aria, una cosa per blocco, il resto nelle pieghe === */
+@media (max-width:959px){
+:root.uno.bl .home-grid{gap:12px!important}
+.bl-fg{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .42s cubic-bezier(.3,.72,.12,1),visibility 0s .4s}.bl-fo.open>.bl-fg{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .42s cubic-bezier(.3,.72,.12,1),visibility 0s}
+:root.uno.bl .home-grid .card>.bl-fo{margin-top:-5px}.bl-fi{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:11px;opacity:0;transition:opacity .22s ease}.bl-fo.open .bl-fi{opacity:1;transition:opacity .3s ease .1s}
+.bl-fi>:first-child{margin-top:6px!important}
+.bl-fb{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin-bottom:-12px;padding:0;background:none;border:0;color:var(--muted);font:600 14px/1 var(--uno);cursor:pointer}
+.bl-fb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .42s cubic-bezier(.3,.72,.12,1)}.bl-fo.open .bl-fb svg{transform:rotate(180deg)}
+/* prossima partita */
+:root.uno.bl .home-grid .hm-nx{padding-top:15px;padding-bottom:16px}:root.uno.bl .home-grid .hm-ns .crest{--s:50px!important}
+:root.uno.bl .hm-blk .hm-vsb{padding:14px 16px 12px;gap:4px}
+:root.uno.bl .hm-blk .hx-ls{border:0;margin:0;padding:0;gap:10px}
+:root.uno.bl .hm-blk .bl-pr{margin-top:0}
+:root.uno .bl-fo .hx-bar i{animation:none!important;transform:scaleX(0)!important;transition:transform .6s cubic-bezier(.2,.85,.2,1) .12s}:root.uno .bl-fo.open .hx-bar i{transform:none!important}
+/* la stagione */
+:root.uno.bl .hs .hs-g{gap:6px 3px}:root.uno.bl .hs .hs-g.sola{grid-template-columns:repeat(var(--n),minmax(0,1fr))}:root.uno.bl .hs .hs-g.sola>:is(.hs-l,:not([class])){display:none}
+:root.uno.bl .hs-c.fu .hs-p{box-shadow:none;background:none;color:var(--muted)}:root.uno.bl .hs-c.nx .hs-p{background:var(--brand);color:#fff}
+:root.uno.bl .hs .stk-line{margin:0;justify-content:center}
+/* classifica */
+:root.uno.bl .home-grid .bl-sc{margin:0 0 4px}:root.uno.bl .home-grid .mini-row{min-height:34px}
+/* marcatori */
+.bl-tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 -7px}.bl-tre button{display:flex;align-items:baseline;gap:6px;min-width:0;min-height:32px;padding:0;background:none;border:0;color:var(--muted);font:500 14px/1.2 var(--uno);text-align:left;cursor:pointer}.bl-tre b{color:var(--fg);font-size:16px;font-weight:700}
+.bl-m1>b{color:var(--fg)}
+/* da scoprire */
+:root.uno .home-grid .bl-ds.fila{grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;padding:12px 6px!important}.bl-ds.fila .card-head{display:none}
+:root.uno .home-grid .bl-ds.fila .srow{flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:0;padding:4px 0;background:none;text-align:center}:root.uno .home-grid .bl-ds.fila .srow .col{align-items:center;min-width:0;max-width:100%}:root.uno .home-grid .bl-ds.fila .srow b{font-size:12.5px;font-weight:600}
+@media (max-width:374px){.bl-gi{display:none}}
+@media (max-width:359px){:root.uno .home-grid .bl-ds.fila .srow b{font-size:11.5px}}
+}
+
+/* === Prossima partita === */
+@media (max-width:959px){
+.pp-q{color:#fff;font-weight:700}:root.uno.bl .hm-blk .hm-nh{font-size:13.5px;font-weight:500}
+:root.uno.bl .bl-pl{align-items:baseline}
+/* a: la partita dentro la fascia rossa, sotto una scheda bianca con il pronostico */
+:root.uno.bl .home-grid .hm-blk.pp-a{background:none!important;box-shadow:none!important;outline:0!important;border:0!important;overflow:visible!important;border-radius:0}
+:root.uno.bl .home-grid .pp-a>.hm-nx{background:none!important;box-shadow:none!important;padding:6px 4px 20px!important;border-radius:0}.pp-a>.hm-nx::before,.pp-a>.hm-nx::after{display:none!important}
+:root.uno.bl .home-grid .pp-a .hm-mu{margin-top:16px}:root.uno.bl .home-grid .pp-a .hm-ns .crest{--s:62px!important}:root.uno.bl .home-grid .pp-a .hm-ns{gap:6px}:root.uno.bl .home-grid .pp-a .hm-ns b{font-size:16px}
+:root.uno.bl .home-grid .pp-a .hm-ct{padding-top:9px}:root.uno.bl .home-grid .pp-a .hm-ct b{font-size:30px;line-height:1;margin-bottom:5px}:root.uno.bl .home-grid .pp-a .hm-ct small{font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.84)}
+:root.uno.bl .home-grid .pp-a>.hm-vsb{background:var(--surface);border-radius:26px;box-shadow:0 14px 30px -22px rgba(0,0,0,.45);padding:16px 16px 12px}
+@media (prefers-color-scheme:dark){:root.uno.bl:not([data-theme="light"]) .home-grid .pp-a>.hm-vsb{box-shadow:inset 0 0 0 1px var(--line)}}:root.uno.bl[data-theme="dark"] .home-grid .pp-a>.hm-vsb{box-shadow:inset 0 0 0 1px var(--line)}
+/* b: scheda bianca, data a calendario */
+:root.uno.bl .home-grid .hm-blk.pp-b{background:var(--surface)!important}:root.uno.bl .home-grid .pp-b>.hm-nx{background:none!important;color:var(--fg);padding:15px 16px 6px!important}.pp-b>.hm-nx::before,.pp-b>.hm-nx::after{display:none!important}
+:root.uno.bl .pp-b .hm-nh{color:var(--muted)}.pp-b .pp-q{color:var(--brand)}
+:root.uno.bl .home-grid .pp-b .hm-mu{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:4px 0 0;width:100%}.pp-sq{display:block;min-width:0}
+.pp-d{display:flex;flex-direction:column;align-items:center;width:78px;padding:10px 0 9px;border-radius:18px;background:var(--brand);color:#fff;line-height:1}.pp-d small{font-size:13px;font-weight:600;opacity:.86}.pp-d b{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:3px 0 2px}.pp-d i{font-style:normal;font-size:14px;font-weight:700;margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.28);width:54px;text-align:center}
+}
+
+/* c: una scena sola nella fascia; il pronostico sta sotto le squadre e il confronto si apre in una scheda bianca */
+@media (max-width:959px){
+:root.uno.bl .view:has(.pp-c) .hm-top .crest{--s:36px!important}:root.uno.bl .view:has(.pp-c) .hm-top h1{font-size:23px!important;line-height:1.1}
+:root.uno.bl .home-grid .hm-blk.pp-c{background:none!important;box-shadow:none!important;outline:0!important;border:0!important;overflow:visible!important;border-radius:0;position:relative}
+:root.uno.bl .home-grid .pp-c>.hm-nx{background:none!important;overflow:visible!important;box-shadow:none!important;padding:4px 4px 0!important;border-radius:0}.pp-c>.hm-nx::before,.pp-c>.hm-nx::after{display:none!important}
+:root.uno.bl .home-grid .pp-c .hm-mu{margin:2px -14px 0;width:calc(100% + 28px);gap:0;align-items:start}:root.uno.bl .home-grid .pp-c .hm-ns .crest{--s:80px!important}:root.uno.bl .home-grid .pp-c .hm-ns{gap:8px}:root.uno.bl .home-grid .pp-c .hm-ns b{font-size:16px}:root.uno.bl .home-grid .pp-c .hm-ns small{margin-top:-4px}
+:root.uno.bl .home-grid .pp-c .hm-ct{padding:0;min-height:80px;justify-content:center}:root.uno.bl .home-grid .pp-c .hm-ct b{font-size:32px;line-height:1.05;margin:1px 0 2px}:root.uno.bl .home-grid .pp-c .hm-ct small{font-size:14px;line-height:1.3;color:rgba(255,255,255,.86)}
+:root.uno.bl .pp-c .hm-nh{justify-content:center;color:rgba(255,255,255,.84);margin-bottom:16px}.pp-c .hm-nh b{color:#fff;font-weight:700}
+:root.uno.bl .home-grid .pp-c>.hm-vsb{background:none!important;box-shadow:none!important;padding:20px 4px 0;gap:0;border:0}
+:root.uno.bl .pp-c .bl-pb i{background:rgba(255,255,255,.34)}:root.uno.bl .pp-c .bl-pb i.x{background:rgba(255,255,255,.17)}:root.uno.bl .pp-c .bl-pb i.me{background:#fff}
+:root.uno.bl .pp-c .bl-pl{color:rgba(255,255,255,.84)}:root.uno.bl .pp-c .bl-pl b{color:#fff}
+:root.uno.bl .pp-c .bl-fb{color:#fff;margin:2px 0 0;min-height:44px}
+:root.uno.bl .pp-c .bl-fg{margin:0 -4px}:root.uno.bl .pp-c .bl-fi{background:var(--surface);border-radius:26px;padding:0 16px}:root.uno.bl .pp-c .bl-fo.open .bl-fi{padding:14px 16px 16px}
+}
+@media (max-width:374px){:root.uno.bl .home-grid .pp-c .hm-ns .crest{--s:68px!important}:root.uno.bl .home-grid .pp-c .hm-ct{min-height:68px}:root.uno.bl .home-grid .pp-c .hm-ct b{font-size:29px}:root.uno.bl .home-grid .pp-c .hm-ns b{font-size:16px}}
+/* d: come c, con la luce del colore dell'avversaria dietro il suo stemma */
+@media (max-width:959px){
+.pp-d2::before{content:"";position:absolute;z-index:-1;top:-140px;height:var(--ph,0);left:-16px;right:-16px;pointer-events:none;border-radius:0 0 34px 34px;background:radial-gradient(82% 46% at 6% 58%,color-mix(in srgb,var(--opp) 72%,#000),transparent 100%);opacity:.9}.pp-d2.sx::before{transform:scaleX(-1)}
+}
 
 /* ===== Versione desktop: layout dedicato ===== */
 html.dk body{min-width:1024px}
@@ -3247,7 +3393,7 @@ function applyTheme(v){ var r=document.documentElement;
   for(var i=0;i<ms.length;i++){ if(!ms[i].dataset.orig) ms[i].dataset.orig=ms[i].getAttribute("content");
   ms[i].setAttribute("content", v==="light"?"#F1F1F3":v==="dark"?"#0B0B0D":ms[i].dataset.orig); } nvBand(); }
 applyTheme(getTheme());
-var APP_VERSION="2026-12-23.58";
+var APP_VERSION="2026-12-24.59";
 var DOC_PATH = "stagioni/s2026-27";
 var LS_KEY = "baggese-2026-27";
 /* gironi: uno per file, caricato solo quando serve */
@@ -3995,7 +4141,7 @@ function partSwitch(pv,dir,pillDone){
       if(sg.animate) sg.animate([{transform:"translateY("+d.toFixed(1)+"px)"},{transform:"none"}],{duration:SW_IN,easing:SW_EASE});
       head.forEach(function(n){ if(n.animate) n.animate([{opacity:0,transform:"translateY("+(d*.5).toFixed(1)+"px)"},{opacity:1,transform:"none"}],{duration:SW_IN,easing:SW_EASE}); }); }
     /* sul calendario si scivola fino alla prossima partita e la barra si aggancia in alto quando ci arriva */
-    if(pv==="mine") setTimeout(calGlide,140);
+    if(pv==="mine") setTimeout(calGlide,typeof mvSu==="function"&&mvSu()?MV_T+40:140);
     partSwitch.busy=false; };
   if(pillDone) swap(); else swOut(old,dir,swap);
 }
@@ -4022,7 +4168,7 @@ function render(){
     Promise.all([Promise.race([fr,new Promise(function(r){ setTimeout(r,1500); })]),new Promise(function(r){ setTimeout(r,wait); })]).then(function(){ requestAnimationFrame(function(){ document.documentElement.classList.remove("boot");
     applyTheme(getTheme());
     if(typeof mvOpen==="function"&&MV.op){ MV.op=0; if(mvOpen(spl)) return; }   /* telefono: il rosso si apre dal pallone */
-    spl.classList.add("out");
+    if(typeof MV!=="undefined"){ MV.bar=1; nvBand(); } spl.classList.add("out");
     setTimeout(function(){ if(spl.parentNode) spl.parentNode.removeChild(spl); },850); }); }); }
   document.body.classList.toggle("other",G!==MYG);
   if(!askedTeam && S.teams.length>1 && mode!=="loading"){ askedTeam=true; var seen=null; try { seen=localStorage.getItem("baggese-myteam"); } catch(e){ seen="x"; } if(!seen) setTimeout(function(){ openTeamPicker(true); },400); }
@@ -5483,7 +5629,7 @@ var RTLAZY={};
 function rtFill(pn){ if(!pn||!pn.hasAttribute("data-lazy")) return; var k=pn.getAttribute("data-rpanel"), mk=RTLAZY[k]; pn.removeAttribute("data-lazy"); if(!mk) return; delete RTLAZY[k];
   pn.innerHTML=mk(); if(typeof segInd==="function") segInd(pn); }
 function rtLater(fn,ms){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:600}); else fn(); },ms); }
-function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,700); }
+function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,typeof mvSu==="function"&&mvSu()?1500:700); /* sul telefono a movimenti finiti */ }
 function rosaHtml(tid,list,st,gol){
   var rh='';
   if(!list.length) rh='<div class="empty"><span class="muted">Nessun giocatore per questa squadra.</span></div>';
@@ -6177,7 +6323,7 @@ document.addEventListener("click", function(e){
     return; }
   if(ds.t11why){ var wi=b.closest(".rx"), wo=!wi.classList.contains("open"); hAnim(wi,wi.querySelector(".rx-body"),wo); b.setAttribute("aria-expanded",String(wo));
     if(wo) setTimeout(function(){ var dl=$("dlg"), r=wi.getBoundingClientRect(), dr=dl.getBoundingClientRect(); if(r.bottom>dr.bottom-8) dl.scrollBy({top:Math.min(r.bottom-dr.bottom+16,r.top-dr.top-12),behavior:"smooth"}); },340); return; }
-  if(ds.rtab){ rosaTab=ds.rtab;
+  if(ds.rtab){ var mvD=typeof mvRosa==="function"&&mvRosa(rosaTab,ds.rtab); rosaTab=ds.rtab;
     var stk=document.querySelector(".rt-stick"), wasStuck=stk&&stk.classList.contains("stuck");
     var sg2=b.closest(".seg");
     if(sg2) sg2.querySelectorAll("[data-rtab]").forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); });
@@ -6185,8 +6331,8 @@ document.addEventListener("click", function(e){
     if(on) rtFill(pn);
     pn.hidden=!on;
     if(on){ pn.classList.remove("rt-in");
-    void pn.offsetWidth;
-    pn.classList.add("rt-in"); } });
+    if(mvD) mvIn(Array.prototype.slice.call(pn.children),mvD); else { void pn.offsetWidth;
+    pn.classList.add("rt-in"); } } });
     if(sg2) segInd(sg2.parentNode);
     /* se la barra è fissa in alto, la sezione nuova parte da subito sotto */
     if(wasStuck){ var tbh=$("topbar")?$("topbar").offsetHeight:50, an=document.querySelector(".rt-anchor"); if(an) window.scrollTo(0,Math.max(0,an.getBoundingClientRect().top+(window.scrollY||0)-tbh+4)); }
@@ -6427,13 +6573,13 @@ function segInd(root){
   (root||document).querySelectorAll(".seg").forEach(function(sg){
     var on=sg.querySelector('button[aria-pressed="true"]'); if(!on) return;
     if(!sg.closest("dialog")){ sg.style.viewTransitionName="seg"+all.indexOf(sg); sg.style.viewTransitionClass="segvt"; }
-    var key=(sg.getAttribute("aria-label")||"seg")+"|"+sg.querySelectorAll("button").length, ind=sg.querySelector(".seg-ind");
+    var key=(sg.getAttribute("aria-label")||"seg")+"|"+sg.querySelectorAll("button").length, ind=sg.querySelector(".seg-ind"), appena=!ind;
     if(!ind){ ind=document.createElement("i"); ind.className="seg-ind"; ind.setAttribute("aria-hidden","true"); sg.insertBefore(ind,sg.firstChild); sg.classList.add("has-ind"); }
     var pos=[on.offsetLeft,on.offsetTop,on.offsetWidth,on.offsetHeight], old=SEGPOS[key];
     var put=function(p){ ind.style.transform="translate("+p[0]+"px,"+p[1]+"px)"; ind.style.width=p[2]+"px"; ind.style.height=p[3]+"px"; };
     var prevP=ind.dataset.p, cur=pos.join(",");
     if(!prevP && old && (old[0]!==pos[0]||old[2]!==pos[2])){ ind.style.transition="none"; put(old); ind.getBoundingClientRect(); ind.style.transition=""; put(pos); }
-    else if(prevP!==cur){ ind.style.transition="none"; put(pos); ind.getBoundingClientRect(); ind.style.transition=""; }
+    else if(prevP!==cur){ if(appena) put(pos); /* appena nata: nessun movimento da evitare, quindi niente misure */ else { ind.style.transition="none"; put(pos); ind.getBoundingClientRect(); ind.style.transition=""; } }
     ind.dataset.p=cur;
     SEGPOS[key]=pos;
   });
@@ -6479,7 +6625,7 @@ function clsHtml(cv){ if(CLS_CACHE[cv]) return CLS_CACHE[cv]; var keep=clsView; 
   var d=document.createElement("div"); d.innerHTML=h; CLS_CACHE[cv]=d; return d; }   /* già trasformata in elementi: al cambio si spostano e basta */
 function clsPrepSoon(){ clearTimeout(clsPrepSoon._t);
   clsPrepSoon._t=setTimeout(function(){ if(tab!=="classifica"||clsSwitch.busy) return;
-  ["squadre","marcatori","stats"].forEach(function(k){ if(k!==clsView&&!CLS_CACHE[k]&&document.querySelector('#app .seg[aria-label="Classifica"] [data-cls="'+k+'"]')) clsHtml(k); }); },700); }
+  ["squadre","marcatori","stats"].forEach(function(k){ if(k!==clsView&&!CLS_CACHE[k]&&document.querySelector('#app .seg[aria-label="Classifica"] [data-cls="'+k+'"]')) clsHtml(k); }); },typeof mvSu==="function"&&mvSu()?1500:700); }
 function clsSwitch(cv,dir,pillDone){
   var v=document.querySelector("#app .view"), sg=v&&v.querySelector('.seg[aria-label="Classifica"]'); if(!sg){ clsView=cv; render(); return; }
   if(clsSwitch.busy||cv===clsView) return;
@@ -6520,7 +6666,10 @@ function rkAutoK(){ var vp=$("rcVp"); if(!vp) return 1; var root=document.docume
   var hint=vp.nextElementSibling, hintH=hint?hint.getBoundingClientRect().height+14:0;
   var avail=innerHeight-top-Math.max(0,navH)-hintH-10, h1=rkMeasure(), k=1+(avail-h1)/rkSlope();
   if(anim) root.classList.add("rk-anim"); return Math.max(RK_MIN,Math.min(1.3,k)); }
-function rkAuto(){ var vp=$("rcVp"); if(!vp) return; var sv=rkSaved(); if(sv){ rkSet(sv); refitNames(); return; }
+/* la misura giusta per una giornata si calcola una volta sola e si ricorda: riaprendo Giornate è già pronta */
+var RKM={}, RKF=0; try{ document.fonts.ready.then(function(){ RKF=1; }); }catch(e){ RKF=1; }
+function rkAuto(){ var vp=$("rcVp"); if(!vp) return; var cd=$("roundCard"), ck=RKF&&cd&&!rkSaved()?[G,cd.dataset.r,innerWidth,innerHeight,S.updatedAt||"",S.matches.length,document.documentElement.className].join("|"):""; if(ck&&RKM[ck]){ rkSet(RKM[ck]); refitNames(); return; } rkAutoCalc(vp); if(ck) RKM[ck]=parseFloat(document.documentElement.style.getPropertyValue("--rk"))||1; }
+function rkAutoCalc(vp){ var sv=rkSaved(); if(sv){ rkSet(sv); refitNames(); return; }
   var k=rkAutoK(); rkSet(k); refitNames();
   /* con i nomi lunghi su due righe il riquadro può crescere un po': si ricontrolla e, se serve, si stringe quanto basta */
   var nav=document.querySelector("nav.tabs"), lim=nav&&innerWidth<960?nav.getBoundingClientRect().top:innerHeight, hint=vp.nextElementSibling, hb=(hint?hint.getBoundingClientRect().height+14:0)+10;
@@ -6539,7 +6688,7 @@ function rkAuto(){ var vp=$("rcVp"); if(!vp) return; var sv=rkSaved(); if(sv){ r
     var a=s.g[s.cur], b=has?s.g[ni]:a, x=a[0]+(b[0]-a[0])*p, w=a[2]+(b[2]-a[2])*p;
     if(s.ind){ s.ind.style.transform="translate("+x.toFixed(1)+"px,"+a[1]+"px)"; s.ind.style.width=w.toFixed(1)+"px"; }
     var hi=has&&p>.5?ni:s.cur; if(hi!==s.hi){ if(s.hi!=null) s.bs[s.hi].classList.remove("swhov"); s.bs[hi].classList.add("swhov"); s.hi=hi; }
-    var pg=tab==="classifica", cx=has?dx*(pg?.6:.35):dx*.12, op=pg?"":(1-Math.min(.5,Math.abs(cx)/260)).toFixed(3); s.mv.forEach(function(n){ n.style.transform="translate3d("+cx.toFixed(1)+"px,0,0)"; n.style.opacity=op; });
+    var vic=has&&typeof mvNear==="function"&&mvNear(s,ni,dx), pg=tab==="classifica"||vic||(typeof mvSu==="function"&&mvSu()), cx=vic?dx:has?dx*(pg?.6:.35):dx*.12, op=pg?"":(1-Math.min(.5,Math.abs(cx)/260)).toFixed(3); s.mv.forEach(function(n){ n.style.transform="translate3d("+cx.toFixed(1)+"px,0,0)"; n.style.opacity=op; }); s.cx=cx;
     s.p=p; s.ni=has?ni:-1; }
   document.addEventListener("touchstart",function(e){ st=null;
     if(e.touches.length!==1||$("dlg").open) return;
@@ -6572,7 +6721,10 @@ function rkAuto(){ var vp=$("rcVp"); if(!vp) return; var sv=rkSaved(); if(sv){ r
       s.ind.dataset.p=g.join(","); SEGPOS[(s.sg.getAttribute("aria-label")||"seg")+"|"+s.bs.length]=g;
       setTimeout(function(){ s.ind.style.willChange=""; },320); }
     var clean=function(){ s.mv.forEach(function(n){ n.style.transition=""; n.style.transform=""; n.style.opacity=""; n.style.animation=""; n.style.willChange=""; }); };
-    if(!go){ s.mv.forEach(function(n){ n.style.transition="transform .34s cubic-bezier(.3,1.15,.4,1),opacity .25s ease"; n.style.transform=""; n.style.opacity=""; }); setTimeout(clean,360); return; }
+    if(!go){ if(s.nr) mvNearVia(s,s.dx<0?innerWidth:-innerWidth); s.mv.forEach(function(n){ n.style.transition="transform .34s cubic-bezier(.3,1.15,.4,1),opacity .25s ease"; n.style.transform=""; n.style.opacity=""; }); setTimeout(clean,360); return; }
+    if(typeof mvSu==="function"&&mvSu()){ haptic(); var md=s.dx<0?1:-1, nb2=s.bs[s.ni], cx=s.cx||0, vai=function(){ MV.vic=!!s.nr; if(s.nr) mvNearVia(s); MV.gia=1;
+        if(tab==="classifica"&&nb2.getAttribute("data-cls")) clsSwitch(nb2.getAttribute("data-cls"),md,true); else if(tab==="partite"&&nb2.getAttribute("data-pv")) partSwitch(nb2.getAttribute("data-pv"),md,true); else nb2.click(); MV.gia=0; MV.vic=false; };
+      if(tab==="rosa"){ var gh=mvGhost(s.mv); clean(); mvOut(gh,md,cx); vai(); } else mvCambia(s.mv,md,cx,function(){ clean(); vai(); }); return; }
     haptic(); var pg=tab==="classifica", out=pg?(s.dx<0?-innerWidth:innerWidth):(s.dx<0?-36:36), dur=pg?CS_OUT:150;
     s.mv.forEach(function(n){ n.style.transition=pg?"transform "+dur+"ms cubic-bezier(.45,0,1,.6)":"transform .15s ease-in,opacity .15s ease-in"; n.style.transform="translate3d("+out+"px,0,0)"; if(!pg) n.style.opacity="0"; });
     setTimeout(function(){ clean(); var nb=s.bs[s.ni]; if(tab==="classifica"&&nb.getAttribute("data-cls")) clsSwitch(nb.getAttribute("data-cls"),s.dx<0?1:-1,true); else if(tab==="partite"&&nb.getAttribute("data-pv")) partSwitch(nb.getAttribute("data-pv"),s.dx<0?1:-1,true); else nb.click(); },dur);
@@ -6730,51 +6882,105 @@ render=(function(orig){ return function(){ var r=orig.apply(this,arguments); ric
    Il rosso in alto è un elemento solo (#fascia) che resta sempre lì: cambiando pagina si allunga e si accorcia,
    mentre i riquadri entrano dal lato giusto. Con "riduci movimento" attivo nel telefono non si muove niente. */
 var MV_RM=matchMedia("(prefers-reduced-motion: reduce)"), MV={};
-function mvOn(){ return document.documentElement.classList.contains("uno")&&innerWidth<960; }
+/* la larghezza si legge solo quando cambia: chiederla al telefono nel mezzo di un aggiornamento lo costringe a rifare tutti i conti */
+var MV_W=innerWidth, MV_UNO=document.documentElement.classList.contains("uno"); addEventListener("resize",function(){ MV_W=innerWidth; });
+function mvOn(){ return MV_UNO&&MV_W<960; }
 /* molla: arriva veloce, supera di poco e si ferma */
 var MV_SP=(function(){ try{ if(!CSS.supports("transition-timing-function","linear(0,1)")) throw 0; var z=.78,w=11,d=w*Math.sqrt(1-z*z),o=[]; for(var i=0;i<=40;i++){ var t=i/40; o.push(i===40?1:(1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))).toFixed(4)); } return "linear("+o.join(",")+")"; }catch(e){ return "cubic-bezier(.2,.9,.25,1.02)"; } })(), MV_E="cubic-bezier(.2,.85,.2,1)";
-/* la fascia prende altezza e colore dalla pagina */
-nvBand=(function(orig){ return function(){ orig.apply(this,arguments); if(!mvOn()) return; var v=document.querySelector("#app>.view"), f=$("fascia"); if(!v) return; if(!f){ f=document.createElement("div"); f.id="fascia"; f.setAttribute("aria-hidden","true"); f.innerHTML="<i></i>"; document.body.insertBefore(f,document.body.firstChild); }
-  var h=parseFloat(v.style.getPropertyValue("--band"))||0, top=v.getBoundingClientRect().top+(window.scrollY||0); if(!h) return; f.style.setProperty("--fh",Math.round(h+top)+"px"); MV.fh=h+top; }; })(nvBand);
+/* la fascia prende altezza e colore dalla pagina: è un pezzo alto fisso che sale e scende (solo spostamento: lo fa la scheda grafica).
+   La barra di stato del telefono resta grigia finché in apertura il rosso non arriva lassù */
+function mvBar(){ if($("splash")&&!MV.bar&&mvOn()){ var t=getTheme(); document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ var g=t==="dark"?"#0B0B0D":t==="light"?"#F1F1F3":m.dataset.orig; if(g) m.setAttribute("content",g); }); } }
+nvBand=(function(orig){ return function(){ orig.apply(this,arguments); if(!mvOn()) return; mvBar(); var v=document.querySelector("#app>.view"), f=$("fascia"); if(!v) return; var nuova=!f; if(!f){ f=document.createElement("div"); f.id="fascia"; f.setAttribute("aria-hidden","true"); f.innerHTML="<b><i></i></b>"; document.body.insertBefore(f,document.body.firstChild); }
+  var h=parseFloat(v.style.getPropertyValue("--band"))||0, top=v.getBoundingClientRect().top+(window.scrollY||0); var pa=tab==="home"&&v.querySelector(".pp-a>.hm-vsb"); if(pa) h=pa.getBoundingClientRect().top-v.getBoundingClientRect().top+36;   /* Home: la fascia contiene tutta la prossima partita */
+  var pc=tab==="home"&&v.querySelector(".pp-c .bl-fb"); if(pc){ h=pc.getBoundingClientRect().bottom-v.getBoundingClientRect().top+52; var kb=pc.closest(".hm-blk"); kb.style.setProperty("--ph",Math.round(h-(kb.getBoundingClientRect().top-v.getBoundingClientRect().top)+140)+"px"); }
+  if(!h) return; MV.fh=Math.round(h+top); if(nuova) f.firstChild.style.transition="none"; f.firstChild.style.transform="translate3d(0,"+MV.fh+"px,0)"; if(nuova){ void f.offsetHeight; f.firstChild.style.transition=""; } }; })(nvBand);
 
-/* cambio pagina: la vecchia scivola via sotto, la nuova arriva a pezzi */
-smooth=(function(orig){ return function(fn){ var v=document.querySelector("#app>.view"); if(!mvOn()||MV_RM.matches||!v||!v.animate||mode==="loading") return orig.apply(this,arguments);
-  var t0=tab, tm=curRosaTeam(), dir=document.documentElement.dataset.vt==="back"?-1:1, r=v.getBoundingClientRect(), fl=MV.fly; MV.fly=null; if(fl&&Date.now()-fl.t>500) fl=null; delete document.documentElement.dataset.vt; if(MV.gh) MV.gh.remove();
-  fn(); var n=document.querySelector("#app>.view"); if(!n||n===v) return; var pag=tab!==t0||(tab==="rosa"&&curRosaTeam()!==tm);
-  v.className="view mv-gh"; v.setAttribute("aria-hidden","true"); v.inert=true; v.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); }); v.style.cssText+=";top:"+r.top+"px;left:"+r.left+"px;width:"+r.width+"px;height:"+Math.max(0,innerHeight-r.top)+"px"; $("app").appendChild(v); MV.gh=v;
-  var a=v.animate(pag&&!fl?[{opacity:1,transform:"none"},{opacity:0,transform:"translate3d("+(dir*-34)+"px,0,0)"}]:[{opacity:1},{opacity:0}],{duration:pag?210:170,easing:"cubic-bezier(.4,0,.9,.6)",fill:"both"}); var via=function(){ v.remove(); if(MV.gh===v) MV.gh=null; }; a.onfinish=via; setTimeout(via,400);
-  var land=fl&&mvLand(n,fl); if(!pag){ n.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"}); return; } mvEnter(n,land?0:dir); }; })(smooth);
-function mvParts(v){ var o=[]; Array.prototype.forEach.call(v.children,function(c){ if(c.classList.contains("home-grid")) Array.prototype.push.apply(o,c.children); else if(!c.classList.contains("ric-b")&&!c.classList.contains("set-b")) o.push(c); }); var H=innerHeight; return o.filter(function(c){ var r=c.getBoundingClientRect(); return r.height&&r.bottom>-40&&r.top<H+60; }); }
-function mvEnter(v,dir,wait){ wait=wait||0; var i=0; mvParts(v).forEach(function(c){ var h=c.matches("header.top,.navback")||c===v.firstElementChild||!!c.querySelector(":scope>h1,:scope h1.pt"); if(h&&!c.classList.contains("team-hero")){ c.animate([{opacity:0},{opacity:1}],{duration:260,delay:wait+40,fill:"backwards",easing:"ease-out"}); return; }
-    c.animate([{opacity:0,transform:dir?"translate3d("+dir*58+"px,0,0) scale(.985)":"translate3d(0,34px,0) scale(.985)"},{opacity:1,offset:.32},{opacity:1,transform:"none"}],{duration:720,delay:wait+50+i*48,easing:MV_SP,fill:"backwards"}); i++; });
+/* ---------- scorrimento continuo: quello che esce e quello che entra si muovono insieme, come un foglio solo ---------- */
+/* MV_A: due fotogrammi di attesa, così la pagina nuova è già pronta (fuori dallo schermo) quando tutto comincia a muoversi */
+var MV_T=440, MV_A=34, MV_P="cubic-bezier(.3,.72,.12,1)";
+/* i riquadri che escono. Se la pagina li butta via comunque si usano proprio loro (veri=true: nessuna copia, nessuno scatto), altrimenti una copia */
+function mvGhost(nodes,veri){ var g=document.createElement("div"); g.className="view mv-gh"; g.setAttribute("aria-hidden","true"); g.inert=true; g.veri=!!veri; g.l=[]; nodes.forEach(function(n){ var r=n.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight||!r.width) return; g.l.push([veri?n:n.cloneNode(true),n.offsetLeft,r.top,r.width,Math.min(r.height,innerHeight-r.top+20)]); }); return g; }
+function mvPosa(g){ g.l.forEach(function(x){ var c=x[0]; c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(function(q){ if(q.tagName!=="clipPath") q.removeAttribute("id"); }); c.style.cssText+=";position:absolute;margin:0;transition:none;animation:none;transform:none;opacity:1;overflow:hidden;left:"+x[1]+"px;top:"+x[2]+"px;width:"+x[3]+"px;height:"+x[4]+"px"; g.appendChild(c); }); }
+function mvStart(g,dir,from){ var W=MV_W, via=function(){ g.remove(); if(MV.gh2===g) MV.gh2=null; }; MV.from=from||0; g.animate([{transform:"translate3d("+(from||0)+"px,0,0)"},{transform:"translate3d("+(dir*-W)+"px,0,0)"}],{duration:MV_T,delay:MV_A,easing:MV_P,fill:"both"}).onfinish=via; setTimeout(via,MV_T+240); }
+function mvMetti(g,from){ var sx=document.querySelector("#app>.view").getBoundingClientRect().left; if(MV.gh2) MV.gh2.remove(); MV.gh2=g; g.style.cssText="position:fixed;left:"+sx+"px;top:0;right:0;height:100%;transform:translate3d("+(from||0)+"px,0,0)"; mvPosa(g); $("app").appendChild(g); }
+function mvOut(g,dir,from){ mvMetti(g,from); mvStart(g,dir,from); }
+/* il cambio è diviso in due fotogrammi, così nessuno dei due è pesante: nel primo i riquadri vecchi si staccano dalla pagina (a vista non cambia
+   niente), nel secondo entra il contenuto nuovo e partono insieme. La pagina prova a buttare via i vecchi: per ora restano, li toglie il foglio che esce */
+function mvCambia(nodes,dir,from,cb){ var v=document.querySelector("#app>.view"), g=mvGhost(nodes,true); v.style.minHeight=v.offsetHeight+"px"; g.l.forEach(function(x){ x[0].remove=function(){}; }); mvMetti(g,from); requestAnimationFrame(function(){ mvStart(g,dir,from||0); cb(); MV.from=0; v.style.minHeight=""; }); }
+function mvIn(nodes,dir){ var W=MV_W, f=MV.from||0, bx=swBoxes(nodes), rs=[]; MV.from=0; nodes.forEach(function(n){ if(n.nodeType!==1) return; if(MV.vic) n.querySelectorAll(".mk-pc").forEach(function(x){ x.classList.add("mv-fermo"); }); else rs=rs.concat(mvRighe(n)); });   /* prima si misura tutto, poi si muove */
+  bx.forEach(function(n){ n.animate([{transform:"translate3d("+(dir*W+f)+"px,0,0)"},{transform:"none"}],{duration:MV_T,delay:MV_A,easing:MV_P,fill:"backwards"}); }); mvRows(rs,dir,60+MV_A); }
+function mvSu(){ return mvOn()&&!MV_RM.matches&&!!document.body.animate; }
+csOut=(function(o){ return function(nodes,dir,cb,from){ if(!mvSu()) return o.apply(this,arguments); requestAnimationFrame(function(){ mvCambia(swBoxes(nodes),dir,from,cb); }); }; })(csOut);
+swOut=(function(o){ return function(nodes,dir,cb){ if(!mvSu()) return o.apply(this,arguments); requestAnimationFrame(function(){ mvCambia(swBoxes(nodes),dir,0,cb); }); }; })(swOut);
+csIn=(function(o){ return function(nodes,dir){ if(!mvSu()) return o.apply(this,arguments); mvIn(nodes,dir); }; })(csIn);
+swIn=(function(o){ return function(nodes,dir){ if(!mvSu()) return o.apply(this,arguments); mvIn(nodes,dir); }; })(swIn);
+/* sezioni della squadra (Panoramica, Partite, Rosa, Numeri): stessa cosa */
+function mvRosa(da,a){ if(!mvSu()||da===a) return 0; var o=Array.prototype.map.call(document.querySelectorAll("#app .seg [data-rtab]"),function(b){ return b.getAttribute("data-rtab"); }), d=o.indexOf(a)>o.indexOf(da)?1:-1; if(!MV.gia){ var pn=document.querySelector("#app [data-rpanel]:not([hidden])"); if(pn){ pn.classList.remove("rt-in"); mvOut(mvGhost(swBoxes(pn.children)),d,0); } } return d; }
+/* Classifica col dito: la vista accanto si vede già mentre trascini, attaccata a quella di adesso */
+function mvNear(s,ni,dx){ if(tab!=="classifica"||!mvSu()) return false; var cv=s.bs[ni].getAttribute("data-cls"); if(!cv) return false; var W=innerWidth;
+  if(s.nr&&s.nri!==ni) mvNearVia(s);
+  if(!s.nr){ var d=clsHtml(cv), v=document.querySelector("#app>.view"), row=s.sg.closest(".row")||s.sg, sg=d.querySelector('.seg[aria-label="Classifica"]'), nr=sg&&(sg.closest(".row")||sg), k=0; if(!nr) return false; s.nas=[]; Array.prototype.every.call(d.children,function(c){ s.nas.push([c,c.style.display]); c.style.display="none"; return !(c===nr||c.contains(nr)); });
+    var y0=window.scrollY||0, rt=row.getBoundingClientRect().top+y0, tbh=$("topbar").offsetHeight; if(y0>rt-tbh) k=y0-(rt-tbh-8); d.className="view mv-near"; d.style.top=(row.offsetTop+row.offsetHeight+12+k)+"px"; v.appendChild(d); s.nr=d; s.nri=ni; d.querySelectorAll(".mk-pc").forEach(function(x){ x.classList.add("mv-fermo"); }); fitNames(); }
+  s.nr.style.transition="none"; s.nr.style.transform="translate3d("+(dx+(dx<0?W:-W)).toFixed(1)+"px,0,0)"; return true; }
+function mvNearVia(s,torna){ var d=s.nr, nas=s.nas; if(!d) return; s.nr=null; var via=function(){ d.remove(); d.className=""; d.removeAttribute("style"); nas.forEach(function(x){ x[0].style.display=x[1]; }); }; if(!torna){ via(); return; } d.style.transition="transform .34s cubic-bezier(.3,1.15,.4,1)"; d.style.transform="translate3d("+torna+"px,0,0)"; setTimeout(via,350); }
+/* le righe di classifica e marcatori arrivano in fila, una dopo l'altra, appena dietro al loro riquadro */
+function mvRighe(v){ var H=innerHeight, o=[], l=v.querySelectorAll(".only-narrow .list>.crow[data-tid]"); for(var i=0;i<l.length&&o.length<13;i++){ var b=l[i].getBoundingClientRect(); if(b.top>H) break; if(b.height&&b.bottom>0) o.push(l[i]); } return o; }
+function mvRows(rs,dir,wait){ rs.forEach(function(r,i){ r.animate([{opacity:0,transform:dir?"translate3d("+(dir*(36+i*7))+"px,0,0)":"translate3d(0,22px,0)"},{opacity:1,transform:"none"}],{duration:460,delay:(wait||0)+i*26,easing:MV_E,fill:"backwards"}); }); }
+
+/* cambio pagina: la vecchia esce di lato mentre la nuova entra dall'altro; il rosso in alto resta fermo e il titolo cambia sul posto */
+smooth=(function(orig){ return function(fn){ var v=document.querySelector("#app>.view"); if(!mvSu()||!v||mode==="loading") return orig.apply(this,arguments);
+  var t0=tab, tm=curRosaTeam(), dir=document.documentElement.dataset.vt==="back"?-1:1, r=v.getBoundingClientRect(), fl=MV.fly, W=innerWidth; MV.fly=null; if(fl&&Date.now()-fl.t>500) fl=null; delete document.documentElement.dataset.vt; if(MV.gh) MV.gh.remove();
+  var esce=mvParts(v), tit=esce.filter(mvHead), y=[]; fn(); var n=document.querySelector("#app>.view"); if(!n||n===v) return; var pag=tab!==t0||(tab==="rosa"&&curRosaTeam()!==tm);
+  v.className="view mv-old"; v.setAttribute("aria-hidden","true"); v.inert=true; v.querySelectorAll("[id]").forEach(function(x){ if(x.tagName!=="clipPath") x.removeAttribute("id"); }); v.style.cssText+=";top:"+r.top+"px;left:"+r.left+"px;width:"+r.width+"px;height:"+Math.max(0,innerHeight-r.top)+"px"; v.querySelectorAll(".ric-b,.set-b").forEach(function(x){ x.style.display="none"; }); $("app").appendChild(v); MV.gh=v;
+  var via=function(){ v.remove(); if(MV.gh===v) MV.gh=null; }; var land=fl&&mvLand(n,fl);
+  if(!pag||land){ v.animate([{opacity:1},{opacity:0}],{duration:170,easing:"ease-out",fill:"both"}).onfinish=via; setTimeout(via,330); if(!pag) n.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"}); else mvEnter(n,0); return; }
+  esce.forEach(function(c){ if(tit.indexOf(c)>=0) c.animate([{opacity:1},{opacity:0}],{duration:130,easing:"ease-out",fill:"both"}); else c.animate([{transform:"none"},{transform:"translate3d("+(dir*-W)+"px,0,0)"}],{duration:MV_T,delay:MV_A,easing:MV_P,fill:"both"}); }); setTimeout(via,MV_T+MV_A+30); mvEnter(n,dir); }; })(smooth);
+function mvHead(c){ return !c.classList.contains("team-hero")&&!c.closest(".home-grid")&&!c.closest("[data-rpanel]")&&(c.matches("header,.navback")||!!c.querySelector("h1")||(c.offsetHeight<48&&!!c.querySelector(".gsel,[data-gsel]"))); }
+function mvParts(v){ var o=[]; Array.prototype.forEach.call(v.children,function(c){ if(c.classList.contains("home-grid")) Array.prototype.push.apply(o,c.children); else if(!c.classList.contains("ric-b")&&!c.classList.contains("set-b")&&!c.classList.contains("mv-gh")) o.push(c); }); var H=innerHeight; return swBoxes(o).filter(function(c){ var r=c.getBoundingClientRect(); return r.height&&r.bottom>-10&&r.top<H; }); }
+function mvEnter(v,dir,wait){ wait=wait||0; var i=0, W=MV_W; mvParts(v).forEach(function(c){ if(mvHead(c)){ c.animate([{opacity:0},{opacity:1}],{duration:240,delay:wait+70,fill:"backwards",easing:"ease-out"}); return; }
+    if(dir) c.animate([{transform:"translate3d("+dir*W+"px,0,0)"},{transform:"none"}],{duration:MV_T,delay:MV_A,easing:MV_P,fill:"backwards"});
+    else c.animate([{opacity:0,transform:"translate3d(0,30px,0)"},{opacity:1,offset:.45},{opacity:1,transform:"none"}],{duration:560,delay:wait+i*45,easing:MV_E,fill:"backwards"}); i++; });
   var t=v.querySelector(":scope>div:first-of-type:not(.team-hero) h1,:scope>header.top h1"); if(t) mvTitle(t,wait); }
-/* il titolo sale lettera per lettera */
-function mvTitle(h,wait){ if(h.children.length||h._t) return; var t=h.textContent; if(!t||t.length>22) return; h._t=1; h.setAttribute("aria-label",t); h.innerHTML=t.split(" ").map(function(w){ return '<span class="mv-w">'+Array.from(w).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join("")+'</span>'; }).join(" "); var l=h.querySelectorAll(".mv-w>span"), last; l.forEach(function(s,i){ last=s.animate([{transform:"translateY(108%)"},{transform:"none"}],{duration:620,delay:(wait||0)+30+i*20,easing:MV_E,fill:"backwards"}); }); last.onfinish=function(){ h.textContent=t; h.removeAttribute("aria-label"); h._t=0; }; }
+/* il titolo nuovo sale al posto del vecchio. Si muove il titolo stesso, senza cambiarne il contenuto: così la sua altezza resta identica e la
+   pagina sotto non si sposta di un pixel */
+function mvTitle(h,wait){ h.animate([{opacity:0,transform:"translate3d(0,16px,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:420,delay:(wait||0)+70,easing:MV_E,fill:"backwards"}); }
 
-/* apertura: il rosso si allarga dal pallone, riempie lo schermo e si ritira nella testata */
-function mvOpen(sp){ var bl=sp.querySelector("svg"), v=document.querySelector("#app>.view"); if(!bl||!v||!MV.fh) return false; var b=bl.getBoundingClientRect(), W=innerWidth, H=innerHeight, cx=b.left+b.width/2, cy=b.top+b.height*.465, R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+20, s=document.createElement("div"); s.className="mv-sip"; sp.insertBefore(s,bl);
-  var c=v.querySelector(".hm-top .crest"), q=c&&c.getBoundingClientRect(), T1=460, T2=760;
-  s.animate([{clipPath:"circle(40px at "+cx+"px "+cy+"px)"},{clipPath:"circle("+R+"px at "+cx+"px "+cy+"px)"}],{duration:T1,easing:"cubic-bezier(.6,0,.3,1)",fill:"both"}).onfinish=function(){ sp.style.background="none"; s.style.clipPath="inset(0 0 0 0)";
-    s.animate([{clipPath:"inset(0px 0px 0px 0px round 0px 0px 0px 0px)"},{clipPath:"inset(0px 0px "+Math.max(0,H-MV.fh)+"px 0px round 0px 0px 30px 30px)"}],{duration:T2,easing:"cubic-bezier(.7,0,.15,1)",fill:"both"}); s.animate([{opacity:1},{opacity:1,offset:.8},{opacity:0}],{duration:T2,fill:"both"});
-    if(q&&q.width){ var k=q.width/(b.width*.94); bl.animate([{transform:"none",opacity:1},{opacity:1,offset:.72},{transform:"translate("+(q.left+q.width/2-cx)+"px,"+(q.top+q.height/2-cy)+"px) rotate(-200deg) scale("+k+")",opacity:0}],{duration:T2,easing:"cubic-bezier(.6,0,.15,1)",fill:"both"}); c.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:T2,fill:"backwards"}); } else bl.animate([{opacity:1},{opacity:0}],{duration:240,fill:"both"});
-    if(v.isConnected){ mvEnter(v,0,T2*.42); mvFirst(v,T2*.62); } setTimeout(function(){ sp.remove(); },T2); };
+/* apertura: il rosso si allarga dal pallone, riempie lo schermo e si ritira nella testata.
+   Tutto con spostamenti e ingrandimenti di pezzi già pronti (niente ritagli da ridisegnare a ogni fotogramma). La barra di stato
+   del telefono si colora nell'istante in cui il rosso la raggiunge */
+function mvOpen(sp){ var bl=sp.querySelector("svg"), v=document.querySelector("#app>.view"); if(!bl||!v||!MV.fh) return false; var b=bl.getBoundingClientRect(), W=innerWidth, H=innerHeight, cx=b.left+b.width/2, cy=b.top+b.height*.465, R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+24, D=360, K=2*R/D, T1=420, T2=680;
+  var o=document.createElement("i"), s=document.createElement("i"); o.className="mv-disco"; s.className="mv-telo"; o.style.cssText="left:"+(cx-D/2)+"px;top:"+(cy-D/2)+"px;width:"+D+"px;height:"+D+"px"; sp.insertBefore(s,bl); sp.insertBefore(o,bl);
+  var c=v.querySelector(".hm-top .crest"), q=c&&c.getBoundingClientRect(), E1="cubic-bezier(.5,0,.35,1)";
+  bl.animate([{transform:"none"},{transform:"scale(.9)",offset:.3},{transform:"scale(1.06)"}],{duration:T1,easing:"ease-in-out",fill:"both"});
+  /* quando il bordo del disco tocca la cima dello schermo */
+  setTimeout(function(){ MV.bar=1; nvBand(); },T1*.62);
+  o.animate([{transform:"scale("+(b.width*.4/D)+")"},{transform:"scale("+K+")"}],{duration:T1,easing:E1,fill:"both"}).onfinish=function(){ MV.bar=1; s.style.visibility="visible"; o.remove(); sp.style.background="none";
+    s.animate([{transform:"none"},{transform:"translate3d(0,"+(MV.fh-H-60)+"px,0)"}],{duration:T2,easing:"cubic-bezier(.65,0,.12,1)",fill:"both"});
+    if(q&&q.width){ var k=q.width/(b.width*.94); bl.animate([{transform:"scale(1.06)",opacity:1},{opacity:1,offset:.78},{transform:"translate3d("+(q.left+q.width/2-cx)+"px,"+(q.top+q.height/2-cy)+"px,0) rotate(-200deg) scale("+k+")",opacity:0}],{duration:T2,easing:"cubic-bezier(.65,0,.12,1)",fill:"both"}); c.animate([{opacity:0},{opacity:0,offset:.74},{opacity:1}],{duration:T2,fill:"backwards"}); } else bl.animate([{opacity:1},{opacity:0}],{duration:240,fill:"both"});
+    if(v.isConnected){ mvEnter(v,0,T2*.4); mvFirst(v,T2*.62); } setTimeout(function(){ sp.remove(); },T2+20); };
   return true; }
 
-/* le cifre importanti scorrono fino al valore, come un contatore */
-function mvRoll(b,wait){ if(b._r||b.children.length) return; var t=b.textContent; if(!/\d/.test(t)||t.length>7) return; b._r=1; b.setAttribute("aria-label",t); var k=0; b.innerHTML=t.split("").map(function(c){ if(!/\d/.test(c)) return '<span class="mv-c">'+esc(c)+'</span>'; var s=''; for(var i=5;i>=0;i--) s+='<i>'+((+c-i+10)%10)+'</i>'; return '<span class="mv-d"><span>'+s+'</span><em>'+c+'</em></span>'; }).join("");
-  var last=null; b.querySelectorAll(".mv-d>span").forEach(function(s){ last=s.animate([{transform:"translateY(0)"},{transform:"translateY(-83.3333%)"}],{duration:900+k*110,delay:wait||0,easing:"cubic-bezier(.16,.9,.2,1)",fill:"both"}); k++; }); var end=function(){ b.textContent=t; b._r=0; b.removeAttribute("aria-label"); }; if(last) last.onfinish=end; else end(); }
+/* le cifre importanti scorrono fino al valore, come un contatore. Il numero vero resta al suo posto (trasparente) e le cifre girano sopra, nella
+   stessa identica posizione: alla fine si toglie la copia e non si muove niente */
+function mvRoll(b,wait){ if(b._r||b.childNodes.length!==1||b.firstChild.nodeType!==3) return; var n=b.firstChild, t=n.data; if(!/\d/.test(t)||t.length>7) return; var B=b.getBoundingClientRect(), g=document.createRange(), k=0, last=null, o=document.createElement("span"), st=getComputedStyle(b).position==="static", l=[]; if(!B.width) return; b._r=1; o.className="mv-ov"; o.setAttribute("aria-hidden","true");
+  t.split("").forEach(function(c,i){ g.setStart(n,i); g.setEnd(n,i+1); var q=g.getBoundingClientRect(); l.push([c,q.left-B.left-b.clientLeft,q.top-B.top-b.clientTop,q.width,q.height]); });
+  o.innerHTML=l.map(function(q){ var box='left:'+q[1].toFixed(2)+'px;top:'+q[2].toFixed(2)+'px;width:'+q[3].toFixed(2)+'px;height:'+q[4].toFixed(2)+'px;line-height:'+q[4].toFixed(2)+'px', h=''; if(!/\d/.test(q[0])) return '<span style="'+box+'">'+esc(q[0])+'</span>'; for(var i=5;i>=0;i--) h+='<i>'+((+q[0]-i+10)%10)+'</i>'; return '<span class="d" style="'+box+'"><u>'+h+'</u></span>'; }).join("");
+  if(st) b.style.position="relative"; b.style.webkitTextFillColor="transparent"; b.appendChild(o);
+  o.querySelectorAll("u").forEach(function(u){ last=u.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d(0,-83.3333%,0)"}],{duration:900+k*110,delay:wait||0,easing:"cubic-bezier(.16,.9,.2,1)",fill:"both"}); k++; });
+  last.onfinish=function(){ o.remove(); b.style.webkitTextFillColor=""; if(st) b.style.position=""; b._r=0; }; }
 /* la classifica si apre com'era la giornata prima e si assesta: ognuno scivola al posto di oggi */
-function mvSettle(v){ var L=lastPlayedRound(), key=G+"|"+L; if(L<2||MV.set===key||clsView!=="squadre"||clsSort!=="pts"||clsScope!=="all") return; var by=history().by, rs=[].slice.call(v.querySelectorAll(".only-narrow .list>.crow[data-tid]")); if(rs.length<4) return; var top=rs.map(function(r){ return r.offsetTop; }), any=false; MV.set=key;
-  rs.forEach(function(r,i){ var h=by[r.getAttribute("data-tid")], p=h&&h[L-2]; if(!p||top[p.pos-1]===undefined) return; var d=top[p.pos-1]-top[i]; if(!d) return; any=true; var up=d>0; r.style.zIndex=up?3:1; r.style.background=r.classList.contains("me")?"linear-gradient(var(--mine),var(--mine)),var(--surface)":"var(--surface)"; var a=r.animate([{transform:"translateY("+d+"px)"},{transform:"translateY("+d+"px)",offset:.28,easing:"cubic-bezier(.5,0,.1,1)"},{transform:"none"}],{duration:1500,fill:"backwards"}); a.onfinish=function(){ r.style.zIndex=""; r.style.background=""; }; var m=r.querySelector(".mv"); if(m) m.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:1700,fill:"backwards"}); }); }
+function mvSettle(v,wait){ wait=wait||0; var L=lastPlayedRound(), key=G+"|"+L; if(L<2||MV.set===key||!showArrows()||clsView!=="squadre"||clsSort!=="pts"||clsScope!=="all") return false; var by=history().by, rs=[].slice.call(v.querySelectorAll(".only-narrow .list>.crow[data-tid]")); if(rs.length<4) return false; var top=rs.map(function(r){ return r.offsetTop; }), any=false; MV.set=key;
+  rs.forEach(function(r,i){ var h=by[r.getAttribute("data-tid")], p=h&&h[L-2]; if(!p||top[p.pos-1]===undefined) return; var d=top[p.pos-1]-top[i]; if(!d) return; any=true; var up=d>0; r.style.zIndex=up?3:1; r.style.background=r.classList.contains("me")?"linear-gradient(var(--mine),var(--mine)),var(--surface)":"var(--surface)"; var a=r.animate([{transform:"translate3d(0,"+d+"px,0)"},{transform:"none"}],{duration:900,delay:wait+240,easing:"cubic-bezier(.5,0,.1,1)",fill:"backwards"}); a.onfinish=function(){ r.style.zIndex=""; r.style.background=""; }; var m=r.querySelector(".mv"); if(m) m.animate([{opacity:0},{opacity:1}],{duration:260,delay:wait+1100,fill:"backwards"}); }); return any; }
 /* quello che si raggiunge scorrendo si disegna quando lo vedi */
 function mvWatch(v,wait){ if(!window.IntersectionObserver) return; if(MV.io) MV.io.disconnect(); var io=MV.io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove("mv-wait"); e.target.classList.add("mv-see"); io.unobserve(e.target); } }); },{rootMargin:"0px 0px -12% 0px",threshold:.2}); v.querySelectorAll(".hs-g").forEach(function(g){ var n=+g.style.getPropertyValue("--n")||15; g.querySelectorAll(".hs-h,.hs-c").forEach(function(c,i){ c.style.setProperty("--c",i%n); }); }); v.querySelectorAll(".hs-g,.hm-vsb").forEach(function(x){ x.classList.add("mv-wait"); x.style.setProperty("--w",(wait||0)+"ms"); io.observe(x); }); }
 /* cosa si anima entrando in una pagina; in Home una volta sola, tornando indietro è già tutto al suo posto */
-function mvFirst(v,wait){ if(tab==="home"){ if(MV.h1===G) return; MV.h1=G; } v.querySelectorAll(".hm-ct>b.num,.hl-s,.team-hero .stat b").forEach(function(b,i){ mvRoll(b,(wait||0)+140+i*60); }); if(tab==="home") mvWatch(v,wait); if(tab==="classifica") mvSettle(v); }
+function mvFirst(v,wait){ if(tab==="home"){ if(MV.h1===G) return; MV.h1=G; } v.querySelectorAll(".hm-ct>b.num:not(.pp-g),.hl-s,.team-hero .stat b").forEach(function(b,i){ mvRoll(b,(wait||0)+140+i*60); }); if(tab==="home") mvWatch(v,wait); if(tab==="classifica"&&!mvSettle(v,MV_T-120)) mvRows(mvRighe(v),MV.pd||1,90); }
 render=(function(orig){ return function(){ var sp=$("splash"), nuovo=sp&&!sp.dataset.going, was=MV.tab, wt=MV.tm, r; if(nuovo&&mvOn()&&!MV_RM.matches) MV.op=1; r=orig.apply(this,arguments); if(!mvOn()||mode==="loading") return r; var v=document.querySelector("#app>.view"); if(!v) return r; MV.tab=tab; MV.tm=curRosaTeam(); mvScroll(); if(MV_RM.matches||MV.op) return r; if(was!==tab||(tab==="rosa"&&wt!==MV.tm)) mvFirst(v); return r; }; })(render);
 
-/* scorrendo: il titolo grande si raccoglie nella barra e la fascia rossa resta un po' indietro, sotto i riquadri */
-function mvScroll(){ MV.raf=0; if(!mvOn()) return; var v=document.querySelector("#app>.view"), h=v&&v.querySelector(":scope>div:first-of-type:not(.team-hero) h1,:scope>header.top h1"), y=Math.max(0,window.scrollY||0), p=Math.min(1,y/60), q=Math.max(0,Math.min(1,(y-40)/28)), tb=$("topbar"), f=$("fascia"); if(MV_RM.matches){ q=y>64?1:0; p=0; }
-  if(h){ h.style.transformOrigin="0 70%"; h.style.transform=p?"translate3d("+(p*p*22).toFixed(1)+"px,"+(y*.2*p).toFixed(1)+"px,0) scale("+(1-.32*p).toFixed(3)+")":""; h.style.opacity=p?Math.max(0,Math.min(1,1-(y-18)/28)).toFixed(3):""; } tb.style.setProperty("--tq",q.toFixed(3)); tb.style.setProperty("--ty",((1-q)*14).toFixed(1)+"px"); if(f&&!MV_RM.matches) f.firstChild.style.transform=y&&y<700?"translate3d(0,"+(y*.28).toFixed(1)+"px,0)":""; }
+/* scorrendo: il titolo grande si raccoglie nella barra e la fascia rossa resta un po' indietro. Dove il telefono lo permette lo fa il foglio di
+   stile, legato direttamente allo scorrimento (vedi 07-carattere.css): segue il dito senza ritardi. Altrove la barra compare e basta */
+var MV_CSS=false; try{ MV_CSS=CSS.supports("animation-timeline","scroll()"); }catch(e){}
+function mvScroll(){ MV.raf=0; if(!mvOn()||(MV_CSS&&!MV_RM.matches)) return; var su=(window.scrollY||0)>54; if(su!==MV.su){ MV.su=su; document.body.classList.toggle("mv-su",su); } }
 addEventListener("scroll",function(){ if(!MV.raf) MV.raf=requestAnimationFrame(mvScroll); },{passive:true});
 
 /* lo stemma toccato vola nella testata della squadra, e torna al suo posto */
@@ -6800,6 +7006,77 @@ showDlg=(function(orig){ return function(){ var d=$("dlg"), was=d.open, r=orig.a
   if(o&&Date.now()-o.t<400&&o.el.isConnected){ var m=S.matches.filter(function(x){ return x.id===o.id; })[0]; if(m){ d.classList.add("mv-op"); TO.o=o; mvFlip(d,o,false); } } return r; }; })(showDlg);
 closeDlg=(function(orig){ return function(){ var d=$("dlg"), o=TO.o; if(!d.open||!o||!d.classList.contains("mv-op")) return orig.apply(this,arguments); TO.o=null; var r=o.el.isConnected&&o.el.getBoundingClientRect(); if(!r||d.style.transform||d.scrollTop>40||r.top<60||r.bottom>innerHeight-40){ d.classList.remove("mv-op"); return orig.apply(this,arguments); }
   d.classList.add("mv-cl"); mvFlip(d,o,true,function(){ d.close(); d.classList.remove("mv-op","mv-cl"); d.getAnimations({subtree:true}).forEach(function(a){ a.cancel(); }); }); }; })(closeDlg);
+/* ===== TELEFONO: BLOCCHI RIFINITI (classe uno) =====
+   La disposizione resta quella di sempre: qui si migliora l'interno dei singoli blocchi. Ogni voce si può spegnere da sola (BL). */
+var BL={partita:1,ultimo:1,stagione:1,classifica:1,marcatori:1,scoprire:1,squadra:1};
+function blEl(html){ var t=document.createElement("template"); t.innerHTML=html; return t.content; }
+/* 1. Prossima partita: posizione e punti sotto i nomi, quanti giorni mancano, ultime cinque con la lettera, pronostico come barra unica */
+function blPartita(s,next){ var H=next.homeId, A=next.awayId, my=me(), hx=s.querySelector(".hx"); if(!hx) return;
+  [[".l",H],[".r",A]].forEach(function(x){ var r=tableRow(x[1]), e=s.querySelector(".hm-ns"+x[0]); if(e&&r&&r.g) e.insertAdjacentHTML("beforeend",'<small>'+r.pos+'° · '+r.pts+' pt</small>'); });
+  var rs=hx.querySelectorAll(":scope>.hx-r"); if(tableRow(H)&&tableRow(H).g&&rs.length>3){ rs[0].remove(); rs[1].remove(); }
+  var g=daysTo(next.date), nh=s.querySelector(".hm-nh"); if(g>7&&nh&&!nh.querySelector(".hm-when")) nh.insertAdjacentHTML("beforeend",'<span class="hm-when">Tra '+g+' giorni</span>');
+  hx.querySelectorAll(".hx-ch i").forEach(function(i){ i.textContent=(/r-([VNP])/.exec(i.className)||[])[1]||""; });
+  var pn=hx.querySelector(".hx-pn"), mod=prModel(), od=pn&&mod&&simOdds(mod,H,A); if(od){ var a=Math.round(od.p1*100), b=Math.round(od.p2*100), x=Math.max(0,100-a-b), p=function(v,c){ return '<i class="'+c+'" style="flex-grow:'+Math.max(v,3)+'"></i>'; }, q=function(v,t){ return '<span><b class="num">'+v+'%</b> '+t+'</span>'; };
+    pn.outerHTML='<div class="bl-pr" role="img" aria-label="'+esc('Pronostico: '+tname(H)+' '+a+'%, pareggio '+x+'%, '+tname(A)+' '+b+'%')+'">'+'<div class="bl-pb">'+p(a,H===my?'me':'')+p(x,'x')+p(b,A===my?'me':'')+'</div><div class="bl-pl">'+q(a,'vince')+q(x,'pari')+q(b,'vince')+'</div></div>'; } }
+/* 2. Ultimo risultato. Tre disegni: "a" tabellino a due righe, "b" tabellone scuro, "c" riga compatta */
+var BL_R="a"; try{ BL_R=new URLSearchParams(location.search).get("ur")||BL_R; }catch(e){}
+function blUltimo(s,last){ var my=me(), sc=s.querySelector(".hl-sc"), r=resultFor(last,my), H=last.homeId, A=last.awayId, vh=+last.hg>+last.ag, va=+last.ag>+last.hg, nb=function(c){ var x=sc&&sc.querySelector(c); return x?x.innerHTML.replace(/ ×/g,"&nbsp;×"):""; }, L=nb(".l"), R=nb(".r"), cr=function(id,n){ return '<span class="ur-s">'+crest(id,n)+'</span>'; }, al=tname(H)+' '+last.hg+' a '+last.ag+' '+tname(A)+', '+resLabel(r);
+  var data='<span class="meta">'+(last.round?'<span class="bl-gi">'+last.round+'ª · </span>':'')+esc(fmtDate(last.date))+'</span>', h;
+  if(BL_R==="b") h='<button type="button" class="hl ur-b" data-view="'+last.id+'" aria-label="'+esc(al)+'"><span class="ur-bt"><span>Ultimo risultato</span><span>'+esc(fmtDate(last.date))+'</span></span><span class="ur-bg"><span class="ur-t">'+cr(H,34)+'<b>'+esc(tname(H))+'</b></span><span class="ur-p"><b class="hl-s num">'+esc(last.hg)+'–'+esc(last.ag)+'</b><i class="r-'+r+'">'+resLabel(r)+'</i></span><span class="ur-t">'+cr(A,34)+'<b>'+esc(tname(A))+'</b></span></span>'+(L||R?'<span class="ur-m"><span>'+L+'</span><span>'+R+'</span></span>':'')+'</button>';
+  else if(BL_R==="c") h='<button type="button" class="hl ur-c r-'+r+'" data-view="'+last.id+'" aria-label="'+esc(al)+'"><span class="ur-ct"><b>'+resLabel(r)+'</b><small>'+esc(fmtDate(last.date))+'</small></span><span class="ur-cs">'+crest(H,30)+'<b class="hl-s num">'+esc(last.hg)+'–'+esc(last.ag)+'</b>'+crest(A,30)+'</span></button>'+(L||R?'<p class="ur-cm">'+(H===my?L:R)+'</p>':'');
+  else { var riga=function(id,g,v,m){ return '<span class="ur-r'+(v?' v':'')+(id===my?' me':'')+'">'+cr(id,28)+'<span class="ur-n"><b>'+esc(tname(id))+'</b>'+(m?'<small>'+m+'</small>':'')+'</span><b class="hl-s num">'+esc(g)+'</b></span>'; }; h='<div class="card-head"><h2>Ultimo risultato</h2>'+data.replace(/<\/span>$/,'<svg class="ur-f" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></span>')+'</div><button type="button" class="hl ur-a r-'+r+'" data-view="'+last.id+'" aria-label="'+esc(al)+'">'+riga(H,last.hg,vh,"")+riga(A,last.ag,va,"")   /* i marcatori sono nella scheda della partita, a un tocco */+'</button>'; }
+  s.classList.add("ur","ur-"+BL_R+"c"); s.innerHTML=h; var te=s.querySelector(".card-head"); if(te) te.setAttribute("data-view",last.id); }
+/* 3. La stagione: in alto a destra la linea delle posizioni, giornata per giornata */
+function blStagione(s){ var my=me(), h=history().by[my]||[], n=S.teams.length, m=s.querySelector(".card-head .meta"); if(h.length<4||!m) return; var W=104, H=28, X=function(i){ return 3+i*(W-10)/(h.length-1); }, best=h.reduce(function(a,b){ return b.pos<a?b.pos:a; },99), wor=h.reduce(function(a,b){ return b.pos>a?b.pos:a; },0), Y=function(p){ return 4+(p-best)*(H-10)/Math.max(4,wor-best); }, last=h[h.length-1], d=h.map(function(p,i){ return (i?'L':'M')+X(i).toFixed(1)+' '+Y(p.pos).toFixed(1); }).join('');
+  var pt=/^(\d+) pt in casa · (\d+)/.exec(m.textContent); m.outerHTML='<span class="bl-ln" role="img" aria-label="'+esc('Posizione giornata per giornata: ora '+last.pos+'°, migliore '+best+'°')+'"><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><path class="a" d="'+d+'L'+X(h.length-1).toFixed(1)+' '+H+'L3 '+H+'Z"/><path class="l" d="'+d+'"/><circle cx="'+X(h.length-1).toFixed(1)+'" cy="'+Y(last.pos).toFixed(1)+'" r="3.5"/></svg><b class="num">'+last.pos+'°</b></span>';
+  var k=s.querySelector(".stk-line"), t=pt?'<span class="bl-pt">'+pt[1]+' pt casa, '+pt[2]+' fuori</span>':''; if(!t) return; if(k) k.insertAdjacentHTML("beforeend",t); else s.insertAdjacentHTML("beforeend",'<p class="stk-line">'+t+'</p>'); }
+/* 4. Classifica: la scala delle posizioni, con le zone e il punto dove siamo */
+function blClassifica(l){ var my=me(), r=tableRow(my), n=S.teams.length; if(!r||!r.g||n<8) return; var h=''; for(var i=1;i<=n;i++){ var z=zoneOf(i); h+='<i'+(i===r.pos?' class="on"':'')+(z?' style="--zc:var(--z-'+z+')"':'')+'>'+(i===r.pos?'<b class="num">'+i+'°</b>':'')+'</i>'; }
+  var g=l.parentNode.querySelector(".hm-goal"), e=blEl('<div class="bl-sc" role="img" aria-label="'+r.pos+'° posto su '+n+'">'+h+'</div>'); l.parentNode.insertBefore(e,g||l); }
+/* 5. Marcatori: maglia del capocannoniere e barre per gli altri */
+function blMarcatori(b){ var my=me(), t=topScorers(my,4); if(!t.length) return; var e=function(o){ return ' data-player="'+o.p.id+'"'; };
+  b.outerHTML='<div class="bl-mk"><button type="button" class="bl-m1"'+e(t[0])+'>'+shirtSvg(my)+'<span><b>'+esc(t[0].p.name)+'</b><small>Capocannoniere</small></span><b class="num">'+t[0].g+'</b></button>'+t.slice(1).map(function(o,i){ return '<button type="button" class="bl-m"'+e(o)+' style="--w:'+(o.g/t[0].g).toFixed(3)+';--k:'+i+'"><span class="ellipsis">'+esc(o.p.name)+'</span><i><u></u></i><b class="num">'+o.g+'</b></button>'; }).join('')+'</div>'; }
+/* ---------- Home pulita: ogni blocco dice una cosa sola, il resto si apre con un tocco ----------
+   Le informazioni restano tutte: quelle di dettaglio stanno dentro una piega. Il telefono ricorda quali pieghe hai lasciato aperte. */
+var BLP={}; try{ BLP=JSON.parse(localStorage.getItem("baggese-aperti")||"{}")||{}; }catch(e){}
+function blPiega(k,nome,nodi){ var on=!!BLP[k], f=blEl('<div class="bl-fo'+(on?' open':'')+'"><div class="bl-fg"><div class="bl-fi"></div></div><button type="button" class="bl-fb" data-bl="'+k+'" aria-expanded="'+on+'"><span>'+nome+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></div>').firstChild, d=f.querySelector(".bl-fi"); nodi.forEach(function(n){ if(n) d.appendChild(n); }); return f; }
+document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("[data-bl]"); if(!b) return; var k=b.getAttribute("data-bl"), on=!BLP[k]; BLP[k]=on; try{ localStorage.setItem("baggese-aperti",JSON.stringify(BLP)); }catch(x){} haptic(); b.setAttribute("aria-expanded",String(on)); b.parentNode.classList.toggle("open",on); });
+function blPulita(g){ var q=function(c){ return g.querySelector(c); }, e, n;
+  /* prossima partita: chi, quando e il pronostico; il confronto nella piega */
+  if((e=q(".hm-blk .hx"))){ var pr=e.querySelector(".bl-pr"), altri=Array.prototype.filter.call(e.children,function(c){ return !c.contains(pr); }), ls=pr&&pr.closest(".hx-ls"); if(pr&&ls){ altri.push(ls); ls.removeChild(pr); e.appendChild(pr); e.appendChild(blPiega("cf","Confronto",altri)); } }
+  /* la stagione: finché il ritorno non comincia si vedono i risultati fatti; date del ritorno e serie nella piega */
+  if((e=q(".hs"))){ var gr=e.querySelector(".hs-g"), st=e.querySelector(".stk-line"), l=gr?gr.querySelectorAll(".hs-l"):[], due=[], rit=l[1]; if(rit){ for(n=rit;n;n=n.nextSibling) due.push(n); if(!due.some(function(x){ return /\br-[VNP]\b/.test(x.className||""); })){ var g2=gr.cloneNode(false); due.forEach(function(x){ g2.appendChild(x); }); due=[g2]; if(l[0]) l[0].textContent=""; rit.textContent=""; gr.classList.add("sola"); g2.classList.add("sola"); } else due=[]; }
+    if(due.length||st) e.appendChild(blPiega("st",due.length?"Ritorno e serie":"Serie",[due[0],st])); }
+  /* classifica: dove siamo, chi c'è subito sopra e subito sotto; obiettivo e proiezione nella piega */
+  if((e=q(".bl-sc"))){ var card=e.closest(".card"), li=card.querySelector(".list"), go=card.querySelector(".hm-goal"), my=me(), rg=li?Array.prototype.slice.call(li.querySelectorAll(".mini-row")):[], k=-1; rg.forEach(function(r,i){ if(r.classList.contains("me")) k=i; }); if(k>=0){ var a=Math.max(0,Math.min(k-1,rg.length-3)); rg.forEach(function(r,i){ if(i<a||i>a+2) r.remove(); }); li.querySelectorAll(":scope>:not(.mini-row)").forEach(function(x){ x.remove(); }); }
+    /* i marcatori hanno un riquadro loro */
+    var hr=card.querySelector("hr.sep"), mk=document.createElement("section"); mk.className="card"; if(hr){ while(hr.nextSibling) mk.appendChild(hr.nextSibling); hr.remove(); card.parentNode.insertBefore(mk,card.nextSibling); }
+    if(go) card.appendChild(blPiega("ob","Obiettivo e proiezione",[go])); }
+  /* marcatori: il primo in grande, gli altri tre affiancati */
+  if((e=q(".bl-mk"))){ var al=e.querySelectorAll(".bl-m"), tr=document.createElement("div"); tr.className="bl-tre"; al.forEach(function(b){ var nm=b.querySelector(".ellipsis").textContent, u=b.querySelector("b").textContent, x=document.createElement("button"); x.type="button"; x.setAttribute("data-player",b.getAttribute("data-player")); x.setAttribute("aria-label",nm+", "+u+" gol"); x.innerHTML='<b class="num">'+u+'</b><span class="ellipsis">'+esc(blCognome(nm))+'</span>'; tr.appendChild(x); b.remove(); }); if(al.length) e.appendChild(tr); }
+  /* da scoprire: quattro pulsanti in fila */
+  if((e=q(".bl-ds"))){ e.classList.add("fila"); var T=[[/^Simula/,"Simula"],[/^Top 11/,"Top 11"],[/^Statistiche/,"Statistiche"],[/fine stagione/,"Fine stagione"]]; e.querySelectorAll(".srow").forEach(function(r){ var b=r.querySelector("b"), t=b.textContent; T.forEach(function(x){ if(x[0].test(t)){ r.setAttribute("aria-label",t); b.textContent=x[1]; } }); }); } }
+/* cognome da "Di Maggio Simone": l'ultima parola è il nome, tranne quando è una sola */
+function blCognome(n){ var w=n.trim().split(/\s+/); return w.length>1?w.slice(0,-1).join(" "):n; }
+
+/* Prossima partita, disegno: "a" la partita sta direttamente nella fascia rossa, "b" scheda bianca con la data a calendario, "o" com'era */
+var BL_P="c"; try{ BL_P=new URLSearchParams(location.search).get("pp")||BL_P; }catch(e){}
+function blPrima(k,next){ if(BL_P==="o") return; var H=next.homeId, A=next.awayId, my=me(), g=daysTo(next.date), md=mdState(next), oggi=md&&md.day===0, nx=k.querySelector(".hm-nx"), nh=k.querySelector(".hm-nh"), ct=k.querySelector(".hm-ct"), dove=H===my?"in casa":"in trasferta", p=(next.date||"").split("-"), dt=p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null, GG=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"], mm=fmtDate(next.date).split(" ")[2]||"";
+  /* "c" e "d": tutta la scena sta nella fascia, il confronto si apre sotto */
+  var f=k.querySelector(".bl-fo"), pc=(BL_P==="c"||BL_P==="d")&&f; k.classList.add(pc?"pp-c":BL_P==="b"?"pp-b":"pp-a"); if(BL_P==="d") k.classList.add("pp-d2"); if(pc){ f.insertBefore(f.querySelector(".bl-fb"),f.firstChild); k.style.setProperty("--opp",tcol(H===my?A:H)); k.classList.add(H===my?"sx":"dx"); }
+  var quando=g===0?"Oggi":g===1?"Domani":g>1?"Tra "+g+" giorni":""; nh.innerHTML='<span>'+(next.round?next.round+'ª giornata, '+dove:dove.charAt(0).toUpperCase()+dove.slice(1))+'</span>'+(quando?'<span class="pp-q">'+quando+'</span>':'');
+  /* la data in grande; il giorno della partita torna in grande l'orario, con il conto alla rovescia */
+  if(dt&&!oggi) ct.innerHTML='<b class="num pp-g">'+(+p[2])+' '+mm+'</b><small>'+GG[dt.getDay()]+(next.time?'</small><small>ore '+esc(next.time):'')+'</small>'; else { var z=ct.querySelectorAll("small"); if(z.length>1) z[z.length-1].remove(); }
+  if(pc){ nh.innerHTML='<span>'+(next.round?next.round+'ª giornata ':'')+dove+(quando?', <b>'+quando.toLowerCase()+'</b>':'')+'</span>'; if(dt&&!oggi) ct.innerHTML='<small>'+GG[dt.getDay()]+'</small><b class="num pp-g">'+(+p[2])+' '+mm+'</b>'+(next.time?'<small>ore '+esc(next.time)+'</small>':''); }
+  var pl=k.querySelector(".bl-pl"); if(pl){ var v=pl.querySelectorAll("b"); pl.innerHTML='<span><b class="num">'+v[0].textContent+'</b></span><span>Pronostico, pari <b class="num">'+v[1].textContent+'</b></span><span><b class="num">'+v[2].textContent+'</b></span>'; }
+  if(BL_P==="b"){ var mu=k.querySelector(".hm-mu"), ri=function(id){ var t=tableRow(id); return '<span class="ur-r'+(id===my?' v':'')+'"><span class="ur-s">'+crest(id,26)+'</span><span class="ur-n"><b>'+esc(tname(id))+'</b>'+(t&&t.g?'<small>'+t.pos+'° posto, '+t.pts+' punti</small>':'')+'</span></span>'; }; mu.innerHTML='<span class="pp-sq">'+ri(H)+ri(A)+'</span><span class="pp-d"><small>'+(dt?GG[dt.getDay()].slice(0,3):'Data')+'</small><b class="num">'+(dt?+p[2]:'?')+'</b><small>'+(mm||'da definire')+'</small><i class="num">'+esc(next.time||'')+'</i></span>'; } }
+vHome=(function(orig){ return function(){ var h=orig.apply(this,arguments); if(!mvOn()||S.teams.length<2) return h; var d=document.createElement("div"); d.appendChild(blEl(h)); var g=d.querySelector(".home-grid"); if(!g) return h;
+  var my=me(), mine=S.matches.filter(function(m){ return involves(m,my); }).sort(sortMatches), next=mine.filter(function(m){ return !played(m); })[0], last=mine.filter(played).slice(-1)[0], q=function(c){ return g.querySelector(c); }, e;
+  try{ if(BL.partita&&next&&(e=q(".hm-blk"))) blPartita(e,next); if(BL.ultimo&&last&&(e=q(".hl"))) blUltimo(e.closest(".card"),last); if(BL.stagione&&(e=q(".hs"))) blStagione(e); if(BL.classifica&&(e=q(".list>.mini-row"))) blClassifica(e.parentNode); if(BL.marcatori&&(e=q(".hm-sc"))) blMarcatori(e); if(BL.scoprire&&(e=q(".ds"))) e.classList.add("bl-ds"); blPulita(g); if(next&&(e=q(".hm-blk"))) blPrima(e,next); }catch(x){ return h; }
+  return d.innerHTML; }; })(vHome);
+/* 6. Squadre: forma con il risultato colorato, calendario con la difficoltà di ogni avversaria */
+teamCalCard=(function(orig){ return function(){ var h=orig.apply(this,arguments); if(!mvOn()||!BL.squadra||!h) return h; var c=blEl(h), n=S.teams.length; c.querySelectorAll(".rcal-o>b").forEach(function(b){ var p=parseInt(b.textContent,10); b.className+=" bl-d "+(p<=n/3?"h":p>n*2/3?"e":"m"); }); var d=document.createElement("div"); d.appendChild(c); return d.innerHTML; }; })(teamCalCard);
+document.documentElement.classList.add("bl");
 /* ===== Versione desktop (desktop.html) =====
    Si aggiunge in fondo al codice dell'app, dentro la stessa funzione: le funzioni ridefinite qui prendono il posto di quelle del telefono.
    La versione desktop si aggiorna solo quando lo chiede l'utente: index.html può cambiare, questo file no.

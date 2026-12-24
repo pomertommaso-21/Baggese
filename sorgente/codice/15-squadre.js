@@ -25,7 +25,7 @@ var RTLAZY={};
 function rtFill(pn){ if(!pn||!pn.hasAttribute("data-lazy")) return; var k=pn.getAttribute("data-rpanel"), mk=RTLAZY[k]; pn.removeAttribute("data-lazy"); if(!mk) return; delete RTLAZY[k];
   pn.innerHTML=mk(); if(typeof segInd==="function") segInd(pn); }
 function rtLater(fn,ms){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:600}); else fn(); },ms); }
-function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,700); }
+function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,typeof mvSu==="function"&&mvSu()?1500:700); /* sul telefono a movimenti finiti */ }
 function rosaHtml(tid,list,st,gol){
   var rh='';
   if(!list.length) rh='<div class="empty"><span class="muted">Nessun giocatore per questa squadra.</span></div>';
