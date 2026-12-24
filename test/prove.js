@@ -123,6 +123,11 @@ function server() {
       ok(r.inizio < 3 && r.fine < 1 && r.corsa > 20 && r.cambi <= 1 && !r.resti, k + ' ' + v, JSON.stringify(r)); }
     await p.ctx.close(); });
 
+  await sezione('Stemmi già pronti quando cambia la pagina', async () => {
+    const p = await apri(); await p.waitForTimeout(600);
+    for (const t of ['partite', 'classifica', 'rosa', 'home']) { const r = await p.evaluate(t => new Promise(res => { document.querySelector('#app>.view').dataset.vecchia = 1; document.querySelector('nav.tabs [data-tab="' + t + '"]').click(); const t0 = performance.now(); (function g() { const v = document.querySelector('#app>.view:not([data-vecchia])'); if (!v) return performance.now() - t0 < 3000 ? requestAnimationFrame(g) : res({ tutti: 0 }); const V = [...v.querySelectorAll('.crest img')]; res({ tutti: V.length, no: V.filter(i => !i.classList.contains('ci') || !/^url/.test(getComputedStyle(i).backgroundImage)).length }); })(); }), t); await p.waitForTimeout(700); ok(r.tutti > 0 && r.no === 0, t, JSON.stringify(r)); }
+    await p.ctx.close(); });
+
   await sezione('Tendine delle altre pagine: stesso movimento, nessun salto', async () => {
     const p = await apri(); await p.tab('classifica'); await p.waitForTimeout(700); await p.evaluate(() => document.querySelector('[data-cls="stats"]').click()); await p.waitForTimeout(1300);
     const vai = sel => p.evaluate(sel => new Promise(res => { const b = [...document.querySelectorAll(sel)].find(x => x.offsetWidth); scrollTo(0, b.getBoundingClientRect().top + scrollY - 220);

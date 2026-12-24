@@ -76,11 +76,27 @@ addEventListener("resize",function(){ nvBand(); }); try { document.fonts.ready.t
 window.crestErr=function(im){ var s=im.getAttribute("src")||"";
   if(!im.dataset.rt && s && !/^data:/.test(s)){ im.dataset.rt="1"; setTimeout(function(){ im.src=s+(s.indexOf("?")<0?"?":"&")+"v="+Date.now(); },600); return; }
   im.style.display="none"; if(im.nextSibling) im.nextSibling.style.display="contents"; };
+/* stemmi subito pronti: ogni stemma si carica una volta sola e resta in memoria, dentro una regola di stile.
+   Le pagine nuove usano quella regola, così lo stemma c'è già al primo fotogramma invece di ripassare ogni volta dal caricamento.
+   Finché uno stemma non è pronto (o se manca) vale il modo di sempre, con l'immagine */
+var CRP={}, CRV="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", crFoglio=null, crTieni=null;
+function crPronto(id,src){ var o=CRP[id]; if(o&&o.src===src) return; if(!/^[\w-]+$/.test(id)||typeof fetch!=="function") return; o=CRP[id]={src:src,ok:false};
+  var metti=function(dati){ var im=new Image(); im.onload=function(){ if(CRP[id]!==o||im.naturalWidth<8) return;
+      if(!crFoglio){ var s=document.createElement("style"); document.head.appendChild(s); crFoglio=s.sheet; crTieni=document.createElement("div"); crTieni.className="ci-tieni"; crTieni.setAttribute("aria-hidden","true"); document.body.appendChild(crTieni); }
+      crFoglio.insertRule(".ci-"+id+'{background-image:url("'+dati+'")}',crFoglio.cssRules.length);
+      if(!crTieni.querySelector(".ci-"+id)){ var t=document.createElement("i"); t.className="ci ci-"+id; crTieni.appendChild(t); }   /* sempre in pagina, fuori vista: il telefono lo tiene decodificato */
+      setTimeout(function(){ o.ok=true; },80); }; im.src=dati; };
+  if(/^data:/.test(src)){ metti(src); return; }
+  /* prima la copia già salvata sul telefono, senza rete */
+  (window.caches?caches.match(src,{ignoreSearch:true}).catch(function(){}):Promise.resolve()).then(function(r){ return r||fetch(src,{cache:"force-cache"}); }).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){ var f=new FileReader(); f.onload=function(){ metti(String(f.result).replace(/^data:[^;,]*/,"data:image/"+(/\.svg/.test(src)?"svg+xml":"png"))); }; f.readAsDataURL(b); }).catch(function(){ if(CRP[id]===o) delete CRP[id]; }); }
+/* prepara tutti gli stemmi del girone appena si apre */
+function crGirone(){ S.teams.forEach(function(t){ var src=shrCrestSrc(t.id); if(src&&(!/^https?:/.test(src)||src.indexOf(location.origin)===0)) crPronto(t.id,src); }); }
 function crest(id,size,extra){ var src=LOGOS[id], rem=!src&&IDX[id]&&IDX[id].logo;
   if(rem) src=IDX[id].logo;
   if(!src&&LOCALCREST&&IDX[id]){ src=id+".png";
   rem=true; }
-  return '<span class="crest'+(extra?' '+extra:'')+'" style="--s:'+(size||32)+'px">'+(src?'<img src="'+esc(src)+'" alt="" decoding="async"'+(rem?' referrerpolicy="no-referrer" onerror="crestErr(this)"':'')+'>'+(rem?'<span style="display:none">'+crestSvg(id)+'</span>':''):crestSvg(id))+'</span>'; }
+  if(src&&CRP[id]&&CRP[id].ok&&CRP[id].src===src) return '<span class="crest'+(extra?' '+extra:'')+'" style="--s:'+(size||32)+'px"><img class="ci ci-'+id+'" src="'+CRV+'" alt=""></span>';
+  return '<span class="crest'+(extra?' '+extra:'')+'" style="--s:'+(size||32)+'px">'+(src?'<img src="'+esc(src)+'" alt="" decoding="sync"'+(rem?' referrerpolicy="no-referrer" onerror="crestErr(this)"':'')+'>'+(rem?'<span style="display:none">'+crestSvg(id)+'</span>':''):crestSvg(id))+'</span>'; }
 
 /* helpers */
 var TABS=[["home","Home","home"],["partite","Partite","cal"],["classifica","Classifica","table"],["rosa","Squadre","team"],["gestione","Gestione","gear"]];
@@ -182,7 +198,7 @@ function calGlide(){ var el=document.getElementById("calNext"); if(!(el&&tab==="
     if(t<1) requestAnimationFrame(step); else if(!pinned) segShow(); })(); }
 function render(){
   if(mode==="loading"){ $("tabs").innerHTML=""; return; }
-  crestN=0; shirtN=0; HIST=null; CLS_CACHE={}; setAccent(); clsPrepSoon();
+  crestN=0; shirtN=0; HIST=null; CLS_CACHE={}; setAccent(); crGirone(); clsPrepSoon();
   var spl=$("splash");
   if(spl&&!spl.dataset.going){ spl.dataset.going="1";
     var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
