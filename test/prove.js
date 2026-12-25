@@ -152,6 +152,13 @@ function server() {
     ok([['Fermo 1 giornata'], [''], ['Fermo 2 giornate'], ['In diffida'], ['Fermo 1 giornata'], ['Fermo fino al 1 gen'], [''], ['Fermo 2 giornate'], ['']].every((z, i) => r[R[i].id] === z[0]), 'le giornate si scontano con le partite giocate', JSON.stringify(R.slice(0, 9).map(x => r[x.id])));
     await p.ctx.close(); });
 
+  await sezione('Dati salvati da una versione vecchia dell’app', async () => {
+    const p = await apri({ team: 't_baggese' }), K = 'baggese-2026-27', T = K + '|tc';
+    await p.evaluate(([K, T]) => { [K, T].forEach(k => { const d = JSON.parse(localStorage.getItem(k)); delete d.disciplina; delete d.app; if (k === K) d.teams[0].name = 'Nome mio'; localStorage.setItem(k, JSON.stringify(d)); }); }, [K, T]);
+    await p.goto(BASE); await p.waitForTimeout(3000);
+    const r = await p.evaluate(([K, T]) => { const a = JSON.parse(localStorage.getItem(K)), b = JSON.parse(localStorage.getItem(T)); return { a: ((a.disciplina || {}).v || []).length, b: ((b.disciplina || {}).v || []).length, nome: a.teams[0].name, app: !!b.app }; }, [K, T]);
+    ok(r.a > 0 && r.a === r.b && r.app, 'quello che la versione vecchia aveva scartato torna da solo', JSON.stringify(r)); ok(r.nome === 'Nome mio', 'le modifiche fatte a mano restano', JSON.stringify(r)); await p.ctx.close(); });
+
   await sezione('Stemmi già pronti quando cambia la pagina', async () => {
     const p = await apri(); await p.waitForTimeout(600);
     for (const t of ['partite', 'classifica', 'rosa', 'home']) { const r = await p.evaluate(t => new Promise(res => { document.querySelector('#app>.view').dataset.vecchia = 1; document.querySelector('nav.tabs [data-tab="' + t + '"]').click(); const t0 = performance.now(); (function g() { const v = document.querySelector('#app>.view:not([data-vecchia])'); if (!v) return performance.now() - t0 < 3000 ? requestAnimationFrame(g) : res({ tutti: 0 }); const V = [...v.querySelectorAll('.crest img')]; res({ tutti: V.length, no: V.filter(i => !i.classList.contains('ci') || !/^url/.test(getComputedStyle(i).backgroundImage)).length }); })(); }), t); await p.waitForTimeout(700); ok(r.tutti > 0 && r.no === 0, t, JSON.stringify(r)); }

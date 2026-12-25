@@ -80,7 +80,8 @@ function penTeam(r){ if(r.playerId){ var p=S.players.filter(function(x){return x
    si parte dalla copia nuova e si riapplicano. "Sincronizza con Tuttocampo" (Gestione) le butta e rimette la copia. */
 function tcKey(){ return lsKey()+"|tc"; }
 function tcGet(){ try { var r=localStorage.getItem(tcKey()); return r?JSON.parse(r):null; } catch(e){ return null; } }
-function tcPut(d){ try { localStorage.setItem(tcKey(),JSON.stringify(d)); } catch(e){} }
+/* nella copia si segna quale versione dell'app l'ha salvata: una versione vecchia butta i dati che non conosce, la nuova così li riprende */
+function tcPut(d){ try { localStorage.setItem(tcKey(),JSON.stringify(Object.assign({},d,{app:APP_VERSION}))); } catch(e){} }
 function keepEdits(){ try { return localStorage.getItem("baggese-keepedits")!=="0"; } catch(e){ return true; } }
 function edDiff(base,cur){
   var ed={}, n=0, js=JSON.stringify;
@@ -119,7 +120,10 @@ function checkNewer(manual){
     var ob=tcGet(), ok=G===g0 && S.teams.length && d && Array.isArray(d.teams);
     /* prima volta con questa versione: se Tuttocampo non ha niente di nuovo, il file pubblicato diventa la copia (così le modifiche fatte finora restano tue) */
     if(ok && !ob && !(stamp(d.updatedAt) > stamp(S.updatedAt))){ tcPut(normalize(d)); ob=tcGet(); }
-    if (ok && stamp(d.updatedAt) > stamp(ob?ob.updatedAt:S.updatedAt)){
+    var piu=ok && stamp(d.updatedAt) > stamp(ob?ob.updatedAt:S.updatedAt), rifai=false;
+    /* stessi dati ma salvati da un'altra versione dell'app: si riprendono solo se mancava qualcosa */
+    if(ok && !piu && ob && ob.app!==APP_VERSION && stamp(d.updatedAt)===stamp(ob.updatedAt)){ rifai=JSON.stringify(normalize(d))!==JSON.stringify(normalize(ob)); if(!rifai) tcPut(normalize(d)); }
+    if (piu || rifai){
       if(!ob) tcPut(normalize(d));
       var kept=ob?tcArrive(d):(S=normalize(d),0); ensureMyTeam();
       try { localStorage.setItem(lsKey(), JSON.stringify(S)); } catch(e){}
