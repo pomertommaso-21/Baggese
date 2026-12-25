@@ -3,6 +3,9 @@ html.boot[data-theme="dark"],html[data-theme="dark"] #splash{background:#0B0B0D}
 #splash{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;transition:opacity .75s cubic-bezier(.4,0,.2,1),visibility .75s}
 #splash svg{width:156px;height:auto;display:block;opacity:0;transform:scale(.92);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
 #splash.in svg{opacity:1;transform:none}
+#splash.st svg{display:none}
+.sp-c{position:relative;width:124px;height:124px;opacity:0;transform:scale(.88);transition:transform .5s cubic-bezier(.2,.85,.2,1),opacity .22s ease-out;will-change:transform}#splash.in .sp-c{opacity:1;transform:none}
+.sp-c i,.sp-c b{position:absolute;inset:0;border-radius:50%}.sp-c i{box-shadow:0 10px 30px rgba(20,20,24,.14)}.sp-c b{background:#fff;box-shadow:0 0 0 1px rgba(20,20,24,.07);display:flex;align-items:center;justify-content:center;overflow:hidden}.sp-c img{width:78%;height:78%;object-fit:contain}
 #splash.out{opacity:0;visibility:hidden}
 #splash.out svg{transform:scale(1.14);opacity:0;transition:transform .75s cubic-bezier(.4,0,.2,1),opacity .55s ease}
 @media (prefers-reduced-motion:reduce){#splash,#splash svg{transition:opacity .3s}#splash svg{transform:none}}

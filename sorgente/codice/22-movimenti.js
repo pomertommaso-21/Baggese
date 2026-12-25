@@ -63,19 +63,20 @@ function mvEnter(v,dir,wait){ wait=wait||0; var i=0, W=MV_W; mvParts(v).forEach(
    pagina sotto non si sposta di un pixel */
 function mvTitle(h,wait){ h.animate([{opacity:0,transform:"translate3d(0,16px,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:420,delay:(wait||0)+70,easing:MV_E,fill:"backwards"}); }
 
-/* apertura: il rosso si allarga dal pallone, riempie lo schermo e si ritira nella testata.
-   Tutto con spostamenti e ingrandimenti di pezzi già pronti (niente ritagli da ridisegnare a ogni fotogramma). La barra di stato
-   del telefono si colora nell'istante in cui il rosso la raggiunge */
-function mvOpen(sp){ var bl=sp.querySelector("svg"), v=document.querySelector("#app>.view"); if(!bl||!v||!MV.fh) return false; var b=bl.getBoundingClientRect(), W=innerWidth, H=innerHeight, cx=b.left+b.width/2, cy=b.top+b.height*.465, R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+24, D=360, K=2*R/D, T1=420, T2=680;
-  var o=document.createElement("i"), s=document.createElement("i"); o.className="mv-disco"; s.className="mv-telo"; o.style.cssText="left:"+(cx-D/2)+"px;top:"+(cy-D/2)+"px;width:"+D+"px;height:"+D+"px"; sp.insertBefore(s,bl); sp.insertBefore(o,bl);
-  var c=v.querySelector(".hm-top .crest"), q=c&&c.getBoundingClientRect(), E1="cubic-bezier(.5,0,.35,1)";
-  bl.animate([{transform:"none"},{transform:"scale(.9)",offset:.3},{transform:"scale(1.06)"}],{duration:T1,easing:"ease-in-out",fill:"both"});
-  /* quando il bordo del disco tocca la cima dello schermo */
-  setTimeout(function(){ MV.bar=1; nvBand(); },T1*.62);
-  o.animate([{transform:"scale("+(b.width*.4/D)+")"},{transform:"scale("+K+")"}],{duration:T1,easing:E1,fill:"both"}).onfinish=function(){ MV.bar=1; s.style.visibility="visible"; o.remove(); sp.style.background="none";
-    s.animate([{transform:"none"},{transform:"translate3d(0,"+(MV.fh-H-60)+"px,0)"}],{duration:T2,easing:"cubic-bezier(.65,0,.12,1)",fill:"both"});
-    if(q&&q.width){ var k=q.width/(b.width*.94); bl.animate([{transform:"scale(1.06)",opacity:1},{opacity:1,offset:.78},{transform:"translate3d("+(q.left+q.width/2-cx)+"px,"+(q.top+q.height/2-cy)+"px,0) rotate(-200deg) scale("+k+")",opacity:0}],{duration:T2,easing:"cubic-bezier(.65,0,.12,1)",fill:"both"}); c.animate([{opacity:0},{opacity:0,offset:.74},{opacity:1}],{duration:T2,fill:"backwards"}); } else bl.animate([{opacity:1},{opacity:0}],{duration:240,fill:"both"});
-    if(v.isConnected){ mvEnter(v,0,T2*.4); mvFirst(v,T2*.62); } setTimeout(function(){ sp.remove(); },T2+20); };
+/* apertura: il colore della squadra scende dall'alto fino al suo posto (quindi parte insieme alla barra di stato), lo stemma va nella
+   testata e i riquadri salgono. Si muovono solo pezzi già pronti, con spostamenti, ingrandimenti e trasparenze */
+var MV_AP=640;
+function mvOpen(sp){ var st=sp.querySelector(".sp-c"), bl=st||sp.querySelector("svg"), v=document.querySelector("#app>.view"), f=$("fascia"); if(!bl||!v||!f||!MV.fh) return false; sp.dataset.via="1";
+  var b=bl.getBoundingClientRect(), c=v.querySelector(".hm-top .crest"), q=c&&c.getBoundingClientRect(), nav=document.querySelector("nav.tabs"), E="cubic-bezier(.3,.72,.12,1)";
+  MV.bar=1; nvBand(); sp.style.background="none"; sp.style.pointerEvents="none";
+  f.firstChild.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d(0,"+MV.fh+"px,0)"}],{duration:MV_AP,easing:E});
+  if(st&&q&&q.width){ var o=st.offsetWidth; c.style.visibility="hidden"; st.style.transition="none"; st.firstChild.animate([{opacity:1},{opacity:0}],{duration:300,fill:"both"});
+    st.animate([{transform:"translate3d(0,0,0) scale("+b.width/o+")"},{transform:"translate3d("+(q.left+q.width/2-b.left-b.width/2)+"px,"+(q.top+q.height/2-b.top-b.height/2)+"px,0) scale("+q.width/o+")"}],{duration:500,easing:"cubic-bezier(.4,0,.15,1)",fill:"both"}); }
+  else bl.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(.86)"}],{duration:260,easing:"ease-in",fill:"both"});
+  v.querySelectorAll(":scope>.set-b,:scope>.ric-b").forEach(function(x){ x.animate([{opacity:0},{opacity:1}],{duration:260,delay:300,fill:"backwards",easing:"ease-out"}); });
+  if(nav) nav.animate([{opacity:0,transform:"translate3d(0,26px,0)"},{opacity:1,transform:"none"}],{duration:460,delay:270,easing:MV_E,fill:"backwards"});
+  /* i riquadri entrano quando lo stemma è già passato */ mvEnter(v,0,270); mvFirst(v,190);
+  setTimeout(function(){ if(c) c.style.visibility=""; sp.remove(); },MV_AP+20);
   return true; }
 
 /* le cifre importanti scorrono fino al valore, come un contatore. Il numero vero resta al suo posto (trasparente) e le cifre girano sopra, nella

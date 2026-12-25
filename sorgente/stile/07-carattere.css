@@ -55,7 +55,6 @@
 :root.uno .mv-old{position:fixed!important;z-index:-1!important;overflow:hidden;margin:0!important}
 :root.uno .view.mv-near{position:absolute!important;left:0;right:0;width:100%;z-index:0;pointer-events:none;will-change:transform}
 :root.uno .view{animation:none!important}
-.mv-disco,.mv-telo{position:absolute;display:block;background:var(--brand-deep);will-change:transform}.mv-disco{border-radius:50%}.mv-telo{left:0;right:0;top:0;bottom:-60px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,transparent calc(100% - 96px),rgba(0,0,0,.14)) var(--brand-deep);visibility:hidden}
 :root.uno #splash{overflow:hidden}:root.uno #splash svg{will-change:transform}
 #splash svg{position:relative}
 .mv-fly{position:fixed!important;z-index:60;margin:0!important;pointer-events:none;will-change:transform}

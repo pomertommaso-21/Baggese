@@ -203,14 +203,15 @@ function render(){
   var spl=$("splash");
   if(spl&&!spl.dataset.going){ spl.dataset.going="1";
     var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
-    var wait=Math.max(0,1400-(performance.now?performance.now():0));
-    Promise.all([Promise.race([fr,new Promise(function(r){ setTimeout(r,1500); })]),new Promise(function(r){ setTimeout(r,wait); })]).then(function(){ requestAnimationFrame(function(){ document.documentElement.classList.remove("boot");
+    /* telefono: si parte appena e' tutto pronto (caratteri e stemmi in vista), senza tempi morti; al computer resta il tempo di prima */
+    var wait=Math.max(MV.op?160:0,(MV.op?600:1400)-(performance.now?performance.now():0)), st=MV.op?Promise.race([new Promise(function(r){ setTimeout(r,500); }),new Promise(function(r){ requestAnimationFrame(function(){ Promise.all([].map.call(document.querySelectorAll("#app .crest img"),function(x){ return x.getBoundingClientRect().top<innerHeight&&x.decode?x.decode().catch(function(){}):0; })).then(r); }); })]):0;
+    Promise.all([Promise.race([fr,new Promise(function(r){ setTimeout(r,1500); })]),new Promise(function(r){ setTimeout(r,wait); }),st]).then(function(){ requestAnimationFrame(function(){ document.documentElement.classList.remove("boot");
     applyTheme(getTheme());
-    if(MV.op){ MV.op=0; if(mvOpen(spl)) return; }   /* telefono: il rosso si apre dal pallone */
+    if(MV.op){ MV.op=0; if(mvOpen(spl)) return; }   /* telefono: il colore scende dall'alto e lo stemma va al suo posto */
     MV.bar=1; nvBand(); spl.classList.add("out");
     setTimeout(function(){ if(spl.parentNode) spl.parentNode.removeChild(spl); },850); }); }); }
   document.body.classList.toggle("other",G!==MYG);
-  if(!askedTeam && S.teams.length>1 && mode!=="loading"){ askedTeam=true; var seen=null; try { seen=localStorage.getItem("baggese-myteam"); } catch(e){ seen="x"; } if(!seen) setTimeout(function(){ openTeamPicker(true); },400); }
+  if(!askedTeam && S.teams.length>1 && mode!=="loading"){ askedTeam=true; var seen=null; try { seen=localStorage.getItem("baggese-myteam"); } catch(e){ seen="x"; } if(!seen) setTimeout(function(){ openTeamPicker(true); },1500); }
   if(calJump){ calJump=false; requestAnimationFrame(function(){ requestAnimationFrame(calJumpNow); }); }
   /* NB: non "data-tab", che è il segnale dei pulsanti delle schede in basso */ document.documentElement.setAttribute("data-curtab",tab);
   var TB=document.documentElement.classList.contains("dk")?TABS:TABS.filter(function(t){ return t[0]!=="gestione"; }).map(function(t){ return t[0]==="partite"?["partite","Giornate","cal"]:t; });   /* telefono: 4 schede, Impostazioni dall'ingranaggio in Home */
