@@ -27,7 +27,7 @@ function rtFill(pn){ if(!pn||!pn.hasAttribute("data-lazy")) return; var k=pn.get
 function rtLater(fn,ms){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:600}); else fn(); },ms); }
 function rtFillIdle(){ var go=function(){ var pn=document.querySelector("[data-rpanel][data-lazy]"); if(!pn) return; rtFill(pn); rtLater(go,150); }; rtLater(go,mvSu()?1500:700); /* sul telefono a movimenti finiti */ }
 function rosaHtml(tid,list,st,gol){
-  var rh='', pz=parziali(tid,st), pzT=pz.pres&&pz.cart?'Presenze e cartellini parziali':pz.pres?'Presenze parziali':pz.cart?'Cartellini parziali':'';
+  var rh='', pz=parziali(tid,st), pzT=pz.pres&&pz.cart?'Presenze e cartellini parziali':pz.pres?'Presenze parziali':pz.cart?'Cartellini parziali':'', ds=disc();
   if(!list.length) rh='<div class="empty"><span class="muted">Nessun giocatore per questa squadra.</span></div>';
   else if(pzT) rh='<p class="pz-n"><b>'+pzT+'</b> su Tuttocampo</p>';
   var groups=[["Portiere","Portieri"],["Difensore","Difensori"],["Centrocampista","Centrocampisti"],["Attaccante","Attaccanti"],["","Altri"]];
@@ -36,7 +36,7 @@ function rosaHtml(tid,list,st,gol){
     if(!ps.length) return;
     rh+='<section class="card"><div class="card-head"><h2>'+g[1]+'</h2><span class="meta">'+ps.length+'</span></div><div class="list"><div class="pl pl-head"><span></span><span>Giocatore</span><span>Pres</span><span>Gol</span><span>Cart.</span></div>'+ps.map(function(p){ var s=st[p.id];
       return '<button type="button" class="pl" data-player="'+p.id+'">'+shirtSvg(pTeam(p))+'<span class="col" style="min-width:0;gap:1px"><b class="pl-nm">'+esc(p.name)+'</b>'
-          +(p.num?'<span class="meta">Maglia n. '+esc(p.num)+'</span>':'')+'</span><span class="num">'+(s.pres||'–')+'</span><span class="pgol num">'+(s.gol||'<span class="muted" style="font-family:var(--body);font-size:14px;font-weight:500">–</span>')
+          +(p.num?'<span class="meta">Maglia n. '+esc(p.num)+'</span>':'')+dsTag(p.id,ds)+'</span><span class="num">'+(s.pres||'–')+'</span><span class="pgol num">'+(s.gol||'<span class="muted" style="font-family:var(--body);font-size:14px;font-weight:500">–</span>')
           +'</span><span class="cards">'+(s.y?'<span class="card-y"></span>'+s.y:'')+(s.r?' <span class="card-r"></span>'+s.r:'')+(!s.y&&!s.r?'<span class="muted">–</span>':'')
           +'</span></button>'; }).join("")+'</div></section>';
   });

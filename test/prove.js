@@ -143,6 +143,15 @@ function server() {
       d.players.forEach(x => tot[x.teamId] = (tot[x.teamId] || 0) + (r[x.id] || 0)); const S = Object.values(tot).reduce((a, b) => a + b, 0), G = Object.values(gf).reduce((a, b) => a + b, 0);
       ok(Object.keys(tot).every(t => tot[t] <= (gf[t] || 0)), g + ': nessuna squadra ha più gol dei giocatori che gol segnati', JSON.stringify(tot)); ok(S >= G * .95, g + ': attribuito almeno il 95% dei gol', S + ' su ' + G); await p.ctx.close(); } });
 
+  await sezione('Squalificati e diffidati', async () => {
+    const leggi = () => JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data.json'), 'utf8')), d = leggi(), gioc = m => m.hg !== '' && m.hg != null, mie = d.matches.filter(m => gioc(m) && [m.homeId, m.awayId].includes('t_baggese')).sort((a, b) => a.date < b.date ? -1 : 1), R = d.players.filter(x => x.teamId === 't_baggese');
+    const ult = mie[mie.length - 1].date, prima = mie[mie.length - 2].date, V = [[0, 'sq', { n: 1 }, ult], [1, 'sq', { n: 1 }, prima], [2, 'sq', { n: 3 }, prima], [3, 'dif', {}, prima], [4, 'dif', {}, prima], [4, 'sq', { n: 1, rec: 1 }, ult], [5, 'sq', { al: '2099-01-01' }, ult], [6, 'dif', {}, prima], [6, 'sq', { n: 1, rec: 1 }, prima], [7, 'sq', { n: 2 }, prima], [7, 'sq', { n: 1 }, ult]];
+    const p = await apri({ team: 't_baggese', dati: () => { const x = leggi(); x.disciplina = { letti: [1], n: 1, data: ult, v: V.map(([i, k, z, g]) => ({ p: R[i].id, t: 't_baggese', cu: 1, d: g, k, ...z })) }; return x; } });
+    await p.tab('rosa'); await p.waitForTimeout(700); await p.evaluate(() => [...document.querySelectorAll('[data-rtab="ros"]')].find(x => x.offsetWidth).click()); await p.waitForTimeout(900);
+    const r = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.pl')].map(x => [x.dataset.player, (x.querySelector('.ds-t') || {}).innerText || ''])));
+    ok([['Fermo 1 giornata'], [''], ['Fermo 2 giornate'], ['In diffida'], ['Fermo 1 giornata'], ['Fermo fino al 1 gen'], [''], ['Fermo 2 giornate'], ['']].every((z, i) => r[R[i].id] === z[0]), 'le giornate si scontano con le partite giocate', JSON.stringify(R.slice(0, 9).map(x => r[x.id])));
+    await p.ctx.close(); });
+
   await sezione('Stemmi già pronti quando cambia la pagina', async () => {
     const p = await apri(); await p.waitForTimeout(600);
     for (const t of ['partite', 'classifica', 'rosa', 'home']) { const r = await p.evaluate(t => new Promise(res => { document.querySelector('#app>.view').dataset.vecchia = 1; document.querySelector('nav.tabs [data-tab="' + t + '"]').click(); const t0 = performance.now(); (function g() { const v = document.querySelector('#app>.view:not([data-vecchia])'); if (!v) return performance.now() - t0 < 3000 ? requestAnimationFrame(g) : res({ tutti: 0 }); const V = [...v.querySelectorAll('.crest img')]; res({ tutti: V.length, no: V.filter(i => !i.classList.contains('ci') || !/^url/.test(getComputedStyle(i).backgroundImage)).length }); })(); }), t); await p.waitForTimeout(700); ok(r.tutti > 0 && r.no === 0, t, JSON.stringify(r)); }

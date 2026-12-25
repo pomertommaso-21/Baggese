@@ -128,7 +128,7 @@ function vClassifica(){
 /* Classifica › Statistiche: solo dati di tutto il girone (quelli di una squadra stanno in Squadre) */
 function vStats(){
   var h='';
-  h+=liveStreaks(); h+=seasonRecords(); h+=upsets(); h+=homeFactor(); h+=goalsLeague(); h+=restCalendar();
+  h+=dsGirone(); h+=liveStreaks(); h+=seasonRecords(); h+=upsets(); h+=homeFactor(); h+=goalsLeague(); h+=restCalendar();
   return h||'<p class="meta">Le statistiche compaiono dopo le prime giornate.</p>';
 }
 var progView="round", progRound=null;

@@ -69,7 +69,7 @@ function openMatchView(id){
     if(ch||ca) h+='<span class="eyebrow muted" style="margin-top:2px">Cartellini</span><div class="mv-cols mv-cds"><ul>'+ch+'</ul><ul class="r">'+ca+'</ul></div>';
   }
   h+=matchField(m);
-  if(!pl) h+=vsBlock(m);
+  if(!pl) h+=dsPartita(m)+vsBlock(m);
   $("dlgBody").innerHTML=h;
   showDlg();
 }

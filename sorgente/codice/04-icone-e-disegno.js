@@ -1,6 +1,7 @@
 /* ---------- icons ---------- */
 var IC={
  home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+ card:'<rect x="9.5" y="3" width="10" height="14" rx="2"/><path d="M6.5 7.2 5.8 7.4a2 2 0 0 0-1.4 2.5l2.6 9.4a2 2 0 0 0 2.5 1.4l3.6-1"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  table:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',
  team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',

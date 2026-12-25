@@ -26,7 +26,7 @@ function normalize(d){
   var nice=function(n){ return typeof n!=="string"?n:n.replace(/[^\s'’-]+/g,function(w){ if(w.length<2) return w; return (w===w.toLowerCase()||w===w.toUpperCase())? w.charAt(0).toUpperCase()+w.slice(1).toLowerCase() : w; }); };
   b.players.forEach(function(p){ p.name=nice(p.name); });
   b.matches.forEach(function(m){ (m.scorers||[]).forEach(function(x){ if(x.name) x.name=nice(x.name); }); });
-  b.imported=d.imported||null; b.updatedAt=d.updatedAt||null; if(d.tcRound!=null) b.tcRound=d.tcRound;
+  b.imported=d.imported||null; b.updatedAt=d.updatedAt||null; if(d.tcRound!=null) b.tcRound=d.tcRound; if(d.disciplina) b.disciplina=d.disciplina;
   return b;
 }
 function boot(){
