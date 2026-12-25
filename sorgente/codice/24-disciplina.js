@@ -20,11 +20,11 @@ function dsBtn(x,sub){ var c='<span class="ds-n">'+esc(dsNome(x))+'</span>'+(sub
 function dsPartita(m){ var o=disc(); if(!o.n||played(m)) return '';
   var pr=function(t){ var x=S.matches.filter(function(q){ return !played(q)&&involves(q,t); }).sort(sortMatches)[0]; return x&&x.id===m.id; };
   if(!pr(m.homeId)||!pr(m.awayId)) return '';
-  var riga=function(k,lab,cl,f){ var a=dsLista(o[k],m.homeId).filter(f), b=dsLista(o[k],m.awayId).filter(f); if(!a.length&&!b.length) return '';
+  var trovati=0, riga=function(k,lab,cl,f){ var a=dsLista(o[k],m.homeId).filter(f), b=dsLista(o[k],m.awayId).filter(f); if(!a.length&&!b.length&&k!=="sq") return ''; trovati+=a.length+b.length;
     var col=function(L){ return L.length?L.map(function(x){ return dsBtn(x,k==="sq"?dsQuanto(x):''); }).join(''):'<span class="muted">nessuno</span>'; };
     return '<div class="ds-r"><span class="ds-h '+cl+'"><i></i>'+lab+'</span><div class="ds-c"><div>'+col(a)+'</div><div class="r">'+col(b)+'</div></div></div>'; };
   var h=riga("sq","Squalificati","sq",function(x){ return !x.al||!m.date||x.al>=m.date; })+riga("df","In diffida","df",function(x){ return !o.sq[x.id]; });
-  return h?'<div class="mx-sec"><div class="mx-sec-h"><h3>Chi manca</h3></div><div class="ds-box">'+h+'</div></div>':''; }
+  return trovati?'<div class="mx-sec"><div class="mx-sec-h"><h3>Chi manca</h3></div><div class="ds-box">'+h+'</div></div>':''; }
 /* nella rosa: un'etichetta sotto il nome */
 function dsTag(id,o){ var q=o.sq[id]; return q?'<span class="ds-t sq">Fermo '+dsQuanto(q)+'</span>':o.df[id]?'<span class="ds-t df">In diffida</span>':''; }
 /* nelle statistiche del girone: tutte le squadre, la tua per prima */
