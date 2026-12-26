@@ -1,0 +1,29 @@
+# Costruisce il file dell'app per iPhone (non firmato: la firma la mette AltStore o Sideloadly con l'Apple ID di chi la installa)
+# e la prova su un iPhone simulato. Non tocca l'app online.
+name: App per iPhone
+on:
+  push:
+    branches: [app-iphone]
+permissions:
+  contents: write
+jobs:
+  costruisci:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: File per l'iPhone
+        run: |
+          cd iphone && xcodegen generate -q
+          xcodebuild -version
+          xcodebuild -project Baggese.xcodeproj -scheme Baggese -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
+          mkdir -p /tmp/out /tmp/p/Payload && cp -R /tmp/dd/Build/Products/Release-iphoneos/Baggese.app /tmp/p/Payload/
+          cd /tmp/p && zip -qry /tmp/out/Baggese.ipa Payload && ls -la /tmp/out
+      - name: Prova sull'iPhone simulato
+        run: bash iphone/prova.sh
+      - name: Consegna
+        if: always()
+        run: |
+          cd /tmp/out && git init -q -b app-iphone-file && git add -A && git -c user.name=prova -c user.email=prova@users.noreply.github.com commit -qm "File e foto di prova"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-iphone-file
