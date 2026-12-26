@@ -7,7 +7,7 @@ D=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(|iPhone 16
 xcrun simctl boot $D; xcrun simctl bootstatus $D -b >/dev/null
 /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" /tmp/ds/Build/Products/Debug-iphonesimulator/Baggese.app/Info.plist
 xcrun simctl install $D /tmp/ds/Build/Products/Debug-iphonesimulator/Baggese.app
-B=it.baggese.app; foto(){ xcrun simctl io $D screenshot --type=jpeg $O/$1.jpg >/dev/null 2>&1; }
+B=it.baggese.app.tifoso26; foto(){ xcrun simctl io $D screenshot --type=jpeg $O/$1.jpg >/dev/null 2>&1; }
 xcrun simctl launch $D $B; sleep 25; foto 1-primo-avvio; xcrun simctl terminate $D $B
 export SIMCTL_CHILD_SQUADRA=t_baggese,O
 xcrun simctl launch $D $B; sleep 15; foto 2-home; xcrun simctl terminate $D $B; sleep 2

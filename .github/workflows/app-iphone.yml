@@ -1,5 +1,5 @@
-# Costruisce il file dell'app per iPhone (non firmato: la firma la mette AltStore o Sideloadly con l'Apple ID di chi la installa)
-# e la prova su un iPhone simulato. Non tocca l'app online.
+# Prepara il progetto dell'app per iPhone da aprire con Xcode (e il file .ipa per AltStore). Non tocca l'app online.
+# La prova completa sull'iPhone simulato si lancia a mano: iphone/prova.sh
 name: App per iPhone
 on:
   push:
@@ -8,22 +8,23 @@ permissions:
   contents: write
 jobs:
   costruisci:
-    runs-on: macos-15
-    timeout-minutes: 40
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: which xcodegen || brew install xcodegen
-      - name: File per l'iPhone
+      - name: Progetto e file
         run: |
-          cd iphone && xcodegen generate -q
-          xcodebuild -version
-          xcodebuild -project Baggese.xcodeproj -scheme Baggese -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
-          mkdir -p /tmp/out /tmp/p/Payload && cp -R /tmp/dd/Build/Products/Release-iphoneos/Baggese.app /tmp/p/Payload/
-          cd /tmp/p && zip -qry /tmp/out/Baggese.ipa Payload && ls -la /tmp/out
-      - name: Prova sull'iPhone simulato
-        run: bash iphone/prova.sh
+          mkdir -p /tmp/out /tmp/prog /tmp/apri /tmp/p/Payload
+          cp -R iphone /tmp/prog/Baggese && cd /tmp/prog/Baggese && rm -f prova.sh && xcodegen generate -q && rm project.yml
+          cd /tmp/prog && zip -qry /tmp/out/Baggese-Xcode.zip Baggese
+          # si riapre lo zip, come farà chi lo scarica
+          cd /tmp/apri && unzip -q /tmp/out/Baggese-Xcode.zip && cd Baggese && ls -R . | head -40
+          xcodebuild -version | tee /tmp/out/xcode.txt; xcodebuild -list | tee -a /tmp/out/xcode.txt
+          xcodebuild -project Baggese.xcodeproj -scheme Baggese -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/b.txt | grep -E "warning:|error:|BUILD" | sort -u | tee -a /tmp/out/xcode.txt
+          cp -R /tmp/dd/Build/Products/Release-iphoneos/Baggese.app /tmp/p/Payload/
+          cd /tmp/p && zip -qry /tmp/out/Baggese.ipa Payload
       - name: Consegna
-        if: always()
         run: |
-          cd /tmp/out && git init -q -b app-iphone-file && git add -A && git -c user.name=prova -c user.email=prova@users.noreply.github.com commit -qm "File e foto di prova"
+          cd /tmp/out && git init -q -b app-iphone-file && git add -A && git -c user.name=prova -c user.email=prova@users.noreply.github.com commit -qm "Progetto e file"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-iphone-file
