@@ -4,7 +4,11 @@ import WebKit
 
 /* L'app vera per iPhone. Mostra la stessa app che sta online, quindi dati e versioni nuove arrivano da soli,
    e ne tiene una copia sul telefono (service worker) per aprirsi subito e anche senza rete. */
+#if DEBUG
+let INDIRIZZO = URL(string: ProcessInfo.processInfo.environment["INDIRIZZO"] ?? "https://pomertommaso-21.github.io/Baggese/")!
+#else
 let INDIRIZZO = URL(string: "https://pomertommaso-21.github.io/Baggese/")!
+#endif
 
 @main final class Avvio: UIResponder, UIApplicationDelegate {}
 
@@ -35,7 +39,7 @@ final class Pagina: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDown
         view.backgroundColor = fondo
 
         let c = WKWebViewConfiguration()
-        c.limitsNavigationsToAppBoundDomains = true   // permette all'app di tenere la sua copia senza rete
+        c.limitsNavigationsToAppBoundDomains = INDIRIZZO.scheme == "https"   // permette all'app di tenere la sua copia senza rete
         c.allowsInlineMediaPlayback = true
         // la vibrazione leggera ai tocchi, che da Safari l'iPhone non concede
         c.userContentController.add(self, name: "tocco")
@@ -114,7 +118,7 @@ final class Pagina: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDown
         if a.shouldPerformDownload { return d(.download) }
         switch u.scheme {
         case "about", "blob", "data": d(.allow)
-        case "https" where u.host == INDIRIZZO.host: d(.allow)
+        case "https", "http": if u.host == INDIRIZZO.host { d(.allow) } else { fuori(u); d(.cancel) }
         default: fuori(u); d(.cancel)
         }
     }

@@ -5,12 +5,19 @@ xcodebuild -project Baggese.xcodeproj -scheme Baggese -configuration Debug -sdk 
 xcrun simctl list devices available | grep iPhone | tee $O/telefoni.txt
 D=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(|iPhone 16 \(|iPhone 17 \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
 xcrun simctl boot $D; xcrun simctl bootstatus $D -b >/dev/null
+/usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" /tmp/ds/Build/Products/Debug-iphonesimulator/Baggese.app/Info.plist
 xcrun simctl install $D /tmp/ds/Build/Products/Debug-iphonesimulator/Baggese.app
 B=it.baggese.app; foto(){ xcrun simctl io $D screenshot --type=jpeg $O/$1.jpg >/dev/null 2>&1; }
 xcrun simctl launch $D $B; sleep 25; foto 1-primo-avvio; xcrun simctl terminate $D $B
 export SIMCTL_CHILD_SQUADRA=t_baggese,O
 xcrun simctl launch $D $B; sleep 15; foto 2-home; xcrun simctl terminate $D $B; sleep 2
-xcrun simctl io $D recordVideo --codec=h264 -f $O/apertura.mp4 & V=$!; sleep 3; xcrun simctl launch $D $B; sleep 8; kill -INT $V; wait $V; foto 3-riaperta; xcrun simctl terminate $D $B
+film(){ for k in 1 2 3; do xcrun simctl io $D recordVideo --codec=h264 -f $O/$1-$k.mp4 & V=$!; sleep 4; xcrun simctl launch $D $B; sleep 9; kill -INT $V; wait $V; xcrun simctl terminate $D $B; sleep 2; done; }
+film online
+export SIMCTL_CHILD_INDIRIZZO=http://localhost:8765/
+(cd .. && node test/server.js 8765 >/dev/null 2>&1 &) ; sleep 2
+xcrun simctl launch $D $B; sleep 12; foto 3-locale; xcrun simctl terminate $D $B
+film nuova
+unset SIMCTL_CHILD_INDIRIZZO
 prova(){ SIMCTL_CHILD_PROVA_JS="$2" xcrun simctl launch $D $B; sleep 13; foto $1; xcrun simctl terminate $D $B; }
 prova 4-classifica 'document.querySelector("nav.tabs [data-tab=classifica]").click();navigator.serviceWorker.controller?"copia si":"copia no"'
 prova 5-scaricamento 'var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\nEND:VCALENDAR"],{type:"text/calendar"}));a.download="prova.ics";document.body.appendChild(a);a.click();[typeof navigator.share,typeof navigator.canShare].join()'
