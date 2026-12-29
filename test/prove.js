@@ -152,6 +152,16 @@ function server() {
     ok([['Fermo 1 giornata'], [''], ['Fermo 2 giornate'], ['In diffida'], ['Fermo 1 giornata'], ['Fermo fino al 1 gen'], [''], ['Fermo 2 giornate'], ['']].every((z, i) => r[R[i].id] === z[0]), 'le giornate si scontano con le partite giocate', JSON.stringify(R.slice(0, 9).map(x => r[x.id])));
     await p.ctx.close(); });
 
+  await sezione('La scheda della partita scorre, la pagina sotto no', async () => {
+    const p = await apri({ team: 't_baggese' }); await p.waitForTimeout(1500); const vp = p.viewportSize(), cdp = await p.ctx.newCDPSession(p);
+    const q = await p.evaluate(() => { const x = [...document.querySelectorAll('#app [data-view]')].find(e => { const r = e.getBoundingClientRect(); return r.width && r.top > 80 && r.bottom < innerHeight - 90; }); const r = x.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await p.mouse.click(q[0], q[1]); await p.waitForTimeout(1300);
+    await p.evaluate(() => { const s = document.createElement('div'); s.style.cssText = 'height:900px;flex:none'; document.querySelector('#dlg .dlg').appendChild(s); });
+    const y = k => Math.round(vp.height * k), x = Math.round(vp.width / 2), T = (type, yy) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: yy }] });
+    for (let n = 0; n < 6; n++) { await T('touchStart', y(.85)); for (let i = 1; i <= 10; i++) { await T('touchMove', y(.85 - .05 * i)); await p.waitForTimeout(16); } await T('touchEnd'); await p.waitForTimeout(250); }
+    const r = await p.evaluate(() => { const d = document.getElementById('dlg'); return { aperta: d.open, scheda: Math.round(d.scrollTop), pagina: Math.round(scrollY) }; });
+    ok(r.aperta && r.scheda > 200, 'aperta toccando la riga, la scheda scorre', JSON.stringify(r)); ok(r.pagina === 0, 'la pagina sotto resta ferma', JSON.stringify(r)); await p.ctx.close(); });
+
   await sezione('Dati salvati da una versione vecchia dell’app', async () => {
     const p = await apri({ team: 't_baggese' }), K = 'baggese-2026-27', T = K + '|tc';
     await p.evaluate(([K, T]) => { [K, T].forEach(k => { const d = JSON.parse(localStorage.getItem(k)); delete d.disciplina; delete d.app; if (k === K) d.teams[0].name = 'Nome mio'; localStorage.setItem(k, JSON.stringify(d)); }); }, [K, T]);

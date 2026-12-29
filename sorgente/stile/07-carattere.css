@@ -77,7 +77,7 @@
 :root.uno #app :is(.board,.crow-main,.hl,.srow,.mini-row,.hm-mu,.mk-pc,.mk-r):active{transform:scale(.975);transition-duration:.09s}
 /* partita che si apre dalla riga */
 :root.uno dialog.mv-op,:root.uno dialog.mv-op .dlg{animation:none!important}
-:root.uno dialog.mv-op{overflow:hidden}
+:root.uno dialog.mv-cl{overflow:hidden}   /* solo mentre si richiude: aperta deve scorrere */
 .mv-ve{position:absolute!important;inset:0 0 -1px;pointer-events:none;overflow:hidden;border-radius:inherit}.mv-ve u{position:absolute;top:0;bottom:0;width:50.5%;background:#fff;transform:scaleX(0)}.mv-ve u:first-child{left:0;transform-origin:0 50%}.mv-ve u:last-child{right:0;transform-origin:100% 50%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mv-ve u{background:#17171B}}:root[data-theme="dark"] .mv-ve u{background:#17171B}
 :root.uno .sh-band{position:relative}

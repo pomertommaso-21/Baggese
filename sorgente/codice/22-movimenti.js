@@ -76,7 +76,8 @@ function mvOpen(sp){ var st=sp.querySelector(".sp-c"), bl=st||sp.querySelector("
   v.querySelectorAll(":scope>.set-b,:scope>.ric-b").forEach(function(x){ x.animate([{opacity:0},{opacity:1}],{duration:260,delay:300,fill:"backwards",easing:"ease-out"}); });
   if(nav) nav.animate([{opacity:0,transform:"translate3d(0,26px,0)"},{opacity:1,transform:"none"}],{duration:460,delay:270,easing:MV_E,fill:"backwards"});
   /* i riquadri entrano quando lo stemma è già passato */ mvEnter(v,0,270); mvFirst(v,190);
-  setTimeout(function(){ if(c) c.style.visibility=""; sp.remove(); },MV_AP+20);
+  /* lo stemma vero compare sotto quello in volo, ormai fermo nello stesso punto; quello in volo si toglie poco dopo: Safari disegna lo sfondo tondo in ritardo */
+  setTimeout(function(){ if(c) c.style.visibility=""; },520); setTimeout(function(){ sp.remove(); },MV_AP+80);
   return true; }
 
 /* le cifre importanti scorrono fino al valore, come un contatore. Il numero vero resta al suo posto (trasparente) e le cifre girano sopra, nella

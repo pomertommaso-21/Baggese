@@ -268,6 +268,10 @@ $("dlg").addEventListener("click", function(e){ if(e.target===this) closeDlg(); 
     if(dy>0 && d.scrollTop<=0){ d.classList.add("drag"); d.style.transform="translateY("+dy+"px)"; d.style.setProperty("--bd",String(Math.max(.25,1-dy/(d.offsetHeight||600)))); } },{passive:true});
   d.addEventListener("touchend",function(){ if(sy===null) return; var was=d.classList.contains("drag"); d.classList.remove("drag"); sy=null; if(!was) return;
     if(dy>110 || (vel>.5 && dy>24)){ haptic(); closeDlg(); } else { d.classList.add("snap"); d.style.transform=""; d.style.removeProperty("--bd"); } });
+  /* la pagina sotto resta ferma: se il dito e' fuori dalla scheda, o la scheda non ha niente da scorrere, il gesto verticale si ferma qui */
+  var bx=0, by=0; d.addEventListener("touchstart",function(e){ bx=e.touches[0].clientX; by=e.touches[0].clientY; },{passive:true});
+  d.addEventListener("touchmove",function(e){ if(!e.cancelable||e.touches.length!==1||e.target.closest("input,select,textarea")) return; var t=e.touches[0]; if(Math.abs(t.clientX-bx)>Math.abs(t.clientY-by)) return;
+    if(e.target===d||d.scrollHeight<=d.clientHeight+1) e.preventDefault(); },{passive:false});
   var app=$("app"), tx=null, ty=null;
   app.addEventListener("touchstart",function(e){ tx=null; if(tab!=="partite"||partView!=="round"||(e.target.closest&&e.target.closest("#roundChips,.pchart,#rcVp"))) return; tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
   app.addEventListener("touchend",function(e){ if(tx===null) return; var t=e.changedTouches[0], dx=t.clientX-tx, dyy=t.clientY-ty; tx=null; if(Math.abs(dx)>60 && Math.abs(dx)>1.6*Math.abs(dyy)) stepRound(dx<0?1:-1); },{passive:true});
